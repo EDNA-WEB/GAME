@@ -30,14 +30,22 @@ const Q = new URLSearchParams(location.search),
   TSL = TEST && !/[?&]rt=1/.test(location.search);
 const url = (n) => (window.ASSETS && window.ASSETS[n]) || 'a/' + n;
 const mobile = matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches;
-// Ak hra naposledy skončila pádom (telefónu došla pamäť), spustí sa v najľahšom režime.
+// Slot one keeps the original keys. Graphics, controls and audio stay global.
+let slot = 1;
+const progressKeys = new Set(
+  'save continue c3 c3d ride roam hal ign nos carc cft cfw chb chc htb hvn kin lbo msb'.split(' ').map((k) => 'mr_' + k),
+);
 const store = (k, v) => {
+  if (slot > 1 && progressKeys.has(k)) k += '_' + slot;
   try {
     return v === undefined ? localStorage.getItem(k) : v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v);
   } catch {
     return null;
   }
 };
+const lastSlot = Number(store('mr_slot'));
+if (lastSlot === 2 || lastSlot === 3) slot = lastSlot;
+// Ak hra naposledy skončila pádom (telefónu došla pamäť), spustí sa v najľahšom režime.
 const SAFE = Q.has('safe') || store('mr_run') === '1',
   LITE = SAFE || Q.has('lite') || mobile || (navigator.deviceMemory || 8) <= 4;
 if (!TEST) {
@@ -3772,7 +3780,7 @@ $('act').onclick = () => {
     return toMenu();
   }
   if (s === 'title') {
-    store('mr_save', null);
+    clearSlot();
     lockM();
     go('wake', 0.1);
     snd.alarm();
@@ -7344,6 +7352,10 @@ const SK = [
   'tck',
   'c2',
   'c3',
+  'rday',
+  'stam',
+  'fed',
+  'tired',
 ];
 const once = (k, d, w) => {
   G.rday ||= {};
@@ -7352,27 +7364,71 @@ const once = (k, d, w) => {
     resp(d, w);
   }
 };
-function save() {
-  if (typeof CP !== 'undefined' && (CP.on || PO.on || WT.on || CE.on || FW.on)) return;
-  if (TEST && !G.sv) return;
-  const o = {};
-  for (const k of SK) o[k] = G[k];
-  o.inS = SH.in && SH.ready ? 1 : 0;
-  store('mr_save', JSON.stringify(o));
+// Keep the story checkpoint separate so free roam and Ron can return to it.
+let restoring = false, autoTime = 0;
+const chapterKeys = ['sub', 'bgp', 'got', 'took', 'kick', 'tdo', 'bag', 'push', 'prank', 'bp'];
+const pickState = (obj, keys) => Object.fromEntries(keys.map((k) => [k, obj[k]]));
+function autosave() {
+  if (restoring || (TEST && !G.sv) || FW.ld || CE.busy || CR.bz || WT.bk) return;
+  if (G.st !== 'walk' && !(G.st === 'drv' && CR.on)) return;
+  const o = pickState(G, SK);
+  o.day ||= 1;
+  o.pos = pickState(TR, ['x', 'y', 'yaw']);
+  o.view = pickState(G, ['camY', 'camP', 'fz']);
+  o.chapter = pickState(C1, chapterKeys);
+  o.ride = pickState(RD, ['pos', 'bat', 'on']);
+  if (crOwn()) o.car = pickState(CR, ['x', 'y', 'yaw', 'nq', 'on']);
+  if (CE.on) o.ron = { s: CE.s, f: CE.f, c: CE.c, tr: CE.tr, st: CE.story };
+  else if (WT.on) o.town = { frame: WT.fr, story: WT.story };
+  else if (CP.on) o.camp = true;
+  else if (PO.on) o.police = true;
+  else if (SH.in) o.inS = 1;
+  o.night = WT.on ? WT.n : CP.on ? CP.n : PO.on ? PO.n : 0;
+  if (SH.in) o.floor = SH.fl;
+  if (FW.on) o.indoor = { place: FW.pl, cafe: FW.cf, ret: FW.ret };
+  store('mr_continue', JSON.stringify(o));
 }
-const saved = () => {
+addEventListener('pagehide', autosave);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) autosave();
+});
+function save() {
+  if (restoring || (TEST && !G.sv)) return;
+  if (!(CP.on || PO.on || WT.on || CE.on || FW.on)) {
+    const o = pickState(G, SK);
+    o.inS = SH.in && SH.ready ? 1 : 0;
+    store('mr_save', JSON.stringify(o));
+    store('mr_continue', null);
+  }
+  autosave();
+}
+function readSave(key) {
   try {
-    const o = JSON.parse(store('mr_save') || 'null');
+    const o = JSON.parse(store(key) || 'null');
+    if (key === 'mr_continue' && ![o?.pos?.x, o?.pos?.y, o?.pos?.yaw].every(Number.isFinite)) return null;
     return o && o.day ? o : null;
   } catch {
     return null;
   }
-};
-function resume() {
-  const o = saved();
-  if (!o) return;
-  Object.assign(G, o);
-  if (o.dressed) dress(true);
+}
+const saved = () => readSave('mr_continue') || readSave('mr_save');
+async function resume(o = saved()) {
+  if (!o || restoring) return;
+  restoring = true;
+  try {
+    await restoreScene(o);
+  } catch (e) {
+    console.warn('Restore failed', e);
+    toMenu();
+    say('Could not load this save. Try again.', 4);
+  } finally {
+    restoring = false;
+  }
+}
+async function restoreScene(o) {
+  const state = pickState(o, SK.filter((k) => k in o));
+  Object.assign(G, structuredClone(state));
+  dress(!!o.dressed);
   setHair(HAIR.length > 1 ? o.hair || 0 : 0);
   G.hair0 = o.hair;
   Object.assign(TR, { x: -0.76, y: -0.42, yaw: PI });
@@ -7381,10 +7437,65 @@ function resume() {
   respUi();
   go('walk', 0);
   c1Resume(o);
-  if (o.inS) {
+  if (o.ron) {
+    await celGo(1, o.ron.st, o.ron);
+    if (!CE.on) return toMenu();
+    if (CE.busy) return;
+  } else if (o.town) {
+    await townGo();
+    if (!WT.on) return toMenu();
+    if (o.night) await wtNight(1);
+    WT.story = o.town.story;
+    const frame = o.town.frame;
+    if (frame !== 'home' && Object.hasOwn(WOF, frame)) wtFrame(frame);
+  } else if (o.camp) {
+    await campGo();
+    if (!CP.on) return toMenu();
+    if (o.night) await cpNight(1);
+  } else if (o.police) {
+    await polGo();
+    if (!PO.on) return toMenu();
+    if (o.night) await poNight(1);
+  } else if (o.inS) {
     $('fade').classList.add('on');
-    schoolArrive(1);
-  } else kid('Alright. Where were we?');
+    await schoolArrive(1);
+    if (!SH.in) return toMenu();
+  } else if (!o.indoor) kid('Alright. Where were we?');
+  if (!o.pos) return;
+  if (o.indoor) {
+    const { place, cafe, ret } = o.indoor;
+    if (place) await plGo(place);
+    else if (cafe) await cfGo();
+    else await mkGo(ret.tw);
+    if (!FW.on) return toMenu();
+    FW.ret = ret;
+  }
+  // Entry scripts set default money, clock and spawn points.
+  Object.assign(G, state, o.view, { sp: 0, go: null });
+  Object.assign(C1, o.chapter);
+  if (SH.in) SH.fl = o.floor || 0;
+  if (!WT.on && !SH.in && !CE.on && !FW.on) c1Move(o.pos.x < -40);
+  Object.assign(TR, o.pos, { sp: 0 });
+  if (o.ride) {
+    RD.pos = o.ride.pos;
+    RD.bat = o.ride.bat;
+    if (o.ride.on && RD.own[o.ride.on]) {
+      await rdLoad();
+      RD.pos[o.ride.on] = [...rdP(), TR.yaw];
+      rdOn(o.ride.on);
+    }
+  }
+  if (o.car && crOwn()) {
+    const { on, ...parked } = o.car;
+    Object.assign(CR, parked, { v: 0 });
+    if (on && WT.on && WT.fr === 'twn') {
+      await crLoad();
+      await crIn();
+    }
+  }
+  if (WT.on && !FW.on && !wtInr()) await wtNear(1);
+  respUi();
+  ui();
 }
 
 // ---- hlasy: vopred vytvorené nahrávky, prehrajú sa podľa textu
@@ -11832,6 +11943,11 @@ snd.scold = (d) => {
     snd.tone(300 + Math.random() * 170, t, 0.13, 0.055, 'sawtooth', 230 + Math.random() * 130);
 };
 function tick(dt) {
+  autoTime += dt;
+  if (autoTime >= 3) {
+    autoTime = 0;
+    autosave();
+  }
   mouseTick(dt);
   clockTick(dt);
   momTick(dt);
@@ -12697,7 +12813,7 @@ function pause(on) {
     unlockM();
     for (const k in keys) keys[k] = 0;
     if (AC) AC.suspend();
-    save();
+    autosave();
   } else {
     last = performance.now();
     if (AC) AC.resume();
@@ -12747,13 +12863,13 @@ $('pfs').onclick = () => {
   else document.documentElement.requestFullscreen?.().catch(() => {});
 };
 $('pnew').onclick = () => {
-  store('mr_save', null);
+  clearSlot();
   pause(false);
   reset();
 };
 $('pquit').hidden = !window.MR_APP;
 $('pquit').onclick = () => {
-  save();
+  autosave();
   window.close();
 };
 $('cont').onclick = () => {
@@ -12992,7 +13108,9 @@ const mBar = () => {
   }
   if ($('mnew')) {
     $('mnew').disabled = false;
-    $('mload').disabled = !saved();
+    const data = saved();
+    $('mload').disabled = !data;
+    $('mload').querySelector('span').textContent = data ? 'Continue · Day ' + data.day : 'Continue';
     const m_ = $('ml_').querySelector('em');
     if (m_) m_.textContent = 'Loading ' + Math.round(LA.k * 100) + ' %';
     if ($('mcamp')) $('mcamp').disabled = $('mpol').disabled = $('mtown').disabled = $('mron').disabled = false;
@@ -13052,6 +13170,9 @@ function menuShow() {
   mkOff();
   celOff();
   townOff();
+  if (CP.on) campOff();
+  if (PO.on) poOff();
+  if (RD.on) rdOff(1);
   MN.on = true;
   go('menu', 0);
   $('menu').hidden = false;
@@ -13067,14 +13188,26 @@ for (const k of ['pointerdown', 'keydown'])
     },
     true,
   );
+function clearSlot() {
+  for (const key of progressKeys) store(key, null);
+  RD.own = {};
+  CF.tk = 0;
+}
+$('mslot').value = String(slot);
+$('mslot').onchange = (e) => {
+  slot = Number(e.target.value);
+  store('mr_slot', String(slot));
+  CF.tk = Number(store('mr_cft')) || 0;
+  loadRides();
+  mBar();
+};
 const mPos = () => LA.done && FT.ready;
 $('mnew').onclick = () => {
   if (!LA.done) return;
+  if (saved() && !confirm('Overwrite slot ' + slot + ' and start a new game?')) return;
   snd.init();
   menuOff();
-  store('mr_save', null);
-  RD.own = {};
-  rdSave();
+  clearSlot();
   fresh();
   lockM();
   startIntro();
@@ -13184,7 +13317,7 @@ $('pback').onclick = () => {
 };
 $('pmenu').onclick = () => {
   pause(false);
-  save();
+  autosave();
   music(null);
   toMenu();
 };
@@ -13212,6 +13345,7 @@ const fresh = () => {
     c1: 0,
     tck: 0,
     c2: 0,
+    c3: 0,
   });
   schQuit();
   reset();
@@ -21488,7 +21622,7 @@ function gmTick(dt) {
 // výpadok grafiky: hra sa uloží a sama sa spustí znova v úspornejšom režime na tom istom mieste
 function gpuLost() {
   try {
-    if (G.day && !/^(menu|intro|title)$/.test(G.st)) save();
+    if (G.day && !/^(menu|intro|title)$/.test(G.st)) autosave();
   } catch {}
   const l = +(store('mr_lost') || 0),
     n = Date.now();
@@ -36217,7 +36351,7 @@ function ceNext() {
     );
 }
 // ---- kapitola: začiatok
-async function celGo(at_, story) {
+async function celGo(at_, story, checkpoint) {
   $('fade').classList.add('on');
   say('Loading...', 12);
   try {
@@ -36266,7 +36400,7 @@ async function celGo(at_, story) {
     vp: null,
   });
   CE.w.on = 0;
-  const o = at_ === 1 ? ceLoad() : null;
+  const o = at_ === 1 ? checkpoint || ceLoad() : null;
   if (o) {
     CE.s = o.s;
     CE.f = o.f || {};
@@ -36284,7 +36418,7 @@ async function celGo(at_, story) {
   try {
     await wait(R.compileAsync(scene, cam), 25000, 'cel');
   } catch {}
-  if (o && CE.s !== 's1') return ceResume();
+  if (o && (checkpoint || CE.s !== 's1')) return ceResume();
   ceWake();
 }
 function celOff() {
@@ -37211,7 +37345,7 @@ function ceClimb() {
 }
 // ---- dvor a les
 function ceYard(first) {
-  ceS(async () => {
+  return ceS(async () => {
     CE.out = 1;
     ceNight(1);
     CE.dt_ = 0;
@@ -37770,15 +37904,16 @@ function cePolice() {
     ceEnd();
   });
 }
-function ceEnd() {
+async function ceEnd() {
   store('mr_c3', '');
   store('mr_c3d', '1');
   const st = CE.story,
     toy = CE.f.toy;
   $('skip2').hidden = true;
   celOff();
-  if (st && saved()) {
-    resume();
+  store('mr_continue', null);
+  if (st && readSave('mr_save')) {
+    await resume(readSave('mr_save'));
     G.c3 = 1;
     G.sq > 9 && (G.clk = 1110);
     if (toy) G.inv ||= {};
@@ -40165,7 +40300,7 @@ const rdSay = (k) => V(RDL[k][0], RDL[k][1], null),
     RD.pos = { bike: [10.4 - 290, -22.4 - 120, 0.2], scoot: [10.4 - 290, -21.2 - 120, 0.1] };
     RD.bat = 1;
   };
-{
+function loadRides() {
   try {
     RD.own = JSON.parse(store('mr_ride') || '{}') || {};
   } catch {
@@ -40173,6 +40308,7 @@ const rdSay = (k) => V(RDL[k][0], RDL[k][1], null),
   }
   rdHome();
 }
+loadRides();
 GD.push(['Bicycle', 89, 13.25, 4.55, 1.0, 0, 'v', 'V:bike', 1], ['Electric scooter', 249, 14.6, 4.55, 1.0, 0, 'v', 'V:scoot', 1]);
 for (let i = GD.length - 2; i < GD.length; i++) {
   const g = GD[i];
@@ -46498,7 +46634,7 @@ function fpsT(d) {
 }
 function quitMenu() {
   pause(false);
-  save();
+  autosave();
   CE.sa = 0;
   J.t = -1;
   G.dr = 0;
@@ -49422,6 +49558,8 @@ if (TEST) {
   };
   window.keys = keys;
   Object.assign(window, {
+    resume,
+    saved,
     THREE_: THREE,
     loadAll,
     cloud,

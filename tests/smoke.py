@@ -54,6 +54,37 @@ try:
             else:
                 r = pg.evaluate("async k => { await townGo(); await A_(1); G.euro = 60; await plGo(k); for (let i = 0; i < 900 && !FW.on; i++) await W8(200); await A_(2); return [FW.on, zoneOf(TR.x, TR.y)]; }", place)
                 ok = bool(r[0])
+            restored = pg.evaluate("""async place => {
+                const select = n => {
+                    const el = document.getElementById('mslot');
+                    el.value = n;
+                    el.dispatchEvent(new Event('change'));
+                };
+                G.sv = 1;
+                G.euro = 73;
+                const {x, y, yaw} = TR;
+                window.dispatchEvent(new Event('pagehide'));
+                if (!saved()?.pos) return 'pagehide';
+                quitMenu();
+                if (place === 'home') {
+                    select(2);
+                    if (saved()) return 'slot 2 leaked';
+                    localStorage.mr_save_2 = JSON.stringify({day: 4, c1: 13, c2: 1, clk: 555, euro: 9});
+                    await resume();
+                    if (G.euro !== 9 || G.day !== 4) return 'legacy';
+                    quitMenu();
+                    select(3);
+                    if (saved()) return 'slot 3 leaked';
+                    select(1);
+                }
+                G.euro = 0;
+                TR.x = 0;
+                await resume();
+                return [TR.x === x, TR.y === y, TR.yaw === yaw, G.euro === 73,
+                        place === 'home' ? !WT.on : !!WT.on, ['home', 'town'].includes(place) || FW.pl === place];
+            }""", place)
+            if restored != [True] * 6:
+                errors.append(f'{place}: restore failed {restored}')
             pg.evaluate('() => sim(null, .034)')
             if not ok:
                 errors.append(f'{place}: unexpected result {r}')
