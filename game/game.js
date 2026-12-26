@@ -1848,6 +1848,7 @@ function refreshWalls(ghost) {
     if (!(DAD.job && DAD.job.mow && DAD.st === 'do')) WD.push([MOW.x - a, MOW.y - b, MOW.x + a, MOW.y + b, 0, 1]);
   }
   if (BU.out && BU.out.visible) WD.push(busBox());
+  if (BS.car && BS.ready) WD.push([BQP.x - 0.86, BQP.y - 2.28, BQP.x + 0.86, BQP.y + 2.28, 0, 1]);
   if (!ghost) for (const k in DR) if (DR[k].a < 1) WD.push([...DR[k].box, 0, 2]);
   WL = WS.concat(WD);
 }
@@ -2117,6 +2118,80 @@ const CSD = {
     'You know, in the beginning I just accepted it. Moron. Freak. All of it.':
       'Víš, na začátku jsem to prostě přijal. Magor. Zrůda. Všechno.',
     'But that has changed.': 'Jenže to se změnilo.',
+    'That engine. I know that engine. Please, not her.': 'Ten motor. Ten motor znám. Prosím, jen ona ne.',
+    'We are going to a restaurant. Mrs. Grimshaw will watch you tonight.':
+      'Jdeme na večeři do restaurace. Dnes tě pohlídá paní Grimshawová.',
+    'If she calls me even once, you sleep in the garden.': 'Jestli mi jednou zavolá, spíš na zahradě.',
+    "So this is the boy. Somebody stole my husband's clock last week. Somebody small.":
+      'Tak tohle je ten kluk. Minulý týden mi někdo ukradl manželovy hodiny. Někdo malý.',
+    "Terrible. You can't trust anybody these days.": 'Hrůza. Dneska se nedá věřit nikomu.',
+    'There is a cake in the fridge, Mrs. Grimshaw. He had his bread already.':
+      'V lednici je dort, paní Grimshawová. On už svůj chleba měl.',
+    "I know your kind, boy. Don't touch anything. Don't talk. And don't breathe so loud.":
+      'Znám takové, jako jsi ty. Na nic nesahej. Nemluv. A nedýchej tak nahlas.',
+    'She will fall asleep. They always fall asleep. I just have to wait.': 'Usne. Ony vždycky usnou. Stačí počkat.',
+    'What are you staring at, imbecile? Back to your hole!': 'Co čumíš, imbecile? Zpátky do té svojí díry!',
+    'In my days, boys like you lived in the coal cellar.': 'Za mých časů bydleli kluci jako ty ve sklepě s uhlím.',
+    'Stand straight! You look like a question mark!': 'Stůj rovně! Vypadáš jako otazník!',
+    "She's snoring. Finally. It sounds like a tractor with a cold.": 'Chrápe. Konečně. Zní to jako traktor s rýmou.',
+    'Her handbag. The car keys must be in there. Quietly.': 'Její kabelka. V ní musí být klíče od auta. Potichu.',
+    'Who is there?! Back to your hole, imbecile!': 'Kdo je tam?! Zpátky do díry, imbecile!',
+    'Car keys. And a mint that is older than me.': 'Klíče od auta. A bonbon starší než já.',
+    "Let's see what nice old ladies drive around with.": 'Podíváme se, co vozí hodné staré dámy.',
+    'It smells like mints and punishment.': 'Smrdí to tu po bonbonech a po trestech.',
+    'A revolver. Why does a babysitter need a revolver?': 'Revolver. Na co potřebuje chůva revolver?',
+    'Into my bag. She would only hurt somebody. Probably me.': 'Do tašky s ním. Ještě by někomu ublížila. Nejspíš mně.',
+    "Pills for high blood pressure. A whole set. So that's why her face is always red.":
+      'Léky na vysoký tlak. Celá sada. Tak proto má pořád rudý obličej.',
+    'A list about me. Rude, steals food, ask for a hundred euros. She wrote it before she came.':
+      'Seznam o mně. Drzý, krade jídlo, říct si o sto eur. Napsala to, ještě než přijela.',
+    'An unpaid parking ticket. And I am the criminal here.': 'Nezaplacená pokuta. A zločinec jsem tu já.',
+    'Two cigarettes and one euro. Thanks for the tip.': 'Dvě cigarety a jedno euro. Díky za spropitné.',
+    'Marching music. Of course.': 'Pochody. No jasně.',
+    'Herbert, nineteen sixty-one. He already looks like he wants to run away.': 'Herbert, rok 1961. Už tady vypadá, že chce utéct.',
+    'Back seat. Not one crumb. She is not human.': 'Zadní sedadla. Ani drobeček. Ona není člověk.',
+    "That was the trunk. Let's see what is in there.": 'To byl kufr. Uvidíme, co v něm je.',
+    "Not yet. I haven't searched everything.": 'Ještě ne. Neprohledal jsem všechno.',
+    'A crowbar. Under a crochet blanket. This lady has secrets.': 'Páčidlo. Pod háčkovanou dekou. Ta paní má tajemství.',
+    'I need a saw. And pliers. Gordon has both in the shed.': 'Potřebuju pilku. A kleště. Gordon má obojí v kůlně.',
+    'Locked. Good thing I own a crowbar now.': 'Zamčeno. Ještě že mám teď páčidlo.',
+    'A hacksaw. Gordon never used it. It still has the price tag.': 'Pilka na železo. Gordon ji nikdy nepoužil. Ještě je na ní cenovka.',
+    'And pliers. Today I will be an electrician.': 'A kleště. Dnes budu elektrikář.',
+    "There is a box in the exhaust. There's silver inside. It's worth more than the rest of the car.":
+      'Ve výfuku je taková krabice. Je v ní stříbro. Má větší cenu než zbytek auta.',
+    'What is that noise?! Is that you, imbecile?!': 'Co je to za rámus?! To jsi ty, imbecile?!',
+    'Mine. I know a man who buys things and never asks.': 'Je můj. Znám člověka, co kupuje a na nic se neptá.',
+    'And now the spaghetti. Snip, snip.': 'A teď špagety. Šmik, šmik.',
+    'That was probably the radio.': 'To bylo asi rádio.',
+    'I have no idea what that was. Perfect.': 'Netuším, co to bylo. Dokonalé.',
+    'This one looked important.': 'Tohle vypadalo důležitě.',
+    "Green. It's dripping green. Green means go, right?": 'Zelená. Kape z toho zelená. Zelená znamená jeď, ne?',
+    'I have to hide all this in the shed. Before the tractor wakes up.': 'Musím to všechno schovat v kůlně. Než se ten traktor probudí.',
+    'A revolver, a crowbar and a piece of a car. A normal evening.': 'Revolver, páčidlo a kus auta. Normální večer.',
+    'Where have you been, you little imbecile?!': 'Kde jsi byl, ty malý imbecile?!',
+    'Counting the stars. There are more of them than your teeth.': 'Počítal jsem hvězdy. Je jich víc než vašich zubů.',
+    'Imbecile! Idiot! Ungrateful worm! I will teach you some manners!': 'Imbecile! Idiote! Nevděčný červe! Já tě naučím slušnosti!',
+    'I had a bad dream! I want my mommy!': 'Měla jsem zlý sen! Já chci maminku!',
+    'Quiet! One more sound and I take all your toys and lock you in this room!':
+      'Ticho! Ještě hlásku a vezmu ti všechny hračky a zamknu tě v tomhle pokoji!',
+    'Leave her alone. She is six.': 'Nechte ji být. Je jí šest.',
+    "And you, to your hole! I don't want to see you until your parents come back!":
+      'A ty do svojí díry! Nechci tě vidět, dokud se nevrátí rodiče!',
+    'Does it hurt?': 'Bolí to?',
+    'Only when I laugh. So never. Go to sleep, Maya.': 'Jen když se směju. Takže nikdy. Jdi spát, Mayo.',
+    'Two hours. The ceiling has forty-one cracks.': 'Dvě hodiny. Na stropě je čtyřicet jedna prasklin.',
+    'One hour. Somewhere out there it drips. Drip. Drip. Drip.': 'Hodina. Někde venku to kape. Kap. Kap. Kap.',
+    'The front door. They are back.': 'Vchodové dveře. Jsou zpátky.',
+    'This boy is a monster! He lies, he screams, he runs around in the dark like a rat!':
+      'Ten kluk je zrůda! Lže, křičí, běhá po tmě jako krysa!',
+    "Oh, Mrs. Grimshaw, we are so sorry. We don't know where he gets it from.":
+      'Ach, paní Grimshawová, moc se omlouváme. Nevíme, po kom to má.',
+    'Here. A hundred euros. For the trouble.': 'Tady. Sto eur. Za ty komplikace.',
+    'A hundred. Next time it will be two hundred.': 'Sto. Příště to bude dvě stě.',
+    'A hundred euros. Exactly like on her list.': 'Sto eur. Přesně jako na tom seznamu.',
+    'What is wrong with this stupid car?!': 'Co je s tím hloupým autem?!',
+    'Drive carefully, Mrs. Grimshaw.': 'Jeďte opatrně, paní Grimshawová.',
+    'The keys stay in the door. She will think she forgot them.': 'Klíče nechám ve dveřích. Bude si myslet, že je tam zapomněla.',
     'Just like you are about to change.': 'Stejně jako se brzy změníš ty.',
     "And trust me. It won't be pretty.": 'A věř mi. Nebude to hezké.',
     'Take the one by the gate. The owner is not coming back.': 'Vezmi si to u brány. Majitel se už nevrátí.',
@@ -7434,6 +7509,9 @@ const SK = [
   'tck',
   'c2',
   'c3',
+  'bs',
+  'bsf',
+  'hid',
   'rday',
   'stam',
   'fed',
@@ -7453,7 +7531,7 @@ let restoring = false,
 const chapterKeys = ['sub', 'bgp', 'got', 'took', 'kick', 'tdo', 'bag', 'push', 'prank', 'bp'];
 const pickState = (obj, keys) => Object.fromEntries(keys.map((k) => [k, obj[k]]));
 function autosave() {
-  if (restoring || (TEST && !G.sv) || FW.ld || CE.busy || CR.bz || WT.bk) return;
+  if (BS.demo || restoring || (TEST && !G.sv) || FW.ld || CE.busy || CR.bz || WT.bk) return;
   if (G.st !== 'walk' && !(G.st === 'drv' && CR.on)) return;
   const o = pickState(G, SK);
   o.day ||= 1;
@@ -7477,7 +7555,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) autosave();
 });
 function save() {
-  if (restoring || (TEST && !G.sv)) return;
+  if (BS.demo || restoring || (TEST && !G.sv)) return;
   if (!(CP.on || PO.on || WT.on || CE.on || FW.on)) {
     const o = pickState(G, SK);
     o.inS = SH.in && SH.ready ? 1 : 0;
@@ -8432,6 +8510,7 @@ const npcVis = (T) => {
 const LV = { on: 0 };
 function lifeMom(dt) {
   if (C1.fm && G.st === 'film') return c1Actor(MUM, MOM, C1.fm);
+  if (BS.on) return void ((MOM.g.visible = false), (MUM.pos = null));
   MA.clip = null;
   if (!HM.ready || !LF.ready) {
     MOM.g.visible = false;
@@ -8450,6 +8529,7 @@ function lifeMom(dt) {
 function lifeDad(dt, t) {
   const D = HM.dad;
   if (C1.fd && G.st === 'film') return c1Actor(DAD, D, C1.fd);
+  if (BS.on) return void (D && ((D.g.visible = HM.remote.visible = false), (DAD.pos = null)));
   if (!D || !LF.ready) return;
   if (G.st !== 'over' && !G.cz) npcTick(DAD, dt);
   if (!/pc$/.test(G.st)) HM.ch = DAD.job && DAD.job.id === 'pc' && DAD.st !== 'go' ? 0.2 * DAD.u : 0;
@@ -9162,7 +9242,7 @@ function gangFlee(why) {
 }
 function gangTick(dt) {
   if (PY.sg) return;
-  if (WT.on) {
+  if (WT.on || BS.on) {
     for (const g of GN.m || []) g.C.g.visible = false;
     return;
   }
@@ -11094,6 +11174,7 @@ for (const a of acts) {
 Object.assign(G, { resp: 0, fr: {} });
 
 function goalT() {
+  if (BS.on) return bsGoal();
   if (FW.on) return FW.goal || '';
   if (CE.on) return CE.goal || '';
   if (WT.on && JB.on) return jbTxt();
@@ -11198,6 +11279,7 @@ addEventListener('pointermove', (e) => {
     if (ptr.size < 2) lookBy(dx, dy);
     else pinch();
   } else if (G.st === 'aim') G.aimD = clamp((G.aimD || 0) - dx * 0.006, -9, 9);
+  else if (G.st === 'bsv') bvLook(-dx * 0.0045, -dy * 0.0045);
   else {
     G.drag = clamp(G.drag - dx * 0.003, -0.5, 0.5);
     G.dp = clamp(G.dp + dy * 0.002, -0.15, 0.3);
@@ -11208,7 +11290,8 @@ const up = (e) => {
   const p = ptr.get(e.pointerId);
   ptr.delete(e.pointerId);
   if (p && e.type === 'pointerup' && p.m < 12 && performance.now() - p.t < 500) {
-    if (G.st === 'lab') LAB.tap((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2);
+    if (G.st === 'bsv') e.pointerType !== 'mouse' && bvTap(e.clientX, e.clientY);
+    else if (G.st === 'lab') LAB.tap((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2);
     else if (G.st === 'walk') {
       if (e.pointerType !== 'mouse') tap(e.clientX, e.clientY);
     } else if (G.st === 'wallet') {
@@ -11829,6 +11912,7 @@ function camera(dt) {
     }
   } else if (s === 'drv' && CR.g) crCam(dt);
   else if (s === 'scr' && SCR.Y) scCam();
+  else if (s === 'bsv') bvCam();
   else if ((CE.on || FW.on || VN.st === 4) && ceCamera(dt)) {
   } else if (PO.on && poCamera(dt)) {
   } else if (c1Camera(dt)) {
@@ -12301,6 +12385,7 @@ function tick(dt) {
     talkTick(dt);
   } else if (s === 'climb') climbTick(dt);
   else if (s === 'scr') scPose(t);
+  else if (s === 'bsv') sample('idle', t % 5, P1, TR);
   else if (s === 'drv') sample('idle', t % 5, P1, TR);
   else if ((CE.on || FW.on || VN.st === 4) && ceState(s, dt, t)) {
   } else if (PO.on && poState(s, dt, t)) {
@@ -12462,6 +12547,7 @@ function tick(dt) {
   wtTick(dt);
   scTick(dt);
   crTick(dt);
+  bsTick(dt);
   ceTick(dt);
   fwTick(dt);
   rdTick(dt);
@@ -12521,7 +12607,7 @@ function tick(dt) {
       G.envB = e;
       for (const m of BOYM) m.envMap = e;
     }
-    SUNB.value = c1on(z) ? C1.sun.value : z === 'room' || outz(z) ? 1 : 0;
+    SUNB.value = c1on(z) ? C1.sun.value : z === 'room' || outz(z) || BS.on ? 1 : 0;
     EB.value.copy(EVN[z === 'room' && bones[0].position.x < -0.55 ? 0 : zenv[z]].value);
     sunTo(zoneOf(TR.x, TR.y));
     const zm = zoneOf(MT.x, MT.y),
@@ -12530,7 +12616,7 @@ function tick(dt) {
       G.envM = em;
       for (const m of MOMM) m.envMap = em;
     }
-    SUNM.value = zm === 'room' || outz(zm) ? 1 : 0;
+    SUNM.value = zm === 'room' || outz(zm) || BS.on ? 1 : 0;
     EM.value.copy(EVN[zenv[zm]].value);
   }
   G.time = (G.time || 0) + dt;
@@ -12572,7 +12658,7 @@ function tags() {
     fl = floorZ(TR.x, TR.y);
   for (const a of acts) {
     const el = a.el;
-    if (!a.z.split(' ').includes(tz) || !a.ok()) {
+    if (!a.z.split(' ').includes(tz) || (BS.on && !BSOK.test(a.id)) || !a.ok()) {
       el.hidden = true;
       continue;
     }
@@ -12829,7 +12915,7 @@ const PCM = {
   t: 0,
 };
 const lockable = () => PCM.ok && !!cv.requestPointerLock,
-  playing = () => /^(walk|aim|scope|tree|climb|act|gcaught|talk|shop|busr|fight|sling|mk|intro|scr|drv)$/.test(G.st);
+  playing = () => /^(walk|aim|scope|tree|climb|act|gcaught|talk|shop|busr|fight|sling|mk|intro|scr|drv|bsv)$/.test(G.st);
 function lockM() {
   if (!PCM.on || PCM.lock || !lockable() || !$('ask').hidden || PCM.pau || /^(pc|lab|wallet|title|over|menu|inv)$/.test(G.st)) return;
   try {
@@ -12880,7 +12966,8 @@ function lookM(dx, dy) {
       SCR.Y.oy = clamp(SCR.Y.oy - dx * k, -1.6, 1.6);
       SCR.Y.op = clamp(SCR.Y.op + dy * k * 0.6, -0.75, 0.9);
     }
-  } else if (s === 'scope') {
+  } else if (s === 'bsv') bvLook(dx * k, dy * k);
+  else if (s === 'scope') {
     if (OUT) lookBy(-dx * 0.9 * PCM.sens, -dy * 0.9 * PCM.sens);
   } else if (s === 'aim') G.aimD = clamp((G.aimD || 0) - dx * 0.004 * PCM.sens, -9, 9);
   else {
@@ -13413,6 +13500,36 @@ function startNew() {
 }
 {
   const b = $('mload').cloneNode(true);
+  b.id = 'mbs';
+  b.disabled = false;
+  b.querySelector('span').textContent = 'Chapter 3: The babysitter';
+  $('mload').after(b);
+  b.onclick = () => {
+    if (!LA.done || BS.bk) return;
+    BS.bk = 1;
+    snd.init();
+    menuOff();
+    music(null);
+    const o = saved(),
+      c = o && store('mr_save');
+    fresh();
+    if (c) store('mr_save', c);
+    Object.assign(G, { c1: 13, c2: 1, c3: 1, sq: 10, clk: 1190, day: 1, q: 'done' });
+    BS.demo = 1;
+    dress(true);
+    lifeReset();
+    c1Put(0.75, -12.75, 0);
+    go('walk', 0);
+    lockM();
+    $('fade').classList.add('on');
+    bsStart().finally(() => {
+      BS.bk = 0;
+      if (G.st !== 'film') $('fade').classList.remove('on');
+    });
+  };
+}
+{
+  const b = $('mload').cloneNode(true);
   b.id = 'mtown';
   b.disabled = false;
   b.querySelector('span').textContent = 'Blackwood: free roam';
@@ -13530,6 +13647,9 @@ const fresh = () => {
     tck: 0,
     c2: 0,
     c3: 0,
+    bs: 0,
+    bsf: null,
+    hid: null,
   });
   schQuit();
   reset();
@@ -13731,7 +13851,7 @@ function setWear() {
 const MKP = [12.4, -23.6, 2.7],
   GNA = () => GN.m.filter((g) => !g.qs);
 function questTick(dt) {
-  if (CP.on || PO.on || WT.on || CE.on || FW.on || !GN.m || !LA.done) return;
+  if (CP.on || PO.on || WT.on || CE.on || FW.on || BS.on || !GN.m || !LA.done) return;
   const m = GN.m[2];
   if (
     !G.q &&
@@ -13993,6 +14113,7 @@ function mkItems() {
   const b = new Uint8Array(160 * 160 * 4),
     old = R.toneMapping;
   for (const k in IT) {
+    if (ICO[k]) continue;
     const g = itemMesh(k),
       H_ = new THREE.Group();
     H_.rotation.x = -PI / 2;
@@ -23938,6 +24059,7 @@ function c1Where(id) {
     c = G.clk,
     nt = c > 1290 || c < 360;
   if (id === 'gra') return 'off';
+  if (BS.on) return id === 'kel' ? 'off' : 'mybed';
   if (!inC1()) {
     if (nt) return id === 'kel' ? 'bed' : 'mybed';
     if (school() && c > 465 && c < 860) return 'off';
@@ -24483,7 +24605,7 @@ const c1Job = (w) => {
   return null;
 };
 const c1Rate = () => {
-  if (CP.on || PO.on || WT.on || CE.on || FW.on) return 0;
+  if (CP.on || PO.on || WT.on || CE.on || FW.on || BS.on) return 0;
   if (!inC1()) return c2Day() && !SH.in && G.clk > 452 && G.clk < 800 ? 0 : null;
   const s = G.c1;
   return s === 0 ? (C1.sub < 3 && G.clk < 430 && !c1Out() && !tourOn() ? 0.07 : 0) : s < 4 ? 0.22 : s === 4 ? 1 : 0.05;
@@ -24597,7 +24719,7 @@ function c1Late() {
   if (G.c1 === 4 && (G.clk >= 1290 || G.clk < 300)) c1Step(5, "It's dark. Everybody sleeps. Time to dress for work.", 1600);
 }
 // ---- hluk
-const c1Stealth = (z) => inC1() && ((z === 'bed' && G.c1 === 1) || (z === 'gh' && (G.c1 === 7 || G.c1 === 8)));
+const c1Stealth = (z) => bsZn(z) || (inC1() && ((z === 'bed' && G.c1 === 1) || (z === 'gh' && (G.c1 === 7 || G.c1 === 8))));
 function c1Noise(dt) {
   const z = zoneOf(TR.x, TR.y),
     on = c1Stealth(z) && G.st === 'walk';
@@ -24633,7 +24755,7 @@ function c1Noise(dt) {
   $('nb').style.width = min(1, C1.nz) * 100 + '%';
   if (C1.nz >= 1 && G.st === 'walk') {
     C1.nz = 0;
-    z === 'bed' ? c1Slap(0) : c1Gran();
+    BS.on ? bsWake() : z === 'bed' ? c1Slap(0) : c1Gran();
   }
 }
 function c1Hear(why) {
@@ -25946,7 +26068,7 @@ function c1Tick(dt) {
   }
   C1.snk = (keys.KeyC || C1.snT) && s === 'walk' ? 1 : 0;
   $('snk').hidden = !(s === 'walk' && (c1Stealth(z) || C1.snT));
-  const p = inC1() ? c1Mk() : null,
+  const p = BS.on ? bsMk() : inC1() ? c1Mk() : null,
     o = C1.mk;
   if (o.parent !== W) W.add(o);
   o.visible = !!p && s === 'walk' && !SH.in && c1on(z) === p[0] < -40 && abs(p[2] - floorZ(TR.x, TR.y)) < 2.9;
@@ -26046,14 +26168,14 @@ function c1Actor(N, C, f) {
       for (const m of C.mats) m.envMap = e;
     }
     ED.value.copy(EVN[zenv[z]].value);
-    SUND.value = outz(z) ? 1 : 0;
+    SUND.value = outz(z) || BS.on ? 1 : 0;
     HM.remote.visible = false;
   } else {
     const e = envs[zenv[z]];
     for (const m of MOMM) m.envMap = e;
     G.envM = null;
     EM.value.copy(EVN[zenv[z]].value);
-    SUNM.value = outz(z) ? 1 : 0;
+    SUNM.value = outz(z) || BS.on ? 1 : 0;
   }
 }
 // ---- čo sa dá robiť
@@ -29472,7 +29594,7 @@ function trfTick(dt) {
   const z = zoneOf(TR.x, TR.y),
     on = LF.strt.visible && !SH.in && !G.cz;
   TRF.S.value = SUND.value ? 1 : clamp(DAY.value.x);
-  const mvok = on && BU.st === 'off' && !/^(film|intro|menu|fight)$/.test(G.st) && !(C1.d.trk && C1.d.trk.visible);
+  const mvok = on && !BS.on && BU.st === 'off' && !/^(film|intro|menu|fight)$/.test(G.st) && !(C1.d.trk && C1.d.trk.visible);
   for (const c of TRF.L) {
     if (c.st) {
       c.g.visible = on && !(G.st === 'intro' && abs(c.g.position.y - FY) < 4.5);
@@ -43801,7 +43923,7 @@ function uPeds(dt) {
 const KCK = { c: null, el: null };
 function kickFind() {
   KCK.c = null;
-  if (G.st !== 'walk' || RD.on || DR2.on || PLC.on || !uOut() || !clips.f_kick) return null;
+  if (G.st !== 'walk' || RD.on || DR2.on || PLC.on || BS.on || !uOut() || !clips.f_kick) return null;
   const [px, py] = uP();
   let bd = 1.0;
   for (const c of [...uCars(5), ...uPark()]) {
@@ -49127,6 +49249,2211 @@ async function sfEnd() {
   setTimeout(() => G.st === 'walk' && V('rus', 'Take the one by the gate. The owner is not coming back.', null), TEST ? 5 : 3600);
 }
 //SFILM1
+//BSIT0
+// ================================================================ v0.36: kapitola 3, druhá časť „The Babysitter“ – pestúni na večeri, stráži stará pani, prehľadanie jej auta
+// kroky: 1 čakaj, kým zaspí · 2 kľúče z kabelky · 3 von k autu · 4 prehľadaj auto · 5 kufor · 6 kôlňa: pílka a kliešte · 7 pod autom: krabica · 8 hadičky · 9 schovaj všetko · 10 späť do domu · 11 kumbál, odpočet · 12 dierka vo dverách
+const BS = { on: 0, demo: 0, t: 0, dr: 0, drt: 0, td: 0, tdt: 0, lamp: 0, up: 0, nz: 0, y: 0, o: {}, m: [], n: 0, w: 0, tz: 0.45 },
+  BQP = { x: 11.75, y: -16.4, yaw: PI / 2 },
+  BV = { on: 0, pts: [] },
+  GSE = [-1.5, -14.5, -PI / 2, -0.05],
+  GSB = [-1.28, -13.74],
+  bsG = [1, 1, 1].map(() => ({ value: new THREE.Vector3(1, 1, 1) })),
+  bsS = [{ value: 1 }, { value: 0 }];
+Object.assign(IT, {
+  ckey: ["Mrs. Grimshaw's car keys", 0xc02a22],
+  revo: ['Revolver', 0x2a2c30],
+  crow: ['Crowbar', 0x2a5c9a],
+  hsaw: ['Hacksaw', 0xc02a22],
+  plie: ['Pliers', 0xc02a22],
+  cata: ['Box from the exhaust', 0xb0aea6],
+});
+for (const k of ['ckey', 'revo', 'crow', 'hsaw', 'plie', 'cata']) ICO[k] = 'a/ic_' + k + '.png';
+const bsF = () => (G.bsf ||= {}),
+  bw_ = (a, b, z = 0) => {
+    const c = cos(BQP.yaw),
+      s = sin(BQP.yaw);
+    return [BQP.x + a * c - b * s, BQP.y + a * s + b * c, BS.z + BS.up + z];
+  },
+  bsN = () => C1.N.gra,
+  bsHas = () => G.bs > 0 && G.bs < 20;
+// ---- načítanie auta a vecí
+function bsLoad() {
+  return (BS.p ||= (async () => {
+    const [{ h, g1, tx }] = await Promise.all([
+      loadPack('gcar', 1900000, ['gcsg', 'velr', 'croc', 'lm_i5A', 'lm_i5D', 'lm_i5K']),
+      loadC1(),
+    ]);
+    Object.assign(T, tx);
+    T.gcsg.anisotropy = T.velr.anisotropy = T.croc.anisotropy = 8;
+    for (const k of ['velr', 'croc']) T[k].wrapS = T[k].wrapT = THREE.RepeatWrapping;
+    for (const k in h.mc) {
+      const [r, g, b, ro, me] = h.mc[k];
+      defs['gc_' + k] = { color: new THREE.Color().setRGB(r, g, b), roughness: ro, metalness: me };
+    }
+    Object.assign(defs.gc_atl, { map: T.gcsg, color: 0xffffff });
+    Object.assign(defs.gc_vel, { map: T.velr, color: 0xffffff, normalMap: T.linen_n });
+    Object.assign(defs.gc_cro, { map: T.croc, color: 0xffffff });
+    for (const k of ['car', 'hdl', 'vin', 'vnd']) defs['gc_' + k].normalMap = T.linen_n;
+    Object.assign(defs.gc_gls, { transparent: true, opacity: 0.13, roughness: 0.03, side: 2, depthWrite: false, color: 0xbfd0d6 });
+    Object.assign(defs.gc_bulb, { emissive: 0xffd9a0, emissiveIntensity: 0.02 });
+    Object.assign(defs.gc_pnt, { roughness: 0.27, metalness: 0.3, envMapIntensity: 1.5 });
+    defs.gc_chr.envMapIntensity = 1.5;
+    for (const k of ['pnt', 'dkg', 'blk', 'hdl', 'vnd', 'vin']) defs['gc_' + k].side = 2;
+    const g0 = get,
+      E = {},
+      LM_ = { I: 'i5A', Id: 'i5D', J: 'i5K' },
+      gr = (BS.g = new THREE.Group()),
+      O = BS.o;
+    get = g1;
+    for (const e of h.mesh) {
+      for (const q of e.g) q[2] = 'gc_' + q[2];
+      E[e.n] = build(e, LM_[e.n]);
+      await breath();
+    }
+    get = g0;
+    W.add(gr);
+    {
+      // stará pani má šedivé vlasy
+      const m = C1.N.gra.C.ms[6],
+        c = document.createElement('canvas'),
+        im = m.map.image;
+      c.width = im.width;
+      c.height = im.height;
+      const x = c.getContext('2d');
+      x.filter = 'grayscale(1) brightness(2.6)';
+      x.drawImage(im, 0, 0);
+      const t = new THREE.CanvasTexture(c);
+      Object.assign(t, { colorSpace: m.map.colorSpace, flipY: m.map.flipY, wrapS: m.map.wrapS, wrapT: m.map.wrapT, anisotropy: 4 });
+      m.map = t;
+      m.color.set(0xe8e6e2);
+    }
+    BS.lm = [];
+    const mk = (n, k, par = gr) => {
+      const [g, ms] = E[n],
+        o = new THREE.Mesh(
+          g,
+          ms.map((m) => {
+            const c = cloneM(m);
+            if (k === 'l') {
+              c.envMap = envs[15];
+              c.envMapIntensity = 0.55;
+              c.userData.c0 = m.color.clone();
+              BS.lm.push(c);
+              return c;
+            }
+            c.envMap = envs[k ? 15 : 11];
+            c.envRef = bsG[k];
+            c.sunRef = bsS[k ? 1 : 0];
+            return c;
+          }),
+        );
+      o.castShadow = k !== 'l' && !/gxG|gxE|gxP/.test(n);
+      o.receiveShadow = !/gxG|gxE/.test(n);
+      if (/gxG|gxE/.test(n)) o.renderOrder = 3;
+      par.add(o);
+      return (O[n] = o);
+    };
+    for (const n of ['gxB', 'gxG', 'gxH', 'gxR', 'gxF']) mk(n, 0);
+    const D = (BS.D = new THREE.Group()),
+      L = (BS.L = new THREE.Group());
+    gr.add(D, L);
+    D.position.set(0.7, 0.8, 0);
+    for (const [n, k] of [
+      ['gxD', 0],
+      ['gxE', 0],
+      ['gxd', 1],
+    ])
+      mk(n, k, D).position.set(-0.7, -0.8, 0);
+    L.position.set(-1.46, 0, 0.965);
+    mk('gxT', 0, L).position.set(1.46, 0, -0.965);
+    mk('I', 'l');
+    mk('Id', 'l');
+    mk('J', 'l');
+    BS.wh = [1.32, -1.28].flatMap((x) =>
+      [1, -1].map((s) => {
+        const g = new THREE.Group(),
+          o = mk('gxW', 0, g);
+        g.position.set(x, s * 0.72, 0.312);
+        if (s < 0) o.rotation.z = PI;
+        gr.add(g);
+        return g;
+      }),
+    );
+    const P = (n, k, p, r = [0, 0, 0], par = gr) => {
+      const o = mk(n, k, par);
+      o.position.set(...p);
+      o.rotation.order = 'ZYX';
+      o.rotation.set(...r);
+      return o;
+    };
+    P('gxA', 1, [0.434, 0, 0.629]);
+    P('gxV', 1, [0.4, 0.37, 0.775], [0, -1.152, 0]);
+    P('gxC', 1, [-0.62, 0, 0.562]);
+    P('gxS', 1, [0.262, -0.36, 1.335], [0, -1.08, 0]);
+    P('gxL', 1, [0.418, -0.415, 0.6]);
+    P('gxN', 1, [0.592, -0.33, 1.0], [0, 0, PI + 0.2]);
+    P('gxP', 1, [0, 0, 0]);
+    P('gxK', 1, [-1.72, 0.12, 0.42]);
+    P('gpC', 1, [-1.7, 0.14, 0.428], [0.5, 0, 1.25]);
+    P('gpJ', 1, [-1.68, 0.5, 0.41], [0, 0, 0.3]);
+    P('gpR', 1, [0.515, -0.44, 0.618], [PI / 2, 0, 2.5]);
+    P('gpP', 1, [0.49, -0.31, 0.602], [0, 0, -PI / 2 - 0.15]);
+    P('gpO', 1, [0.22, -0.4, 1.32], [0, 0, 0]);
+    P('gpT', 1, [0.22, -0.28, 1.32], [0, 0, 0]);
+    P('gpQ', 1, [-0.42, 0.03, 0.462], [0, 0, 0.4]);
+    P('gpB', 1, [-0.5, -0.02, 0.462], [0, 0, -PI / 2 + 0.2]);
+    P('gpE', 1, [0, -0.02, 0.225]);
+    for (const n of ['gpS', 'gpN', 'gpM', 'gpK', 'gpH', 'gpF']) P(n, 1, [0, 0, 0], [0, 0, 0], W);
+    // kabelka na stolíku pri pohovke, náradie v kôlni sú vo svete domu
+    O.gpH.userData.w = 1;
+    // hadičky a káble pod autom
+    BS.hs = [
+      [0x8a1c1c, 0.0045, 0.3, [-0.02, 0.05, -0.03]],
+      [0x1d3f8a, 0.005, 0.04, [0.03, -0.02, 0.04]],
+      [0x141416, 0.011, -0.16, [0.05, 0.0, -0.04]],
+      [0xc9a227, 0.0045, 0.17, [-0.04, 0.03, 0.02]],
+      [0x2f7a3a, 0.012, -0.02, [0.02, -0.04, 0.03], 1],
+      [0xd8d4c8, 0.004, -0.28, [0.03, 0.02, -0.03]],
+      [0x4a3020, 0.008, 0.42, [0.0, 0.04, 0.02]],
+    ].map(([c, r, x, q, gn], i) => {
+      const y = -0.17 - i * 0.052,
+        z = 0.2 - 0.008 * (i % 3),
+        pt = (k) => new THREE.Vector3(-0.75 + k * 0.4, y + q[(k + i) % 3] * 0.75, z + 0.012 * sin(k * 2 + i)),
+        P_ = [0, 1, 2, 3, 4].map(pt),
+        cv_ = new THREE.CatmullRomCurve3(P_),
+        u = clamp((x + 0.75) / 1.6),
+        m = new THREE.MeshStandardMaterial({ color: c, roughness: 0.55, envMap: envs[11] }),
+        g = new THREE.Group(),
+        tube = (a, b, dz) => {
+          const L = [];
+          for (let k = 0; k <= 14; k++) {
+            const w = a + ((b - a) * k) / 14,
+              p = cv_.getPoint(w),
+              e = k / 14;
+            p.z -= dz * (a < b ? e : e) ** 2;
+            L.push(p);
+          }
+          return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(L), 26, r, 9), m);
+        };
+      m.onBeforeCompile = M_ENV(bsG[0], bsS[0]);
+      const A = tube(0, 1, 0),
+        B1 = tube(0, u - 0.004, 0.055 + 0.01 * (i % 3)),
+        B2 = tube(1, u + 0.004, 0.04 + 0.012 * (i % 2));
+      g.add(A, B1, B2);
+      gr.add(g);
+      const p = cv_.getPoint(u);
+      return { g, A, B: [B1, B2], p: [p.x, p.y, p.z], gn, r, m };
+    });
+    // kvapky a mláka
+    {
+      const m = (BS.gm = new THREE.MeshBasicMaterial({ color: 0x3dff6a, transparent: true, opacity: 0.9 })),
+        d = (BS.dp = Array.from({ length: 9 }, () => {
+          const o = new THREE.Mesh(new THREE.SphereGeometry(0.0085, 12, 10), m);
+          o.visible = false;
+          o.t = -1;
+          W.add(o);
+          return o;
+        }));
+      const c = document.createElement('canvas');
+      c.width = c.height = 128;
+      const x = c.getContext('2d');
+      x.fillStyle = '#fff';
+      for (let i = 0; i < 26; i++) {
+        const a = i * 2.4,
+          r = 6 + i * 1.3;
+        x.beginPath();
+        x.arc(64 + cos(a) * r, 64 + sin(a) * r * 0.8, 15 - i * 0.35, 0, 7);
+        x.fill();
+      }
+      const t = new THREE.CanvasTexture(c),
+        pm = (BS.pm = new THREE.MeshStandardMaterial({
+          color: 0x1fae45,
+          emissive: 0x18a03c,
+          emissiveIntensity: 0.55,
+          alphaMap: t,
+          transparent: true,
+          roughness: 0.08,
+          envMap: envs[11],
+          depthWrite: false,
+          polygonOffset: true,
+          polygonOffsetFactor: -4,
+        }));
+      BS.pud = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), pm);
+      BS.pud.visible = false;
+      W.add(BS.pud);
+      BS.tr = Array.from({ length: 34 }, () => {
+        const o = new THREE.Mesh(BS.pud.geometry, pm);
+        o.visible = false;
+        W.add(o);
+        return o;
+      });
+    }
+    // svetlomety
+    BS.hl = [
+      [2.3, 0.48, 0.62, 0xfff0c8, 1.1],
+      [2.3, -0.48, 0.62, 0xfff0c8, 1.1],
+      [-2.3, 0.56, 0.7, 0xff2a14, 0.55],
+      [-2.3, -0.56, 0.7, 0xff2a14, 0.55],
+    ].map(([x, y, z, c, s]) => {
+      const m = GLOW.clone();
+      m.color.set(c);
+      m.opacity = 0.9;
+      const o = new THREE.Sprite(m);
+      o.position.set(x, y, z);
+      o.scale.setScalar(s);
+      o.visible = false;
+      gr.add(o);
+      return o;
+    });
+    {
+      const c = document.createElement('canvas');
+      c.width = c.height = 64;
+      const x = c.getContext('2d'),
+        r = x.createRadialGradient(16, 32, 2, 26, 32, 36);
+      r.addColorStop(0, '#ffe2a8');
+      r.addColorStop(0.5, '#4a3c24');
+      r.addColorStop(1, '#000');
+      x.fillStyle = r;
+      x.fillRect(0, 0, 64, 64);
+      const o = (BS.bm = new THREE.Mesh(
+        new THREE.PlaneGeometry(8, 4.6),
+        new THREE.MeshBasicMaterial({
+          map: new THREE.CanvasTexture(c),
+          transparent: true,
+          opacity: 0.55,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          polygonOffset: true,
+          polygonOffsetFactor: -4,
+        }),
+      ));
+      o.position.set(6.3, 0, 0.03);
+      o.visible = false;
+      gr.add(o);
+    }
+    BS.bl = blob(1.15, 2.5, 0.8);
+    BS.bl.removeFromParent();
+    W.add(BS.bl);
+    bsUI();
+    bsCar(BQP.x, BQP.y, BQP.yaw);
+    BS.ready = 1;
+    try {
+      await wait(R.compileAsync(gr, cam, scene), 15000, 'gcar');
+    } catch {}
+  })().catch((e) => {
+    BS.p = null;
+    console.warn('babka', e);
+    throw e;
+  }));
+}
+// jednoduché materiály v noci dostanú rovnaké okolie ako ostatné
+const M_ENV = (env, s_) =>
+  function (s) {
+    s.uniforms.uEnv = env;
+    s.uniforms.uSun = s_;
+    s.fragmentShader =
+      'uniform float uSun; uniform vec3 uEnv;\n' +
+      s.fragmentShader.replace(
+        '#include <lights_fragment_end>',
+        '#include <lights_fragment_end>\nreflectedLight.directDiffuse *= uSun; reflectedLight.directSpecular *= uSun; reflectedLight.indirectDiffuse *= uEnv; reflectedLight.indirectSpecular *= uEnv;',
+      );
+  };
+function bsCar(x, y, yaw) {
+  Object.assign(BQP, { x, y, yaw });
+  BS.z = floorZ(clamp(x, 8.1, 17.6), clamp(y, -30, 6));
+}
+// večer doma svietia len lampy: postavy dostanú okolie z domu starej pani (teplé, bez modrých okien)
+const ZE0 = {};
+function bsEnv(on) {
+  for (const z of ['liv', 'ves', 'kit', 'hall']) {
+    ZE0[z] ??= zenv[z];
+    zenv[z] = on ? 17 : ZE0[z];
+  }
+  EVN[17].value.setScalar(on ? 4.4 : 2.8);
+  G.envB = G.envM = null;
+}
+// ---- vzhľad: čo je kde vidno
+function bsShow(dt) {
+  const s = G.st,
+    O = BS.o,
+    f = bsF(),
+    z = zoneOf(TR.x, TR.y),
+    n = G.bs,
+    film = s === 'film',
+    car = BS.car && !c1on(z) && !SH.in && !WT.on && !/^(menu|intro|title)$/.test(s),
+    inn = BV.on && BV.k !== 'under',
+    lit = BS.lamp || (BV.on && BV.k === 'in') || BS.drt;
+  BS.g.visible = !!car;
+  BS.bl.visible = !!car && !BS.up;
+  bsS[1].value = 0;
+  if (car) {
+    const c = cos(BQP.yaw),
+      q = sin(BQP.yaw);
+    BS.g.position.set(BQP.x, BQP.y, BS.z + BS.up);
+    BS.g.rotation.z = BQP.yaw;
+    BS.bl.position.set(BQP.x, BQP.y, BS.z + 0.02);
+    BS.bl.rotation.z = BQP.yaw - PI / 2;
+    const N = EVN[11].value;
+    bsG[0].value.copy(N).multiplyScalar(BV.on && BV.k === 'under' ? 1 : 1.25);
+    if (BV.k === 'under' && BV.on) bsG[0].value.addScalar(0.5);
+    bsG[1].value.setScalar(lit || BV.k === 'boot' ? 0.75 : 0.05).add(v1.copy(N).multiplyScalar(0.2));
+    const li = lit ? 1 : 0.1,
+      lj = BS.td > 0.05 ? 1 : 0.02;
+    for (const n of ['I', 'Id', 'J']) for (const m of O[n].material) m.color.copy(m.userData.c0).multiplyScalar(n === 'J' ? lj : li);
+    for (const m of O.I.material) if (m.emissive && m.emissiveIntensity) m.emissiveIntensity = lit ? 5 : 0.02;
+  }
+  BS.dr = lerp(BS.dr, BS.drt ? 1 : 0, 1 - exp(-dt * 5));
+  BS.td = lerp(BS.td, BS.tdt ? 1 : 0, 1 - exp(-dt * 4));
+  BS.D.rotation.z = 1.05 * BS.dr;
+  BS.L.rotation.y = 1.18 * BS.td;
+  O.Id.visible = BS.dr < 0.02;
+  O.gxd.visible = !O.Id.visible;
+  O.J.visible = BS.td > 0.01;
+  O.gxF.visible = BV.k === 'under' && !!BV.on;
+  // veci v aute
+  const o = BS.a || (BS.a = {});
+  for (const k of ['glove', 'visor', 'ash', 'cons', 'blan']) o[k] = lerp(o[k] || 0, f[k] ? 1 : 0, 1 - exp(-dt * 7));
+  O.gxL.rotation.y = -1.55 * ss(0, 1, o.glove);
+  O.gxS.rotation.y = lerp(-1.08, 0.35, o.visor);
+  O.gxA.position.x = 0.434 - 0.07 * o.ash;
+  O.gxC.rotation.y = -1.7 * o.cons;
+  O.gxK.position.set(lerp(-1.72, -1.72, o.blan), lerp(0.12, -0.28, o.blan), 0.42 + 0.17 * sin(PI * o.blan) + 0.13 * o.blan);
+  O.gxK.rotation.set(0.35 * o.blan, 0, 0.5 * o.blan);
+  O.gpC.visible = !f.crow && BS.td > 0.01;
+  O.gpJ.visible = BS.td > 0.01 && !BS.up;
+  O.gxK.visible = BS.td > 0.01;
+  O.gpR.visible = o.glove > 0.02 && !f.revo;
+  O.gpP.visible = o.glove > 0.02;
+  O.gpQ.visible = O.gpB.visible = o.cons > 0.02;
+  O.gpO.visible = O.gpT.visible = inn && o.visor > 0.4;
+  if (O.gpO.visible) {
+    const a = O.gxS.rotation.y;
+    [O.gpO, O.gpT].forEach((q, i) => {
+      // na prednej strane sklopenej clony, čelom k vodičovi
+      q.quaternion.setFromRotationMatrix(
+        new THREE.Matrix4().makeBasis(
+          new THREE.Vector3(0, -1, 0),
+          new THREE.Vector3(sin(a), 0, cos(a)),
+          new THREE.Vector3(-cos(a), 0, sin(a)),
+        ),
+      );
+      const d = 0.075;
+      q.position.set(0.262 - sin(a) * d - cos(a) * 0.0105, -0.36 + (i ? -0.1 : 0.06), 1.335 - cos(a) * d + sin(a) * 0.0105);
+    });
+  }
+  O.gpE.visible = !f.cata;
+  if (f.cut_ && BV.k !== 'under') O.gpE.visible = false;
+  O.gxV.rotation.set(0, -1.152, BS.st || 0);
+  for (const h of BS.hs) {
+    h.g.visible = O.gxF.visible;
+    h.A.visible = !h.cut;
+    for (const b of h.B) b.visible = !!h.cut;
+  }
+  for (const h of BS.hl) h.visible = !!BS.eng;
+  BS.bm.visible = !!BS.eng;
+  // kabelka, kľúče, náradie v kôlni
+  const liv = !c1on(z) && lvl(z) === 1;
+  O.gpH.visible = liv && n > 0 && n < 11 && !BS.hb;
+  O.gpH.position.set(GSB[0], GSB[1], FZ + BS.tz);
+  O.gpH.rotation.z = 1.2;
+  O.gpK.visible = false;
+  const she = z === 'she' || (z === 'gar' && DR.shed.a > 0.05);
+  for (const k of ['gpS', 'gpN', 'gpM']) O[k].visible = false;
+  if (she && n === 6) {
+    if (!f.hsaw) {
+      O.gpS.visible = true;
+      O.gpS.position.set(...BSH.saw);
+      O.gpS.rotation.set(0.12, 0, 0);
+    }
+    if (!f.plie)
+      ['gpN', 'gpM'].forEach((k, i) => {
+        O[k].visible = true;
+        O[k].position.set(...BSH.pl);
+        O[k].rotation.set(0, 0, 0.9 + (i ? 0.12 : -0.12));
+      });
+    bsG[1].value.copy(EVN[12].value).multiplyScalar(0.8);
+  } else if (liv && !car) bsG[1].value.setScalar(0.9);
+  else if (O.gpH.visible) bsG[1].value.setScalar(0.9);
+  // mláka
+  const gr = f.green && !c1on(z);
+  BS.pud.visible = gr && !!BS.g.visible;
+  if (BS.pud.visible) {
+    const p = bw_(BS.pq?.[0] ?? 0.2, BS.pq?.[1] ?? -0.38);
+    BS.ps = min(0.62, (BS.ps || 0.1) + dt * 0.02);
+    BS.pud.position.set(p[0], p[1], BS.z + 0.013);
+    BS.pud.scale.setScalar(BS.ps * (film ? 1.5 : 1));
+  }
+  bsDrip(dt, gr && car);
+}
+const BSH = { saw: [5.98, -27.68, -1.6], pl: [6.18, -27.35, -1.8], hide: [6.95, -26.72] };
+function bsDrip(dt, on) {
+  BS.dc = (BS.dc || 0) - dt;
+  const h = BS.hs[4];
+  if (on && BS.dc < 0 && (BV.k === 'under' || G.st === 'film')) {
+    BS.dc = 0.34 + Math.random() * 0.25;
+    const o = BS.dp.find((q) => !q.visible);
+    if (o) {
+      const p = bw_(h.p[0] - 0.02, h.p[1], h.p[2] - 0.045);
+      BS.pq = [h.p[0], h.p[1]];
+      o.position.set(...p);
+      o.v = 0;
+      o.visible = true;
+      BS.dn = (BS.dn || 0) + 1;
+    }
+  }
+  for (const o of BS.dp)
+    if (o.visible) {
+      o.v += 6 * dt;
+      o.position.z -= o.v * dt;
+      if (o.position.z < BS.z + 0.02) {
+        o.visible = false;
+        snd.tone(1150 + Math.random() * 500, 0, 0.05, 0.03, 'sine', 700);
+      }
+    }
+}
+// ---- pohľad zblízka: auto zvnútra, kufor, pod autom
+function bsUI() {
+  if ($('bsv')) return;
+  const s = document.createElement('style');
+  s.textContent = `#bsv{position:absolute;inset:0;pointer-events:none;font-family:"Barlow Condensed",sans-serif;color:#fff}#bsv[hidden]{display:none}#bsv .p{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 3px rgba(0,0,0,.35);opacity:.65}#bsv .p.dn{background:#8a949c;opacity:.4}#bsv .l{position:absolute;left:0;top:0;padding:7px 15px;min-height:0;border-radius:22px;background:rgba(10,12,17,.78);border:1px solid rgba(255,196,40,.75);color:#fff;font:700 19px/1.15 "Barlow Condensed",sans-serif;letter-spacing:.02em;white-space:nowrap;pointer-events:auto;cursor:pointer}#bsv .l b{color:#ffc428;margin-right:7px}#bsv .c{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.55)}#bsv .h{position:absolute;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:8px 18px;border-radius:20px;background:rgba(10,12,17,.66);font:600 18px/1.2 "Barlow Condensed",sans-serif;text-align:center;max-width:88vw}#bsv .h b{color:#ffc428}#bsv .g{position:absolute;left:50%;top:max(66px,calc(env(safe-area-inset-top) + 60px));transform:translateX(-50%);width:min(360px,70vw)}#bsv .g[hidden]{display:none}#bsv .g span{font:700 16px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 3px #000}#bsv .g i{display:block;height:10px;margin:3px 0 9px;border-radius:6px;background:rgba(0,0,0,.55);overflow:hidden}#bsv .g i b{display:block;height:100%;width:0;background:#ffc428}#bsv .g i.n b{background:#e0452c}#bsc{position:absolute;left:50%;top:max(58px,calc(env(safe-area-inset-top) + 52px));transform:translateX(-50%);padding:6px 24px 8px;border-radius:14px;background:rgba(8,9,12,.78);border:1px solid rgba(255,255,255,.14);text-align:center;color:#fff;font-family:"Barlow Condensed",sans-serif;pointer-events:none}#bsc[hidden]{display:none}#bsc small{display:block;font:600 14px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.7}#bsc b{font:700 44px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:#ffc428}#bsp{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 66vh 46vh at 50% 48%,rgba(0,0,0,0) 0 88%,rgba(8,5,3,.92) 99%,#0a0705 104%)}#bsp[hidden]{display:none}`;
+  document.head.append(s);
+  const e = document.createElement('div');
+  e.id = 'bsv';
+  e.hidden = true;
+  e.innerHTML =
+    '<div class="c"></div><div class="d"></div><button class="l" hidden></button><div class="g" hidden><span></span><i><b></b></i><span>Noise</span><i class="n"><b></b></i></div><div class="h"></div>';
+  hud.append(e);
+  const c = document.createElement('div');
+  c.id = 'bsc';
+  c.hidden = true;
+  c.innerHTML = '<small></small><b></b>';
+  hud.append(c);
+  const p = document.createElement('div');
+  p.id = 'bsp';
+  p.hidden = true;
+  hud.prepend(p);
+  e.querySelector('.l').onclick = () => bvUse();
+}
+// k: 'in' | 'boot' | 'under'; eye, look v súradniciach auta; yr/pr rozsah otáčania
+function bvOpen(k, o) {
+  Object.assign(BV, { on: 1, k, y: 0, p: 0, hw: null, saw: null, near: null, fz: 0, t: 0, lock: 0, ...o });
+  go('bsv', 0);
+  cutK = 'bsv';
+  $('bsv').hidden = false;
+  $('bsv').querySelector('.g').hidden = true;
+  const d = $('bsv').querySelector('.d');
+  d.innerHTML = '';
+  for (const p of BV.pts) d.append((p.el = Object.assign(document.createElement('div'), { className: 'p' })));
+  $('snk').hidden = true;
+  lockM();
+}
+function bvClose() {
+  BV.on = 0;
+  BV.saw = null;
+  if ($('bsv')) $('bsv').hidden = true;
+  cam.near = 0.04;
+  cam.updateProjectionMatrix();
+}
+function bvLook(dx, dy) {
+  if (BV.saw) {
+    BV.saw.dx = (BV.saw.dx || 0) + dx;
+    return;
+  }
+  BV.y = clamp(BV.y - dx, -BV.yr[0], BV.yr[1]);
+  BV.p = clamp(BV.p - dy, -BV.pr[0], BV.pr[1]);
+}
+function bvUse(p = BV.near) {
+  if (!BV.on || G.st !== 'bsv' || PCM.pau || BV.lock > 0 || BV.saw || !p || (p.ok && !p.ok())) return;
+  snd.init();
+  p.run(p);
+}
+addEventListener(
+  'keydown',
+  (e) => {
+    if (G.st !== 'bsv' || PCM.pau || e.repeat) return;
+    if (/^(KeyE|Space|Enter)$/.test(e.code)) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!BV.saw) bvUse();
+    } else if (e.code === 'KeyX' && BV.out && !BV.saw) BV.out();
+  },
+  true,
+);
+cv.addEventListener('pointerdown', (e) => {
+  if (G.st === 'bsv' && e.pointerType === 'mouse' && e.button === 0 && (PCM.lock || !lockable())) bvUse();
+});
+const bvV = new THREE.Vector3();
+function bvCam() {
+  G.snap = false;
+  cutK = 'bsv';
+  if (cam.near !== 0.015) {
+    cam.near = 0.015;
+    cam.updateProjectionMatrix();
+  }
+  const [ex, ey, ez] = BV.eye,
+    [lx, ly, lz] = BV.at,
+    a = Math.atan2(ly - ey, lx - ex) + BV.y,
+    p = clamp(Math.atan2(lz - ez, hypot(lx - ex, ly - ey)) + BV.p, -1.45, 1.45),
+    b = 0.004 * sin((G.time || 0) * 1.3),
+    e = bw_(ex, ey, ez + b),
+    l = bw_(ex + cos(a) * cos(p), ey + sin(a) * cos(p), ez + b + sin(p));
+  toW(e[0], e[1], e[2], cam.position);
+  toW(l[0], l[1], l[2], cl);
+  // pri otvorenej veci sa pohľad priblíži
+  const zt = (BV.near && BV.near.zoom && BV.near.zoom()) || BV.fov;
+  BV.fz = lerp(BV.fz || BV.fov, zt, 1 - exp(-(G.dt_ || 0.03) * 4));
+  cf = BV.fz * (cam.aspect < 1 ? 1.25 : 1);
+}
+function bvTick(dt) {
+  const e = $('bsv'),
+    sp = BV.saw;
+  BV.t += dt;
+  BV.lock = max(0, (BV.lock || 0) - dt);
+  const kx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0),
+    ky = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
+  if (sp) bsSaw(sp, dt, kx);
+  else if (kx || ky) bvLook(kx * dt * 1.7, -ky * dt * 1.2);
+  if (BV.tick) BV.tick(dt);
+  if (!BV.on) return;
+  let best = null,
+    bd = 0.42;
+  const touch = !PCM.on;
+  for (const p of BV.pts) {
+    const ok = !sp && (!p.ok || p.ok()) && !BV.lock,
+      q = p.pos();
+    toW(...bw_(...q), bvV);
+    bvV.project(cam);
+    const vis = ok && bvV.z < 1 && abs(bvV.x) < 0.97 && abs(bvV.y) < 0.92;
+    p.el.hidden = !vis;
+    if (!vis) continue;
+    const X = ((bvV.x + 1) / 2) * innerWidth,
+      Y = ((1 - bvV.y) / 2) * innerHeight,
+      d = hypot(bvV.x * cam.aspect, bvV.y);
+    p.sx = X;
+    p.sy = Y;
+    p.el.style.transform = `translate(${X}px,${Y}px)`;
+    p.el.classList.toggle('dn', !!(p.dn && p.dn()));
+    if (d < bd * (touch ? 2.4 : 1)) {
+      bd = touch ? d / 2.4 : d;
+      best = p;
+    }
+  }
+  BV.near = best;
+  const l = e.querySelector('.l');
+  l.hidden = !best;
+  if (best) {
+    const t = (touch ? '' : '<b>E</b>') + best.text();
+    if (l._t !== t) l.innerHTML = l._t = t;
+    best.el.hidden = true;
+    const w = l.offsetWidth || 160;
+    l.style.transform = `translate(${clamp(best.sx - w / 2, 8, innerWidth - w - 8)}px,${clamp(best.sy - 18, 8, innerHeight - 90)}px)`;
+  }
+  const h = BV.hint ? BV.hint() : '',
+    he = e.querySelector('.h');
+  he.hidden = !h;
+  if (he._t !== h) he.innerHTML = he._t = h;
+}
+// kliknutie prstom priamo na bod
+function bvTap(x, y) {
+  let b = null,
+    d = 70;
+  for (const p of BV.pts)
+    if (p.sx !== undefined && (!p.ok || p.ok())) {
+      const q = hypot(p.sx - x, p.sy - y);
+      if (q < d) {
+        d = q;
+        b = p;
+      }
+    }
+  if (b) bvUse(b);
+}
+// ---- prehľadávanie auta
+const BSN = ['glove', 'visor', 'ash', 'cons', 'radio', 'back', 'lever'],
+  bsCnt = () => BSN.filter((k) => bsF()[k]).length,
+  bsSay = (t, k) => {
+    BV.lock = 0.5;
+    return kid(t);
+  };
+function bsIn() {
+  const f = bsF();
+  BS.lamp = 1;
+  $('fade').classList.remove('on');
+  bvOpen('in', {
+    eye: [-0.2, 0.33, 1.1],
+    at: [0.6, -0.1, 0.86],
+    yr: [2.9, 1.5],
+    pr: [0.75, 0.75],
+    fov: 66,
+    hint: () =>
+      `Searched <b>${bsCnt()}</b> of ${BSN.length}${
+        bsDone() ? ' · get out' + (PCM.on ? ' <b>X</b>' : '') : PCM.on ? ' · look around with the mouse' : ' · drag to look around'
+      }`,
+    out: bsOut,
+    pts: [
+      {
+        pos: () => (f.glove ? [0.4, -0.41, 0.62] : [0.4, -0.41, 0.67]),
+        text: () => (f.glove ? 'Take the revolver' : 'Open the glovebox'),
+        zoom: () => f.glove && 30,
+        ok: () => !f.glove || !f.revo,
+        run: () => {
+          if (!f.glove) {
+            f.glove = 1;
+            snd.latch();
+            snd.thud(0.25);
+            BV.lock = 1.1;
+            setTimeout(() => BV.on && bsSay('A revolver. Why does a babysitter need a revolver?'), TEST ? 5 : 900);
+          } else {
+            f.revo = 1;
+            give('revo');
+            snd.cloth(0.3, 0.3);
+            bsSay('Into my bag. She would only hurt somebody. Probably me.');
+          }
+        },
+      },
+      {
+        pos: () => [0.47, -0.31, 0.63],
+        text: () => 'Look at the pills',
+        zoom: () => 30,
+        ok: () => f.glove && !f.pills,
+        run: () => {
+          f.pills = 1;
+          snd.noise(0.3, 2400, 0.09, 3);
+          bsSay("Pills for high blood pressure. A whole set. So that's why her face is always red.");
+        },
+      },
+      {
+        pos: () => (f.visor ? [0.3, -0.3, 1.24] : [0.2, -0.36, 1.3]),
+        zoom: () => f.visor && 34,
+        text: () => (f.visor ? (f.note ? 'Read the parking ticket' : 'Read the note') : 'Fold down the sun visor'),
+        ok: () => !f.visor || !f.note || !f.tick,
+        run: () => {
+          if (!f.visor) {
+            f.visor = 1;
+            snd.noise(0.2, 700, 0.12, 2);
+            BV.lock = 0.7;
+          } else if (!f.note) {
+            f.note = 1;
+            snd.cloth(0.2, 0.15);
+            bsSay('A list about me. Rude, steals food, ask for a hundred euros. She wrote it before she came.');
+          } else {
+            f.tick = 1;
+            bsSay('An unpaid parking ticket. And I am the criminal here.');
+          }
+        },
+      },
+      {
+        pos: () => [0.42, 0, 0.63],
+        text: () => 'Open the ashtray',
+        ok: () => !f.ash,
+        run: () => {
+          f.ash = 1;
+          snd.latch();
+          G.euro = (G.euro || 0) + 1;
+          setTimeout(() => snd.tone(1568, 0, 0.12, 0.05), 300);
+          bsSay('Two cigarettes and one euro. Thanks for the tip.');
+        },
+      },
+      {
+        pos: () => [0.44, 0, 0.8],
+        text: () => (BS.rad ? 'Turn off the radio' : 'Turn on the radio'),
+        dn: () => !!f.radio,
+        run: () => {
+          BS.rad = BS.rad ? 0 : 0.01;
+          snd.noise(0.12, 2000, 0.2, 2);
+          if (!f.radio) {
+            f.radio = 1;
+            setTimeout(() => BV.on && bsSay('Marching music. Of course.'), TEST ? 5 : 1700);
+          }
+        },
+      },
+      {
+        pos: () => [-0.42, 0, f.cons ? 0.5 : 0.6],
+        zoom: () => f.cons && 36,
+        text: () => (f.cons ? 'Look at the photo' : 'Open the armrest box'),
+        ok: () => !f.cons || !f.herb,
+        run: () => {
+          if (!f.cons) {
+            f.cons = 1;
+            snd.latch();
+            BV.lock = 0.6;
+          } else {
+            f.herb = 1;
+            bsSay('Herbert, nineteen sixty-one. He already looks like he wants to run away.');
+          }
+        },
+      },
+      {
+        pos: () => [-1.05, -0.2, 0.68],
+        text: () => 'Search the back seats',
+        ok: () => !f.back,
+        run: () => {
+          f.back = 1;
+          snd.cloth(0.6, 0.2);
+          bsSay('Back seat. Not one crumb. She is not human.');
+        },
+      },
+      {
+        pos: () => [0.36, 0.62, 0.62],
+        text: () => 'Pull the trunk lever',
+        ok: () => !f.lever,
+        run: () => {
+          f.lever = 1;
+          snd.thud(0.5);
+          snd.latch();
+          bsSay("That was the trunk. Let's see what is in there.");
+        },
+      },
+      {
+        pos: () => [0.42, 0.66, 0.8],
+        text: () => 'Get out of the car',
+        run: () => bsOut(),
+      },
+    ],
+  });
+}
+const bsDone = () => {
+  const f = bsF();
+  return f.revo && f.pills && f.lever;
+};
+function bsOut() {
+  if (BV.lock > 0 || BS.mv) return;
+  if (!bsDone()) return void bsSay("Not yet. I haven't searched everything.");
+  BS.mv = 1;
+  BS.rad = 0;
+  $('fade').classList.add('on');
+  snd.latch();
+  setTimeout(
+    () => {
+      bvClose();
+      BS.lamp = 0;
+      BS.drt = 0;
+      BS.dr = 0;
+      const p = bw_(-0.2, 1.35);
+      c1Put(p[0], p[1], PI);
+      go('walk', 0);
+      G.camY = 0;
+      snd.thud(0.6);
+      $('fade').classList.remove('on');
+      BS.mv = 0;
+      if (G.bs === 4) bsStep(5);
+    },
+    TEST ? 5 : 600,
+  );
+}
+function bsEnter() {
+  const p = bw_(0.15, 1.35);
+  walkTo(
+    p[0],
+    p[1],
+    PI / 2,
+    () =>
+      doAct({
+        clip: 'handle',
+        dur: 2.1,
+        cam: [
+          [p[0] - 1.9, p[1] - 2.0, BS.z + 1.45],
+          [p[0] + 0.6, p[1] + 0.1, BS.z + 0.95],
+        ],
+        on: [
+          [0.35, () => snd.rattle()],
+          [
+            0.8,
+            () => {
+              snd.latch();
+              BS.drt = 1;
+              snd.noise(0.7, 260, 0.1, 5, 0.1, 0.3);
+            },
+          ],
+          [1.7, () => $('fade').classList.add('on')],
+        ],
+        end: () => {
+          BS.drt = 0;
+          BS.dr = 0;
+          snd.thud(0.6);
+          if (G.bs === 3) bsStep(4, 0);
+          bsIn();
+          setTimeout(() => BV.on && kid('It smells like mints and punishment.'), TEST ? 5 : 700);
+        },
+      }),
+    1,
+  );
+}
+// ---- kufor
+function bsBoot() {
+  const p = bw_(-2.75, 0.15),
+    f = bsF();
+  walkTo(
+    p[0],
+    p[1],
+    PI,
+    () =>
+      doAct({
+        clip: 'reach',
+        dur: 1.7,
+        cam: [
+          [p[0] - 1.7, p[1] - 0.6, BS.z + 1.5],
+          [p[0], p[1] + 0.9, BS.z + 0.85],
+        ],
+        on: [
+          [
+            0.5,
+            () => {
+              snd.latch();
+              BS.tdt = 1;
+              snd.noise(0.9, 300, 0.1, 5, 0.1, 0.3);
+            },
+          ],
+        ],
+        end: () =>
+          bvOpen('boot', {
+            eye: [-2.62, 0.1, 1.42],
+            at: [-1.75, 0.02, 0.5],
+            yr: [0.7, 0.7],
+            pr: [0.4, 0.5],
+            fov: 58,
+            hint: () => (f.crow ? 'Nothing else here' + (PCM.on ? ' · <b>X</b> close the trunk' : '') : 'What does she keep in here?'),
+            out: bsBootX,
+            pts: [
+              {
+                pos: () => (f.blan ? [-1.72, 0.14, 0.47] : [-1.72, 0.12, 0.5]),
+                zoom: () => f.blan && 44,
+                text: () => (f.blan ? 'Take the crowbar' : 'Lift the blanket'),
+                ok: () => !f.crow,
+                run: () => {
+                  if (!f.blan) {
+                    f.blan = 1;
+                    snd.cloth(0.6, 0.35);
+                    BV.lock = 0.9;
+                    setTimeout(() => BV.on && bsSay('A crowbar. Under a crochet blanket. This lady has secrets.'), TEST ? 5 : 800);
+                  } else {
+                    f.crow = 1;
+                    give('crow');
+                    snd.tone(900, 0, 0.3, 0.05, 'triangle', 850);
+                    BV.lock = 0.6;
+                    setTimeout(() => BV.on && bsSay('I need a saw. And pliers. Gordon has both in the shed.'), TEST ? 5 : 1500);
+                  }
+                },
+              },
+              { pos: () => [-1.46, -0.2, 1.0], text: () => 'Close the trunk', run: () => bsBootX() },
+            ],
+          }),
+      }),
+    1,
+  );
+}
+function bsBootX() {
+  if (!bsF().crow) return void bsSay("Not yet. I haven't searched everything.");
+  bvClose();
+  BS.tdt = 0;
+  setTimeout(() => snd.thud(0.8), 420);
+  const p = bw_(-3.0, 0.15);
+  c1Put(p[0], p[1], PI / 2);
+  go('walk', 0.2);
+  if (G.bs === 5) bsStep(6);
+}
+// ---- pod autom: pílenie a hadičky
+function bsUnder() {
+  const p = bw_(0.0, 1.3),
+    f = bsF();
+  walkTo(
+    p[0],
+    p[1],
+    PI / 2,
+    () =>
+      doAct({
+        clip: 'drawer',
+        dur: 1.5,
+        cam: [
+          [p[0] - 1.6, p[1] - 1.7, BS.z + 0.9],
+          [p[0] + 0.4, p[1], BS.z + 0.45],
+        ],
+        on: [
+          [0.2, () => snd.cloth(0.8, 0.25)],
+          [1.05, () => $('fade').classList.add('on')],
+        ],
+        end: () => {
+          BS.up = 0.45;
+          $('fade').classList.remove('on');
+          G.bs === 7 && !f.cata ? bsPipe() : bsHoses();
+        },
+      }),
+    1,
+  );
+}
+function bsPipe() {
+  const f = bsF();
+  f.sw ||= [0, 0];
+  bvOpen('under', {
+    eye: [0.02, 0.5, -0.3],
+    at: [0, 0.0, 0.2],
+    yr: [0.45, 0.45],
+    pr: [0.3, 0.3],
+    fov: 54,
+    hint: () =>
+      BV.saw
+        ? PCM.on
+          ? 'Saw: <b>A</b> and <b>D</b> in turns, or the mouse left and right. Too fast is too loud'
+          : 'Saw: drag left and right. Too fast is too loud'
+        : 'Cut the pipe on both sides',
+    pts: [0, 1].map((i) => ({
+      pos: () => [i ? 0.215 : -0.215, -0.02, 0.225],
+      text: () => 'Saw here',
+      ok: () => f.sw[i] < 1,
+      run: () => {
+        BV.saw = { i, x: 0, v: 0, dir: 0 };
+        BV.y = i ? 0.22 : -0.22;
+        BV.p = 0;
+        const g = $('bsv').querySelector('.g');
+        g.hidden = false;
+        g.firstChild.textContent = 'Cut ' + (i ? 2 : 1);
+      },
+    })),
+    tick: (dt) => bsNoise(dt),
+  });
+  kid("There is a box in the exhaust. There's silver inside. It's worth more than the rest of the car.");
+}
+function bsSaw(s, dt, kx) {
+  // hýbe sa sem a tam: počíta sa zmena smeru, nie držanie
+  const f = bsF(),
+    want = s.dx ? clamp(s.dx * 2.4, -0.35, 0.35) : kx * dt * 1.5;
+  s.dx = 0;
+  const x = clamp(s.x + want, -1, 1),
+    d = abs(x - s.x);
+  s.v = lerp(s.v, d / max(dt, 0.004), 1 - exp(-dt * 10));
+  s.x = x;
+  if (d > 0.0005) {
+    f.sw[s.i] = min(1, f.sw[s.i] + d * 0.075);
+    const loud = ss(2.3, 7, s.v);
+    BS.nz += dt * (0.03 + 0.42 * loud);
+    if ((s.sn = (s.sn || 0) - dt) < 0) {
+      s.sn = 0.11;
+      snd.noise(0.13, 1500 + 500 * s.x, 0.09 + 0.16 * loud, 5, 0, 0.03);
+      snd.noise(0.1, 3400, 0.05, 3);
+    }
+    if (Math.random() < dt * 26) bsSpark(s.i);
+  }
+  const g = $('bsv').querySelector('.g');
+  g.querySelector('i b').style.width = f.sw[s.i] * 100 + '%';
+  const O = BS.o.gpS;
+  O.visible = true;
+  const q = bw_((s.i ? 0.215 : -0.215) + 0.004, 0.12 + 0.08 * s.x, 0.19 + 0.05 * f.sw[s.i]);
+  O.position.set(...q);
+  O.rotation.set(PI, 0.05 * s.x, BQP.yaw - PI / 2);
+  if (f.sw[s.i] >= 1) {
+    BV.saw = null;
+    g.hidden = true;
+    snd.thud(0.8);
+    snd.tone(420, 0, 0.5, 0.1, 'triangle', 300);
+    G.jolt = 0.3;
+    if (f.sw[0] >= 1 && f.sw[1] >= 1) {
+      f.cata = 1;
+      BV.lock = 2;
+      give('cata');
+      kid('Mine. I know a man who buys things and never asks.');
+      setTimeout(
+        () => {
+          bsStep(8, 0);
+          bsHoses();
+        },
+        TEST ? 5 : 3600,
+      );
+    }
+  }
+}
+function bsSpark(i) {
+  const o = (BS.sp ||= Array.from({ length: 16 }, () => {
+    const q = new THREE.Mesh(new THREE.SphereGeometry(0.0022, 5, 4), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 2.6, 0.8) }));
+    q.visible = false;
+    W.add(q);
+    return q;
+  })).find((q) => !q.visible);
+  if (!o) return;
+  o.position.set(...bw_(i ? 0.215 : -0.215, 0.02, 0.225));
+  o.v = [(Math.random() - 0.5) * 0.7, (Math.random() - 0.5) * 0.7, 0.5 * Math.random()];
+  o.l = 0.5;
+  o.visible = true;
+}
+function bsNoise(dt) {
+  if (!BV.saw) BS.nz -= dt * 0.12;
+  else if (BV.saw.v < 0.3) BS.nz -= dt * 0.16;
+  BS.nz = clamp(BS.nz, 0, 1);
+  const e = $('bsv').querySelector('i.n b');
+  e.style.width = BS.nz * 100 + '%';
+  if (BS.nz >= 1 && !(BS.yl > 0)) {
+    BS.nz = 0.35;
+    BS.yl = 6;
+    BV.lock = 1;
+    if (BV.saw) {
+      bsF().sw[BV.saw.i] = max(0, bsF().sw[BV.saw.i] - 0.15);
+      BV.saw = null;
+      $('bsv').querySelector('.g').hidden = true;
+      BV.lock = 4;
+    }
+    snd.heart(4);
+    V('gran', 'What is that noise?! Is that you, imbecile?!', null);
+  }
+  BS.yl = max(0, (BS.yl || 0) - dt);
+  for (const o of BS.sp || [])
+    if (o.visible) {
+      o.l -= dt;
+      o.v[2] -= 4 * dt;
+      o.position.x += o.v[0] * dt;
+      o.position.y += o.v[1] * dt;
+      o.position.z += o.v[2] * dt;
+      if (o.l < 0 || o.position.z < BS.z) o.visible = false;
+    }
+}
+function bsHoses() {
+  const f = bsF();
+  f.hs ||= [];
+  for (const [i, h] of BS.hs.entries()) h.cut = f.hs.includes(i);
+  const need = () => 4 - f.hs.length,
+    ws = ['That was probably the radio.', 'I have no idea what that was. Perfect.', 'This one looked important.'];
+  bvOpen('under', {
+    eye: [0.06, -0.76, -0.3],
+    at: [0.06, -0.33, 0.19],
+    yr: [0.55, 0.55],
+    pr: [0.3, 0.35],
+    fov: 56,
+    hint: () => (f.green && need() <= 0 ? 'It is dripping' : `Cut <b>4</b> hoses or cables · left: <b>${max(0, need())}</b>`),
+    tick: (dt) => {
+      bsNoise(dt);
+      const O = BS.o;
+      BS.sn = max(0, (BS.sn || 0) - dt * 3);
+      const p = BV.near ? BV.near.pos() : [0.08, -0.36, 0.16],
+        k = (BV.pk ||= [0.2, -0.55, 0.12]);
+      for (let i = 0; i < 3; i++) k[i] = lerp(k[i], p[i] + [0, -0.05, -0.005][i], 1 - exp(-dt * 9));
+      ['gpN', 'gpM'].forEach((n, i) => {
+        O[n].visible = true;
+        O[n].position.set(...bw_(...k));
+        O[n].rotation.set(0.35, 0, BQP.yaw + PI / 2 + (i ? 1 : -1) * 0.2 * (1 - BS.sn));
+      });
+    },
+    pts: BS.hs.map((h, i) => ({
+      pos: () => h.p,
+      text: () => 'Cut',
+      ok: () => !h.cut && need() > 0 && (h.gn ? 1 : f.green || f.hs.length < 3),
+      run: () => {
+        BS.sn = 1;
+        h.cut = 1;
+        f.hs.push(i);
+        BV.lock = 1.1;
+        snd.noise(0.05, 2600, 0.35, 2);
+        snd.thud(0.18);
+        if (h.r < 0.006) {
+          for (let k = 0; k < 6; k++) bsSpark(0);
+          for (const q of BS.sp || []) if (q.l > 0.49) q.position.set(...bw_(...h.p));
+          snd.noise(0.2, 5200, 0.18, 1);
+        } else if (!h.gn) snd.noise(0.9, 1800, 0.12, 1.5, 0, 0.05);
+        if (h.gn) {
+          f.green = 1;
+          BS.ps = 0.08;
+          BS.dc = 0.2;
+          setTimeout(() => BV.on && kid("Green. It's dripping green. Green means go, right?"), TEST ? 5 : 1100);
+        } else {
+          const n = f.hs.filter((q) => !BS.hs[q].gn).length;
+          setTimeout(() => BV.on && kid(ws[(n - 1) % 3]), TEST ? 5 : 400);
+        }
+        if (need() <= 0) {
+          BV.lock = 9;
+          setTimeout(bsUnderX, TEST ? 9 : h.gn ? 5200 : 3400);
+        }
+      },
+    })),
+  });
+  kid('And now the spaghetti. Snip, snip.');
+}
+function bsUnderX() {
+  $('fade').classList.add('on');
+  setTimeout(
+    () => {
+      bvClose();
+      BS.up = 0;
+      for (const k of ['gpS', 'gpN', 'gpM']) BS.o[k].visible = false;
+      for (const o of BS.sp || []) o.visible = false;
+      const p = bw_(-0.1, 1.35);
+      c1Put(p[0], p[1], PI);
+      G.camY = 0;
+      go('walk', 0);
+      $('fade').classList.remove('on');
+      if (G.inv) delete G.inv.ckey;
+      snd.rattle();
+      const d = kid('The keys stay in the door. She will think she forgot them.');
+      bsStep(9, 0);
+      setTimeout(() => G.st === 'walk' && G.bs === 9 && kid(BSL[9]), TEST ? 5 : d * 1000 + 900);
+    },
+    TEST ? 5 : 600,
+  );
+}
+// ---- kroky
+const BSG = [
+    '',
+    'Wait in your closet until the old lady falls asleep',
+    'Take the car keys from her handbag. Quietly!',
+    "Go out to the old lady's car",
+    'Search the car',
+    'Look into the trunk',
+    '',
+    'Crawl under the car',
+    'Crawl under the car',
+    'Hide everything in the garden shed',
+    'Go back into the house',
+    'Wait. She locked you in',
+    'Look through the hole in the door',
+  ],
+  BSL = {
+    1: 'She will fall asleep. They always fall asleep. I just have to wait.',
+    2: 'Her handbag. The car keys must be in there. Quietly.',
+    3: "Let's see what nice old ladies drive around with.",
+    9: 'I have to hide all this in the shed. Before the tractor wakes up.',
+    10: 'A revolver, a crowbar and a piece of a car. A normal evening.',
+    12: 'The front door. They are back.',
+  };
+function bsGoal() {
+  const n = G.bs,
+    f = bsF();
+  if (n === 6)
+    return !f.hsaw && !f.plie
+      ? 'Find a saw and pliers in the garden shed'
+      : f.hsaw
+        ? 'Find pliers in the garden shed'
+        : 'Find a saw in the garden shed';
+  return BSG[n] || '';
+}
+function bsStep(n, line = 1) {
+  G.bs = n;
+  snd.tone(660, 0, 0.09, 0.05);
+  snd.tone(990, 0.09, 0.16, 0.05);
+  bsSet();
+  save();
+  ui();
+  if (line && BSL[n]) setTimeout(() => G.st === 'walk' && G.bs === n && kid(BSL[n]), TEST ? 5 : 900);
+}
+// stav sveta podľa kroku (aj po načítaní hry)
+function bsSet() {
+  const n = G.bs,
+    f = bsF();
+  BS.on = n > 0 && n < 20 ? 1 : 0;
+  bsEnv(BS.on);
+  BS.car = BS.on;
+  if (!BS.on) return;
+  G.dressed || dress(true);
+  G.clk = n < 2 ? 1170 : n < 11 ? 1300 : 1320;
+  G.clk = min(G.clk, 1430);
+  MA.ph = 'off';
+  C1.lockd = n === 11 || n === 12 ? 1 : 0;
+  f.cut_ = f.cata ? 1 : 0;
+  if (n > 5 && n < 9 && f.crow) DR.shed.locked = DR.shed.locked && !f.shed;
+  if (BS.hs) for (const [i, h] of BS.hs.entries()) h.cut = (f.hs || []).includes(i);
+  WD.length && refreshWalls();
+}
+function bsMk() {
+  const n = G.bs,
+    f = bsF(),
+    z = zoneOf(TR.x, TR.y),
+    h = (x, y, dz = 1.2) => [x, y, floorZ(x, y) + dz],
+    cup = z === 'cup',
+    out = [KX - 0.8, -0.95, 1.2],
+    front = h(4.2, -12.3, 1.35),
+    hall = z !== 'str' && z !== 'gar' && z !== 'she';
+  if (n === 1) return cup ? [KX - 1.5, 0.6, 0.9] : hall && lvl(z) === 0 ? h(1.4, -7.6, 1.2) : h(KDX, -11.2, 1.1);
+  if (n === 11) return null;
+  if (n === 12) return cup ? out : null;
+  if (cup) return out;
+  if (hall && lvl(z) === 0) return h(1.4, -7.6, 1.2);
+  if (n === 2) return [GSB[0], GSB[1], FZ + BS.tz + 0.45];
+  if (n === 10) return z === 'she' ? h(6.4, -25.2, 1.2) : z === 'gar' ? h(2.75, -17.0, 1.35) : h(4.4, -12.3, 1.35);
+  if (n === 6 || n === 9) {
+    if (z === 'she')
+      return n === 9
+        ? h(BSH.hide[0], BSH.hide[1], 1.2)
+        : !f.hsaw
+          ? [BSH.saw[0], BSH.saw[1], BSH.saw[2] + 0.35]
+          : [BSH.pl[0], BSH.pl[1], BSH.pl[2] + 0.3];
+    return z === 'liv' || z === 'ves'
+      ? h(2.08, -14.6, 1.25)
+      : z === 'kit'
+        ? h(2.75, -16.95, 1.3)
+        : z === 'str' && !BS.gp
+          ? h(4.55, -12.35, 1.35)
+          : h(6.42, -25.1, 1.25);
+  }
+  if (hall) return z === 'kit' ? h(2.1, -14.6, 1.25) : front;
+  if (z === 'gar' || z === 'she') return z === 'she' ? h(6.42, -25.1, 1.2) : h(2.75, -17.0, 1.35);
+  const p = n === 5 ? bw_(-2.5, 0, 1.35) : n === 3 || n === 4 ? bw_(0.1, 0.95, 1.35) : bw_(0, 0.95, 0.9);
+  return p;
+}
+// ---- stará pani doma
+const bsZn = (z) => G.bs > 1 && G.bs < 10 && (z === 'liv' || z === 'ves');
+function G_(c, t, x, y, yaw, z, zn) {
+  const n = bsN();
+  n.film = 1;
+  const p = x < -40 ? C1.g : W;
+  if (n.C.g.parent !== p) p.add(n.C.g);
+  c1Env(n.C, zn || zoneOf(x, y));
+  pose1(n.C, c, t, x, y, yaw, z, 'gran');
+}
+function bsGran(dt) {
+  const n = bsN(),
+    z = zoneOf(TR.x, TR.y),
+    s = G.bs,
+    on = s > 0 && s < 11 && !c1on(z) && lvl(z) === 1 && !SH.in && !/^(she|str|gar)$/.test(z);
+  n.film = 1;
+  if (!on) {
+    n.C.g.visible = false;
+    return;
+  }
+  BS.y += dt;
+  const sl = s >= 2,
+    k = sl ? 0.5 + 0.5 * sin(BS.y * 1.6) : 0;
+  G_('gr_sit', sl ? 0.6 : BS.y, GSE[0], GSE[1], GSE[2], FZ + GSE[3]);
+  if (sl) {
+    // spánok: zavreté oči, hlava padá na prsia, pootvorené ústa
+    for (const o of n.C.faces) {
+      o.morphTargetInfluences[0] = 1;
+      o.morphTargetInfluences[2] = 0.18 + 0.16 * k;
+    }
+    for (const [b, a] of [
+      ['neck02', 0.16],
+      ['head', 0.3 + 0.05 * k],
+    ]) {
+      nq.setFromAxisAngle(Xh, a);
+      n.C.bones[BI[b]].quaternion.multiply(nq);
+    }
+    n.C.g.updateMatrixWorld(true);
+  } else {
+    const d = hypot(TR.x - GSE[0], TR.y - GSE[1]);
+    if (G.st === 'walk' && d < 2.3 && (BS.bk = (BS.bk ?? 0) - dt) < 0) {
+      BS.bk = 11;
+      BS.bi = (BS.bi || 0) + 1;
+      V(
+        'gran',
+        [
+          'What are you staring at, imbecile? Back to your hole!',
+          'In my days, boys like you lived in the coal cellar.',
+          'Stand straight! You look like a question mark!',
+        ][BS.bi % 3],
+        { x: GSE[0], y: GSE[1] },
+      );
+    }
+  }
+}
+function bsWake() {
+  go('dett', 0.1);
+  C1.stay = 1;
+  snd.heart(3);
+  G.jolt = 0.3;
+  const d = V('gran', 'Who is there?! Back to your hole, imbecile!', null);
+  setTimeout(() => $('fade').classList.add('on'), TEST ? 5 : d * 1000);
+  setTimeout(
+    () => {
+      C1.nz = 0;
+      c1Put(KX - 0.8, -0.4, PI);
+      go('walk', 0.2);
+      $('fade').classList.remove('on');
+      kid('Too loud. Again, slower.');
+    },
+    TEST ? 9 : d * 1000 + 1100,
+  );
+}
+function bsKeys() {
+  doAct({
+    clip: 'c_reach',
+    dur: 1.7,
+    fol: 1,
+    on: [
+      [0.5, () => snd.cloth(0.4, 0.14)],
+      [
+        1.0,
+        () => {
+          C1.nz += 0.12;
+          snd.rattle();
+          give('ckey');
+        },
+      ],
+    ],
+    end: () => {
+      kid('Car keys. And a mint that is older than me.');
+      bsStep(3, 0);
+    },
+  });
+}
+// ---- činnosti
+const BSA = [
+  C1A_(
+    'bswait',
+    'cup',
+    () => 'Listen and wait',
+    () => G.bs === 1,
+    () => [KX - 1.5, 0.6, 0.75],
+    () => {
+      go('dett', 0.2);
+      C1.stay = 1;
+      $('fade').classList.add('on');
+      setTimeout(
+        () => {
+          G.clk = 1300;
+          title_(hhmm(1300), 'She snores');
+          go('walk', 0);
+          cutK = null;
+          $('fade').classList.remove('on');
+          kid("She's snoring. Finally. It sounds like a tractor with a cold.");
+          bsStep(2, 0);
+          setTimeout(() => G.st === 'walk' && G.bs === 2 && kid(BSL[2]), TEST ? 5 : 6500);
+        },
+        TEST ? 5 : 1500,
+      );
+    },
+  ),
+  C1A_(
+    'bskey',
+    'liv',
+    () => 'Search the handbag',
+    () => G.bs === 2,
+    () => [GSB[0], GSB[1], FZ + BS.tz + 0.2],
+    () => {
+      TR.yaw = Math.atan2(GSB[0] - TR.x, -(GSB[1] - TR.y));
+      bsKeys();
+    },
+  ),
+  C1A_(
+    'bscar',
+    'str',
+    () => (G.bs === 3 ? 'Unlock the car' : 'Get into the car'),
+    () => G.bs === 3 || G.bs === 4,
+    () => bw_(0.1, 0.9, 0.95),
+    () => bsEnter(),
+  ),
+  C1A_(
+    'bsboot',
+    'str',
+    () => 'Open the trunk',
+    () => G.bs === 5,
+    () => bw_(-2.3, 0.1, 0.95),
+    () => bsBoot(),
+  ),
+  C1A_(
+    'bsund',
+    'str',
+    () => 'Crawl under the car',
+    () => G.bs === 7 || G.bs === 8,
+    () => bw_(0, 0.92, 0.5),
+    () => bsUnder(),
+  ),
+  C1A_(
+    'bssaw',
+    'she',
+    () => 'Take the hacksaw',
+    () => G.bs === 6 && !bsF().hsaw,
+    () => BSH.saw,
+    () => bsTake('hsaw', 'A hacksaw. Gordon never used it. It still has the price tag.'),
+  ),
+  C1A_(
+    'bspl',
+    'she',
+    () => 'Take the pliers',
+    () => G.bs === 6 && !bsF().plie,
+    () => BSH.pl,
+    () => bsTake('plie', 'And pliers. Today I will be an electrician.'),
+  ),
+  C1A_(
+    'bshid',
+    'she',
+    () => 'Hide everything under the cover',
+    () => G.bs === 9,
+    () => [BSH.hide[0], BSH.hide[1], floorZ(6.4, -26.4) + 0.7],
+    () => {
+      TR.yaw = Math.atan2(BSH.hide[0] - TR.x, -(BSH.hide[1] - TR.y));
+      doAct({
+        clip: 'drawer',
+        dur: 1.8,
+        fol: 1,
+        on: [
+          [0.4, () => snd.cloth(0.8, 0.3)],
+          [
+            1.0,
+            () => {
+              // tajná skrýša: veci nezmiznú, čakajú v kôlni
+              const h = (G.hid ||= {});
+              for (const k of ['revo', 'crow', 'cata', 'hsaw', 'plie', 'ckey'])
+                if (G.inv?.[k]) {
+                  if (k !== 'ckey') h[k] = (h[k] || 0) + G.inv[k];
+                  delete G.inv[k];
+                }
+              snd.thud(0.4);
+            },
+          ],
+        ],
+        end: () => bsStep(10),
+      });
+    },
+  ),
+  C1A_(
+    'bspeep',
+    'cup',
+    () => 'Look through the hole',
+    () => G.bs === 12,
+    () => [KX - 0.8, -1.02, 1.05],
+    () => bsPeep(),
+  ),
+];
+function bsTake(k, t) {
+  const p = k === 'hsaw' ? BSH.saw : BSH.pl;
+  TR.yaw = Math.atan2(p[0] - TR.x, -(p[1] - TR.y));
+  doAct({
+    clip: 'c_reach',
+    dur: 1.0,
+    fol: 1,
+    on: [
+      [
+        0.5,
+        () => {
+          bsF()[k] = 1;
+          give(k);
+          snd.noise(0.2, 1700, 0.15, 2);
+        },
+      ],
+    ],
+    end: () => {
+      kid(t);
+      if (bsF().hsaw && bsF().plie) bsStep(7, 0);
+      else ui();
+    },
+  });
+}
+for (const a of BSA) acts.push(mkAct(a));
+// počas misie sa nedá odísť do mesta, spať ani robiť iné veci
+const BSOK = /^(bs|d_|c1kd$|c1ko$|c1md$|c1mo$|stairs$|up$)/;
+{
+  // zamknutá kôlňa: teraz máme páčidlo
+  const a = acts.find((q) => q.id === 'd_shed'),
+    r = a.run;
+  a.text = ((f) => () => (BS.on && DR.shed.locked && !G.key && has('crow') ? 'Force the shed open' : f()))(a.text);
+  a.run = () => {
+    if (!BS.on || !DR.shed.locked || G.key || DR.shed.t || !has('crow')) return r();
+    act2(...DT.shed.A, {
+      cam: DT.shed.ca,
+      dur: 1.8,
+      on: [
+        [0.3, () => kid('Locked. Good thing I own a crowbar now.')],
+        [0.9, () => (snd.thud(0.9), snd.noise(0.3, 500, 0.3, 1))],
+        [
+          1.3,
+          () => {
+            DR.shed.locked = false;
+            bsF().shed = 1;
+            DR.shed.t = 1;
+            snd.latch();
+          },
+        ],
+      ],
+    });
+  };
+}
+// ---- začiatok a koniec
+async function bsStart(demo) {
+  if (BS.ld) return;
+  BS.ld = 1;
+  try {
+    await bsLoad();
+  } catch {
+    BS.ld = 0;
+    BS.cd = 60;
+    return;
+  }
+  BS.ld = 0;
+  if (G.st !== 'walk') return;
+  G.bsf = {};
+  BS.ps = 0;
+  BS.pq = null;
+  G.bs = 1;
+  BS.rad = 0;
+  bsSet();
+  G.clk = 1196;
+  lightTick(0);
+  film(FB_A, () => {
+    FA.end();
+    c1Put(0.75, -12.75, 0);
+    go('walk', 0.2);
+    G.clk = 1200;
+    title_('Chapter 3', 'The babysitter');
+    bsStep(1);
+  });
+}
+function bsCaught() {
+  G.bs = 11;
+  music(null);
+  film(FB_B, () => {
+    FA.end();
+    c1Put(KX - 0.95, 0.3, PI);
+    BS.cd = 10800;
+    BS.ln = 0;
+    go('walk', 0.2);
+    bsStep(11, 0);
+    snd.latch();
+    title_('22:00', 'Locked in');
+  });
+}
+function bsPeep() {
+  G.bs = 12;
+  film(FB_C, () => {
+    FA.end();
+    bsEnd();
+  });
+}
+function bsEnd() {
+  G.bs = 20;
+  BS.on = BS.car = 0;
+  bsEnv(0);
+  BS.eng = 0;
+  C1.lockd = 0;
+  bsN().film = 0;
+  $('bsc').hidden = true;
+  G.clk = 1425;
+  lifeReset();
+  bsCar(11.75, -16.4, PI / 2);
+  for (const o of BS.tr) o.visible = false;
+  BS.pud.visible = false;
+  c1Put(KX - 0.95, 0.3, PI);
+  if (BS.demo) {
+    BS.demo = 0;
+    menuShow();
+    title_('Chapter 3 complete', 'The babysitter');
+    return;
+  }
+  go('walk', 0.2);
+  title_('Chapter 3 complete', 'The babysitter');
+  resp(12, 'you searched the car of Mrs. Grimshaw');
+  save();
+  ui();
+}
+// ---- každý snímok
+function bsTick(dt) {
+  if (/^(menu|intro|title)$/.test(G.st)) {
+    if (BS.ready) {
+      BS.g.visible = BS.bl.visible = BS.pud.visible = false;
+      BS.o.gpH.visible = false;
+      for (const o of BS.tr) o.visible = false;
+      if (BV.on) bvClose();
+      $('bsc').hidden = $('bsp').hidden = true;
+    }
+    if (G.st === 'menu') {
+      BS.on && bsEnv(0);
+      BS.on = BS.car = BS.eng = BS.lamp = BS.up = BS.drt = BS.tdt = 0;
+      if (C1.N.gra) C1.N.gra.film = 0;
+    }
+    return;
+  }
+  const h = !WT.on && !CP.on && !PO.on && !CE.on && !FW.on && !SH.in;
+  if (!BS.on) {
+    if (BS.ready && (BS.g.visible || BS.o.gpH.visible)) {
+      BS.g.visible = BS.bl.visible = BS.pud.visible = BS.o.gpH.visible = false;
+      $('bsc').hidden = $('bsp').hidden = true;
+    }
+    if (bsHas() && h && G.st === 'walk' && !BS.ld) {
+      // načítaná hra uprostred misie
+      BS.ld = 1;
+      bsLoad().then(
+        () => {
+          BS.ld = 0;
+          bsSet();
+          BS.cd = 10800;
+          BS.ln = 0;
+          ui();
+        },
+        () => {
+          BS.ld = 0;
+        },
+      );
+    } else if (
+      G.c3 &&
+      !G.bs &&
+      h &&
+      G.sq > 9 &&
+      G.st === 'walk' &&
+      !VO.on.kid &&
+      G.clk > 1080 &&
+      G.clk < 1290 &&
+      !c1on(zoneOf(TR.x, TR.y))
+    ) {
+      BS.w += dt;
+      if (BS.w > (TEST ? 1e9 : 14)) {
+        BS.w = 0;
+        bsStart();
+      }
+    } else BS.w = 0;
+    return;
+  }
+  if (!BS.ready) return;
+  BS.t += dt;
+  const z = zoneOf(TR.x, TR.y);
+  if (!c1on(z)) C1.sun.value = 1;
+  if (G.st !== 'film') bsGran(dt);
+  bsShow(dt);
+  if (G.st === 'bsv') {
+    BOY.g.visible = false;
+    bvTick(dt);
+    RN.g && (RN.g.visible = false);
+    if (BV.on && BV.k !== 'under') key(0xffd2a0, 2.6, 0.3, 0.2, 1);
+    else {
+      key(0xfff0d8, 3.2, 0.35, BV.side || 0.5, -0.8);
+      bsG[1].value.setScalar(0.6);
+      bsS[1].value = 1;
+    }
+    keyLight();
+  } else {
+    if (!BOY.g.visible && G.st !== 'film') BOY.g.visible = true;
+    if (G.st !== 'film' && !c1on(z)) {
+      if (/^(liv|ves|kit|hall)$/.test(z)) {
+        key(0xffd9ac, 2.6, 0.35, -0.5, 0.9);
+        keyLight();
+      } else KEY.on = false;
+    }
+  }
+  // rádio v aute
+  if (BS.rad) {
+    BS.rad += dt;
+    if ((BS.rn = (BS.rn || 0) - dt) < 0) {
+      BS.rn = 0.27;
+      const M = [
+          392, 0, 392, 392, 523, 0, 523, 0, 587, 0, 587, 587, 659, 0, 523, 0, 659, 659, 659, 523, 784, 0, 659, 0, 587, 523, 494, 587, 523,
+          0, 523, 0,
+        ],
+        i = (BS.ri = ((BS.ri ?? -1) + 1) % M.length);
+      if (M[i]) snd.tone(M[i], 0, 0.2, 0.03, 'square');
+      if (i % 4 === 0) snd.tone(131, 0, 0.14, 0.05, 'triangle');
+      if (i % 4 === 2) snd.noise(0.06, 2600, 0.05, 1);
+    }
+  }
+  if (G.bs === 6 && z === 'gar') BS.gp = 1;
+  if (z === 'liv' || z === 'ves' || z === 'kit') {
+    BS.gp = 0;
+    if (G.bs === 10 && G.st === 'walk' && z !== 'kit') return bsCaught();
+    if (G.bs === 10 && G.st === 'walk' && TR.y > -15.9) return bsCaught();
+  }
+  // odpočet v kumbáli
+  const c = $('bsc');
+  c.hidden = !(G.bs === 11 && G.st === 'walk');
+  if (G.bs === 11 && G.st === 'walk' && !PCM.pau) {
+    if (BS.cd === undefined || BS.cd > 10800) BS.cd = 10800;
+    // tri hodiny ubehnú za tri štvrte minúty; keď niekto hovorí, čas ide pomalšie
+    BS.cd = max(0, BS.cd - dt * (VO.on.kid || VO.on.maya ? 130 : 300));
+    const q = Math.ceil(BS.cd);
+    c.firstChild.textContent = 'Until they come back';
+    c.lastChild.textContent = `${(q / 3600) | 0}:${String(((q / 60) | 0) % 60).padStart(2, '0')}:${String(q % 60).padStart(2, '0')}`;
+    const L = [
+      [10100, 'maya', 'Does it hurt?'],
+      [9500, 'kid', 'Only when I laugh. So never. Go to sleep, Maya.'],
+      [7200, 'kid', 'Two hours. The ceiling has forty-one cracks.'],
+      [3600, 'kid', 'One hour. Somewhere out there it drips. Drip. Drip. Drip.'],
+    ][BS.ln];
+    if (L && BS.cd < L[0] && !VO.on.kid && !VO.on.maya) {
+      BS.ln++;
+      V(L[1], L[2], null);
+    }
+    if (BS.cd <= 0) {
+      snd.latch();
+      snd.thud(0.5);
+      bsStep(12);
+    }
+  }
+  C1.lockd = G.bs === 11 || G.bs === 12 ? 1 : 0;
+}
+//BSIT1
+//BFILM0
+const FA = {
+    // rodičia a dvere po filme na svoje miesta
+    end() {
+      C1.fd = C1.fm = null;
+      C1.d.nt && C1.d.nt.forEach((o) => (o.visible = false));
+      DR.front.t = 0;
+      BS.eng = 0;
+      BS.hb = 0;
+      BS.lamp = 0;
+      BS.st = 0;
+      C1.N.may.film = 0;
+      $('bsp').hidden = true;
+      $('fade').classList.remove('on');
+      bsCar(11.75, -16.4, PI / 2);
+      BOY.g.visible = true;
+      if (HM.dad) HM.dad.g.visible = false;
+      MOM.g.visible = false;
+    },
+    eng(dt, k = 1, bad = 0) {
+      if ((BS.en = (BS.en || 0) - dt) < 0) {
+        BS.en = bad ? 0.1 : 0.15;
+        snd.noise(0.28, bad ? 95 : 150, (bad ? 0.75 : 0.35) * k, 0.8, 0, 0.12);
+        snd.tone((bad ? 46 : 62) + 7 * Math.random(), 0, 0.2, (bad ? 0.2 : 0.09) * k, 'sawtooth', bad ? 40 : 55);
+      }
+    },
+    wh(v, dt) {
+      for (const w of BS.wh) w.children[0].rotation.y += ((v * dt) / 0.31) * (w.children[0].rotation.z ? -1 : 1);
+    },
+    may(c, t, x, y, yaw, z) {
+      const n = C1.N.may;
+      n.film = 1;
+      if (n.C.g.parent !== C1.g) C1.g.add(n.C.g);
+      c1Env(n.C, 'maya');
+      pose1(n.C, c, t, x, y, yaw, z, 'maya');
+    },
+  },
+  // lampa na scéne ide vždy zboku od kamery, aby bolo vidno do tváre
+  bsC = (a, b, f, s, i = 3.4) => {
+    CAM(a, b, f, s);
+    const x = a[0] - b[0],
+      y = a[1] - b[1],
+      l = hypot(x, y) || 1;
+    key(0xffd9ac, i, (x * 0.8 - y * 0.6) / l, (y * 0.8 + x * 0.6) / l, 0.85);
+  },
+  VZ = (x, y, z) => [x, y, FZ + z],
+  SZ = (x, y, z) => [x, y, BS.z + z];
+// 1. príchod
+const FB_A = [
+  {
+    d: 6.2,
+    say: [[2.2, 'kid', 'That engine. I know that engine. Please, not her.']],
+    on() {
+      c1Move(0);
+      music(null);
+      BS.eng = 1;
+      BS.hb = 1;
+      MOM.g.visible = false;
+    },
+    run(t, u, dt) {
+      him1(9.4, -11.6, 0, t);
+      BOY.g.visible = false;
+      const e = 1 - (1 - min(1, t / 4.6)) ** 2;
+      bsCar(11.75, lerp(-31, -16.4, e), PI / 2);
+      FA.wh(t < 4.6 ? 6.3 * (1 - t / 4.6) : 0, dt);
+      FA.eng(dt, t < 5.4 ? 1 : 0);
+      if (t > 5.3) BS.eng = 0;
+    },
+    cam(t, u) {
+      xyW(SZ(9.95, -14.35 + 0.1 * u, 1.0), SZ(11.85, lerp(-20, -17.4, ss(0, 0.75, u)), 0.72), lerp(36, 62, ss(0.2, 0.9, u)), 0.8);
+      return [lerp(6, 3, u), 0.3];
+    },
+  },
+  {
+    d: 5.4,
+    say: [[0.5, 'mom', 'We are going to a restaurant. Mrs. Grimshaw will watch you tonight.']],
+    run(t) {
+      BOY.g.visible = true;
+      him1(2.42, -12.75, PI / 2 + 0.1, t);
+      C1.fm = { x: 3.42, y: -12.05, yaw: -PI / 2 - 0.45, c: 'm_talk', t };
+      C1.fd = { x: 3.62, y: -12.95, yaw: -PI / 2, c: 'd_idle', t };
+    },
+    cam(t, u) {
+      bsC(VZ(2.28, -13.42 + 0.1 * u, 1.18), VZ(3.5, -12.25, 1.22), 58, 0.6);
+      return [1.6, 0.7];
+    },
+  },
+  {
+    d: 3.8,
+    say: [[0.3, 'dad', 'If she calls me even once, you sleep in the garden.']],
+    run(t) {
+      him1(2.42, -12.75, PI / 2, t);
+      BOY.g.visible = false;
+      C1.fm = { x: 3.42, y: -11.75, yaw: -PI / 2, c: 'm_idle', t };
+      C1.fd = { x: 3.3, y: -12.8, yaw: -PI / 2, c: 'd_yell', t };
+    },
+    cam(t, u) {
+      bsC(VZ(2.36 + 0.05 * u, -12.5, 1.05), VZ(3.3, -12.8, 1.5), 50, 0.6);
+      return [1.0, 1.1];
+    },
+  },
+  {
+    d: 7.4,
+    say: [[1.7, 'gran', "So this is the boy. Somebody stole my husband's clock last week. Somebody small."]],
+    on() {
+      snd.latch();
+      DR.front.t = 1;
+    },
+    run(t, u, dt) {
+      him1(2.42, -12.75, PI / 2, t);
+      BOY.g.visible = false;
+      const k = min(1, t / 1.7);
+      C1.fm = { x: 3.1, y: -11.5, yaw: PI / 2 - 0.5, c: 'm_idle', t };
+      C1.fd = { x: 3.0, y: -13.28, yaw: PI / 2 + 0.3, c: 'd_idle', t };
+      G_(k < 1 ? 'gr_walk' : 'gr_idle', k < 1 ? t * 0.9 : t, lerp(5.4, 3.75, k), -12.4, -PI / 2, lerp(-2.6, FZ, ss(0.1, 0.5, k)));
+    },
+    cam(t, u) {
+      bsC(VZ(2.36, -12.7, 1.12), VZ(3.8, -12.38, 1.2 + 0.1 * u), lerp(60, 36, ss(0.15, 0.9, u)), 0.5);
+      return [1.6, 0.8];
+    },
+  },
+  {
+    d: 4.0,
+    say: [[0.6, 'kid', "Terrible. You can't trust anybody these days."]],
+    md: ['irony', 0.95],
+    run(t) {
+      BOY.g.visible = true;
+      him1(2.42, -12.75, PI / 2, t);
+      G_('gr_idle', t, 3.75, -12.4, -PI / 2, FZ);
+      C1.fm = C1.fd = null;
+      MOM.g.visible = false;
+      HM.dad.g.visible = false;
+    },
+    cam(t, u) {
+      bsC(VZ(3.25 - 0.06 * u, -12.5, 1.16), VZ(2.4, -12.76, 1.1), 36, 0.4);
+      return [0.85, 1.3];
+    },
+  },
+  {
+    d: 5.4,
+    say: [[0.4, 'mom', 'There is a cake in the fridge, Mrs. Grimshaw. He had his bread already.']],
+    run(t) {
+      him1(2.42, -12.95, PI / 2, t);
+      G_('gr_idle', t, 3.0, -13.2, PI / 2, FZ);
+      C1.fm = { x: 3.95, y: -12.25, yaw: -PI / 2 - 0.5, c: 'm_talk', t };
+      C1.fd = { x: 5.2, y: -12.5, yaw: PI / 2, c: 'd_idle', t, z: FZ - floorZ(5.2, -12.5) - 0.08 };
+    },
+    cam(t, u) {
+      bsC(VZ(2.3, -11.6, 1.3), VZ(3.9, -12.5, 1.2), 52, 0.5);
+      return [1.8, 0.8];
+    },
+  },
+  {
+    d: 7.4,
+    say: [[0.9, 'gran', "I know your kind, boy. Don't touch anything. Don't talk. And don't breathe so loud."]],
+    on() {
+      C1.fm = C1.fd = null;
+      MOM.g.visible = false;
+      HM.dad.g.visible = false;
+      DR.front.t = 0;
+      setTimeout(() => snd.thud(0.7), 350);
+      snd.heart(3);
+    },
+    run(t) {
+      him1(2.42, -12.75, PI / 2, t, 'f_cower');
+      BOY.g.visible = false;
+      G_(t < 1 ? 'gr_idle' : 'gr_yell', t * 0.8, 3.12, -12.62, -PI / 2, FZ);
+    },
+    cam(t, u) {
+      bsC(VZ(2.48, -12.72, 0.92), VZ(3.12, -12.62, 1.44 + 0.04 * u), 52 - 6 * u, 0.5);
+      return [0.7, 1.3];
+    },
+  },
+];
+// 2. prichytený
+const FB_B = [
+  {
+    d: 3.4,
+    say: [[0.5, 'gran', 'Where have you been, you little imbecile?!']],
+    on() {
+      c1Move(0);
+      snd.thud(0.7);
+      snd.heart(4);
+      BS.hb = 1;
+    },
+    run(t) {
+      him1(3.75, -12.4, -PI / 2, t, 'f_cower');
+      G_('gr_yell', t, lerp(2.0, 2.5, min(1, t)), -12.4, PI / 2, FZ);
+    },
+    cam(t, u) {
+      bsC(VZ(4.2, -12.85, 1.12), VZ(2.5, -12.35, 1.28), 46 - 6 * u, 1.0);
+      return [1.7, 0.8];
+    },
+  },
+  {
+    d: 4.6,
+    say: [[0.6, 'kid', 'Counting the stars. There are more of them than your teeth.']],
+    md: ['irony', 0.95],
+    run(t) {
+      BOY.g.visible = true;
+      him1(3.75, -12.4, -PI / 2, t);
+      G_('gr_idle', t, 2.5, -12.4, PI / 2, FZ);
+    },
+    cam(t, u) {
+      bsC(VZ(2.98 + 0.05 * u, -12.22, 1.16), VZ(3.76, -12.4, 1.1), 36, 0.4);
+      return [0.8, 1.3];
+    },
+  },
+  {
+    d: 6.0,
+    say: [[0.2, 'gran', 'Imbecile! Idiot! Ungrateful worm! I will teach you some manners!']],
+    on() {
+      snd.heart(6);
+    },
+    run(t) {
+      him1(3.85, -12.4, -PI / 2, t, 'f_cower');
+      BOY.g.visible = false;
+      G_('gr_yell', t + 0.6, lerp(2.5, 3.1, ss(2, 5, t)), -12.4, PI / 2, FZ);
+    },
+    cam(t, u) {
+      bsC(VZ(3.72, -12.55, 0.9 - 0.05 * u), VZ(lerp(2.5, 3.1, u), -12.4, 1.34 + 0.3 * ss(0.3, 0.9, u)), 52, 0.9 + u);
+      return [0.95, 1.2];
+    },
+  },
+  {
+    // úder je mimo kamery: vidno len strop s lampou
+    d: 2.6,
+    on() {
+      BS.e1 = 0;
+    },
+    run(t) {
+      him1(3.85, -12.4, -PI / 2, t, 'f_cower');
+      BOY.g.visible = false;
+      bsN().C.g.visible = false;
+      if (t > 0.55 && !BS.e1) {
+        BS.e1 = 1;
+        snd.noise(0.12, 1500, 0.55, 0.8);
+        snd.thud(0.9);
+        G.jolt = 0.8;
+        setTimeout(() => grunt('kid', 1), 120);
+        setTimeout(() => snd.thud(0.55), 520);
+      }
+    },
+    cam(t, u) {
+      bsC(VZ(3.3, -12.5, 1.0), VZ(3.31 + 0.05 * sin(t * 2), -12.35, 2.4), 62, t > 0.55 ? 2.4 - u : 0.4);
+      return null;
+    },
+  },
+  {
+    d: 3.8,
+    say: [[0.7, 'maya', 'I had a bad dream! I want my mommy!']],
+    on() {
+      BOY.g.visible = false;
+      snd.sob?.();
+    },
+    run(t) {
+      him1(-73.6, -1.2, 0, t);
+      BOY.g.visible = false;
+      c1Move(1);
+      bsN().C.g.visible = false;
+      FA.may('my_sit', t, -74.62, 0.62, -PI / 2 + 0.5, 0.1);
+    },
+    cam(t, u) {
+      xyW([-75.9, -0.5, 1.15 - 0.05 * u], [-74.6, 0.55, 0.78], 40, 0.6);
+      return [1.6, 0.9];
+    },
+  },
+  {
+    d: 6.4,
+    say: [[0.9, 'gran', 'Quiet! One more sound and I take all your toys and lock you in this room!']],
+    on() {
+      snd.thud(0.8);
+    },
+    run(t) {
+      him1(-73.6, -1.4, 0, t);
+      BOY.g.visible = false;
+      G_('gr_yell', t, -74.05, -1.05, PI - 0.3, 0, 'maya');
+      FA.may('my_sit', t, -74.62, 0.62, 0.35, 0.1);
+    },
+    cam(t, u) {
+      xyW([-75.15, 0.95, 0.98], [-74.15, -0.85, 1.18], 50, 0.8);
+      return [2.1, 0.8];
+    },
+  },
+  {
+    d: 3.2,
+    say: [[0.5, 'kid', 'Leave her alone. She is six.']],
+    md: ['anger', 0.7],
+    on() {
+      c1Move(0);
+      FA.may && (C1.N.may.C.g.visible = false);
+    },
+    run(t) {
+      BOY.g.visible = true;
+      bsN().C.g.visible = false;
+      sample('f_up', clips.f_up.end * 0.84 + 0.02 * sin(t * 2), P1, Object.assign(TR, { x: 3.9, y: -12.5, yaw: -PI / 2 }));
+    },
+    cam(t, u) {
+      bsC(VZ(2.95, -12.2, 0.8), VZ(3.9, -12.5, 1.04), 40, 0.4);
+      return ['b', 1.2];
+    },
+  },
+  {
+    d: 5.6,
+    say: [[0.4, 'gran', "And you, to your hole! I don't want to see you until your parents come back!"]],
+    run(t) {
+      sample('f_up', clips.f_up.end * 0.6 + 0.02 * sin(t * 2), P1, Object.assign(TR, { x: 3.9, y: -12.5, yaw: -PI / 2 }));
+      G_('gr_yell', t, 2.75, -12.3, PI / 2, FZ);
+    },
+    cam(t, u) {
+      bsC(VZ(4.25, -12.95, 0.62), VZ(2.75, -12.25, 1.2), 48, 0.7);
+      return [1.6, 0.8];
+    },
+  },
+];
+// 3. cez dierku vo dverách
+const PH = (t, u) => {
+  bsC(VZ(KDX + 0.02 * sin(t * 0.7), -11.42, 1.02 + 0.012 * sin(t * 1.1)), VZ(0.62 + 0.05 * u, -13.6, 1.16), 46, 0.5);
+  return [2.2, 0.7];
+};
+const phS = (t, g, m, d, i) => {
+  him1(0.43, -11.75, 0, t);
+  BOY.g.visible = false;
+  G_(g, t + i, 0.05, -13.75, PI / 2 - 0.1, FZ);
+  C1.fm = { x: 1.25, y: -13.35, yaw: -PI / 2 - 0.15, c: m, t: t + i };
+  C1.fd = { x: 1.2, y: -14.25, yaw: -PI / 2 + 0.25, c: d, t: t + i };
+};
+const FB_C = [
+  {
+    d: 2.4,
+    say: [],
+    on() {
+      c1Move(1);
+    },
+    run(t) {
+      him1(KX - 0.86, -0.72, 0, t, 'c_sneaki');
+    },
+    cam(t, u) {
+      bsC([KX - 1.5, 0.05, 1.12], [KX - 0.86, -0.78, 0.98], 44, 0.4);
+      return [0.95, 1.1];
+    },
+  },
+  {
+    d: 6.6,
+    say: [[0.6, 'gran', 'This boy is a monster! He lies, he screams, he runs around in the dark like a rat!']],
+    on() {
+      c1Move(0);
+      BS.hb = 1;
+      $('bsp').hidden = false;
+      mkNotes();
+    },
+    run: (t) => phS(t, 'gr_yell', 'm_idle', 'd_idle', 0),
+    cam: PH,
+  },
+  {
+    d: 5.6,
+    say: [[0.3, 'mom', "Oh, Mrs. Grimshaw, we are so sorry. We don't know where he gets it from."]],
+    run: (t) => phS(t, 'gr_idle', 'm_talk', 'd_idle', 2),
+    cam: PH,
+  },
+  {
+    d: 4.0,
+    say: [[0.6, 'dad', 'Here. A hundred euros. For the trouble.']],
+    on() {
+      for (const o of C1.d.nt) o.visible = true;
+    },
+    run(t) {
+      phS(t, 'gr_idle', 'm_idle', 'd_eat', 1);
+      const k = ss(0.9, 2.4, t);
+      C1.d.nt.forEach((o, i) => {
+        o.position.set(lerp(0.88, 0.34, k), lerp(-14.12, -13.82, k) + 0.03 * i, FZ + 1.06 + 0.05 * sin(PI * k) + 0.012 * i);
+        o.rotation.set(0.5, 0.2, 0.4 + i * 0.25);
+        o.visible = t < 3.1;
+      });
+      if (t > 2.4 && t - (BS.pt || 0) > 0.5) {
+        BS.pt = t;
+        snd.cloth(0.2, 0.12);
+      }
+    },
+    cam: PH,
+  },
+  {
+    d: 4.4,
+    say: [[0.4, 'gran', 'A hundred. Next time it will be two hundred.']],
+    on() {
+      for (const o of C1.d.nt) o.visible = false;
+    },
+    run: (t) => phS(t, 'gr_idle', 'm_idle', 'd_idle', 3),
+    cam: PH,
+  },
+  {
+    d: 4.4,
+    say: [[0.6, 'kid', 'A hundred euros. Exactly like on her list.']],
+    md: ['anger', 0.35],
+    on() {
+      $('bsp').hidden = true;
+      C1.fd = C1.fm = null;
+      MOM.g.visible = HM.dad.g.visible = false;
+      bsN().C.g.visible = false;
+      c1Move(1);
+    },
+    run(t) {
+      BOY.g.visible = true;
+      him1(KX - 0.86, -0.55, PI - 0.5, t);
+    },
+    cam(t, u) {
+      bsC([KX - 1.2, 0.28, 1.12], [KX - 0.86, -0.55, 1.08], 38, 0.4);
+      return [0.9, 1.2];
+    },
+  },
+  {
+    // zelená mláka, naštartuje
+    d: 4.6,
+    on() {
+      c1Move(0);
+      BS.ps = 0.62;
+      BS.pq = [0.05, 0.52];
+      snd.latch();
+      snd.thud(0.7);
+    },
+    run(t, u, dt) {
+      him1(9.4, -12.4, PI / 2, t);
+      BOY.g.visible = false;
+      if (t > 1.5) FA.eng(dt, 1, 1);
+      if (t > 1.5 && !BS.eng) {
+        BS.eng = 1;
+        G.jolt = 0.4;
+      }
+      if (t > 0.7 && t < 1.5 && (BS.en = (BS.en || 0) - dt) < 0) {
+        BS.en = 0.11;
+        snd.noise(0.09, 500, 0.3, 2);
+      }
+    },
+    cam(t, u) {
+      bsC(SZ(9.85, -17.5 + 0.3 * u, 0.62), SZ(11.35, -16.35, 0.16), 42, 0.4 + (t > 1.5 ? 1 : 0), 1.6);
+      return [1.9, 0.7];
+    },
+  },
+  {
+    d: 4.2,
+    say: [[0.7, 'gran', 'What is wrong with this stupid car?!']],
+    run(t, u, dt) {
+      him1(9.4, -12.4, PI / 2, t);
+      BOY.g.visible = false;
+      BS.lamp = 1;
+      const p = bw_(-0.16, 0.37);
+      G_('gr_sit', t, p[0], p[1], BQP.yaw + PI / 2, BS.z + 0.06, 'str');
+      FA.eng(dt, 0.8, 1);
+      BS.st = 0.25 * sin(t * 5);
+      BS.g.position.z += 0.004 * sin(t * 60);
+    },
+    cam(t, u) {
+      const a = bw_(1.75, 0.62, 1.2),
+        b = bw_(-0.1, 0.34, 1.06);
+      bsC(a, b, 32, 1.2, 2.2);
+      return [1.85, 0.8];
+    },
+  },
+  {
+    // odchádza a necháva zelenú stopu
+    d: 7.6,
+    say: [[3.4, 'kid', 'Drive carefully, Mrs. Grimshaw.']],
+    on() {
+      BS.lamp = 0;
+      BS.st = 0;
+      BS.tn = 0;
+      bsN().C.g.visible = false;
+      for (const o of BS.tr) o.visible = false;
+    },
+    run(t, u, dt) {
+      him1(9.4, -9.6, PI, t);
+      BOY.g.visible = false;
+      const v = 4.2 * ss(0.4, 3.4, t);
+      if (t > 6.7) $('fade').classList.add('on');
+      bsCar(11.75, BQP.y + v * dt, PI / 2);
+      FA.wh(v, dt);
+      FA.eng(dt, max(0.15, 1 - t / 8), 1);
+      const y = BQP.y;
+      if (BS.tn < BS.tr.length && (y - (BS.ty ?? -99) > 0.7 || BS.tn === 0)) {
+        const o = BS.tr[BS.tn % BS.tr.length];
+        BS.tn++;
+        BS.ty = y;
+        o.visible = true;
+        o.position.set(11.95 + 0.12 * sin(BS.tn * 2.1), y - 0.1, BS.z + 0.014);
+        o.scale.setScalar(0.2 + 0.16 * abs(sin(BS.tn * 1.7)));
+      }
+    },
+    cam(t, u) {
+      xyW(SZ(11.2, -18.6, 0.34 + 0.1 * u), SZ(11.95, -8, 0.4), 38, 0.5);
+      return [2.2, 0.55];
+    },
+  },
+];
+//BFILM1
 addEventListener(
   'keydown',
   (e) => {
@@ -50067,7 +52394,55 @@ function invX() {
   );
 }
 loadPack('jmc', 21308, []).catch((e) => console.warn('jmc', e));
-if (TEST) Object.assign(window, { vplay, J, jump, HW, wCyc, SKH, skOn, skGo, quitMenu, FP, fpsT, invX, SL, setQ, PCM, MN, CE, FM_, aimOn, QL });
+if (TEST)
+  Object.assign(window, {
+    vplay,
+    doAct,
+    loadC1,
+    clips,
+    sample,
+    floorZ,
+    zoneOf,
+    path,
+    G_,
+    C1,
+    HM,
+    MOM,
+    DR,
+    BS,
+    BV,
+    BQP,
+    bvUse,
+    bsStart,
+    bsStep,
+    bsSet,
+    bsF,
+    bsLoad,
+    bsPeep,
+    bsCaught,
+    bvClose,
+    acts,
+    FA,
+    J,
+    jump,
+    HW,
+    wCyc,
+    SKH,
+    skOn,
+    skGo,
+    quitMenu,
+    FP,
+    fpsT,
+    invX,
+    SL,
+    setQ,
+    PCM,
+    MN,
+    CE,
+    FM_,
+    aimOn,
+    QL,
+  });
 const icX = () => {
   if (ICO.x) return;
   ICO.x = 1;
