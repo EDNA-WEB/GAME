@@ -572,7 +572,7 @@ const defs = {
   leaf: { color: 0x4f7a45, roughness: 0.6, side: 2 },
   glass: { color: 0xffffff, roughness: 0.04, transparent: true, opacity: 0.16, side: 2, depthWrite: false },
   skin: { map: T.t_skin, color: 0xf6ebe4, normalMap: T.t_skin_n, roughness: 0.5, ns: 0.55, wrap: [0.16, 0.055, 0.03] },
-  teeth: { color: 0x8f8678, roughness: 0.38 },
+  teeth: { color: 0x7a6349, roughness: 0.75 },
   lashes: { map: T.t_lash, transparent: true, alphaTest: 0.12, side: 2, roughness: 0.8, depthWrite: false },
   eyes: { map: T.t_eye, roughness: 0.08, alphaTest: 0.6, color: 0xe8e2de },
   shirt: { ns: 0.65, map: T.t_shirt, normalMap: T.t_shirt_n, roughness: 0.95, side: 2, wrap: [0.12, 0.12, 0.14] },
@@ -12400,7 +12400,7 @@ function tick(dt) {
   }
   {
     const m = mouth('kid');
-    if (m) P1.x[2] = max(P1.x[2], m * 0.7);
+    if (m) P1.x[2] = max(P1.x[2], min(1, m * 0.88));
   }
   if (!LITE) {
     const spoken = VO.on.kid?.emotion;
@@ -48762,11 +48762,11 @@ const FSCR = [
     say: [[0.8, 'kid', 'You know, in the beginning I just accepted it. Moron. Freak. All of it.']],
     run(t) {
       sfTrunk(t);
-      SF.hd = 0.32;
+      SF.hd = 0.3 - 0.2 * ss(0.3, 1.1, t);
     },
     cam(t, u) {
-      fC(fA(-0.55 - 0.15 * u, -0.98 + 0.06 * u, 1.5), fA(-2.25, 0.08, 1.03), 35, 0.6);
-      return ['b', 1.3];
+      fC(fA(-1.24 - 0.1 * u, -0.72 + 0.1 * u, 1.3 - 0.03 * u), fA(-2.36, 0.06, 1.1), 27, 0.5);
+      return [1.36, 1.3];
     },
   },
   {
@@ -48793,7 +48793,7 @@ const FSCR = [
       SF.hd = 0.2 - 0.12 * ss(1, 2.4, t);
     },
     cam(t, u) {
-      fC(fA(-1.3 - 0.08 * u, -0.22, 1.2), fA(-2.5, 0.12, 1.12), 31, 0.4);
+      fC(fA(-1.3 - 0.08 * u, -0.22, 1.2), fA(-2.45, 0.14, 1.15), 25, 0.4);
       return [0.95, 1.5];
     },
   },
@@ -48820,6 +48820,10 @@ const FSCR = [
       }
     },
     cam(t, u) {
+      if (t < 2.35) {
+        fC(fA(-1.42 - 0.03 * t, 0.62, 1.1), fA(-2.42, 0.1, 1.12), 33, 0.4);
+        return [0.95, 1.5];
+      }
       fC(fA(-6.1, 1.5 - 0.3 * u, 0.62), fA(-1.6, -0.35, 1.55 + 0.25 * u), 44, 0.6);
       return ['b', 0.6];
     },
@@ -50063,7 +50067,7 @@ function invX() {
   );
 }
 loadPack('jmc', 21308, []).catch((e) => console.warn('jmc', e));
-if (TEST) Object.assign(window, { J, jump, HW, wCyc, SKH, skOn, skGo, quitMenu, FP, fpsT, invX, SL, setQ, PCM, MN, CE, FM_, aimOn, QL });
+if (TEST) Object.assign(window, { vplay, J, jump, HW, wCyc, SKH, skOn, skGo, quitMenu, FP, fpsT, invX, SL, setQ, PCM, MN, CE, FM_, aimOn, QL });
 const icX = () => {
   if (ICO.x) return;
   ICO.x = 1;
