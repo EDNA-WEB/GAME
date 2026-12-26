@@ -39,7 +39,11 @@ let slot = 1;
 const progressKeys = new Set(
   'save continue c3 c3d ride roam hal ign nos carc cft cfw chb chc htb hvn kin lbo msb'.split(' ').map((k) => 'mr_' + k),
 );
+// testovanie misií (ADM): zápisy idú len do pamäte, uložené hry ostanú nedotknuté
+const ADM = { on: 0, bz: 0, m: {} };
 const store = (k, v) => {
+  if (ADM.on && !/^mr_(vol|sens|sub|q|ql|cap|cap30|fps|slot|run|snd)$/.test(k))
+    return v === undefined ? (ADM.m[k] ?? null) : v === null ? delete ADM.m[k] : void (ADM.m[k] = String(v));
   if (slot > 1 && progressKeys.has(k)) k += '_' + slot;
   try {
     return v === undefined ? localStorage.getItem(k) : v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v);
@@ -3972,15 +3976,19 @@ function ui() {
         ['Comb your hair', G.td.hair],
         ['Look through the telescope', G.looked],
       ],
-      left = L.filter((q) => !q[1]);
-    $('todo').innerHTML =
-      (left.length
-        ? left
-            .slice(0, 3)
-            .map((q) => `<span>${q[0]}</span>`)
-            .join('')
-        : '<span class="done">All done</span>') +
-      `<small>${L.length - left.length} of ${L.length}${G.euro || G.card ? ' · in your pocket: ' + [G.euro ? G.euro + ' €' : '', G.card ? 'card' : ''].filter(Boolean).join(' and ') : ''}</small>`;
+      left = L.filter((q) => !q[1]),
+      morn = !G.c1 && !G.c2 && !G.c3, // ranný zoznam len prvé ráno, potom už len peniaze
+      poc = [G.euro ? G.euro + ' €' : '', G.card ? 'card' : ''].filter(Boolean).join(' and ');
+    if (!morn) $('todo').innerHTML = poc ? `<small>In your pocket: ${poc}</small>` : '';
+    else
+      $('todo').innerHTML =
+        (left.length
+          ? left
+              .slice(0, 3)
+              .map((q) => `<span>${q[0]}</span>`)
+              .join('')
+          : '<span class="done">All done</span>') +
+        `<small>${L.length - left.length} of ${L.length}${G.euro || G.card ? ' · in your pocket: ' + [G.euro ? G.euro + ' €' : '', G.card ? 'card' : ''].filter(Boolean).join(' and ') : ''}</small>`;
   }
   $('wsum').hidden = s !== 'wallet';
   if (s === 'over' && G.end) {
@@ -13578,6 +13586,7 @@ function menuShow() {
   $('menu').hidden = false;
   if (window.MR_APP) snd.init();
   music('title');
+  if (ADM.on && !ADM.bz) admOff();
 }
 for (const k of ['pointerdown', 'keydown'])
   addEventListener(
@@ -52081,6 +52090,421 @@ function ffHud(D, n, dt, tg) {
   if (e.textContent !== s) e.textContent = s;
 }
 //CH2N1
+//ADM0
+// ================================================================ TEST MISIÍ – len na testovanie; pred finálnou verziou zmazať blok ADM0–ADM1, riadky s ADM. a priečinok a/adm
+const admP = (x, y, yaw = 0, cy) => {
+    c1Put(x, y, yaw);
+    G.camY = cy ?? yaw + PI;
+    G.camP = 0.12;
+  },
+  admS = async (sq, o = {}, x = 0, y = -1, yaw = 0) => {
+    // škola v zadanom kroku
+    Object.assign(G, { c2: 1, sq, ...o });
+    if (!SH.ready) await loadSchool();
+    await loadC2();
+    mkFx();
+    await schoolArrive(1);
+    G.sq = sq;
+    Object.assign(G, o);
+    SH.ph = '';
+    phase();
+    C2.sub = 0;
+    C2.sold = 0;
+    Object.assign(TR, { x: SX + x, y, yaw, sp: 0 });
+    G.camY = yaw + PI;
+    cutK = null;
+    ui();
+  },
+  admB = async (n, f = {}) => {
+    // stráženie detí v zadanom kroku
+    Object.assign(G, { c3: 1, clk: 1190 });
+    admP(0.75, -12.75, 0);
+    await bsLoad();
+    bsCar(11.75, -16.4, PI / 2);
+    BS.up = 0;
+    G.bsf = f;
+    BS.ps = f.cata ? 0.6 : 0;
+    G.bs = n;
+    BS.rad = 0;
+    BS.cd = 10800;
+    BS.ln = 0;
+    bsSet();
+  },
+  admT = async (x, y, yaw = 0) => {
+    // mesto na zadanom mieste
+    await townGo();
+    if (x === undefined) return;
+    wtFrame('twn', x, y);
+    WT.lp = [x, y];
+    TR.yaw = yaw;
+    G.camY = yaw + PI;
+    cutK = null;
+    await wtNear(1);
+  },
+  admI = (k) => async () => {
+    await admT();
+    G.euro = 60;
+    await plGo(k);
+  };
+const ADML = [
+  [
+    'Kapitola 1',
+    [
+      'wake',
+      'Ráno v komore',
+      'Začiatok príbehu: budík, komora, prehliadka domu',
+      () => (admP(KX - 0.95, 0.8), Object.assign(G, { c1: 0, clk: 420 }), c1Begin(), (G.beep = 0), go('wake', 0)),
+    ],
+    [
+      'wallet',
+      'Gordonova peňaženka',
+      'Zakrádanie sa k peňaženke, treba vziať 100 €',
+      () => (Object.assign(G, { c1: 1, clk: 445 }), admP(0.5, -4.7, 0)),
+    ],
+    [
+      'black',
+      'Čierne oblečenie',
+      'Skriňa v komore, obliekanie pred krádežou',
+      () => (Object.assign(G, { c1: 5, clk: 1330 }), admP(KX - 0.9, 0.2, 0, PI)),
+    ],
+    [
+      'road',
+      'Cesta k starej panej',
+      'Ulica v noci, žltý bod, možnosť preskočiť cestu',
+      () => (Object.assign(G, { c1: 6, clk: 1380 }), c1Black(1), admP(9.6, -16.5, 0)),
+    ],
+    [
+      'clock',
+      'Krádež hodín',
+      'Záhrada a terasa domu starej panej',
+      () => (Object.assign(G, { c1: 7, clk: 1390 }), c1Black(1), admP(GX_ + 0.1, -7.2, PI)),
+    ],
+    [
+      'tape',
+      'Kazeta v spálni',
+      'Potichu hore po schodoch, babka spí',
+      () => (Object.assign(G, { c1: 8, clk: 1395, tck: 1 }), (G.inv.tuck = 1), (C1.tdo = 1), c1Black(1), admP(GX_ + 1.95, 1.4, PI)),
+    ],
+    [
+      'pot',
+      'Zamknutá terasa a kvetináč',
+      'Film: pani zamkne dvere, Edward rozbije sklo',
+      () => (Object.assign(G, { c1: 9, clk: 1400, tck: 1 }), (G.inv.tuck = 1), c1Black(1), admP(GX_ + 0.6, 0.4, 0), xtWin()),
+    ],
+    [
+      'run',
+      'Útek pred policajným autom',
+      'Beh ulicou domov na čas',
+      () => {
+        Object.assign(G, { c1: 9, clk: 1400, tck: 1, bl: 2 });
+        G.inv.tuck = 1;
+        c1Black(1);
+        C1.tdo = 0;
+        XT.win = XT.thr = 1;
+        admP(GX_ + 0.1, -4.4, 0);
+        xtStart();
+        music('chase');
+      },
+    ],
+  ],
+  [
+    'Kapitola 2',
+    [
+      'ad',
+      'Inzerát, mobil a SIM karta',
+      'Počítač v pracovni, potom skriňa a automat',
+      () => (Object.assign(G, { c2: 0, sq: 0, clk: 456 }), (G.inv.tuck = 1), admP(3.3, -2.9, PI)),
+    ],
+    [
+      'sim',
+      'Automat na SIM karty',
+      'Pred Freshwayom na konci ulice',
+      () => (Object.assign(G, { c2: 0, sq: 0, clk: 460, ronp: 1, adn: 1, euro: 0 }), (G.inv.tuck = 1), admP(11.2, 4.4, PI)),
+    ],
+    [
+      'bus',
+      'Školský autobus',
+      'Nikto ťa nepustí sadnúť',
+      () => (Object.assign(G, { c2: 1, sq: 0, clk: 452 }), (BU.trip = 0), admP(9.7, -12.6, -PI / 2)),
+    ],
+    [
+      'call',
+      'Telefonát o hodinách',
+      'Schovaj hodiny do skrinky, potom volá kupec',
+      () => ((G.inv.tuck = 1), admS(0, { lq: 0 }, 10.1, -0.6, 0)),
+    ],
+    ['first', 'Prvá hodina v 102', 'Film bez učiteľky, vezmú ti mobil', () => admS(1, { lq: 0 }, -13.8, -3.4, 0)],
+    ['pick', 'Odomykanie skrinky 117', 'CROWTUBE a minihra so zámkom', () => admS(1, { lq: 2, tv: 0 }, -17.2, -0.4, -PI / 2).then(corr)],
+    ['math', 'Písomka z matematiky', '20 príkladov na 5 minút a opravovanie', () => admS(1, { lq: 3 }, -13.8, -3.4, 0)],
+    [
+      'grade',
+      'Opravovanie písomky',
+      'Rovno film: škrtanie, F, Mike a Kevin',
+      async () => {
+        await admS(1, { lq: 3 }, -13.8, -1.0, 0);
+        N40.a = MTE.map((_, i) => (i % 6 ? 1 + (i % 4) : 0));
+        N40.ok = N40.a.map((v) => !v);
+        SH.ph = 'les';
+        for (const q of PL.les()) put_(nd(q[0]), q.slice(1));
+        film(gradeFilm(false), () => {
+          $('ff').hidden = true;
+          if (N40.g) N40.g.visible = false;
+          admS(2, {}, 28.5, 0, PI / 2);
+        });
+      },
+    ],
+    ['lunch', 'Jedáleň', 'Výber jedla, podrazená noha, útek', () => admS(2, {}, 31.5, 0.6, PI / 2)],
+    [
+      'frank',
+      'Školník v pivnici',
+      'Plač na zemi a vreckovka',
+      () =>
+        admS(3, {}, 4.9, 0.6, PI).then(() => {
+          nd('prin').hunt = 0;
+          c2In(-206.8, 1.6, -PI / 2);
+        }),
+    ],
+    ['ball', 'Vybíjaná', 'Rovno do zápasu v telocvični', () => admS(4, {}, -33, 0.5, -PI / 2).then(() => c2Ball())],
+    [
+      'sell',
+      'Predaj hodín v telocvični',
+      'Kupec Derek a rozbité hodiny',
+      () =>
+        admS(7, {}, -31.6, 0.5, -PI / 2).then(() => {
+          G.inv.tuck = 1;
+        }),
+    ],
+    ['office', 'Riaditeľňa', 'Riaditeľ ťa chytí, vrátiš peniaze', () => admS(9, { tck: 1, euro: 100, offd: 0 }, -24.5, 0, PI / 2)],
+    [
+      'letter',
+      'List zo školy',
+      'Pestúni čítajú list o vylúčení',
+      () => (Object.assign(G, { c2: 1, sq: 10, offd: 1, sus: 3, day: 2, let: 0, clk: 440 }), admP(0.5, -14.4, 0)),
+    ],
+  ],
+  [
+    'Kapitola 3',
+    ['grey', 'Únos a pivnica Waltera Greya', 'Kapitola s Ronom od začiatku', () => celGo(0)],
+    [
+      'nanny',
+      'Príchod starej panej',
+      'Začiatok stráženia detí',
+      () => (Object.assign(G, { c3: 1, clk: 1190 }), admP(0.75, -12.75, 0), bsStart()),
+    ],
+    ['bag', 'Kľúče z kabelky', 'Pani zaspala, treba nájsť kľúče od auta', () => admB(2, {})],
+    ['search', 'Prehľadanie auta', 'Kľúče máš, ideš k autu na ulici', () => admB(3, {}).then(() => admP(9.6, -13.4, 0))],
+    [
+      'cata',
+      'Katalyzátor pod autom',
+      'Pílenie výfuku a hadíc pod autom',
+      () =>
+        admB(7, { glove: 1, revo: 1, pills: 1, lever: 1, crow: 1, hsaw: 1, plie: 1, shed: 1 }).then(() => {
+          admP(9.8, -16.4, PI / 2);
+          setTimeout(() => G.st === 'walk' && bsUnder(), 700);
+        }),
+    ],
+    [
+      'ravine',
+      'Auto a roklina',
+      'Celý film: prostredník, šmyk, brzdy, pád',
+      () =>
+        admB(12, { cata: 1, green: 1, hs: [0, 1, 2, 4] }).then(() => {
+          admP(KX - 0.86, -0.6, 0);
+          return bsPeep();
+        }),
+    ],
+  ],
+  [
+    'Mesto a miesta',
+    ['town', 'Blackwood', 'Voľný pohyb po meste', () => admT()],
+    ['square', 'Clock Square', 'Námestie s hodinami a kaviarňou', () => admT(-120, -38, -PI / 2)],
+    [
+      'car',
+      'Jazda autom',
+      'Vlastné auto na skúšku',
+      async () => {
+        store('mr_hal', '9');
+        await admT(415, -32, PI / 2);
+        await crLoad();
+        Object.assign(CR, { x: 418.5, y: -30.5, yaw: 0, v: 0 });
+      },
+    ],
+    ['crane', 'Žeriav na vrakovisku', 'Ovládanie magnetu so železom', () => admT(430, -34, PI / 2)],
+    [
+      'shop',
+      'Supermarket Freshway',
+      'Nákup, rad pri pokladni, krádež',
+      async () => {
+        await admT(207.5, -50, PI);
+        G.euro = 60;
+        await mkGo(1);
+      },
+    ],
+    [
+      'cafe',
+      'Kaviareň',
+      'Raňajky a práca v kaviarni',
+      async () => {
+        await admT();
+        G.euro = 60;
+        await cfGo();
+      },
+    ],
+    ['hal', 'Mestský úrad', 'Vodičský preukaz a úradníčky', admI('hal')],
+    ['hos', 'Nemocnica', 'Ordinácia a ošetrenie', admI('hos')],
+    ['chu', 'Kostol', 'Interiér kostola', admI('chu')],
+    ['mus', 'Vesmírne múzeum', 'Rakety a exponáty', admI('mus')],
+    ['cin', 'Kino', 'Kinosála a bufet', admI('cin')],
+    ['lib', 'Knižnica', 'Knihy a knihovníčka', admI('lib')],
+    ['gar', 'Derekova garáž', 'Autodielňa', admI('gar')],
+    ['police', 'Policajná stanica', 'Cely, kancelárie a dvor', () => polGo()],
+    ['camp', 'Letný tábor', 'Tábor Blackpine', () => campGo()],
+  ],
+];
+const admIt = (id) => ADML.flatMap((s) => s.slice(1)).find((q) => q[0] === id);
+async function admGo(id) {
+  const q = admIt(id);
+  if (!q || !LA.done || ADM.bz) return;
+  ADM.bz = 1;
+  snd.init();
+  admShow(0);
+  if (!MN.on) quitMenu();
+  // upratanie po predošlom teste, akoby hra chvíľu stála v menu
+  go('menu', 0);
+  if (BS.ready) bsTick(0);
+  if (C1.ready) c1Tick(0);
+  menuOff();
+  music(null);
+  ADM.on = 1;
+  ADM.m = {};
+  fresh();
+  Object.assign(G, { c1: 13, c2: 1, c3: 1, sq: 20, bs: 20, bsf: {}, day: 1, clk: 700, q: 'done', bl: 0, euro: 20 });
+  Object.assign(C1, {
+    sub: 0,
+    bgp: null,
+    got: 0,
+    took: 0,
+    tdo: 0,
+    bag: 0,
+    push: 0,
+    prank: 0,
+    bp: null,
+    lockd: 0,
+    bedOn: 0,
+    mv: 0,
+    snk: 0,
+    fm: null,
+    fd: null,
+  });
+  Object.assign(XT, { win: 0, thr: 0, gx: 0, see: 0 });
+  dress(true);
+  lifeReset();
+  lockM();
+  go('walk', 0);
+  $('fade').classList.add('on');
+  say('Loading: ' + q[1], 15);
+  try {
+    if (!C1.ready) await loadC1();
+    c1Black(0);
+    c1Clean();
+    await q[3]();
+  } catch (e) {
+    console.warn('test misie ' + id, e);
+    say('Nepodarilo sa načítať: ' + q[1], 5);
+  }
+  lightTick(0);
+  if (G.st !== 'film' || FM_.S) $('fade').classList.remove('on');
+  setTimeout(() => $('say').textContent.startsWith('Loading') && say('', 0.1), 300);
+  respUi();
+  ui();
+  ADM.bz = 0;
+}
+// koniec testu: zahodí sa všetko, čo test zapísal, a znova sa načíta skutočný postup
+function admOff() {
+  if (!ADM.on) return;
+  ADM.on = 0;
+  ADM.m = {};
+  G.bs = 0;
+  Object.assign(XT, { win: 0, thr: 0, gx: 0, see: 0 });
+  Object.assign(C1, { tdo: 0, lockd: 0, bedOn: 0, push: 0 });
+  $('mslot').dispatchEvent(new Event('change'));
+}
+function admShow(on) {
+  const e = $('adm');
+  e.hidden = !on;
+  if (on) {
+    unlockM();
+    e.querySelector('button').focus({ preventScroll: true });
+  }
+}
+{
+  const st = document.createElement('style');
+  st.textContent =
+    '#menu nav button{height:clamp(27px,5.1vh,50px);font-size:clamp(19px,3.6vh,34px)}#menu nav{gap:2px}#adm{position:fixed;inset:0;z-index:40;overflow:auto;overscroll-behavior:contain;background:#0d0f13;color:#f2f1ec;font:500 16px/1.35 "Barlow Condensed",sans-serif;padding:0 max(22px,3.4vw) 48px;pointer-events:auto}#adm[hidden]{display:none}#adm header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:18px;background:#0d0f13;padding:16px 0 12px}#adm h1{margin:0;flex:1;font:400 clamp(28px,4vw,44px)/1 Anton,Impact,sans-serif;text-transform:uppercase}#adm h1 small{display:block;font:500 16px/1.3 "Barlow Condensed",sans-serif;text-transform:none;color:#a9aeb8;margin-top:6px}#adm header button{height:46px;padding:0 24px;border:0;border-radius:0;background:#ffc428;color:#14130f;font:700 21px/1 "Barlow Condensed",sans-serif;cursor:pointer}#adm h2{margin:26px 0 12px;font:400 25px/1 Anton,Impact,sans-serif;color:#ffc428}#adm .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}#adm .gr button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;border:0;border-radius:6px;overflow:hidden;background:#1a1d24;color:inherit;text-align:left;cursor:pointer;font:inherit;height:auto}#adm .gr img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#262a33}#adm .gr strong{display:block;font-size:20px;line-height:1.15;font-weight:600;padding:10px 12px 0}#adm .gr span{display:block;padding:3px 12px 12px;color:#b9bec8}#adm button:hover,#adm button:focus-visible{outline:3px solid #ffc428;outline-offset:2px}#adm header button:hover,#adm header button:focus-visible{outline-color:#fff}@media(max-width:560px){#adm .gr{grid-template-columns:1fr 1fr;gap:10px}#adm .gr strong{font-size:17px}#adm .gr span{font-size:14px}}';
+  document.head.append(st);
+  const e = document.createElement('div');
+  e.id = 'adm';
+  e.hidden = true;
+  e.setAttribute('role', 'dialog');
+  e.setAttribute('aria-label', 'Test misií');
+  e.innerHTML =
+    '<header><h1>Test misií<small>Klikni na kartu a hra sa načíta priamo tam. Uložené hry sa nezmenia.</small></h1><button id="admx">Späť</button></header>' +
+    ADML.map(
+      ([h, ...L]) =>
+        `<h2>${h}</h2><div class="gr">${L.map((q) => `<button data-a="${q[0]}"><img src="a/adm/${q[0]}.jpg" alt="" loading="lazy"><strong>${q[1]}</strong><span>${q[2]}</span></button>`).join('')}</div>`,
+    ).join('');
+  document.body.append(e);
+  e.addEventListener('click', (v) => {
+    const b = v.target.closest('[data-a]');
+    if (!b) return;
+    if (LA.done) return admGo(b.dataset.a);
+    // hra sa ešte načítava: percentá a potom rovno misia
+    ADM.q = b.dataset.a;
+    snd.init();
+    admShow(0);
+    LDN.madm = admIt(ADM.q)[1];
+    LA.q = 'madm';
+    LD.k = LA.k;
+    ldTick(0);
+  });
+  for (const k of ['pointermove', 'pointerdown', 'wheel']) e.addEventListener(k, (v) => v.stopPropagation());
+  $('admx').onclick = () => {
+    admShow(0);
+    if (!MN.on && $('pause').hidden) pause(true);
+  };
+  addEventListener(
+    'keydown',
+    (v) => {
+      if (e.hidden) return;
+      if (v.code === 'Escape') $('admx').click();
+      v.stopImmediatePropagation();
+    },
+    true,
+  );
+  const b = $('mset').cloneNode(true);
+  b.id = 'madm';
+  b.querySelector('span').textContent = 'Test misií';
+  $('mset').before(b);
+  b.onclick = () => {
+    const q = ADM.q;
+    ADM.q = 0;
+    delete LDN.madm;
+    if (q && LA.done) admGo(q);
+    else admShow(1);
+  };
+  $('ldx').addEventListener('click', () => {
+    if (!ADM.q) return;
+    ADM.q = 0;
+    delete LDN.madm;
+    admShow(1);
+  });
+  const c = document.createElement('button');
+  c.id = 'padm';
+  c.textContent = 'Test misií';
+  $('pmenu').after(c);
+  c.onclick = () => admShow(1);
+}
+//ADM1
 
 //BSIT0
 function grGray() {
@@ -57021,6 +57445,18 @@ function quitMenu() {
   G.dr = 0;
   SL.hold = false;
   SL.auto = SL.ar = 0;
+  // film prerušený v polovici nesmie nechať zapnutú noc, hmlu ani zvukovú stopu
+  trkOff();
+  if (GR.ready && GR.on) grEnd();
+  if (SH.D && SH.D.ffa) {
+    dbHelp(0);
+    if (SH.D.hbo) SH.gr.remove(SH.D.hbo);
+    for (const b of SH.balls) ((b.on = b.lie = 0), (b.o.visible = false));
+  }
+  if (N40.te) tearOff();
+  if (N40.l) N40.l.visible = false;
+  if (N40.g) N40.g.visible = false;
+  if (C1.ready) C1.fm = C1.fd = null;
   if (FM_.S) FM_.S = null;
   CE.id++;
   CE.wt = null;
@@ -59752,6 +60188,13 @@ TWPL.push(
 TWAC.push(...TWPL.slice(-4));
 if (TEST)
   Object.assign(window, {
+    ADM,
+    SCR,
+    corr,
+    FM_,
+    ADML,
+    admGo,
+    admShow,
     go,
     busSet,
     loadC2,
