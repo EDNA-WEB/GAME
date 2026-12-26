@@ -2114,11 +2114,12 @@ const say = (t, s = 4) => {
 };
 const WHO2 = { Mom: 'mom', 'Mom downstairs': 'mom', Dad: 'dad', Firefighter: 'fire', 'Fire dept': 'dispatch' };
 const CSD = {
-    "You know, in the beginning I just accepted it. Moron. Freak. All of it.": "Víš, na začátku jsem to prostě přijal. Magor. Zrůda. Všechno.",
-    "But that has changed.": "Jenže to se změnilo.",
-    "Just like you are about to change.": "Stejně jako se brzy změníš ty.",
-    "And trust me. It won't be pretty.": "A věř mi. Nebude to hezké.",
-    "Take the one by the gate. The owner is not coming back.": "Vezmi si to u brány. Majitel se už nevrátí.",
+    'You know, in the beginning I just accepted it. Moron. Freak. All of it.':
+      'Víš, na začátku jsem to prostě přijal. Magor. Zrůda. Všechno.',
+    'But that has changed.': 'Jenže to se změnilo.',
+    'Just like you are about to change.': 'Stejně jako se brzy změníš ty.',
+    "And trust me. It won't be pretty.": 'A věř mi. Nebude to hezké.',
+    'Take the one by the gate. The owner is not coming back.': 'Vezmi si to u brány. Majitel se už nevrátí.',
     'Hey! Did you just kick my car? I will kick you back to kindergarten!': 'Hej! Tys mi kopl do auta? Nakopu tě zpátky do školky!',
     'I washed this car yesterday! Yesterday!': 'To auto jsem včera umyl! Včera!',
     'Excuse me? That is my car, you little monster!': 'Prosím? To je moje auto, ty malá příšero!',
@@ -7788,7 +7789,7 @@ function faceFX(P, C) {
   F.bl = lerp(F.bl, md && !md.ex ? (hero ? (md.h > 0.45 ? 0.85 : 0.25) : bad ? 0.35 : md.q * 0.4) : 0, k2);
   F.sl = lerp(F.sl, md && !md.ex ? (hero ? (md.h < 0.6 ? 0.55 : 0.15) : bad ? 0.5 : 0.12) : hero && !sp ? 0.1 : 0, k2);
   const cue = !LITE && hero && C.expression;
-  if (cue && (cue.name === 'fear' || cue.name === 'pain')) F.nb -= dt * .64;
+  if (cue && (cue.name === 'fear' || cue.name === 'pain')) F.nb -= dt * 0.64;
   // žmurkanie
   F.b += dt;
   F.nb -= dt;
@@ -7809,7 +7810,7 @@ function faceFX(P, C) {
   const ks = 1 - exp(-dt * 45);
   F.sx = lerp(F.sx, F.tx, ks);
   F.sy = lerp(F.sy, F.ty, ks);
-  const dart = cue ? .012 * sin(FCLK * 23) * (cue.name === 'fear' ? 2 : 1) : 0;
+  const dart = cue ? 0.012 * sin(FCLK * 23) * (cue.name === 'fear' ? 2 : 1) : 0;
   if (!slp)
     for (const n of ['eye.L', 'eye.R']) {
       const b = C.bones[BI[n]];
@@ -11490,20 +11491,22 @@ function stepWalk(dt) {
     }
   } else want = 0;
   const run = G.go && (G.go.near || (G.go.exact && G.go.P.length < 2));
-  const startX = TR.x, startY = TR.y;
+  const startX = TR.x,
+    startY = TR.y;
   advance(TR, dir, want, dt, c1Spd() * lerp(1.02, G.vr, G.rk * ss(0.35, 0.8, want)), !run);
   G.sp = TR.sp;
   pushOut();
-  const a = G.ph, c = G.pr || 0;
+  const a = G.ph,
+    c = G.pr || 0;
   if (LITE) {
     G.ph = (G.ph + ((dt * c1Spd() * 1.02) / spdOf('walk', 0.9)) * max(0.5, G.sp ** 0.7) * (G.sp > 0.03 ? 1 : 0)) % 0.98;
     G.pr = (c + (dt * max(0.6, G.sp) * G.vr) / spdOf('run', 1.95)) % 0.6;
   } else {
     // Match the mocap phase to actual travel after collisions, independently of input.
-    const distance = min(.25, hypot(TR.x - startX, TR.y - startY));
-    const period = lerp(.98 * spdOf('walk', .9), .6 * spdOf('run', 1.95), G.rk);
-    G.ph = (a + .98 * distance / period) % .98;
-    G.pr = G.ph * (.6 / .98);
+    const distance = min(0.25, hypot(TR.x - startX, TR.y - startY));
+    const period = lerp(0.98 * spdOf('walk', 0.9), 0.6 * spdOf('run', 1.95), G.rk);
+    G.ph = (a + (0.98 * distance) / period) % 0.98;
+    G.pr = G.ph * (0.6 / 0.98);
   }
   if (
     J.t < 0 &&
@@ -12401,12 +12404,15 @@ function tick(dt) {
   }
   if (!LITE) {
     const spoken = VO.on.kid?.emotion;
-    if (G.st === 'intro') mood(BOY, IN.i >= 10 ? 'sadness' : 'fear', IN.i < 3 ? .36 : .82);
-    else if (G.st === 'fight') mood(BOY, G.jolt > .2 ? 'pain' : 'anger', .84);
-    else if (spoken && spoken !== 'neutral') mood(BOY, spoken, .78);
-    else if (G.st === 'talk') mood(BOY, TK.N?.angry ? 'fear' : 'irony', .43);
-    else if (gangNear()) mood(BOY, 'fear', .72);
-    else mood(BOY, G.resp > 55 && G.st === 'walk' ? 'joy' : 'neutral', .25);
+    const fm = SF.on && FM_.S && FM_.S[FM_.i] && FM_.S[FM_.i].md;
+    if (fm) mood(BOY, ...fm);
+    else if (SF.on) mood(BOY, 'neutral', 1);
+    else if (G.st === 'intro') mood(BOY, IN.i >= 10 ? 'sadness' : 'fear', IN.i < 3 ? 0.36 : 0.82);
+    else if (G.st === 'fight') mood(BOY, G.jolt > 0.2 ? 'pain' : 'anger', 0.84);
+    else if (spoken && spoken !== 'neutral') mood(BOY, spoken, 0.78);
+    else if (G.st === 'talk') mood(BOY, TK.N?.angry ? 'fear' : 'irony', 0.43);
+    else if (gangNear()) mood(BOY, 'fear', 0.72);
+    else mood(BOY, G.resp > 55 && G.st === 'walk' ? 'joy' : 'neutral', 0.25);
   }
   applyPose(P1);
   if (!/^(fight|sling|intro|menu)$/.test(G.st)) bodyLife(dt);
@@ -12658,7 +12664,7 @@ function bodyLife(dt) {
       }
     }
     if (!p && G.near) p = G.near.pos();
-    if (!LITE && !p) ty = .19 * sin(FCLK * .94) * (1 - ss(.04, .36, G.sp));
+    if (!LITE && !p) ty = 0.19 * sin(FCLK * 0.94) * (1 - ss(0.04, 0.36, G.sp));
     if (p) {
       const d = hypot(p[0] - TR.x, p[1] - TR.y),
         a = angD(TR.yaw, Math.atan2(p[0] - TR.x, -(p[1] - TR.y)));
@@ -12684,8 +12690,8 @@ function bodyLife(dt) {
   if (!LITE && /^(walk|talk)$/.test(s)) {
     for (const side of ['eye.L', 'eye.R']) {
       const eye = bones[BI[side]];
-      eye.rotateZ(clamp((ty - G.hy) * .32 + .09 * G.hy, -.22, .22));
-      eye.rotateX(.18 * G.hp_);
+      eye.rotateZ(clamp((ty - G.hy) * 0.32 + 0.09 * G.hy, -0.22, 0.22));
+      eye.rotateX(0.18 * G.hp_);
     }
   }
   const ac = s === 'walk' ? clamp((G.sp - (G.sq_ ?? G.sp)) / max(dt, 0.004), -4, 4) : 0;
@@ -48235,11 +48241,21 @@ function sfBody() {
     H_.parent.getWorldQuaternion(qp);
     const h0 = H_.quaternion.clone();
     H_.quaternion.premultiply(qp.clone().invert().multiply(qi).multiply(qp));
+    // dlaňou dolu: ukazovák vľavo, malíček vpravo
+    H_.updateMatrixWorld(true);
+    bones[BI['finger2-1.R']].getWorldPosition(a);
+    bones[BI['finger5-1.R']].getWorldPosition(b).sub(a);
+    b.addScaledVector(f, -b.dot(f)).normalize();
+    const g = new THREE.Vector3(-cos(TR.yaw), 0, sin(TR.yaw));
+    g.addScaledVector(f, -g.dot(f)).normalize();
+    qi.setFromAxisAngle(f, Math.atan2(a.crossVectors(b, g).dot(f), b.dot(g)));
+    H_.quaternion.premultiply(qp.clone().invert().multiply(qi).multiply(qp));
     H_.quaternion.copy(h0.slerp(H_.quaternion, w * 0.85));
   }
 }
 const sfTry = () => {
-  if (G.crsh || inC1() || SF.on || !SCR.Y || SCR.Y.in || SCR.bz || PLC.on || DR2.on || hypot(CR.x - SCC[0] - 3, CR.y - SCC[1] - 10) > 15) return;
+  if (G.crsh || inC1() || SF.on || !SCR.Y || SCR.Y.in || SCR.bz || PLC.on || DR2.on || hypot(CR.x - SCC[0] - 3, CR.y - SCC[1] - 10) > 15)
+    return;
   sfStart();
 };
 // ---- búrka na šrotovisku a pršiplášť
@@ -48286,7 +48302,10 @@ function sfCoat() {
           c = q(i - 1, j),
           d = q(i, j + 1),
           e = q(i, j - 1);
-        const n = new THREE.Vector3(a[0] - c[0], a[1] - c[1], a[2] - c[2]).cross(new THREE.Vector3(d[0] - e[0], d[1] - e[1], d[2] - e[2])).normalize().negate(),
+        const n = new THREE.Vector3(a[0] - c[0], a[1] - c[1], a[2] - c[2])
+            .cross(new THREE.Vector3(d[0] - e[0], d[1] - e[1], d[2] - e[2]))
+            .normalize()
+            .negate(),
           p = P[j * (U + 1) + i];
         put(p, [n.x, n.y, n.z], wf(p));
       }
@@ -48362,7 +48381,9 @@ function sfCoat() {
   const f0 = m.onBeforeCompile;
   m.onBeforeCompile = (s, r) => {
     f0 && f0.call(m, s, r);
-    s.vertexShader = 'varying vec3 vKo;varying vec3 vKn;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvKo=position;vKn=normal;');
+    s.vertexShader =
+      'varying vec3 vKo;varying vec3 vKn;\n' +
+      s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvKo=position;vKn=normal;');
     s.fragmentShader =
       'varying vec3 vKo;varying vec3 vKn;float kh(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}\nfloat kd(vec2 p){vec2 i=floor(p),f=fract(p)-.5;float r=kh(i);vec2 o=vec2(kh(i+3.),kh(i+7.))*.5-.25;return r<.45?0.:max(0.,1.-dot(f-o,f-o)/(.02+.05*r));}\n' +
       s.fragmentShader
@@ -48405,14 +48426,26 @@ function sfWet(on) {
         clipBias: 0.003,
         shader: {
           name: 'wetyard',
-          uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, t: { value: 0 }, k: { value: 0.9 } },
+          uniforms: {
+            color: { value: null },
+            tDiffuse: { value: null },
+            textureMatrix: { value: null },
+            t: { value: 0 },
+            k: { value: 0.9 },
+          },
           vertexShader: m0.vertexShader,
           fragmentShader: m0.fragmentShader
             .replace('smoothstep(.50, .60, m)', 'smoothstep(.47, .56, m)')
             .replace('n(g * .55) * .6', 'n(g * .42) * .6'),
         },
       });
-      Object.assign(SF.w.material, { transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+      Object.assign(SF.w.material, {
+        transparent: true,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2,
+      });
       SF.w.renderOrder = 1;
       const p = fL(3, -1, 0.034);
       SF.w.position.set(...p);
@@ -48447,7 +48480,10 @@ function sfWet(on) {
 function sfBolt() {
   // blesk na oblohe v smere záberu
   if (!SF.bo) {
-    SF.bo = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 6, 9), side: 2, fog: false, transparent: true }));
+    SF.bo = new THREE.Mesh(
+      new THREE.BufferGeometry(),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 6, 9), side: 2, fog: false, transparent: true }),
+    );
     SF.bo.frustumCulled = false;
     scene.add(SF.bo);
   }
@@ -48523,7 +48559,7 @@ function sfSky(on) {
             j = Math.floor(b),
             u = ss(0, 1, a - i),
             v = ss(0, 1, b - j),
-            g = (q, k) => L[((k % N) + N) % N * N + (((q % p) + p) % p)];
+            g = (q, k) => L[(((k % N) + N) % N) * N + (((q % p) + p) % p)];
           return lerp(lerp(g(i, j), g(i + 1, j), u), lerp(g(i, j + 1), g(i + 1, j + 1), u), v);
         };
       for (let j = 0; j < h; j++)
@@ -48749,6 +48785,7 @@ const FSCR = [
   {
     // tvár
     fl: [2.5],
+    md: ['anger', 0.45],
     d: 3.2,
     say: [[0.6, 'kid', 'Just like you are about to change.']],
     run(t) {
@@ -48913,6 +48950,7 @@ const FSCR = [
   {
     // hrdina sa len pozerá
     fl: [0.7],
+    md: ['irony', 0.9],
     d: 1.6,
     run(t) {
       sfSeat(t);
@@ -49031,7 +49069,7 @@ async function sfStart() {
   if ($('joy')) $('joy').hidden = true;
   Object.assign(SF, { ph: 0, s: 0, g: null, sq: 0, b: null, it: null, p: null, hit: 0, fd: 0, gone: 0, ik: null, hd: 0 });
   crPlace(1);
-  SF.tz = 0.955;
+  SF.tz = 0.935;
   Y.wipe((q) => q.kind === 'bale' || q.b.position.y > 0.5 || q.b.position.x < -2);
   Object.assign(Y, { rot: 2.15, r: 8.6, H: 5.6, in: 0, view: 0, cut: 1 });
   SCR.cut = sfCut;

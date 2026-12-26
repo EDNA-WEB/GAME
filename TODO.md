@@ -16,6 +16,7 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 
 ## Vhodné pre Claude (3D, svetlo, hlasy)
 - [ ] Interiéry: hasičská stanica, súd, noviny The Gazette, pohrebníctvo, benzínka, motel, detský domov, polepšovňa, stará plaváreň, továreň na hračky, lodenica, rádiová veža, príves, dom Waltera Greya, dom starej pani, štadión.
+- [ ] Misia maliar (majiteľ ju plánuje, nadviaže na červenú farbu zo šrotoviska).
 - [ ] Kapitola 4 „Štart".
 - [ ] Android verzia.
 
@@ -30,6 +31,7 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 ## Hotovo
 - [Codex] Edward – vzhľad, pohyb, mimika a hlas. [Obrázky](docs/edward/README.md) a [ukážky hlasu](docs/hlas/README.md).
 - [Codex] Ukladanie hry do troch pozícií, Continue a podpora starých uložených hier.
+- [Claude] 0.34: film na šrotovisku (`FSCR`, `sfStart`): spustí sa raz, keď hrdina príde na dvor vlastným autom. Nočná búrka (`sfWeather`), pršiplášť (`sfCoat`), červená farba z kocky (`Y.paint` v `crane.js`). Nové vety hrdinu nahovorí `tools/build/edward_voice_x.py`.
 - [Claude] 0.33: nová premávka v meste (`wtDrive`, `DV`, `TV`), pády po náraze (`heroFall`, `pedFall`), kopnutie do auta, šofér (`drvTick`), policajná naháňačka (`plcTick`), chodci prechádzajú cez cestu, Kelko a Maya striedajú činnosti (`KLP`). Test: `python3 tests/street.py`.
 - [Claude] 0.32: oprava New game (vlastné okno namiesto confirm), prehliadka domu s vysvetlivkami v kapitole 1 (`tourTick`, `TORZ`), nové vety v `game/a/voice_x.json`.
 - [Claude] 0.31: nová obývačka, tlačidlá pozícií v menu.
