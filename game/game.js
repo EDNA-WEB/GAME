@@ -1,3 +1,6 @@
+import { mood, lineMood, express, articulate } from './expression.js';
+import { makeStride } from './stride.js';
+import { detailMaterial, highDetail } from './edward.js';
 import * as THREE from './three.module.min.js';
 import { gunzipSync } from './fflate.module.js';
 import { Reflector } from './reflector.js';
@@ -1126,6 +1129,7 @@ const BOY = makeChar(H.bones),
   faces = BOY.faces,
   M = {},
   MK = 1.235;
+const stride = LITE ? null : makeStride(bones, BI);
 MOM.g.scale.setScalar(MK);
 MOM.g.visible = false;
 const lmOf = { shell: 'shell', furn: 'furn', doorL: 'furn', doorR: 'furn', handle: 'furn', door: 'shell' };
@@ -1167,8 +1171,9 @@ for (const k in M) {
   const o = M[k];
   if (!o.isSkinnedMesh) continue;
   const mom = k.startsWith('m_');
-  o.material = o.material.map((x) => {
+  o.material = o.material.map((x, i) => {
     const c = cloneM(x);
+    if (!LITE && !mom && !i) detailMaterial(c, k, T.t_tee);
     c.sunRef = mom ? SUNM : SUNB;
     (mom ? MOMM : BOYM).add(c);
     return c;
@@ -4270,6 +4275,7 @@ const RR = (a, b, k) => {
   } else R.render(a, b);
 };
 function draw() {
+  highDetail.value = postOn && !LITE;
   if (PO.cap) {
     PO.cap = 0;
     try {
@@ -7644,6 +7650,7 @@ function vplay(w, t, T) {
       } catch {}
     s.start();
     const h = { s, t0: AC.currentTime, e: b.env, d: b.duration, m: vmood(t) };
+    if (!LITE && w === 'kid') h.emotion = lineMood(t);
     VO.on[w] = h;
     s.onended = () => {
       if (VO.on[w] === h) VO.on[w] = null;
@@ -7655,6 +7662,7 @@ function vplay(w, t, T) {
     AC.decodeAudioData(un64(q[1]).buffer).then(
       (b) => {
         b.env = viseme(b.getChannelData(0), b.sampleRate);
+        if (!LITE && w === 'kid') articulate(b.env, q[2]);
         VO.buf[k] = b;
         go_(b);
       },
@@ -7779,6 +7787,8 @@ function faceFX(P, C) {
   F.fr = lerp(F.fr, md ? md.ex * (md.q ? 0.25 : 0.55) + (bad ? 0.25 : 0) : 0, k2);
   F.bl = lerp(F.bl, md && !md.ex ? (hero ? (md.h > 0.45 ? 0.85 : 0.25) : bad ? 0.35 : md.q * 0.4) : 0, k2);
   F.sl = lerp(F.sl, md && !md.ex ? (hero ? (md.h < 0.6 ? 0.55 : 0.15) : bad ? 0.5 : 0.12) : hero && !sp ? 0.1 : 0, k2);
+  const cue = !LITE && hero && C.expression;
+  if (cue && (cue.name === 'fear' || cue.name === 'pain')) F.nb -= dt * .64;
   // žmurkanie
   F.b += dt;
   F.nb -= dt;
@@ -7799,11 +7809,12 @@ function faceFX(P, C) {
   const ks = 1 - exp(-dt * 45);
   F.sx = lerp(F.sx, F.tx, ks);
   F.sy = lerp(F.sy, F.ty, ks);
+  const dart = cue ? .012 * sin(FCLK * 23) * (cue.name === 'fear' ? 2 : 1) : 0;
   if (!slp)
     for (const n of ['eye.L', 'eye.R']) {
       const b = C.bones[BI[n]];
       if (b) {
-        eQ.setFromAxisAngle(Z, F.sx);
+        eQ.setFromAxisAngle(Z, F.sx + dart);
         b.quaternion.multiply(eQ);
         eQ.setFromAxisAngle(Xh, F.sy);
         b.quaternion.multiply(eQ);
@@ -7830,6 +7841,7 @@ function faceFX(P, C) {
   X[7] = F.sl * (1 - F.o * 0.6);
   X[8] = clamp(F.bl);
   X[9] = F.k * 0.9;
+  if (cue && !slp) express(X, cue, dt, !!sp, F.em, sp ? max(F.k, visAt(w, 'k')) : 0);
   return X;
 }
 function applyPose(P, C = BOY) {
@@ -11478,13 +11490,21 @@ function stepWalk(dt) {
     }
   } else want = 0;
   const run = G.go && (G.go.near || (G.go.exact && G.go.P.length < 2));
+  const startX = TR.x, startY = TR.y;
   advance(TR, dir, want, dt, c1Spd() * lerp(1.02, G.vr, G.rk * ss(0.35, 0.8, want)), !run);
   G.sp = TR.sp;
   pushOut();
-  const a = G.ph;
-  G.ph = (G.ph + ((dt * c1Spd() * 1.02) / spdOf('walk', 0.9)) * max(0.5, G.sp ** 0.7) * (G.sp > 0.03 ? 1 : 0)) % 0.98;
-  const c = G.pr || 0;
-  G.pr = (c + (dt * max(0.6, G.sp) * G.vr) / spdOf('run', 1.95)) % 0.6;
+  const a = G.ph, c = G.pr || 0;
+  if (LITE) {
+    G.ph = (G.ph + ((dt * c1Spd() * 1.02) / spdOf('walk', 0.9)) * max(0.5, G.sp ** 0.7) * (G.sp > 0.03 ? 1 : 0)) % 0.98;
+    G.pr = (c + (dt * max(0.6, G.sp) * G.vr) / spdOf('run', 1.95)) % 0.6;
+  } else {
+    // Match the mocap phase to actual travel after collisions, independently of input.
+    const distance = min(.25, hypot(TR.x - startX, TR.y - startY));
+    const period = lerp(.98 * spdOf('walk', .9), .6 * spdOf('run', 1.95), G.rk);
+    G.ph = (a + .98 * distance / period) % .98;
+    G.pr = G.ph * (.6 / .98);
+  }
   if (
     J.t < 0 &&
     (G.rk > 0.5 ? G.sp > 0.3 && (G.pr < c || (c < 0.3 && G.pr >= 0.3)) : G.sp > 0.2 && (G.ph < a || (a < 0.49 && G.ph >= 0.49)))
@@ -12341,10 +12361,11 @@ function tick(dt) {
     fidget(dt);
     if (!G.toy && G.sp < 0.5) gest(dt, 0.6 * (1 - ss(0.05, 0.5, G.sp)));
     turnStep(dt);
-    if (G.sp > 0.01) {
+    const blend = LITE ? G.sp : (G.gait = lerp(G.gait || 0, G.sp, 1 - exp(-dt * 19)));
+    if (blend > 0.01) {
       sample('walk', G.ph, P2, TR);
       if (G.rk > 0.02) mix(P2, sample(G.toy ? 'runr' : 'run', G.pr || 0, P3, TR), G.rk);
-      mix(P1, P2, ss(0.02, 0.45, G.sp));
+      mix(P1, P2, ss(0.02, 0.45, blend));
     }
     c1Walk(dt);
     c2Walk(dt);
@@ -12378,8 +12399,22 @@ function tick(dt) {
     const m = mouth('kid');
     if (m) P1.x[2] = max(P1.x[2], m * 0.7);
   }
+  if (!LITE) {
+    const spoken = VO.on.kid?.emotion;
+    if (G.st === 'intro') mood(BOY, IN.i >= 10 ? 'sadness' : 'fear', IN.i < 3 ? .36 : .82);
+    else if (G.st === 'fight') mood(BOY, G.jolt > .2 ? 'pain' : 'anger', .84);
+    else if (spoken && spoken !== 'neutral') mood(BOY, spoken, .78);
+    else if (G.st === 'talk') mood(BOY, TK.N?.angry ? 'fear' : 'irony', .43);
+    else if (gangNear()) mood(BOY, 'fear', .72);
+    else mood(BOY, G.resp > 55 && G.st === 'walk' ? 'joy' : 'neutral', .25);
+  }
   applyPose(P1);
   if (!/^(fight|sling|intro|menu)$/.test(G.st)) bodyLife(dt);
+  if (stride) {
+    const active = G.st === 'walk' && !RD.on && J.t < 0 && !C1.push && !C1.snk && !G.cz;
+    if (!active) G.gait = 0;
+    stride(dt, FCLK, G, TR, floorZ, active, gangNear());
+  }
   setDuvet(dt_, br, dK);
   M.chair.position.y = G.chair;
   bC.position.set(0.55, 0.64 + G.chair, 0.004);
@@ -12448,14 +12483,16 @@ function tick(dt) {
   const onBed = s === 'title' || (s === 'menu' && !MN.set) || (s === 'wake' && t < 10.8);
   ['foot.L', 'foot.R'].forEach((n, i) => {
     at(n);
-    const h = vB.y - 0.055 - fz;
+    const ground = LITE || s !== 'walk' ? fz : floorZ(vB.x, -vB.z);
+    const h = vB.y - 0.055 - ground;
     bF[i].visible = !onBed && !G.cz;
-    bF[i].material.opacity = 0.75 * clamp(1 - h / 0.12);
+    bF[i].material.opacity = LITE ? 0.75 * clamp(1 - h / 0.12) : 0.82 * (1 - ss(0, 0.15, h));
+    if (!LITE) bF[i].scale.setScalar(1.16 + clamp(h * 3, 0, 0.32));
     at('toes' + n.slice(4));
     const tx = vB.x,
       tz = vB.z;
     at(n);
-    bF[i].position.set((vB.x + tx) / 2, -(vB.z + tz) / 2, fz + 0.012);
+    bF[i].position.set((vB.x + tx) / 2, -(vB.z + tz) / 2, ground + 0.012);
     bF[i].rotation.z = Math.atan2(tx - vB.x, tz - vB.z);
   });
   at('hips');
@@ -12593,6 +12630,9 @@ function tags() {
   }
 }
 // živšie telo: pohľad na veci, naklonenie v zákrutách, dýchanie po behu
+function gangNear() {
+  return GN.m?.some((g) => g.C.g.visible && !g.gone && hypot(g.T.x - TR.x, g.T.y - TR.y) < 4.5);
+}
 function bodyLife(dt) {
   const s = G.st,
     H_ = bones[BI.head],
@@ -12609,7 +12649,16 @@ function bodyLife(dt) {
         zoneOf(N.pos[0], N.pos[1]) === zoneOf(TR.x, TR.y)
       )
         p = [N.pos[0], N.pos[1], N.pos[2] + 1.5];
+    if (!LITE && gangNear()) {
+      for (const g of GN.m) {
+        if (g.C.g.visible && !g.gone && hypot(g.T.x - TR.x, g.T.y - TR.y) < 4.5) {
+          p = [g.T.x, g.T.y, floorZ(g.T.x, g.T.y) + 1.37];
+          break;
+        }
+      }
+    }
     if (!p && G.near) p = G.near.pos();
+    if (!LITE && !p) ty = .19 * sin(FCLK * .94) * (1 - ss(.04, .36, G.sp));
     if (p) {
       const d = hypot(p[0] - TR.x, p[1] - TR.y),
         a = angD(TR.yaw, Math.atan2(p[0] - TR.x, -(p[1] - TR.y)));
@@ -12632,6 +12681,13 @@ function bodyLife(dt) {
       nq.setFromAxisAngle(Vh.set(1, 0, 0), G.hp_ * w);
       b.quaternion.multiply(nq);
     }
+  if (!LITE && /^(walk|talk)$/.test(s)) {
+    for (const side of ['eye.L', 'eye.R']) {
+      const eye = bones[BI[side]];
+      eye.rotateZ(clamp((ty - G.hy) * .32 + .09 * G.hy, -.22, .22));
+      eye.rotateX(.18 * G.hp_);
+    }
+  }
   const ac = s === 'walk' ? clamp((G.sp - (G.sq_ ?? G.sp)) / max(dt, 0.004), -4, 4) : 0;
   G.sq_ = G.sp;
   G.la_ = lerp(G.la_ || 0, ac * (0.03 + 0.045 * (G.rk || 0)), 1 - exp(-dt * 6));
