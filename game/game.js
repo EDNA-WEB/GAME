@@ -6405,7 +6405,7 @@ const floorZ = (x, y) =>
         : (y > -11.06 ? x > 5.45 : y > -13.6 ? x > 4.46 : y > -17.06 ? x > 5.46 : x > 8.0)
           ? y < -11.4 && y > -13.3 && x < 5.7
             ? lerp(FZ, -2.65, ss(5.3, 5.66, x))
-            : -2.65 - 0.115 * ss(10.38, 10.56, x) * (1 - ss(16.05, 16.22, x))
+            : -2.65 - 0.115 * ss(10.53, 10.64, x) * (y > -2.2 && y < 4.4 ? 1 : 1 - ss(16.21, 16.31, x))
           : x < -4.6 && y > -5.25
             ? 0
             : x < -4.32 && y > -11.06 && y < -5.3
@@ -49668,6 +49668,34 @@ function xtBuild() {
       a.position.y = -XYL * k;
       g.add(a);
     }
+  // chodník a cesta medzi opakovanými úsekmi (chýbal tam pás široký vyše dvoch metrov)
+  {
+    const pl = (t, c, x0, x1, a, b, z, h, k) => {
+      const q = t.clone();
+      q.wrapS = q.wrapT = THREE.RepeatWrapping;
+      q.repeat.set((x1 - x0) / k, (b - a) / k);
+      q.needsUpdate = true;
+      const m = new THREE.MeshStandardMaterial({ map: q, roughness: 0.95, color: c, envMap: envs[11] });
+      m.onBeforeCompile = M_ENV(EVN[11], SUN1);
+      const o = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, b - a, h), m);
+      o.position.set((x0 + x1) / 2, (a + b) / 2, z - h / 2);
+      o.receiveShadow = true;
+      g.add(o);
+    };
+    for (const [a, b] of [
+      [-77.5, -75.2],
+      [-110.1, -107.6],
+    ]) {
+      pl(T.asph, 0x454648, 10.4, 16.4, a, b, -2.762, 0.1, 3);
+      for (const [x0, x1, y0, y1] of [
+        [8.5, 10.38, 10.38, 10.58],
+        [16.42, 17.9, 16.22, 16.42],
+      ]) {
+        pl(T.slab, 0x84827d, x0, x1, a, b, -2.652, 0.16, 1.88);
+        pl(T.concr, 0x7d7b76, y0, y1, a, b, -2.651, 0.16, 1);
+      }
+    }
+  }
   // domy na druhej strane ulice, ďalej od cesty
   for (const [dy, dx] of [
     [-47, 9],
@@ -59595,6 +59623,8 @@ if (TEST)
     go,
     busSet,
     loadC2,
+    loadTown,
+    wtNear,
     cupWake,
     c2In,
     c2Off,

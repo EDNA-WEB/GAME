@@ -1,4 +1,4 @@
-FROM ZERO TO HERO 0.40
+FROM ZERO TO HERO 0.41
 Developed by Matúš Bereš
 
 Start: unpack the whole folder and run FromZeroToHero.exe
