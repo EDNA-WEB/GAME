@@ -48794,7 +48794,7 @@ const FSCR = [
     },
     cam(t, u) {
       fC(fA(-1.3 - 0.08 * u, -0.22, 1.2), fA(-2.5, 0.12, 1.12), 31, 0.4);
-      return ['b', 1.7];
+      return [0.95, 1.5];
     },
   },
   {
@@ -49069,7 +49069,7 @@ async function sfStart() {
   if ($('joy')) $('joy').hidden = true;
   Object.assign(SF, { ph: 0, s: 0, g: null, sq: 0, b: null, it: null, p: null, hit: 0, fd: 0, gone: 0, ik: null, hd: 0 });
   crPlace(1);
-  SF.tz = 0.935;
+  SF.tz = 0.952;
   Y.wipe((q) => q.kind === 'bale' || q.b.position.y > 0.5 || q.b.position.x < -2);
   Object.assign(Y, { rot: 2.15, r: 8.6, H: 5.6, in: 0, view: 0, cut: 1 });
   SCR.cut = sfCut;
