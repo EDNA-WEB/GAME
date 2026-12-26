@@ -49623,6 +49623,9 @@ function bsShow(dt) {
   O.gpJ.visible = BS.td > 0.01 && !BS.up;
   O.gxK.visible = BS.td > 0.01;
   O.gpR.visible = o.glove > 0.02 && !f.revo;
+  // revolver vykĺzne na sklopené veko, aby ho bolo dobre vidno
+  O.gpR.position.set(lerp(0.5, 0.33, ss(0.4, 1, o.glove)), -0.36, 0.633);
+  O.gpR.rotation.set(PI / 2, 0, -PI / 2 - 0.12);
   O.gpP.visible = o.glove > 0.02;
   O.gpQ.visible = O.gpB.visible = o.cons > 0.02;
   O.gpO.visible = O.gpT.visible = inn && o.visor > 0.4;
@@ -49891,7 +49894,7 @@ function bsIn() {
     out: bsOut,
     pts: [
       {
-        pos: () => (f.glove ? [0.4, -0.41, 0.62] : [0.4, -0.41, 0.67]),
+        pos: () => (f.glove ? [0.27, -0.41, 0.57] : [0.4, -0.41, 0.67]),
         text: () => (f.glove ? 'Take the revolver' : 'Open the glovebox'),
         zoom: () => f.glove && 30,
         ok: () => !f.glove || !f.revo,
