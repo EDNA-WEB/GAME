@@ -1,8 +1,8 @@
-"""Odfotí karty pre Test misií (game/a/adm/*.jpg) a zároveň overí, že sa každá misia načíta. Server hry na porte 8124.
+"""Odfotí karty pre Test misií (tools/build/adm/*.jpg, spolu v game/a/adm.jpg 7x7) a zároveň overí, že sa každá misia načíta. Server hry na porte 8124.
 python3 tools/build/adm_foto.py [id ...]"""
 import sys, time, base64, subprocess, os
 from playwright.sync_api import sync_playwright
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../game/a/adm/')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'adm/')
 # id: (sekundy chôdze pred fotkou, záber filmu, čas v zábere); JS = čo treba ešte spustiť; LK = kamera
 SH = {'wake': (3.6,), 'pot': (0, 5, .6), 'nanny': (0, 2, .6), 'ravine': (0, 9, .6), 'grade': (0, 4, .8), 'ball': (6,), 'frank': (0, 7, .5), 'office': (1, 2, .5), 'letter': (.6, 1, .5), 'first': (0, 0, .6), 'grey': (1,), 'call': (0, 2, .4), 'sell': (0, 1, .5)}
 JS = {'math': "await QT(()=>SH.L,20);await QT(()=>0,1.5)", 'first': "await QT(()=>G.st==='film',20)", 'call': "c2Lock();await QT(()=>G.st==='film',20)", 'sell': "c2Sell()", 'frank': "c2Cry()", 'cata': "for(let i=0;i<60&&G.st!=='bsv';i++){await QT(()=>G.st==='bsv',.3);await W8(60)}await QT(()=>0,1.2)", 'bus': "G.clk=470;await QT(()=>BU.st==='wait',60);await QT(()=>0,1)", 'camp': "await W8(1500);await QT(()=>0,2)", 'crane': "for(let i=0;i<60&&!SCR.Y;i++){await QT(()=>0,.2);await W8(200)}await QT(()=>0,2)"}
@@ -27,5 +27,6 @@ with sync_playwright() as p:
             r.pop(); i in LK and E('()=>{look(...'+LK[i]+')}'); pg.wait_for_timeout(120); pg.screenshot(path='/tmp/adm.jpg', type='jpeg', quality=93); subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/adm.jpg', '-vf', 'scale=480:270:force_original_aspect_ratio=increase,crop=480:270', '-q:v', '5', OUT + i + '.jpg'], check=True)
         except Exception as e: er.append(i + ': ' + str(e)[:300])
         ok = len(er) == n; bad += not ok; print('OK ' if ok else 'ZLE', i, r, round(time.time() - t0), *er[n:], flush=True)
+    al = E("ADML.flatMap(s=>s.slice(1).map(q=>q[0]))"); subprocess.run(['montage', *[OUT + i + '.jpg' for i in al], '-tile', '7x7', '-geometry', '480x270+0+0', '-background', '#262a33', '-quality', '84', OUT + '../../../game/a/adm.jpg'], check=True)
     r = E("()=>{quitMenu();return [ADM.on,G.st,Object.keys(localStorage).filter(k=>/save|continue|hal|roam|c3/.test(k))]}"); print('po skončení', r); bad += r[0] != 0 or bool(r[2])
 print('ADM', 'OK' if not bad else 'ZLE'); sys.exit(bool(bad))
