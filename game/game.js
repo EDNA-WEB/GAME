@@ -52465,6 +52465,8 @@ const ADML = [
       'Ochranka pustí ďalej len pacientov',
       async () => {
         await admT(207, 22, PI);
+        await wtNight(1);
+        c4Clk(1300);
         Object.assign(G, { c4: 7, day: 7 });
         C4.fa = 7;
         await plGo('hos');
@@ -52476,6 +52478,8 @@ const ADML = [
       'Hraj chorého, chladnička s injekciou',
       async () => {
         await admT(207, 22, PI);
+        await wtNight(1);
+        c4Clk(1300);
         Object.assign(G, { c4: 10, day: 7 });
         C4.fa = 7;
         await plGo('hos');
@@ -63660,9 +63664,18 @@ async function c4Eng() {
   } catch (e) {
     console.warn('c4 skola', e);
   }
+  // hráč medzitým odišiel do menu
+  const gone = () => {
+    if (G.c4 === 17 && !/^(menu|intro|title)$/.test(G.st)) return false;
+    C4.bz = 0;
+    $('fade').classList.remove('on');
+    return true;
+  };
+  if (gone()) return;
   G.sq = max(10, G.sq || 0);
   await schoolArrive(1);
   say('', 0.1);
+  if (gone()) return;
   SH.day.les = 0;
   SH.nof = 0;
   G.clk = 500;
@@ -63776,6 +63789,7 @@ function c4Tick(dt) {
     if (n === 11) {
       c4Clk(1415);
       C4.fw_ = 0;
+      if (!WT.n) wtNight(1);
       c4Step(12, 'Midnight. Now home. Quietly.');
     } else G.c4 = 7;
   }
