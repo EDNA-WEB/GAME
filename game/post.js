@@ -48,7 +48,7 @@ void main(){ vec3 c = P(u); float z = -c.z; if (z > 60.) { gl_FragColor = vec4(1
     { t: { value: null }, d: { value: new THREE.Vector2() } },
   );
   const mDn = M(
-    `uniform sampler2D t; uniform vec2 px; uniform float th; void main(){ vec3 c = vec3(0.); for (int i = -1; i < 3; i++) for (int j = -1; j < 3; j++) { vec3 q = min(texture2D(t, u + (vec2(float(i), float(j)) - .5) * px).rgb, vec3(24.)); if (th > 0.) { float l = max(q.r, max(q.g, q.b)); q *= smoothstep(th, th * 2.4, l); } c += q; } gl_FragColor = vec4(c / 16., 1.); }`,
+    `uniform sampler2D t; uniform vec2 px; uniform float th; void main(){ vec3 c = vec3(0.); for (int i = -1; i < 3; i++) for (int j = -1; j < 3; j++) { vec3 q = texture2D(t, u + (vec2(float(i), float(j)) - .5) * px).rgb; if (!(q.r + q.g + q.b < 1e5)) q = vec3(0.); q = min(q, vec3(24.)); if (th > 0.) { float l = max(q.r, max(q.g, q.b)); q *= smoothstep(th, th * 2.4, l); } c += q; } gl_FragColor = vec4(c / 16., 1.); }`,
     { t: { value: null }, px: { value: new THREE.Vector2() }, th: { value: 0 } },
   );
   const mUp = M(

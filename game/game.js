@@ -10,7 +10,7 @@ import { createShop, GOODS } from './shop.js';
 import { createCrazy } from './crazy.js';
 import { createLab } from './lab.js';
 import { createPost } from './post.js';
-import { mkCar, mkWheel } from './car.js';
+import { mkCar, mkWheel, carLo } from './car.js';
 const UWET = (window.UWET = { value: 0 }),
   LOOK = (window.LOOK = {});
 // ---------------------------------------------------------------- pomôcky
@@ -91,7 +91,7 @@ let R;
 try {
   R = new THREE.WebGLRenderer({
     canvas: $('c'),
-    antialias: !SAFE && !(+store('mr_ql') >= 3),
+    antialias: !SAFE && !(+store('mr_ql') >= 2),
     powerPreference: SAFE ? 'default' : 'high-performance',
     preserveDrawingBuffer: TEST,
   });
@@ -12832,7 +12832,7 @@ function pushOut() {
     }
 }
 // ---- automatická kvalita: meria skutočný čas snímky a po stupňoch uberá, kým hra nejde plynulo
-const QL = { l: 0, a: [], cd: 0, last: 0, bad: 0, pre: null },
+const QL = { l: 0, a: [], cd: 0, last: 0, bad: 0, pre: null, slow: 0 },
   QN = 5;
 const maxPx = () => (QL.l >= 4 ? 4.2e5 : QL.l >= 3 ? 6e5 : QL.l >= 2 ? 8.5e5 : weakGPU ? 1.15e6 : QL.l >= 1 ? 1.6e6 : 2.4e6);
 const prCap = () => min(devicePixelRatio || 1, weakGPU ? 1 : 1.5, Math.sqrt(maxPx() / max(1, innerWidth * innerHeight)));
@@ -12858,6 +12858,9 @@ function qlSet(l, sv = 1) {
   QL.a.length = 0;
   QL.cd = 40;
 }
+// limit FPS: auto | 30 | 60 | 0 (bez limitu)
+const FCAP = { v: store('mr_cap') || 'auto', a: +(store('mr_cap30') || 0) };
+const fpsCap = () => (FCAP.v === 'auto' ? (FCAP.a ? 30 : weakGPU || QL.l >= 2 ? 60 : 0) : +FCAP.v);
 function qlTick(d) {
   if (PCM.q !== 'auto' || PCM.pau || !LA.done || !$('ldw').hidden || $('fade').classList.contains('on') || d > 0.4) {
     QL.cd = max(QL.cd, 20);
@@ -12878,10 +12881,17 @@ function qlTick(d) {
       QL.stop = 1;
     }
   }
-  if (m > 0.0225 && QL.l < QN - 1 && !QL.stop) {
+  const th = fpsCap() === 30 ? 0.0375 : 0.0225; // pri limite 30 je 33 ms v poriadku
+  if (m > th && QL.l < QN - 1 && !QL.stop) {
     QL.pre = m;
     qlSet(QL.l + 1);
-  }
+  } else if (m > th && !FCAP.a && (QL.stop || QL.l >= QN - 1) && FCAP.v === 'auto' && ++QL.slow > 2) {
+    // 60 sa udržať nedá ani na najnižšom stupni: zamkni plynulých 30 a vráť trochu ostrosti
+    FCAP.a = 1;
+    store('mr_cap30', '1');
+    QL.stop = QL.bad = 0;
+    if (QL.l > 2) qlSet(2);
+  } else if (m <= th) QL.slow = 0;
 }
 const dtS = { v: 0 };
 const dtSm = (d) => {
@@ -13383,9 +13393,33 @@ const cullOut = () => {
   for (const g of HD) g.visible = true;
 };
 let shF = 0;
+const shA = new THREE.Vector3(),
+  shR = new THREE.Vector3(),
+  shU = new THREE.Vector3(),
+  shY = new THREE.Vector3(0, 1, 0);
+function shSnap() {
+  // pri behu sa svetlo hýbe s hrdinom; poloha sa zaokrúhli na celé body mapy tieňov, inak okraje tieňov blikajú
+  const c = sun.shadow.camera,
+    T_ = sun.target.position;
+  shA.copy(sun.position).sub(T_).normalize();
+  shR.crossVectors(shY, shA);
+  if (shR.lengthSq() < 1e-6) return;
+  shR.normalize();
+  shU.crossVectors(shA, shR);
+  const tx = (c.right - c.left) / sun.shadow.mapSize.x,
+    ty = (c.top - c.bottom) / sun.shadow.mapSize.y,
+    a = T_.dot(shR),
+    b = T_.dot(shU),
+    da = Math.round(a / tx) * tx - a,
+    db = Math.round(b / ty) * ty - b;
+  for (const p of [T_, sun.position]) p.addScaledVector(shR, da).addScaledVector(shU, db);
+  sun.target.updateMatrixWorld();
+  sun.updateMatrixWorld();
+}
 const shTick = () => {
   R.info.render.frame++;
-  const e = PCM.q === 'vysoka' ? 1 : PCM.q === 'nizka' ? 4 : weakGPU || QL.l >= 2 ? 3 : 2;
+  shSnap();
+  const e = PCM.q === 'nizka' || QL.l >= 3 || SCR.wide ? 2 : 1;
   R.shadowMap.autoUpdate = false;
   const sx = sun.position.x - sun.target.position.x,
     sy = sun.position.y - sun.target.position.y,
@@ -14970,9 +15004,7 @@ void main(){ vec2 g = W.xz; float m = n(g * .55) * .6 + n(g * 1.7 + 7.) * .3 + n
     });
     {
       const o_ = RN.w.onBeforeRender;
-      let k_ = 0;
       RN.w.onBeforeRender = function (...a) {
-        if ((weakGPU || QL.l) && k_++ % 2) return;
         o_.apply(this, a);
       };
     }
@@ -15015,7 +15047,7 @@ function rain(on) {
   if (RN.on === on) return;
   RN.on = on;
   RN.g.visible = RN.s.visible = on;
-  if (RN.w) RN.w.visible = on && QL.l < 3;
+  if (RN.w) RN.w.visible = on && !weakGPU && QL.l < 1;
   for (const [m, c, r, e] of RN.as) {
     if (on) {
       m.color.copy(c).multiplyScalar(0.5);
@@ -21881,7 +21913,7 @@ $('skip2').onclick = () => {
 };
 
 // ================================================================ grafická pamäť: textúry, ktoré dlho nevidno, sa z karty uvoľnia
-const GM = { use: new Map(), t: 0, now: 0, cap: (SAFE ? 170 : LITE ? 220 : weakGPU ? 340 : 620) * 1048576, sum: 0 };
+const GM = { use: new Map(), t: 0, now: 0, cap: (SAFE ? 170 : LITE ? 220 : weakGPU ? 400 : 620) * 1048576, sum: 0 };
 const gmSize = (t) => {
     const i = t.image,
       w = (i && (i.width || i.videoWidth)) || 0,
@@ -21913,7 +21945,7 @@ function gmTick(dt) {
     if (gmIn(t)) {
       const z = gmSize(t);
       s += z;
-      if (GM.now - u > 6 && t.image.tagName) L.push([u, z, t]);
+      if (GM.now - u > 25 && t.image.tagName) L.push([u, z, t]);
     }
   if (s > GM.cap) {
     L.sort((a, b) => a[0] - b[0]);
@@ -43599,7 +43631,12 @@ function tvBuild(cols, n, g) {
         continue;
       }
       o.updateMatrix();
-      add(o.geometry, o.material, 1, { m: o.matrix.clone(), k });
+      const lo = carLo.get(o.geometry);
+      add(o.geometry, o.material, 1, { m: o.matrix.clone(), k, lod: lo ? 1 : 0 });
+      if (lo) {
+        add(lo, o.material, 1, { m: o.matrix.clone(), k, lod: 2 });
+        TV.P.at(-1).I.castShadow = false;
+      }
     }
   });
   const S = new THREE.InstancedMesh(new THREE.PlaneGeometry(5.0, 2.35), (TV.sm = carSh().clone()), n);
@@ -43646,7 +43683,9 @@ function tvDraw() {
     if (!c.on || c.pol || !c.g.visible) continue;
     // autá za chrbtom kamery sa nekreslia
     if ((c.x - o_[0] - cx_) * fx_ + (c.y - o_[1] - cy_) * fy_ < -7) continue;
-    const far_ = hypot(c.x - o_[0] - cx_, c.y - o_[1] - cy_) > 80,
+    const dc_ = hypot(c.x - o_[0] - cx_, c.y - o_[1] - cy_),
+      far_ = dc_ > 55,
+      lod_ = dc_ > 17 ? 1 : 2, // ktorú verziu vynechať
       z = twZ(c.x, c.y),
       zf = twZ(c.x + cos(c.yaw) * 1.3, c.y + sin(c.yaw) * 1.3),
       zr = twZ(c.x - cos(c.yaw) * 1.3, c.y - sin(c.yaw) * 1.3);
@@ -43670,7 +43709,7 @@ function tvDraw() {
       } else if (p.sh) {
         tvN.makeTranslation(0, 0, 0.02).premultiply(tvM);
         p.I.setMatrixAt(p.c++, tvN);
-      } else if (p.k === c.ci) {
+      } else if (p.k === c.ci && p.lod !== lod_) {
         tvN.multiplyMatrices(tvM, p.m);
         p.I.setMatrixAt(p.c++, tvN);
       }
@@ -46810,7 +46849,7 @@ function scTick(dt) {
     d = near ? hypot(TR.x + 3000 - SCC[0], TR.y - SCC[1]) : 1e9;
   if (d < 170 && !SCR.p && (SCR.er || 0) < 3) scLoad();
   const Y = SCR.Y,
-    act_ = Y && near && d < 95;
+    act_ = Y && near && d < (Y.in || SF.on ? 95 : 48);
   if (SCR.wide && !act_) {
     SCR.wide = 0;
     Object.assign(sun.shadow.camera, SCR.sc);
@@ -46818,7 +46857,7 @@ function scTick(dt) {
     sun.shadow.camera.updateProjectionMatrix();
   }
   if (!Y) return;
-  Y.root.visible = SCR.sh.visible = d < 230;
+  Y.root.visible = SCR.sh.visible = d < (Y.in || SF.on ? 230 : 85);
   if (!near) {
     if (Y.in) {
       Y.in = 0;
@@ -51923,6 +51962,34 @@ function fpsT(d) {
   b.textContent = 'Auto';
   b.onclick = () => setQ('auto');
   $('pq').prepend(b);
+  // limit FPS
+  const fl = document.createElement('label'),
+    fs = document.createElement('span'),
+    fu = () => fs.querySelectorAll('button').forEach((e) => e.setAttribute('aria-pressed', e.dataset.f === FCAP.v));
+  fs.id = 'pcap';
+  fl.append('FPS limit', fs);
+  for (const [v, n] of [
+    ['auto', 'Auto'],
+    ['30', '30'],
+    ['60', '60'],
+    ['0', 'Off'],
+  ]) {
+    const e = document.createElement('button');
+    e.dataset.f = v;
+    e.textContent = n;
+    e.onclick = () => {
+      FCAP.v = v;
+      FCAP.a = 0;
+      store('mr_cap', v);
+      store('mr_cap30', '0');
+      QL.stop = 0;
+      QL.slow = 0;
+      fu();
+    };
+    fs.append(e);
+  }
+  fu();
+  $('pq').closest('label').after(fl);
   $('pgo').after($('pmenu'));
   $('pmenu').textContent = 'Quit to main menu';
   $('pfs').textContent = 'Full screen (F1)';
@@ -54706,6 +54773,7 @@ TWPL.push(
 );
 TWAC.push(...TWPL.slice(-4));
 if (TEST) Object.assign(window, { FLM, crFix, crCl, PLL });
+if (TEST) Object.assign(window, { gmTick_: gmTick, GMsum: () => [Math.round(GM.sum / 1048576), GM.cap / 1048576] });
 
 {
   const OFF = /^(bed|dress|desk|sleep|toy|lock)$/,
@@ -54837,10 +54905,15 @@ $('crb').onclick = () => {
 function loop(n) {
   if (TEST) return;
   requestAnimationFrame(loop);
+  // limit FPS: radšej pravidelných 30 ako skákanie medzi 35 a 60
+  const cap = fpsCap();
+  if (cap && n - last < (cap === 30 ? 24 : 11)) return;
   const d = (n - last) / 1000;
   last = n;
   if (document.hidden) return;
   fpsT(d);
+  // zmena kvality maže plátno, preto musí byť pred kreslením (inak obraz preblikne načierno)
+  qlTick(d);
   try {
     if (!PCM.pau) tick(dtSm(d));
     ldTick(min(0.1, d));
@@ -54853,7 +54926,6 @@ function loop(n) {
     console.error(e);
     if (++badF === 60) crashed('Error: ' + ((e && e.message) || e));
   }
-  qlTick(d);
 }
 requestAnimationFrame(loop);
 // ďalšie časti domu sa načítavajú postupne, až keď sa k nim chlapec blíži

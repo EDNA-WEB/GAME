@@ -80,7 +80,8 @@ const bodyF = (u, v) => {
   if (n > 0) z += 0.035 * (1 - c * c) * ss(1, 0.5, q);
   return [x, y * kk, m + (z - m) * kk];
 };
-const body = grid(bodyF, 200, 170);
+// bežné auto z blízka; pre autá v diaľke je carLo (asi 30× menej trojuholníkov)
+const body = grid(bodyF, 92, 64);
 const cabF = (u, v) => {
   const a = u * Math.PI * 2,
     c = Math.cos(a),
@@ -99,7 +100,11 @@ const cabF = (u, v) => {
     z = 0.9 + 0.47 * t + 0.055 * Math.sin((r * Math.PI) / 2);
   return [mx + hx * P(c, 0.34) + s * s * 0, -w * k * P(s, 0.42), z];
 };
-const cab = grid(cabF, 160, 60);
+const cab = grid(cabF, 72, 28);
+export const carLo = new Map([
+  [body, grid(bodyF, 34, 26)],
+  [cab, grid(cabF, 26, 10)],
+]);
 export const carGeo = (U, V, U2, V2) =>
   [
     [bodyF, U, V],
@@ -128,7 +133,7 @@ const tyre = lathe(
     [0.27, 0.105],
     [0.2, 0.095],
   ],
-  56,
+  30,
 );
 const rim = lathe(
   [
@@ -142,7 +147,7 @@ const rim = lathe(
     [0.212, 0.096],
     [0.214, 0.08],
   ],
-  56,
+  30,
 );
 const PM = (o, r, me, env, envRef, sun) => {
   const m = new THREE.MeshStandardMaterial({ color: o, roughness: r, metalness: me, envMap: env, envMapIntensity: 0.9 });
