@@ -1,0 +1,8 @@
+*.js text eol=lf
+*.md text eol=lf
+*.jpg binary
+*.png binary
+*.blend binary
+*.woff2 binary
+game/a/*.json -diff
+tools/build/*.json -diff

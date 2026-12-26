@@ -1,0 +1,61 @@
+hi1|kid|It's quiet here. Even the floor is afraid to creak.|Je tu ticho. I podlaha se bojí zavrzat.
+hi2|kid|Back again. The ceiling hasn't fallen on me yet.|Zase tady. Strop na mě ještě nespadl.
+hp1|prst|Come in, child. Sit down. Nobody will ask you anything here.|Pojď dál, dítě. Posaď se. Tady se tě nikdo na nic ptát nebude.
+hp2|kid|That's the nicest thing anybody said to me this week.|To je to nejhezčí, co mi tenhle týden někdo řekl.
+hp3|prst|Your collar is torn. Who did that?|Máš roztržený límec. Kdo to udělal?
+hp4|kid|I fell. On three people.|Upadl jsem. Na tři lidi.
+hp5|prst|I baptized all three of them. I sometimes think I should have used more water.|Všechny tři jsem křtil. Občas si říkám, že jsem měl použít víc vody.
+hq1|prst|Ron used to sit in the front row. Every Sunday, with his father.|Ron sedával v první řadě. Každou neděli, s tátou.
+hq2|kid|Does his father still come?|Chodí sem jeho táta ještě?
+hq3|prst|At night. He has a key. He talks to the photograph.|V noci. Má klíč. Mluví na tu fotografii.
+hq4|kid|And what does the photograph say?|A co na to ta fotografie?
+hs1|prst|We are told that the last shall be first. Look around this town and be patient.|Je psáno, že poslední budou prvními. Rozhlédněte se po tomhle městě a mějte trpělivost.
+hs2|prst|Everybody here saw something last winter. And everybody here kept silent.|Každý z vás loni v zimě něco viděl. A každý z vás mlčel.
+hs3|prst|A lie is a small stone. This church is built from very big ones.|Lež je malý kámen. Tenhle kostel stojí na hodně velkých.
+hs4|prst|Pray for the children who came home late. And for the one who did not.|Modlete se za děti, které přišly domů pozdě. A za to jedno, které nepřišlo.
+hw1|prsw|Is that Brenda's boy? He looks thinner every week.|To je ten kluk od Brendy? Každý týden je hubenější.
+hw2|prsm|Not our business. Sing.|To není naše věc. Zpívej.
+hw3|prsw|Somebody should say something.|Někdo by měl něco říct.
+hw4|prsm|Somebody always should.|Někdo by vždycky měl.
+hc1|prst|Speak, child. The wall is thin, but I am deaf when I need to be.|Mluv, dítě. Stěna je tenká, ale když je třeba, jsem hluchý.
+hc2|kid|I took money from a man's wallet. He never noticed. That's the sad part.|Vzal jsem chlapovi peníze z peněženky. Nevšiml si. To je na tom to smutné.
+hc3|kid|I broke a clock over somebody's head. It was a nice clock.|Rozbil jsem někomu hodiny o hlavu. Byly to hezké hodiny.
+hc4|kid|I wish they were gone. All three of them.|Přeju si, aby zmizeli. Všichni tři.
+hc5|prst|Three prayers. And put back what you can.|Tři modlitby. A vrať, co se vrátit dá.
+hc6|prst|Hm. Did it at least hit the right head?|Hm. Trefily ty hodiny aspoň správnou hlavu?
+hc7|prst|I know. So do I, sometimes. Go home, child. Do not carry it alone.|Já vím. Já někdy taky. Běž domů, dítě. Nenos to v sobě sám.
+hc8|kid|I have nothing to confess. I'm the one things happen to.|Nemám se z čeho zpovídat. Já jsem ten, komu se věci dějí.
+hc9|prst|Then sit here for a while. It's the only locked door in town that opens for you.|Tak tu chvíli seď. Jsou to jediné dveře ve městě, které se ti otevřou.
+hl1|kid|One euro for a candle. For Ron. Somebody has to.|Euro za svíčku. Za Rona. Někdo musí.
+hl2|kid|I don't even have one euro. Sorry, Ron.|Nemám ani jedno euro. Promiň, Rone.
+ho1|kid|For those who have less. That's me. It's basically my money.|Pro ty, kdo mají míň. To jsem já. Vlastně jsou to moje peníze.
+ho2|kid|Got it. Now I feel sick. Rich, but sick.|Mám to. A je mi špatně. Jsem bohatý, ale je mi špatně.
+ho3|prst|Child. If you needed it, you could have asked.|Dítě. Kdybys to potřeboval, stačilo říct.
+ho4|kid|The box is empty. Somebody was faster. Oh. It was me.|Pokladnička je prázdná. Někdo byl rychlejší. Aha. Já.
+hh1|kid|Hymn number six. Nobody ever gets to number six.|Píseň číslo šest. K šestce se nikdy nikdo nedostane.
+mi1|kid|A rocket. Inside a building. Who do I have to be to live here?|Raketa. Uvnitř budovy. Čím musím být, abych tu mohl bydlet?
+mi2|kid|My favorite place in this town. Everything here is trying to leave.|Moje nejoblíbenější místo ve městě. Všechno se odsud snaží odletět.
+mt1|tkt|Children two euros. Where are your parents?|Děti dvě eura. Kde máš rodiče?
+mt2|kid|It says orphans are free.|Píše se tu, že sirotci mají vstup zdarma.
+mt3|tkt|Oh. Well. Go on, then. Don't touch anything.|Aha. No. Tak běž. A na nic nesahej.
+mt4|tkt|You again. You know the exhibits better than our guide.|Zase ty. Znáš exponáty líp než naše průvodkyně.
+mg1|grd|Hands where I can see them, kid.|Ruce tak, abych na ně viděl, kluku.
+mg2|kid|They're at the end of my arms. As usual.|Jsou na konci paží. Jako obvykle.
+mg3|grd|Thirty years I guard that igniter. Nobody ever tried to steal it. Nobody.|Třicet let hlídám ten zapalovač. Nikdo se ho nikdy nepokusil ukrást. Nikdo.
+mg4|kid|You sound disappointed.|To zníte zklamaně.
+mg5|grd|Hey! Put that down! Out! And don't come back today!|Hej! Polož to! Ven! A dneska už se nevracej!
+mg6|grd|I said not today, kid.|Řekl jsem, že dneska ne, kluku.
+me1|gid|The Hermes flew only once. The pilot said space was quieter than his marriage.|Hermes letěl jen jednou. Pilot řekl, že ve vesmíru je větší ticho než v jeho manželství.
+me2|gid|This suit weighs eighty two kilos. No, you cannot try it on.|Tenhle skafandr váží osmdesát dva kilo. Ne, vyzkoušet si ho nemůžete.
+me3|gid|The big rocket fell into Miller's Lake. We tell the fish it was on purpose.|Velká raketa spadla do Millerova jezera. Rybám říkáme, že to bylo schválně.
+mr1|kid|Hermes Four. Flew once, came back twice. In pieces, I guess.|Hermes čtyři. Letěl jednou, vrátil se dvakrát. Asi po kusech.
+mr2|kid|A hundred and eighty kilos of fuel every second. And I'm short of one match.|Sto osmdesát kilo paliva za vteřinu. A mně chybí jedna sirka.
+mr4|kid|A rock from the Moon. It got out of here. In the wrong direction.|Kámen z Měsíce. Ten se dostal pryč. Akorát špatným směrem.
+mr5|kid|An igniter. A real one. Mine keeps failing. This one doesn't.|Zapalovač. Opravdový. Ten můj pořád selhává. Tenhle ne.
+mr6|kid|Smell: gunpowder and old socks. So, my closet.|Vůně: střelný prach a staré ponožky. Takže můj kumbál.
+ms1|kid|Orion Two, ready for launch. Nobody will miss me.|Orion dva, připraven ke startu. Nikomu chybět nebudu.
+ms2|kid|Docked. For ten seconds I was somebody.|Připojeno. Na deset vteřin jsem někdo byl.
+ms3|kid|We all died. Even the simulator hates me.|Všichni jsme umřeli. I ten simulátor mě nesnáší.
+mz1|kid|Wait until he looks away.|Počkat, až se podívá jinam.
+mz2|kid|Now it's mine. Thirty years, and he blinked.|A je můj. Třicet let, a mrkl.
+mz3|kid|The glass is empty now. Almost like me.|Vitrína je teď prázdná. Skoro jako já.

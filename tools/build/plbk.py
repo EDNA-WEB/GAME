@@ -1,0 +1,9 @@
+import sys,time,numpy as np
+exec(open('pl_l.py').read())
+nm,ob,sm,N=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);bpy.ops.wm.open_mainfile(filepath=nm+'.blend');S=bpy.context.scene;setup(nm,ob)
+o=bpy.data.objects[ob];bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;o.data.uv_layers.active=o.data.uv_layers['LM']
+im=bpy.data.images.new('b',N,N,float_buffer=True)
+for m in {s.material for s in o.material_slots}:
+    n=m.node_tree.nodes.new('ShaderNodeTexImage');n.image=im;m.node_tree.nodes.active=n
+S.cycles.samples=sm;t=time.time();bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'},uv_layer='LM',use_clear=True,margin=0)
+np.savez(f'lm5_{ob}_day.npz',a=np.array(im.pixels[:],np.float32).reshape(N,N,4)[::-1]);print('done',ob,round(time.time()-t),flush=True)

@@ -1,0 +1,37 @@
+i1|kid|Coffee House. It smells like people who have a home.|Coffee House. Voní to tu jako lidi, co mají domov.
+i2|kid|Full again. Everybody in this town drinks. Some of them drink coffee.|Zase plno. V tomhle městě pijí všichni. Někteří i kávu.
+a1|ann|Welcome to H and M Coffee House. I'm Ann. What can I get you?|Vítej v H&M Coffee House. Já jsem Ann. Co ti dám?
+a2|ann|You again. Good. I start to worry when you don't come.|Zase ty. Dobře. Když nechodíš, začínám se bát.
+a3|ann|Coffee is for adults. You get the decaf and the same tired face.|Káva je pro dospělé. Ty dostaneš bezkofeinovou a stejně unavený výraz.
+a4|ann|My grandmother's recipe. From Iloilo. She baked it when somebody came home. Or didn't.|Recept mojí babičky. Z Iloila. Pekla ho, když se někdo vrátil domů. Nebo nevrátil.
+a5|ann|That's not enough, anak. But the dishes don't wash themselves.|To je málo, anak. Ale nádobí se samo neumyje.
+a6|ann|Here. Sit down before you fall down.|Tady máš. Sedni si, než spadneš.
+b1|kid|Why is there a missing poster by the door?|Proč máte u dveří plakát o pohřešovaném?
+b2|ann|Because everybody else took theirs down.|Protože všichni ostatní už ho sundali.
+c1|kid|Do you know who gave me this?|Víte, od koho mám tuhle modřinu?
+c2|ann|I called the police about you once. They bought two coffees and left.|Jednou jsem kvůli tobě volala policii. Koupili si dvě kávy a odešli.
+c3|kid|How did they take it?|A jakou si dali?
+c4|ann|Black. Like their conscience.|Černou. Jako svědomí.
+d1|kid|Where are you from?|Odkud jste?
+d2|ann|The Philippines. I came for one year. That was in two thousand and nine.|Z Filipín. Přijela jsem na rok. To bylo v roce dva tisíce devět.
+d3|kid|Why did you stay?|Proč jste zůstala?
+d4|ann|Somebody has to remember how this town takes its coffee. And what it did.|Někdo si musí pamatovat, jakou kávu tohle město pije. A co udělalo.
+w1|ann|Ten cups. Clean, not wet. Ten euros.|Deset hrnků. Čistých, ne mokrých. Deset eur.
+w2|kid|Lipstick, ash, and one tooth. I hope it's a tooth.|Rtěnka, popel a jeden zub. Snad je to zub.
+w3|ann|Good hands. Here, ten euros. Hide it from your father.|Šikovné ruce. Tady máš deset eur. Schovej je před tátou.
+w4|ann|Broken cups come out of the pay. Life works the same way.|Rozbité hrnky strhávám z výplaty. V životě je to stejné.
+w5|ann|That's enough for today. A child should not work every day. Even here.|Pro dnešek stačí. Dítě nemá pracovat každý den. Ani tady.
+s1|kid|Hot. Sweet. For five minutes nothing hurts.|Horké. Sladké. Pět minut nic nebolí.
+s2|kid|It's purple. It's the best thing that happened to me this year. That's sad.|Je to fialové. Je to to nejlepší, co se mi letos stalo. To je smutné.
+s3|kid|Tastes like coffee that gave up.|Chutná to jako káva, co to vzdala.
+s4|kid|Butter. So that's what rich people's mornings taste like.|Máslo. Takže takhle chutná ráno bohatých.
+s5|kid|Nobody is yelling. I don't know what to do with my ears.|Nikdo nekřičí. Nevím, co mám dělat s ušima.
+g1|cu3|They found the Grey boy's boat. Never the boy.|Našli loďku toho kluka od Greyových. Kluka nikdy.
+g2|cu4|My sister works at the children's home. She doesn't sleep anymore.|Sestra dělá v dětském domově. Už vůbec nespí.
+g3|cu2|Don't stare. It's that foster kid. Poor thing. Anyway, how was your holiday?|Nekoukej tam. To je ten kluk z pěstounské péče. Chudák. A jaká byla dovolená?
+g4|cu1|Somebody should do something about that boy. Not me, of course.|S tím klukem by měl někdo něco udělat. Já samozřejmě ne.
+g5|cu3|The factory closed, the pool closed. The jail got a new wing.|Zavřeli fabriku, zavřeli bazén. Věznice má nové křídlo.
+g6|cu4|You hear screaming from that house at night. You turn up the TV.|Z toho domu je v noci slyšet křik. Tak si pustíte televizi hlasitěji.
+g7|cu1|Kevin's father bought the police a new car. Nice man.|Kevinův otec koupil policii nové auto. Hodný člověk.
+g8|cu2|He's so thin. Maybe it's a diet.|Je tak hubený. Třeba drží dietu.
+l1|ann|Take care, anak. Really.|Opatruj se, anak. Vážně.

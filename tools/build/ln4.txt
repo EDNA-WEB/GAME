@@ -1,0 +1,91 @@
+Hh1|kid|It smells like soap and bad news.|Smrdí to tu mýdlem a špatnými zprávami.
+Hr1|rcp|Name, age, and what hurts.|Jméno, věk a co tě bolí.
+Hr2|kid|Nobody. Old enough. Everything.|Nikdo. Dost. Všechno.
+Hr3|rcp|Take a seat. The doctor will see you before Easter.|Posaď se. Doktor tě vezme ještě před Velikonoci.
+Hr4|rcp|Still alive? Good. Exam room, on the left.|Ještě žiješ? Dobře. Ordinace, vlevo.
+Hd1|doc|So. Where did you get these bruises?|Tak. Kde jsi přišel k těm modřinám?
+Hd2|kid|The stairs.|Schody.
+Hd3|doc|Which stairs?|Které schody?
+Hd4|kid|The ones at school. They're called Kevin.|Ty ve škole. Jmenují se Kevin.
+Hd5|doc|I see. I can fix the bruises. I can't fix Kevin.|Chápu. Modřiny spravím. Kevina ne.
+Hd6|kid|That's fine. I'm working on it.|To nevadí. Pracuju na tom.
+Hd7|doc|Breathe in. Breathe out. Good. Keep doing that.|Nádech. Výdech. Dobře. V tom pokračuj.
+Hd8|doc|Nothing broken. Come back when it is.|Nic zlomeného. Přijď, až bude.
+Hx1|kid|A skull. Everybody has one. Not everybody uses it.|Lebka. Má ji každý. Ne každý ji používá.
+He1|kid|I can read every letter. It's people I can't read.|Přečtu každé písmeno. Číst neumím jen v lidech.
+Hp1|pta|I came in for a flu shot. That was in May.|Přišel jsem na očkování proti chřipce. To bylo v květnu.
+Hp2|kid|And what happened?|A co se stalo?
+Hp3|pta|They lost my shoes. Then they lost me.|Ztratili mi boty. Pak ztratili mě.
+Hp4|ptb|Don't eat the soup. It's always the same soup.|Nejez tu polévku. Je to pořád ta samá polévka.
+Hv1|kid|Two euros for chips. That's also a crime.|Dvě eura za brambůrky. To je taky zločin.
+Hv2|kid|It fell out. I love gravity.|Vypadlo to. Miluju gravitaci.
+Hv3|nrs|Hey! Stop hitting that machine! It's a patient too!|Hej! Přestaň mlátit do toho automatu! To je taky pacient!
+Hw1|kid|Wheels. Finally, some respect for my legs.|Kolečka. Konečně trochu úcty k mým nohám.
+Hw2|nrs|No racing in the corridor!|Na chodbě se nezávodí!
+Hw3|kid|New record! Somebody call the newspaper!|Nový rekord! Zavolejte někdo do novin!
+Hw4|kid|I've seen faster soup.|Už jsem viděl i rychlejší polévku.
+Hn1|nrs|Visiting hours are over. They were over yesterday.|Návštěvní hodiny skončily. Skončily už včera.
+Ht1|kid|A rubber tube. Or, as I call it, a better slingshot.|Gumová hadička. Neboli lepší prak.
+Ht2|nrs|Put that back! That is not a toy!|Vrať to! To není hračka!
+Kh1|kid|A dark room where nobody can see me. My favorite kind.|Tmavá místnost, kde mě nikdo nevidí. Mám je nejradši.
+Kc1|csh|One ticket? Just one? Nobody with you?|Jeden lístek? Jen jeden? Nikdo s tebou?
+Kc2|kid|I don't like to share the silence.|Nerad se dělím o ticho.
+Kc3|csh|Three euros. Hall one. There is no hall two.|Tři eura. Sál jedna. Sál dva neexistuje.
+Kc4|csh|You don't have enough. The sidewalk is free.|Nemáš dost. Chodník je zadarmo.
+Kc5|csh|You already have a ticket, sweetheart.|Lístek už máš, zlatíčko.
+Ku1|usb|No ticket, no movie. No exceptions.|Bez lístku není film. Bez výjimek.
+Ku3|usb|Enjoy the movie. Somebody has to.|Užij si film. Někdo musí.
+Ku4|usb|Nice try. Out.|Hezký pokus. Ven.
+Ku5|kid|The best seat is always the one you didn't pay for.|Nejlepší místo je vždycky to, které sis nezaplatil.
+Kp1|csh|Popcorn. Two euros. It was made this year.|Popcorn. Dvě eura. Je ještě letošní.
+Kp2|kid|Tastes like a warm box. I love it.|Chutná jako teplá krabice. Miluju to.
+Kf1|nar|Once there was a man nobody invited anywhere.|Byl jednou jeden muž, kterého nikdo nikam nezval.
+Kf2|nar|So he built a rocket. And he invited himself.|Tak postavil raketu. A pozval se sám.
+Kf3|nar|The whole town came to laugh.|Celé město se přišlo smát.
+Kf4|nar|Five. Four. Three. Two. One.|Pět. Čtyři. Tři. Dva. Jedna.
+Kf5|nar|Nobody laughed after that.|Potom už se nikdo nesmál.
+Kf6|nar|They looked up for the rest of their lives.|Do konce života se dívali vzhůru.
+Kf7|kid|That's not a movie. That's a plan.|To není film. To je plán.
+Kt1|ppl|Hey! Who threw that?|Hej! Kdo to hodil?
+Kt2|kid|It's a movie in three dimensions.|Je to trojrozměrný film.
+Ka1|kid|New high score. Put my name on it. All of it.|Nový rekord. Napište tam moje jméno. Celé.
+Ka2|kid|The asteroids cheat.|Ty asteroidy podvádějí.
+Bh1|kid|Thousands of books. And every single one is quieter than my mom.|Tisíce knih. A každá je tišší než moje máma.
+Bl1|lbr|Quiet, please!|Ticho, prosím!
+Bl2|lbr|This is a library. Not a zoo.|Tohle je knihovna. Ne zoo.
+Bl3|lbr|Out! Come back when you learn to walk!|Ven! Vrať se, až se naučíš chodit!
+Bl4|lbr|You're new. Nobody your age comes here on purpose.|Ty jsi tu nový. V tvém věku sem nikdo nechodí schválně.
+Bl5|kid|I'm hiding.|Schovávám se.
+Bl6|lbr|Best reason there is. Rockets are in the first row.|To je ten nejlepší důvod. Rakety jsou v první řadě.
+Bl7|lbr|Whisper, please.|Šeptej, prosím.
+Bl8|kid|I didn't say anything.|Nic jsem neřekl.
+Bl9|lbr|You were thinking loudly.|Myslel sis to moc nahlas.
+Br1|kid|Rocketry for beginners. And other people with no friends. They know me.|Raketová technika pro začátečníky. A další lidi bez kamarádů. Oni mě znají.
+Br2|kid|Use more fuel than you think. And don't stand under it.|Použij víc paliva, než si myslíš. A nestůj pod tím.
+Br3|kid|I'm borrowing it. For about fifty years.|Půjčuju si ji. Tak na padesát let.
+Bn1|kid|Local boy still missing. Front page. Then page three. Then page nine.|Místní chlapec se stále pohřešuje. Titulní strana. Pak strana tři. Pak strana devět.
+Bn2|kid|After that it's just lawn mowers.|Potom už jsou tam jen sekačky na trávu.
+Bg1|kid|The world. Mostly water, and people who don't like me.|Svět. Většinou voda a lidi, co mě nemají rádi.
+Bd1|vg1|Are you hiding too?|Taky se schováváš?
+Bd2|kid|I'm reading.|Čtu si.
+Bd3|vg1|Your book is upside down.|Máš tu knížku vzhůru nohama.
+Bd4|kid|It's a rocket book. There is no upside down.|Je o raketách. Tam žádné vzhůru nohama není.
+Dh1|kid|Oil, rubber and stolen bicycles. Smells like business.|Olej, guma a kradená kola. Voní to obchodem.
+Dm1|stn|Derek isn't here. Derek was never here. Who's asking?|Derek tu není. Derek tu nikdy nebyl. Kdo se ptá?
+Dm2|kid|Nobody.|Nikdo.
+Dm3|stn|Good. Nobody is my best customer.|Dobře. Nikdo je můj nejlepší zákazník.
+Dm4|stn|What do you need? And don't say answers.|Co potřebuješ? A neříkej, že odpovědi.
+Dc1|stn|You don't even have a car, kid. Come back with wheels.|Vždyť ani nemáš auto, kluku. Vrať se s koly.
+Dp1|stn|Fifteen euros. And the car was always that color.|Patnáct eur. A to auto mělo vždycky tuhle barvu.
+Dp2|stn|Dents? What dents? Ten euros.|Promáčkliny? Jaké promáčkliny? Deset eur.
+Dp3|stn|It has no dents. Give it a week.|Žádné promáčkliny nemá. Dej tomu týden.
+Dp4|stn|No money, no miracles.|Bez peněz žádné zázraky.
+Dp5|kid|It looks fast just standing there.|Vypadá rychle, i když jen stojí.
+Db1|kid|Three bikes, no owners. One of them has a pink bell.|Tři kola, žádní majitelé. Jedno má růžový zvonek.
+Dn1|kid|Nitro. The label says do not lick. This town knows its people.|Nitro. Na štítku je: neolizovat. Tohle město zná svoje lidi.
+Dn2|stn|Hey! That's worth more than you are!|Hej! To má větší cenu než ty!
+Dn3|kid|Now my car has a secret.|Teď má moje auto tajemství.
+Dl1|kid|Up. Down. Up. I could do this all day.|Nahoru. Dolů. Nahoru. Tohle bych mohl dělat celý den.
+Dt1|kid|Whatever is under there, it's not my problem. Yet.|Ať je pod tím cokoliv, není to můj problém. Zatím.
+Ds1|kid|A safe. In a garage. Nothing suspicious at all.|Trezor. V garáži. Vůbec nic podezřelého.
+Dz1|kid|Hold on, hair!|Drž se, účese!

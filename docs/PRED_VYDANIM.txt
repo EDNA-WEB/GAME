@@ -1,0 +1,3 @@
+PRED VYDANÍM: upozorniť používateľa, že názov H&M Coffee House koliduje so značkou H&M (logo: cflogo.py, texty: cf.txt, s25.js)
+webv23 = 0.22 online 1798218095-0697
+webv24 = 0.23 online; retazec: python3 integ20.py

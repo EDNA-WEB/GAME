@@ -1,0 +1,16 @@
+hall|kid|The mayor is out. The mayor is always out when something burns.|Starosta tu není. Starosta tu nikdy není, když něco hoří.
+crt|kid|Justice for all. The small print says not for you.|Spravedlnost pro všechny. Malým písmem: pro tebe ne.
+lib|kid|The only place in town where nobody yells at me. Of course it's closed.|Jediné místo ve městě, kde na mě nikdo neřve. Samozřejmě je zavřené.
+gaz|kid|Local boy missing. Page nine, right under the lawn mower sale.|Zmizel místní chlapec. Strana devět, hned pod slevou sekaček.
+fun|kid|There's a very small one in the window. I wish I hadn't looked.|Ve výloze je jedna úplně malá. Kéž bych se nedíval.
+park|kid|One swing is missing. So are most of the kids.|Jedna houpačka chybí. A většina dětí taky.
+bul|kid|Kevin's father paid for these seats. That's why Kevin never loses.|Tyhle sedačky zaplatil Kevinův táta. Proto Kevin nikdy neprohraje.
+pool|kid|They drained it three summers ago. Nobody will say why.|Vypustili ho před třemi lety. Nikdo neřekne proč.
+trl|kid|People say don't come here after dark. People here say the same about my street.|Lidi říkají, ať sem po setmění nechodím. Tady říkají totéž o mojí ulici.
+mot|kid|Vacancy. There's always a vacancy. Nobody stays here twice.|Volné pokoje. Vždycky jsou volné. Nikdo tu nespí dvakrát.
+orp|kid|If they send me back, I go here. I still know which window was mine.|Když mě vrátí, půjdu sem. Pořád vím, které okno bylo moje.
+jail|kid|Fourteen and older. I'm too small. For now.|Od čtrnácti let. Jsem moc malý. Zatím.
+grey|kid|It's just a house. Just a house with a cellar.|Je to jen dům. Jen dům se sklepem.
+toy|kid|Grey and Son. The sign is all that's left of the son.|Grey a syn. Ze syna zbyla jen ta cedule.
+pier|kid|This river ends in Miller's Lake. I don't look too long.|Tahle řeka končí v Millerově jezeře. Radši se nedívám dlouho.
+rad|kid|From up here the whole town is small. Now you know how it feels.|Odsud je celé město malinké. Teď víte, jaké to je.

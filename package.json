@@ -1,0 +1,17 @@
+{
+  "name": "from-zero-to-hero",
+  "productName": "From Zero to Hero",
+  "version": "0.30.0",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron . --okno",
+    "serve": "node tools/serve.mjs",
+    "test": "python3 tests/smoke.py",
+    "pack:win": "node tools/pack-win.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.0"
+  }
+}

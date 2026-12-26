@@ -1,0 +1,69 @@
+i1|kid|Wow. Freshway. It has everything. And I have pockets.|Páni. Freshway. Mají tu všechno. A já mám kapsy.
+i2|kid|Food, electronics, rockets. If heaven has shelves, this is it.|Jídlo, elektronika, rakety. Jestli má nebe regály, vypadá takhle.
+w1|sec|I've got my eye on you, kid.|Mám tě na očích, kluku.
+b0|kid|I need a basket first.|Nejdřív potřebuju košík.
+b1|kid|Into the basket. Like a normal citizen.|Do košíku. Jako normální občan.
+h1|kid|Under the jacket. Nobody saw that. Probably.|Pod bundu. Nikdo to neviděl. Snad.
+h2|kid|Easy. Breathe. Look innocent.|Klid. Dýchej. Tvař se nevinně.
+h3|kid|My jacket is full. I look like a wardrobe.|Bunda je plná. Vypadám jako skříň.
+s1|cu2|Hey! I saw that, young man!|Hej! Já to viděla, mladíku!
+s2|cu1|Did that boy just put something under his jacket?|Ten kluk si teď něco strčil pod bundu?
+s3|kid|Me? No. That's just my stomach.|Já? Ne. To je jen moje břicho.
+s4|sec|Put it back. Now. Last warning.|Vrať to. Hned. Poslední varování.
+c1|cu1|This queue moves slower than my divorce.|Tahle fronta jde pomaleji než můj rozvod.
+c2|cu2|They changed the shelves again. I've been looking for eggs since Tuesday.|Zase přeházeli regály. Vejce hledám od úterka.
+c3|cu1|Don't touch the melons, kid.|Nesahej na melouny, kluku.
+c4|cu2|Why aren't you at school?|Proč nejsi ve škole?
+q1|gran|One moment, dear. I have it in small coins.|Moment, zlatíčko. Mám to v drobných.
+q2|evka|That's four ninety-nine. No, love, that's a button.|Čtyři devadesát devět. Ne, drahá, tohle je knoflík.
+q3|kid|I'll be an adult before I get to the front.|Než se dostanu na řadu, budu dospělý.
+q4|cu1|Can I pay half by card and half with a coupon from last year?|Můžu půlku kartou a půlku loňským kupónem?
+q5|evka|No.|Ne.
+q6|cu2|I forgot the milk. Hold my place!|Zapomněla jsem mléko. Podržte mi místo!
+e1|evka|Next, please! Oh, hello, sweetie.|Další, prosím! Á, ahoj, zlatíčko.
+e2|evka|Is that everything, sweetie?|To je všechno, zlatíčko?
+e3|kid|Yes. That's everything. Why would you ask that?|Ano. To je všechno. Proč se ptáte?
+e4|kid|And... this. It fell into my jacket.|A... tohle. Spadlo mi to do bundy.
+e5|evka|Good boy. It happens. Mostly to thieves.|Hodný kluk. To se stává. Hlavně zlodějům.
+e6|evka|Thank you! Have a lovely day.|Děkuji! Hezký den.
+e7|evka|You don't have enough, sweetie. I have to take something back.|Nemáš dost, zlatíčko. Něco musím vrátit.
+e8|evka|Hey! The queue ends back there!|Hej! Fronta končí tamhle vzadu!
+e9|evka|Stop! He didn't pay! Security!|Stůj! Nezaplatil! Ochranka!
+n1|kid|Excuse me. Coming through. I didn't find anything.|S dovolením. Nic jsem si nevybral.
+n2|kid|Now. While she's looking at the till.|Teď. Dokud se dívá do pokladny.
+n3|kid|I'm through. Walk. Don't run. Walk.|Jsem venku. Jdi. Neutíkej. Jdi.
+x1|sec|Stop right there, kid. Random check.|Tak stát, kluku. Náhodná kontrola.
+x2|sec|Open your jacket.|Rozepni si bundu.
+x3|sec|All clean. Off you go. And tie your shoes.|Čisté. Běž. A zavaž si boty.
+x4|kid|Told you. I'm an angel.|Já to říkal. Jsem anděl.
+x5|sec|Well, well. And what is this?|Ale, ale. A copak je tohle?
+x6|kid|A present. For you?|Dárek. Pro vás?
+x7|sec|You're coming with me.|Půjdeš se mnou.
+x8|sec|The gate doesn't beep by itself. Come here!|Brána nepípá sama od sebe. Pojď sem!
+x9|kid|Free. And slightly heavier than before.|Volný. A o něco těžší než předtím.
+r1|sec|Sit. Name?|Sedni si. Jméno?
+r2|kid|Neil Armstrong.|Neil Armstrong.
+r3|sec|Very funny. I've got four cameras and one of you.|Velmi vtipné. Já mám čtyři kamery a jednoho tebe.
+r4|sec|Who taught you to steal?|Kdo tě naučil krást?
+r5|kid|Nobody. I was hungry.|Nikdo. Měl jsem hlad.
+r6|kid|Your prices.|Vaše ceny.
+r7|kid|I'm sorry. I won't do it again.|Omlouvám se. Už to neudělám.
+r8|sec|Hungry? Don't they feed you at home?|Hlad? Doma ti nedávají jíst?
+r9|kid|Please don't call them. Call the police. Call the army. Not them.|Prosím, jim nevolejte. Zavolejte policii. Armádu. Jen ne jim.
+r10|sec|Rules are rules. I'm calling your foster parents.|Pravidla jsou pravidla. Volám tvým pěstounům.
+r11|sec|Hello? Freshway security. We have your boy here.|Haló? Ochranka Freshway. Máme tady vašeho kluka.
+r12|dad|What did he do?! We're coming!|Co udělal?! Už jedeme!
+g1|mom|Oh, officer, we are so sorry. We give him everything!|Ach, pane, moc se omlouváme. Dáváme mu všechno!
+g2|kid|Everything. Except dinner.|Všechno. Kromě večeře.
+g3|dad|You embarrassed me in front of the whole town. Car. Now!|Ztrapnils mě před celým městem. Do auta. Hned!
+g4|sec|Hey, kid. Take care of yourself.|Hej, kluku. Dávej na sebe pozor.
+k1|dad|You like food so much? Two days in the closet. Without any!|Tak rád jíš? Dva dny v komoře. Bez jídla!
+k2|mom|And not a sound! The neighbours think we're nice people.|A ani hlásku! Sousedé si myslí, že jsme milí lidé.
+k3|kid|Day one. My stomach is writing them a letter.|Den první. Můj žaludek jim píše dopis.
+k4|kid|Day two. I started counting nails. They're delicious.|Den druhý. Začal jsem počítat hřebíky. Vypadají k jídlu.
+k5|maya|Psst. It's me. Half a sandwich. Eat quietly.|Psst. To jsem já. Půlka chleba. Jez potichu.
+k6|kid|Maya, one day I'll name a rocket after you.|Mayo, jednou po tobě pojmenuju raketu.
+k7|dad|Out. And if I ever hear about that shop again...|Ven. A jestli o tom obchodě ještě jednou uslyším...
+k8|kid|Next time I'll pay. Or I'll be faster.|Příště zaplatím. Nebo budu rychlejší.
+f1|kid|That was the best thing that happened to me today.|To byla nejlepší věc, co se mi dnes stala.
+o1|kid|The way out leads past the tills. Of course it does.|Cesta ven vede kolem pokladen. No jasně.

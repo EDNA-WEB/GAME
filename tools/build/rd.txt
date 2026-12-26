@@ -1,0 +1,12 @@
+b1|kid|My own bike! Zero horsepower, one zero.|Moje vlastní kolo! Nula koňských sil, jedna nula.
+s1|kid|Electric. Silent. I'm basically a spy.|Elektrická. Tichá. Jsem v podstatě špion.
+c1|kid|Ow! Who put a wall there?|Au! Kdo sem dal tu zeď?
+c2|kid|The brakes are more of a suggestion.|Brzdy jsou spíš jen návrh.
+e1|kid|Battery's dead. Now it's just a very expensive skateboard.|Baterka je vybitá. Teď je to jen strašně drahý skateboard.
+v1|kid|Eighty-nine euros for freedom. That's cheap.|Osmdesát devět eur za svobodu. To je levné.
+v2|kid|I'd have to sell a kidney for that. Maybe Edward's.|Na to bych musel prodat ledvinu. Třeba Edwardovu.
+v3|kid|That won't fit under my jacket. I tried.|To se mi pod bundu nevejde. Zkoušel jsem to.
+j1|evka|Take this bag to the bus stop on the paper. Quick, the ice cream is melting!|Odvez tuhle tašku na zastávku, co je na papírku. Rychle, taje zmrzlina!
+j2|kid|Delivery! Please don't ask why it's wet.|Rozvoz! Neptejte se, prosím, proč je to mokré.
+j3|kid|Too late. Half the money, all of the shame.|Pozdě. Půlka peněz, ale celá ostuda.
+j4|kid|I'm a professional now. A wet, tired professional.|Teď jsem profík. Mokrý, unavený profík.

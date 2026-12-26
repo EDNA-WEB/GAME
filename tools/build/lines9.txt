@@ -1,0 +1,995 @@
+g_low|g|Ew. Don't talk to me.|Fuj. Nemluv na mě.
+g_low|g|Is that smell you?|To smrdíš ty?
+g_low|g|My friends are watching. Go away.|Dívají se na mě kamarádky. Běž pryč.
+g_low|g|Freak alert!|Pozor, magor!
+g_mid|g|What do you want?|Co chceš?
+g_mid|g|You're the rocket kid, right?|Ty jsi ten s tou raketou, že jo?
+g_mid|g|Careful. Kevin is looking for you.|Bacha. Hledá tě Kevin.
+g_hi|g|Hey! I saved you a seat.|Hej! Držím ti místo.
+g_hi|g|Everyone is talking about you.|Všichni o tobě mluví.
+k_low|k|Get lost, loser.|Vypadni, nulo.
+k_low|k|Shut up, freak.|Drž hubu, magore.
+k_low|k|You're blocking my view, zero.|Stíníš mi, nulo.
+k_low|k|Did your mommy dress you?|To tě oblíkala maminka?
+k_mid|k|What?|Co je?
+k_mid|k|I heard they're going to get you today.|Slyšel jsem, že tě dneska dostanou.
+k_mid|k|Don't stand next to me. I don't want trouble.|Nestůj u mě. Nechci průšvih.
+k_hi|k|Respect, man.|Klobouk dolů, kámo.
+k_hi|k|You stood up to Kevin? Legend!|Tys vzdoroval Kevinovi? Legenda!
+scare|g|What is wrong with you?|Co je s tebou?
+scare|k|Whoa, psycho!|Hele, psychopat!
+cheer|g|Fight! Fight! Fight!|Rvačka! Rvačka! Rvačka!
+cheer|k|Hit him, Kevin!|Prašť ho, Kevine!
+cheer|k|Three on one! This is going to be good!|Tři na jednoho! Tohle bude dobrý!
+hi_|kid|So, how is life in the herd?|Tak co, jak se žije ve stádu?
+hi_|kid|Hi. Yes, I can talk.|Čau. Jo, umím mluvit.
+in_|kid|Nice shirt. Did it lose a bet?|Hezký tričko. To prohrálo sázku?
+in_|kid|You look like a before picture.|Vypadáš jak fotka před proměnou.
+in_r|g|Wow. No wonder you're alone.|Páni. Není divu, že jsi sám.
+in_r|k|Say that again and I'm calling Kevin.|Řekni to ještě jednou a volám Kevina.
+ask_|kid|Seen Kevin and his pets?|Neviděl jsi Kevina a jeho mazlíčky?
+ask_r|g|They're in the corridor. They're always in the corridor.|Jsou na chodbě. Vždycky jsou na chodbě.
+ask_r|k|Behind the school, by the dumpsters. Don't go there alone.|Za školou, u kontejnerů. Nechoď tam sám.
+gfind|b|Well, well. The freak came to school.|Ale, ale. Magor přišel do školy.
+gfind|b|There he is! Block the corridor!|Tamhle je! Zablokujte chodbu!
+gfind|b|Nowhere to run, zero.|Není kam utéct, nulo.
+gpin|b1|Lunch money. Now. Or we fold you into a locker.|Peníze na oběd. Hned. Nebo tě složíme do skříňky.
+gpin|b1|Three of us, one of you. Do the maths, genius.|Nás je tři, ty jsi jeden. Spočítej si to, génie.
+gtake|b1|Pathetic. See you tomorrow, zero.|Ubožák. Uvidíme se zítra, nulo.
+glock|b2|In you go! Say hi to your books!|A šup dovnitř! Pozdravuj knížky!
+gstop|b1|Teacher! Act normal.|Učitel! Dělejte, že nic.
+gstop|b3|Later, freak. Later.|Později, magore. Později.
+glost|b2|Where did he go?|Kam zmizel?
+glost|b3|He's gone. Little rat.|Je pryč. Malá krysa.
+inlock|kid|Great. It smells of old cheese and broken dreams.|Skvělý. Smrdí to tu starým sýrem a zlomenýma snama.
+inlock|kid|Hello? Anybody? No? Perfect.|Haló? Je tu někdo? Ne? Paráda.
+jfree|jani|Third time this month, kid. I should charge rent.|Potřetí tenhle měsíc, kluku. Měl bych vybírat nájem.
+jfree|jani|Another one in a locker. This school never changes.|Další ve skříňce. Tahle škola se nikdy nezmění.
+j_hi|jani|I just mopped here. Look at your shoes.|Zrovna jsem tu vytřel. Podívej se na svoje boty.
+j_hi|jani|My closet is open when I mop upstairs. Forget I said that.|Když vytírám nahoře, kumbál je odemčený. Zapomeň, že jsem to řekl.
+p_hi|prin|Do you have a reason to be standing here, young man?|Máš nějaký důvod tu stát, mladíku?
+p_hi|prin|I am watching you. Only you.|Sleduju tě. Jenom tebe.
+p_run|prin|No running in the corridors! Yes, you!|Na chodbách se neběhá! Ano, ty!
+p_fight|prin|You! Stop attacking those poor boys!|Ty! Přestaň napadat ty ubohé chlapce!
+p_fight|prin|Three against one? They told me you started it.|Tři na jednoho? Řekli mi, že sis začal.
+p_det|prin|I don't care who started it. Detention.|Je mi jedno, kdo začal. Trest po škole.
+p_det|prin|Kevin is a good boy. You, on the other hand... Detention.|Kevin je hodný chlapec. Zato ty... Trest po škole.
+p_skip|prin|Why are you not in class? My office. Now.|Proč nejsi ve třídě? Do ředitelny. Hned.
+p_sneak|prin|What are you doing in my office?|Co děláš v mé ředitelně?
+p_shout|prin|We do not shout at Blackwood. Only I shout at Blackwood!|V Blackwoodu se nekřičí. V Blackwoodu křičím jenom já!
+det_k|kid|Three of them beat me up and I get detention. Makes sense.|Zmlátí mě tři a po škole jsem já. To dává smysl.
+det_k|kid|Justice. What a cute idea.|Spravedlnost. Roztomilá myšlenka.
+h_hi|harp|Class starts soon. Try to arrive with all your buttons.|Za chvíli začíná hodina. Zkus přijít se všemi knoflíky.
+h_hi|harp|You are bright. Don't let them put it out.|Jsi chytrý. Nenech si to od nich zhasnout.
+h_in|harp|Sit down, everyone. Books open, mouths closed.|Sedněte si. Knížky otevřít, pusy zavřít.
+h_ok|harp|Correct.|Správně.
+h_ok|harp|Well done. Somebody listens.|Výborně. Někdo tu poslouchá.
+h_no|harp|No. Did you sleep at all?|Ne. Spal jsi vůbec?
+h_no|harp|Wrong. Sit up straight.|Špatně. Narovnej se.
+h_ball|harp|You at the back! Stop throwing paper!|Ty vzadu! Přestaň házet papíry!
+h_endg|harp|Good work today. Go, before the bell deafens us.|Dneska dobrá práce. Běžte, než nás ohluší zvonek.
+h_endb|harp|We will talk about this grade. With your mother.|O té známce si promluvíme. S tvou maminkou.
+paper|b3|Bullseye!|Trefa!
+paper|b2|Oops. My hand slipped.|Jejda. Ujela mi ruka.
+c_hi|coach|Drop and give me twenty! No? Then walk faster.|K zemi a dvacet kliků! Ne? Tak choď rychleji.
+c_in|coach|Dodgeball! Teams are fair: those three, against you.|Vybíjená! Týmy jsou férové: ti tři proti tobě.
+c_in2|coach|Move your feet, rocket boy!|Hýbej nohama, raketáři!
+c_win|coach|He is still standing! I don't believe it!|On ještě stojí! Tomu nevěřím!
+c_lose|coach|And that is why we stretch. Walk it off.|A proto se rozcvičujeme. Rozchoď to.
+c_hit|b1|Right in the face!|Přímo do ksichtu!
+c_hit|b3|One more!|Ještě jednu!
+l_hi|lunc|Stew or stew?|Guláš, nebo guláš?
+l_hi|lunc|Eat it before it moves, sweetie.|Sněz to, než se to pohne, zlatíčko.
+l_k|kid|What is in it? No. Don't tell me.|Co v tom je? Ne. Neříkejte mi to.
+no_t|g|Taken.|Obsazeno.
+no_t|k|Not here, freak.|Tady ne, magore.
+no_t|k|This table is for people.|Tenhle stůl je pro lidi.
+no_tk|kid|Fine. I'll just eat standing, like a horse.|Fajn. Budu jíst vestoje, jako kůň.
+st|kid|Blackwood School. Smells like fear and floor polish.|Škola Blackwood. Voní strachem a leštidlem na podlahy.
+st|kid|My locker is somewhere in the main corridor.|Moje skříňka je někde na hlavní chodbě.
+st|kid|Freak. How original. They even spelled it right.|Magor. Jak originální. A dokonce bez chyby.
+st|kid|First lesson is in room 102. The corridor is a war zone.|První hodina je v učebně 102. Chodba je válečná zóna.
+st|kid|I really need the toilet. What could go wrong?|Fakt potřebuju na záchod. Co by se mohlo pokazit?
+st|b1|Knock knock, freak. Micky, hold the door.|Ťuk ťuk, magore. Micky, drž dveře.
+st|b3|Nobody comes in. Nobody gets out.|Nikdo dovnitř. Nikdo ven.
+st|kid|You waited for me in a toilet? That's sad, even for you.|Vy jste na mě čekali na záchodě? To je smutný i na vás.
+st|b2|Let's flush the rocket scientist!|Spláchneme raketového vědce!
+st|kid|Lunch. If I survive the queue.|Oběd. Jestli přežiju frontu.
+lin|lin|You can sit here. Nobody else wants to anyway.|Tady si můžeš sednout. Stejně tu nikdo jiný nechce sedět.
+lin|lin|I'm Lin. I run the science club. Well, I am the science club.|Jsem Lin. Vedu vědecký kroužek. Teda, já jsem vědecký kroužek.
+lin|kid|A club of one. We could be twins.|Kroužek o jednom člověku. My bychom mohli být dvojčata.
+lin|lin|Kevin gave my notebook to the principal. It has the formula for real rocket fuel.|Kevin dal můj sešit řediteli. Je v něm vzorec na opravdové raketové palivo.
+lin|lin|Get it back and you're in. The key is in the janitor's closet.|Přines ho zpátky a jsi v kroužku. Klíč je v kumbálu u školníka.
+lin|kid|Breaking into the principal's office on day one. I like you.|Vloupat se první den do ředitelny. Ty se mi líbíš.
+lin2|lin|You did it! You actually did it!|Ty jsi to dokázal! Fakt jsi to dokázal!
+lin2|lin|The club room is yours too. And take this. It's a stink bomb. Kevin's locker is number 113.|Klubovna je teď i tvoje. A vezmi si tohle. Je to smradlavá bomba. Kevin má skříňku číslo 113.
+lin2|kid|Lin, this is the nicest thing anyone ever gave me.|Lin, tohle je to nejhezčí, co mi kdy kdo dal.
+key|kid|Principal's office. Hanging right next to the toilet brush. Classy.|Ředitelna. Visí hned vedle záchodové štětky. Stylové.
+key|kid|Lin's notebook. And a whole folder about me? I'm flattered.|Linin sešit. A celá složka o mně? To mě těší.
+rev|kid|Special delivery, Kevin. From the zero.|Speciální zásilka, Kevine. Od nuly.
+rev|b1|My locker! My jacket! Who did this?|Moje skříňka! Moje bunda! Kdo to udělal?
+rev|b2|It was the freak! Get him!|To byl ten magor! Chyťte ho!
+rev|kid|Worth it! Totally worth it! Run!|Stálo to za to! Úplně to stálo za to! Zdrhat!
+rev|b1|You're dead tomorrow, zero! Do you hear me? Dead!|Zítra jsi mrtvej, nulo! Slyšíš mě? Mrtvej!
+rev|kid|Zero? Today I'm at least a one.|Nula? Dneska jsem aspoň jednička.
+quiz|harp|What pushes a rocket up?|Co tlačí raketu nahoru?
+quiz|harp|Seven times eight?|Kolik je sedm krát osm?
+quiz|harp|What planet is called the red planet?|Které planetě se říká rudá planeta?
+quiz|harp|What do plants take from the air?|Co berou rostliny ze vzduchu?
+quiz|harp|What is the past tense of run?|Jaký je minulý čas slovesa run?
+quiz|harp|How many sides does a hexagon have?|Kolik stran má šestiúhelník?
+quiz|harp|What do rocket fins do?|K čemu má raketa křidélka?
+quiz|harp|What gas do we need to breathe?|Jaký plyn potřebujeme k dýchání?
+quiz|harp|What slows down a falling parachute?|Co brzdí padající padák?
+quiz|harp|What is half of ninety?|Kolik je polovina z devadesáti?
+quiz|harp|Which one is a mammal?|Co z toho je savec?
+quiz|harp|What is the closest star to Earth?|Která hvězda je nejblíž Zemi?
+hide|kid|I'm in a bin. This is my life now.|Jsem v koši. Tohle je teď můj život.
+hide|kid|They'll never look here. Nobody would.|Tady mě hledat nebudou. To by nikoho nenapadlo.
+bus|drv|School's out! How bad was it, boss?|Konec školy! Jak zlé to bylo, šéfe?
+bus|kid|I counted my teeth. All there.|Přepočítal jsem si zuby. Jsou všechny.
+lockd|kid|Locked. Obviously.|Zamčeno. Jak jinak.
+st|kid|Oh good. A welcoming committee.|No paráda. Uvítací výbor.
+st|kid|New school year, same old monkeys.|Nový školní rok, pořád stejné opice.
+st|b1|One rule, zero. This is my school. You only breathe here because I let you.|Jedno pravidlo, nulo. Tohle je moje škola. Dýcháš tu jen proto, že ti to dovolím.
+st|b3|Tick tock, freak. The bell can't save you.|Tik ťak, magore. Zvonek tě nezachrání.
+st|kid|Kevin, you need a mint. Urgently.|Kevine, potřebuješ bonbon na dech. Nutně.
+c1|mom|Get up, you lazy rat! Take out the trash, or it's water for dinner again!|Vstávej, ty líná kryso! Vynes smetí, nebo budeš zase jenom o vodě!
+c1|kid|Good morning to you too, Brenda.|Taky dobré ráno, Brendo.
+c1|kid|The trash truck comes at 7:10. Ten minutes. Easy. Probably.|Popeláři jedou v 7:10. Deset minut. Pohoda. Asi.
+c1|kelk|Oops. Did you drop something, rat?|Jejda. Něco ti upadlo, kryso?
+c1|kelk|Look, the broom closet is awake!|Hele, přístěnek se probudil!
+c1|kid|One day, Kelko. One day.|Jednou, Kelko. Jednou.
+c1|kid|In you go. Now to the street with it.|A je to tam. Teď s tím na ulici.
+c1|kid|Done. Seven o'clock and I already deserve a medal.|Hotovo. Je sedm ráno a už si zasloužím medaili.
+c1|kid|Wait! Stop! You forgot one!|Počkejte! Stůjte! Jednu jste zapomněli!
+c1|gm1|Shouldn't we stop for the kid?|Neměli bychom tomu klukovi zastavit?
+c1|gm2|Nah. Screw him.|Ne. Ser na něj.
+c1|kid|I hate Mondays. And it's Sunday.|Nesnáším pondělky. A to je neděle.
+c1|mom|Because of you, slowpoke, we have nowhere to put our trash for a whole month!|Kvůli tobě, loudo, nemáme celý měsíc kam dávat odpad!
+c1|gm1|Right on time, kid. Rare thing around here.|Přesně na čas, kluku. To se tu moc nevidí.
+c1|mom|Look at that. The rat can follow orders. Now get out of my sight.|No podívejme. Krysa umí poslouchat. A teď mi zmiz z očí.
+c1|kid|Gordon is asleep. His wallet is in the bedroom drawer. The floor in there creaks like a ghost ship.|Gordon spí. Peněženku má v šuplíku v ložnici. Podlaha tam vrže jako na lodi duchů.
+c1|kid|There it is. Fat and lonely.|Tady je. Tlustá a osamělá.
+c1|kid|A hundred euros. Hello, rocket.|Sto eur. Ahoj, raketo.
+c1|dad|Who's there?! You!|Kdo je tam?! Ty!
+c1|dad|I'll teach you to steal my money, you rat! You stay in there until you rot!|Já ti dám krást moje peníze, ty potkane! Zůstaneš tam, dokud neshniješ!
+c1|maya|Psst. It's me. I unlocked the door. He's snoring again.|Psst. To jsem já. Odemkla jsem ti. Už zase chrápe.
+c1|kid|Maya, you're the only human in this house.|Mayo, ty jsi v tomhle domě jediný člověk.
+c1|mom|What are you doing in our bedroom, rat?! Gordon! Wake up!|Co děláš v naší ložnici, kryso?! Gordone! Vstávej!
+c1|dad|Where do you think you're going? I counted my money.|Kam si myslíš, že jdeš? Přepočítal jsem si peníze.
+c1|dad|A hundred euros! Falling out of a rat! What a miracle!|Sto eur! Padá to z krysy! Hotový zázrak!
+c1|kid|I was... keeping it warm for you.|Já jsem vám je jenom... zahříval.
+c1|dad|Touch my wallet again and you'll sleep in the garden.|Ještě jednou sáhneš na peněženku a budeš spát na zahradě.
+c1|kid|Okay. Plan B. The computer. Let's see what rocket fuel costs.|Dobře. Plán B. Počítač. Uvidíme, kolik stojí palivo do rakety.
+c1|kid|Composite solid fuel. This is it. This thing would actually fly.|Kompozitní tuhé palivo. To je ono. S tímhle by to fakt letělo.
+c1|kid|Card only. Of course. The card is in the wallet, and now he counts it twice a day.|Jenom kartou. No jasně. Karta je v peněžence a tu teď počítá dvakrát denně.
+c1|kid|I need my own hundred euros. Kelko has a telescope. Let's see what the neighbours have.|Potřebuju vlastních sto eur. Kelko má dalekohled. Podíváme se, co mají sousedi.
+c1|kelk|Get out of my room, rat! Muuum!|Vypadni z mýho pokoje, kryso! Mamííí!
+c1|kid|Two blocks down. A little old lady.|O dva bloky dál. Malá stará paní.
+c1|kid|Wait. That clock on the wall. That's a real Tucker!|Počkat. Ty hodiny na zdi. To je pravý Tucker!
+c1|kid|The pawn shop pays a hundred and ten euros for a Tucker. That's my rocket fuel, hanging on a wall.|V zastavárně dají za Tuckera sto deset eur. To je moje palivo a visí na zdi.
+c1|kid|I'll go at night. Until then: TV or sleep.|Půjdu v noci. Do té doby: telka, nebo spát.
+c1|kid|It's dark. Everybody sleeps. Time to dress for work.|Je tma. Všichni spí. Čas obléct se do práce.
+c1|kid|All black. Like a ninja who lives in a closet.|Celý v černém. Jako ninja, co bydlí v přístěnku.
+c1|kid|Two blocks down the street. Quietly.|O dva bloky dál po ulici. Potichu.
+c1|kid|The terrace. Old people never lock the terrace.|Terasa. Staří lidé terasu nikdy nezamykají.
+c1|kid|Sorry, grandma. It's for science.|Promiňte, babi. Je to pro vědu.
+c1|kid|Oh no. A camera. She filmed the whole thing.|Ale ne. Kamera. Všechno to natočila.
+c1|kid|The cable goes upstairs. The tape must be in her bedroom.|Kabel vede nahoru. Kazeta musí být u ní v ložnici.
+c1|gran|Is somebody there? Herbert, is that you?|Je tam někdo? Herberte, jsi to ty?
+c1|kid|Too loud. Again, slower.|Moc nahlas. Znova a pomaleji.
+c1|kid|Eject. Come on, come on.|Eject. Dělej, dělej.
+c1|gran|Thief! Thief! Help! There's a thief in my house!|Zloděj! Zloděj! Pomoc! V domě mám zloděje!
+c1|kid|Run!|Pryč!
+c1|kid|Home. Sirens. I have to see what's going on. Kelko's window.|Doma. Sirény. Musím vidět, co se děje. Kelkovo okno.
+c1|gran|He was small, dressed all in black, and he took my Tucker! My husband's clock!|Byl malý, celý v černém, a vzal mi Tuckera! Hodiny po manželovi!
+c1|cop|Small and all in black. Don't worry, madam. We'll find him.|Malý a celý v černém. Nebojte se, paní. My ho najdeme.
+c1|kid|What if they find me? What if I go to prison?|Co když mě najdou? Co když půjdu do vězení?
+c1|conv|Hey. Are you eating my food?|Hej. Ty jíš moje jídlo?
+c1|kid|N-no. It's yours. All of it. Enjoy.|N-ne. Je vaše. Všechno. Dobrou chuť.
+c1|conv|Never let it happen again. Or you're finished.|Ať už se to nikdy nestane. Nebo jsi skončil.
+c1|kid|Okay. Breathe. Nobody saw my face. Go to bed.|Dobře. Dýchej. Nikdo mi neviděl do obličeje. Jdi spát.
+c1|kid|Three in the morning. And tomorrow is the first day of school. Perfect.|Tři ráno. A zítra je první den ve škole. Paráda.
+c1|mom|No running in my house, rat!|V mém domě se neběhá, kryso!
+c1|mom|What do you want now, rat? I'm busy.|Co zase chceš, kryso? Nemám čas.
+c1|mom|Hungry? There's water in the tap. It's free. You're welcome.|Máš hlad? Voda teče z kohoutku. Je zadarmo. Není zač.
+c1|dad|Out of my way. You're blocking the TV.|Uhni. Stojíš před televizí.
+c1|dad|We feed you, we give you a room. And what do we get? Nothing.|Živíme tě, dali jsme ti pokoj. A co z toho máme? Nic.
+c1|kid|It's a closet under the stairs, Gordon.|Je to přístěnek pod schody, Gordone.
+c1|kelk|What are you looking at, closet boy?|Na co čumíš, přístěnkáři?
+c1|kelk|This was your room? Ha! It was never your room.|Chtěl bys tenhle pokoj? Ha! Nikdy nebude tvůj.
+c1|maya|Hi! Do you want to see my castle?|Ahoj! Chceš vidět můj hrad?
+c1|maya|I saved you a cookie. Don't tell Mom.|Schovala jsem ti sušenku. Neříkej to mámě.
+c1|maya|When you build your rocket, can I come too?|Až postavíš tu raketu, můžu letět taky?
+c1|kid|You get the window seat. Promise.|Dostaneš místo u okna. Slibuju.
+c1|kid|A cookie. Best meal of the week.|Sušenka. Nejlepší jídlo za celý týden.
+c1|kid|Not my bedroom. My bedroom is under the stairs.|To není moje ložnice. Moje ložnice je pod schody.
+c1|kid|I shouldn't go out now. First things first.|Teď nemůžu ven. Všechno popořadě.
+c2|coach|Ready? Three, two, one... FIRE!|Připraveni? Tři, dva, jedna... PAL!
+c2|patr|Just you and me, new guy. Don't you dare go easy on me.|Jen ty a já, nováčku. A opovaž se mě šetřit.
+c2|patr|Nobody ever aims at me. They're all too polite. Thanks, man.|Na mě nikdy nikdo nemíří. Jsou moc slušní. Díky, kámo.
+c2|patr|You threw it right at my face. Nobody does that. Respect.|Hodils mi to rovnou do obličeje. To nikdo nedělá. Respekt.
+c2|pike|Pencils out! Five little questions. Ninety seconds. My cat solved it in sixty.|Vyndat tužky! Pět malých otázek. Devadesát vteřin. Moje kočka to měla za šedesát.
+c2|pike|Thirty seconds! I can smell the panic!|Třicet vteřin! Cítím tu paniku!
+c2|lunc|Burger, spaghetti or stew? Think fast, sweetie. The line is alive.|Burger, špagety, nebo guláš? Mysli rychle, zlatíčko. Ta fronta žije.
+c2|prin|Got you! You're mopping until Christmas!|Mám tě! Budeš vytírat až do Vánoc!
+c2|kid|A hundred and ten, cash, no questions. I'll call him from school. Gordon listens to the phone here.|Sto deset, na ruku, bez otázek. Zavolám mu ze školy. Tady telefon poslouchá Gordon.
+c2|kid|Proof of purchase. I have proof of climbing through a terrace.|Doklad o koupi. Já mám leda důkaz, že jsem lezl přes terasu.
+c2|kid|Tempting. But rockets don't fly on cookies.|Lákavý. Jenže rakety na sušenky nelítají.
+c2|kid|The burger looked at me. I respect that.|Ten burger se na mě podíval. Toho si vážím.
+c2|kid|Red sauce on a white shirt. What could go wrong?|Červená omáčka a bílé tričko. Co by se mohlo pokazit?
+c2|kid|Something in there just moved. Protein.|Něco se tam pohnulo. Bílkoviny.
+c2|kid|Somewhere nobody can see me. The basement. Next to the stairs.|Někam, kde mě nikdo neuvidí. Sklep. Hned vedle schodů.
+c2|kid|He stuck out his leg. And everybody laughed.|Nastavil mi nohu. A všichni se smáli.
+c2|kid|I told the principal to kiss my ass.|Řekl jsem řediteli, ať mi políbí prdel.
+c2|kid|Nobody. I'm fine.|Nikdo. Jsem v pohodě.
+c2|jani|Kid with the big mouth? I scrape gum off his desk. He spells his own name wrong.|Ten s velkou hubou? Seškrabuju mu z lavice žvýkačky. Vlastní jméno píše s chybou.
+c2|jani|Ha! Thirty years I've wanted to say that. Did he make the face?|Ha! Tohle mu chci říct třicet let. Udělal ten svůj obličej?
+c2|jani|Sure. And I live down here because of the view.|Jasně. A já jsem tady dole kvůli výhledu.
+c2|kid|Zero is where the countdown ends. Okay. P.E.|U nuly odpočítávání končí. Dobře. Tělocvik.
+c2|kid|Math. The only thing worse than a ball in the face.|Matika. Jediná věc horší než míč do obličeje.
+c2|kid|Seven to the seven to the... who hurt you, Mrs. Pike?|Sedm na sedmou na... kdo vám ublížil, paní Pikeová?
+c2|kid|School's out. Now I have a clock to sell.|Konec školy. A teď musím prodat hodiny.
+c2|kid|Nope. Run!|Ne. Zdrhat!
+c2|kid|Frank's place. I don't want to bother him now.|Frankovo království. Teď ho nechci rušit.
+c2|kid|Smells like socks and broken dreams.|Voní to tu ponožkama a zničenýma snama.
+c2|kid|White shirt. So everybody can see where the ball hit me.|Bílé tričko. Aby každý viděl, kam mě trefili.
+c2|kid|Hello, Tucker. Time to go cuckoo.|Ahoj, Tuckere. Je čas na kukačku.
+c2|kid|Red jacket, baseball cap. In the gym.|Červená bunda, kšiltovka. V tělocvičně.
+c2|kid|A hundred euros. Real ones. In my pocket. Now home, before he remembers his name.|Sto eur. Opravdových. V mojí kapse. A teď domů, než si vzpomene, jak se jmenuje.
+c2|kid|Sleep tight, Tucker. And please, no cuckoo.|Dobrou, Tuckere. A prosím tě, žádné kukání.
+c2|kid|Hello? You're the guy looking for a Tucker clock?|Haló? Vy sháníte hodiny Tucker?
+c2|derk|Depends. Does it still go cuckoo?|Jak kdy. Ještě kukají?
+c2|kid|Only when my foster family is home.|Jenom když je pěstounská rodina doma.
+c2|derk|After school. In the gym. Red jacket, baseball cap. A hundred and ten, cash. Come alone.|Po škole. V tělocvičně. Červená bunda, kšiltovka. Sto deset na ruku. Přijď sám.
+c2|kid|The gym? Which school?|V tělocvičně? Které školy?
+c2|derk|Blackwood. Where else?|Blackwood. Které jiné?
+c2|kid|He goes to my school. Of course he does.|Chodí k nám do školy. No jasně že jo.
+c2|kid|Table eleven. Empty. Finally a bit of luck.|Stůl jedenáct. Prázdný. Konečně trochu štěstí.
+c2|b1|Careful, zero! The floor is taken too!|Pozor, nulo! Podlaha je taky obsazená!
+c2|kid|Which one of you was it?|Kterej z vás to byl?
+c2|b2|Ooh, he wants to fight! With what, a spoon?|Jé, on se chce prát! A čím, lžičkou?
+c2|kid|Get up! Come on! All three of you! Right now!|Vstaňte! No tak! Všichni tři! Hned!
+c2|prin|ENOUGH! You! Calm down this second, and clean up this mess!|DOST! Ty! Okamžitě se uklidni a ukliď ten nepořádek!
+c2|kid|Me? He tripped me! Everybody saw it!|Já? On mi podrazil nohu! Všichni to viděli!
+c2|prin|I don't care what everybody saw. Get a mop.|Mně je jedno, co všichni viděli. Přines mop.
+c2|kid|You know what? Mop it yourself. And kiss my ass.|Víte co? Vytřete si to sám. A jděte do prdele.
+c2|prin|Come back here! NOW!|Vrať se sem! HNED!
+c2|jani|That's my crying spot, kid. But I can share.|Tady brečím já, kluku. Ale můžu se podělit.
+c2|kid|I'm not crying. It's the dust.|Já nebrečím. To ten prach.
+c2|jani|Sure. Thirty years I've been cleaning that dust.|Jasně. Ten prach tu uklízím třicet let.
+c2|kid|They laugh at me every day. Kevin calls me a zero.|Smějou se mi každý den. Kevin mi říká nula.
+c2|jani|Zero is where every countdown ends, kid. And then things fly.|U nuly končí každé odpočítávání, kluku. A pak věci vzlétnou.
+c2|kid|That's... actually really good.|To je... vlastně fakt dobrý.
+c2|jani|I read it on a mug. Now wash your face. You've got P.E., and those monkeys can smell tears.|Četl jsem to na hrnku. Teď si opláchni obličej. Máš tělocvik a ty opice cítí slzy.
+c2|coach|Two captains! Kevin! Oliver! Pick your teams!|Dva kapitáni! Kevin! Oliver! Vybírejte týmy!
+c2|b1|Tom. Laura.|Tom. Laura.
+c2|vk1|Nina. And... fine, Mike.|Nina. A... no dobře, Mike.
+c2|kid|Two of us left. Me, and a guy in a wheelchair. Easy.|Zbyli jsme dva. Já a kluk na vozíku. Brnkačka.
+c2|b1|Patrick.|Patrick.
+c2|patr|Sorry, man. I've got better wheels.|Promiň, kámo. Já mám lepší kola.
+c2|kid|I'm not even last. I'm leftovers.|Já nejsem ani poslední. Já jsem zbytek.
+c2|coach|Nobody wants him? Fine! No teams! Everybody gets a ball, everybody for himself! Last one standing wins!|Nikdo ho nechce? Fajn! Žádné týmy! Každý dostane míč a hraje sám za sebe! Kdo zůstane poslední, vyhrál!
+c2|patr|Now we're talking.|Tak tohle už beru.
+c2|pike|Let's grade these right now. Out loud. So everybody can enjoy it.|Opravíme to hned. Nahlas. Ať si to užijou všichni.
+c2|pike|Laura, A. Kevin, B. Lovely handwriting, Kevin.|Laura, áčko. Kevin, béčko. Krásné písmo, Kevine.
+c2|b1|Thank you, Mrs. Pike.|Děkuju, paní Pikeová.
+c2|pike|Mike, D. You drew a hamburger.|Mike, déčko. Nakreslil jsi hamburger.
+c2|mike|It's a hexagon.|To je šestiúhelník.
+c2|pike|And then there is... this.|A pak je tu... tohle.
+c2|pike|Question one: wrong. Two: wrong. Three: wrong. Four: wrong. Five: you wrote "help".|Otázka jedna: špatně. Dvě: špatně. Tři: špatně. Čtyři: špatně. Pět: napsal jsi „pomoc“.
+c2|b1|Zero out of five! It even matches his name!|Nula z pěti! Dokonce mu to jde ke jménu!
+c2|pike|F minus! I had to invent a new grade, just for you!|F mínus! Musela jsem kvůli tobě vymyslet novou známku!
+c2|kid|Zero is where the countdown ends. Keep laughing.|U nuly odpočítávání končí. Jen se smějte.
+c2|derk|You're the clock guy? You're tiny.|Ty jsi ten s hodinama? Vždyť jsi mrňavej.
+c2|kid|The clock isn't. A hundred and ten.|Hodiny ne. Sto deset.
+c2|derk|Hm. Scratches. Dust. Here's the deal, tiny. Ten euros. And I don't tell Principal Crane where you stole it.|Hm. Škrábance. Prach. Uděláme to takhle, prcku. Deset eur. A já řediteli neřeknu, kde jsi je ukradl.
+c2|kid|Gordon shook me upside down.|Gordon mě vytřepal hlavou dolů.
+c2|kid|Edward put me on the floor.|Edward mě poslal na zem.
+c2|kid|And now you.|A teď ty.
+c2|derk|Aww. Is the baby going to cry?|Jéé. Miminko bude brečet?
+c2|kid|NOT! TODAY!|DNESKA! NE!
+c2|derk|Cuckoo...|Kuku...
+c2|kid|A hundred euros. The other ten is your discount. The clock is a bit damaged.|Sto eur. Těch deset máš slevu. Hodiny jsou trochu poškozené.
+c2|jani|You look taller, kid.|Nějak jsi vyrostl, kluku.
+c2|kid|I sold a clock.|Prodal jsem hodiny.
+c2|jani|Three, two, one, kid.|Tři, dva, jedna, kluku.
+c2|derk|Kevin? It's your brother. That zero of yours... tell me everything about him.|Kevine? Tady brácha. Ta tvoje nula... řekni mi o něm všechno.
+cp|kid|Camp Blackpine. Two weeks of fresh air and old beans.|Tábor Blackpine. Dva týdny čerstvého vzduchu a starých fazolí.
+cp|kid|Cabin six. The Rats. Of course it is.|Chatka šest. Krysy. No jasně.
+cp|kid|Okay. Now it's really dark.|Dobře. Teď je fakt tma.
+cp|kid|Six in the morning. This is not a camp, this is a prison with trees.|Šest ráno. Tohle není tábor, tohle je vězení se stromy.
+cp|kid|That was not deep. That was very, very cold.|Nebylo to hluboké. Bylo to hrozně, hrozně studené.
+cp|kid|Cold porridge. It's looking back at me.|Studená kaše. Kouká na mě.
+cp|kid|Somebody built a rocket here. In a camp where rockets are forbidden.|Někdo tu postavil raketu. V táboře, kde jsou rakety zakázané.
+cp|kid|Locked. Every director has a safe. And every safe has a secret.|Zamčeno. Každý ředitel má trezor. A každý trezor má tajemství.
+cp|kid|Phones, a rocket and somebody's teddy bear. All confiscated.|Mobily, raketa a něčí plyšák. Všechno zabavené.
+cp|kid|Rule five. No rockets. Not even small ones.|Pravidlo pět. Žádné rakety. Ani malinké.
+cp|kid|Food! False alarm. It's porridge.|Jídlo! Falešný poplach. Je to kaše.
+cp|kid|Good night, rats.|Dobrou noc, krysy.
+pt|dete|Sit down. Hands on the table. This won't hurt. Much.|Sedni si. Ruce na stůl. Nebude to bolet. Moc.
+pt|exam|Breathe normally. The machine doesn't like heroes.|Dýchej normálně. Ten přístroj nemá rád hrdiny.
+pt|kid|Nice toaster. Does it make waffles too?|Pěkný toustovač. Umí i vafle?
+pt|dete|First question. Do you live with Gordon and Brenda?|První otázka. Bydlíš u Gordona a Brendy?
+pt|kid|Yes. In their closet.|Ano. V jejich komoře.
+pt|kid|No. I live in a castle.|Ne. Bydlím na zámku.
+pt|kid|Live is a strong word.|Bydlím je silné slovo.
+pt|dete|Did you take money from Gordon's wallet?|Vzal jsi Gordonovi peníze z peněženky?
+pt|kid|Yes. It was asking for it.|Ano. Říkala si o to.
+pt|kid|No. I can't even count.|Ne. Ani neumím počítat.
+pt|kid|Gordon has a wallet?|Gordon má peněženku?
+pt|dete|On Sunday night. Were you in the old lady's house?|V neděli v noci. Byl jsi v domě té staré paní?
+pt|kid|Yes. The door was open. Sort of.|Ano. Dveře byly otevřené. Tak trochu.
+pt|kid|No. I sleep at night.|Ne. V noci spím.
+pt|kid|Which old lady? They all look like that.|Která stará paní? Takhle vypadají všechny.
+pt|dete|Do you know anything about a cuckoo clock?|Víš něco o hodinách s kukačkou?
+pt|kid|Yes. It's loud.|Ano. Je hlučná.
+pt|kid|No. What's a cuckoo?|Ne. Co je kukačka?
+pt|kid|I know what time it is. Time to go home.|Vím, kolik je. Čas jít domů.
+pt|dete|Did you hit Derek on the head with that clock?|Praštil jsi Dereka těmi hodinami po hlavě?
+pt|kid|Yes. Twelve o'clock exactly.|Ano. Přesně ve dvanáct.
+pt|kid|No. He walked into it.|Ne. Vešel do nich.
+pt|kid|Maybe the clock hit him.|Možná ho praštily samy.
+pt|dete|Are you building a rocket?|Stavíš raketu?
+pt|kid|Yes. And you're not invited.|Ano. A vy nejste zvaní.
+pt|kid|No. It's a very tall lamp.|Ne. Je to hodně vysoká lampa.
+pt|kid|Is that illegal, or just cool?|Je to nelegální, nebo jen skvělé?
+pt|dete|Are you afraid of Kevin?|Bojíš se Kevina?
+pt|kid|Yes. A little. Don't write that down.|Ano. Trochu. Tohle si nepište.
+pt|kid|No. Kevin is afraid of me.|Ne. Kevin se bojí mě.
+pt|kid|Have you smelled Kevin?|Už jste ho cítili?
+pt|dete|Last question. Did you lie to us today?|Poslední otázka. Lhal jsi nám dneska?
+pt|kid|Yes. Sorry. Not sorry.|Ano. Promiňte. Vlastně ne.
+pt|kid|No. Never. Ever.|Ne. Nikdy. Nikdy.
+pt|kid|Define today.|Definujte dneska.
+pt|exam|Truth.|Pravda.
+pt|exam|He's telling the truth.|Mluví pravdu.
+pt|exam|Lie. The needles are dancing.|Lež. Jehly tancují.
+pt|exam|That's a lie.|To je lež.
+pt|exam|I can't tell. Inconclusive.|Nejde to poznat. Nejasné.
+pt|exam|That is not an answer.|To není odpověď.
+pt|dete|I knew it! Look at the paper!|Já to věděl! Podívej na ten papír!
+pt|dete|Don't you play games with me!|Nehraj si se mnou!
+pt|dete|Hm. Fine. Next.|Hm. Dobře. Další.
+pt|dete|You're either innocent, or very good.|Buď jsi nevinný, nebo hodně dobrý.
+pt|dete|You're free to go. But I'm watching you.|Můžeš jít. Ale sleduju tě.
+pt|dete|That's enough. Put him in a cell until morning.|To stačí. Do cely, až do rána.
+pt|kid|I just beat a machine. Without a hammer.|Právě jsem porazil přístroj. Bez kladiva.
+pt|kid|One night. I've slept in worse places. At home.|Jedna noc. Spal jsem i v horším. Doma.
+pt|kid|Morning. Best breakfast of my life. And nobody yelled.|Ráno. Nejlepší snídaně v životě. A nikdo neřval.
+pt|kid|Alright, Kevin. The machine and I have a few questions.|Tak jo, Kevine. Já a přístroj máme pár otázek.
+pt|kid|Hello, Edward. Why are you sweating?|Ahoj, Edwarde. Proč se potíš?
+pt|kid|Micky. Sit still. It only bites liars.|Micky. Seď klidně. Kouše jen lháře.
+pt|kid|Next question.|Další otázka.
+pt|kid|Tell me something.|Řekni mi něco.
+pt|b1|I have never been afraid of anybody.|Nikdy jsem se nikoho nebál.
+pt|b1|I sleep with a night light.|Spím s rozsvícenou lampičkou.
+pt|b1|My brother told me to get you.|Brácha mi řekl, ať tě dostanu.
+pt|b1|I got a B in math. On my own.|Měl jsem dvojku z matiky. Sám.
+pt|b1|I hate bananas.|Nesnáším banány.
+pt|b1|I never cried at school.|Ve škole jsem nikdy nebrečel.
+pt|b1|I know where your rocket is.|Vím, kde máš raketu.
+pt|b2|It wasn't me who tripped you.|To jsem tě nepodrazil já.
+pt|b2|I'm scared of Kevin too.|Taky se bojím Kevina.
+pt|b2|I wash my hands every day.|Myju si ruce každý den.
+pt|b2|I like your jokes. Sometimes.|Líbí se mi tvoje vtipy. Někdy.
+pt|b2|I never watched you on CrowTube.|Nikdy jsem tě na CrowTube neviděl.
+pt|b2|I have a pet hamster. His name is Boss.|Mám křečka. Jmenuje se Boss.
+pt|b2|I don't sweat. Ever.|Já se nepotím. Nikdy.
+pt|b3|I gave the blueprint back.|Ten výkres jsem vrátil.
+pt|b3|I still have a copy of your blueprint.|Pořád mám kopii tvého výkresu.
+pt|b3|I can read. Fast.|Umím číst. Rychle.
+pt|b3|My mom packs my lunch.|Svačinu mi balí máma.
+pt|b3|I never stole anything.|Nikdy jsem nic neukradl.
+pt|b3|I like Maya.|Líbí se mi Maya.
+pt|b3|I was not at the gym.|V tělocvičně jsem nebyl.
+pt|kid|Truth. I can see it.|Pravda. Vidím to.
+pt|kid|Liar.|Lháři.
+pt|kid|I should work here. Better pay than the closet.|Měl bych tu pracovat. Lepší plat než v komoře.
+pt|kid|The machine is broken. Or I am.|Přístroj je rozbitý. Nebo já.
+pt|dsk|Name? Problem? And don't touch the bell.|Jméno? Problém? A nesahej na ten zvonek.
+pt|dsk|If you lost a parent, that's room two.|Jestli jsi ztratil rodiče, to je místnost dvě.
+pt|chfp|This is my office, son. Do I walk into your closet?|Tohle je moje kancelář, synku. Chodím já do tvojí komory?
+pt|chfp|Somebody hit a boy with a cuckoo clock. In my town!|Někdo praštil kluka hodinami s kukačkou. V mém městě!
+pt|jail|Keep your hands off the bars.|Ruce pryč od mříží.
+pt|jail|Cell three is free. Nice view of a wall.|Trojka je volná. Pěkný výhled na zeď.
+pt|pris|Hey, kid. Got a file? Or a cake? A cake with a file?|Hej, kluku. Nemáš pilník? Nebo dort? Dort s pilníkem?
+pt|pris|I stole one donut. One!|Ukradl jsem jeden donut. Jeden!
+pt|cop2|I'm working. This is a very important game of cards.|Pracuju. Tohle je velmi důležitá partie karet.
+pt|cop2|We're looking for a clock thief. Short. Dressed in black. Kind of like you.|Hledáme zloděje hodin. Malý. Celý v černém. Trochu jako ty.
+pt|kid|Blackwood Police. The only building where I look innocent.|Policie Blackwood. Jediný dům, kde vypadám nevinně.
+pt|kid|It beeped. It's my personality.|Zapípalo to. To bude moje osobnost.
+pt|kid|Say cheese? I'll say nothing.|Usmát se? Bez právníka ani náhodou.
+pt|kid|My first wanted poster. Mom would be proud. Any mom.|Můj první plakát. Máma by byla pyšná. Jakákoli máma.
+pt|kid|My fingerprint. Now they know where I've been. Everywhere.|Můj otisk. Teď vědí, kde jsem byl. Všude.
+pt|kid|Evidence tastes like chocolate.|Důkaz chutná po čokoládě.
+pt|kid|My rocket. In a box. With a number. Not for long.|Moje raketa. V krabici. S číslem. Ne nadlouho.
+pt|kid|I'm on their board. With question marks. Classy.|Jsem na jejich nástěnce. S otazníky. Stylové.
+pt|kid|Great. I locked myself in. Genius.|Super. Zamkl jsem se. Génius.
+pt|kid|It ate my coin. In a police station. Theft!|Sežralo mi to minci. Na policejní stanici. Krádež!
+tw|kid|A whole town. And everybody in it is taller than me.|Celé město. A všichni v něm jsou vyšší než já.
+tw|kid|Nobody home. Good. She still wants her clock back.|Nikdo doma. Dobře. Pořád chce zpátky ty hodiny.
+tw|kid|Sixteen meters. Mine will be bigger. It has to be.|Šestnáct metrů. Moje bude větší. Musí být.
+tw|kid|Closed. Even God has opening hours.|Zavřeno. I Bůh má otevírací dobu.
+tw|kid|Derek's garage. It smells like oil and bad decisions.|Derekova garáž. Smrdí olejem a špatnými rozhodnutími.
+tw|kid|Half a car, three fridges and a boat. This is a space program.|Půlka auta, tři lednice a loď. Tohle je vesmírný program.
+tw|kid|Nope. Nope. Absolutely nope.|Ne. Ne. Rozhodně ne.
+tw|kid|One day this whole town will look up. From right here.|Jednou se celé město podívá nahoru. Přesně odsud.
+tw|kid|Four euros for a yogurt? I'll steal my own cow.|Čtyři eura za jogurt? To si radši ukradnu vlastní krávu.
+tw|kid|Hey! I'm walking here!|Hej! Tady se chodí!
+wc|b1|Hey! You, at the sink! Where's the freak?|Hej! Ty u umyvadla! Kde je ten magor?
+wc|b1|You! Clean hands! Where's the freak hiding?|Ty! Čistý ruce! Kde se schovává ten magor?
+wc|vk1|I don't know! I swear, I don't know!|Já nevím! Přísahám, že nevím!
+wc|vk1|I didn't see anybody! I just wash my hands!|Nikoho jsem neviděl! Já si jen meju ruce!
+wc|b1|Zero! I know you're in here. Say something!|Nulo! Já vím, že jsi tady. Ozvi se!
+wc|b1|Come out, zero. I'm asking nicely. Once.|Vylez, nulo. Prosím tě slušně. Jednou.
+wc|b2|Empty!|Prázdná!
+wc|b3|Nobody. Just a smell.|Nikdo. Jenom smrad.
+wc|b2|Not here either!|Tady taky ne!
+wc|b3|Keep going. He's close.|Pokračuj. Je blízko.
+wc|b1|Found you, zero.|Mám tě, nulo.
+wc|b1|There you are. Surprise!|Tady jsi. Překvapení!
+wc|kid|Occupied! Can't you read?|Obsazeno! Neumíš číst?
+wc|kid|There's a line for this one, you know.|Na tuhle se stojí fronta, víš?
+wc|b1|Hold him! Bath time!|Držte ho! Jde se koupat!
+wc|kid|Let me go! No! Not the toilet!|Pusťte mě! Ne! Do záchoda ne!
+wc|b1|Next time I call you, you answer the first time.|Příště, až tě zavolám, ozveš se na poprvé.
+wc|b1|Or you swim in here every single day.|Jinak tu budeš plavat každý den.
+wc|b2|Don't forget to flush!|Nezapomeň spláchnout!
+wc|kid|I should have said something. Like goodbye.|Měl jsem něco říct. Třeba sbohem.
+wc|kid|Day one of my diving career. Terrible water.|První den mojí potápěčské kariéry. Hrozná voda.
+wc|kid|At least somebody flushed before me. I hope.|Aspoň že někdo přede mnou spláchl. Doufám.
+wc|kid|Don't breathe. Don't even think.|Nedýchat. Ani nemyslet.
+c3|mom|Home before nine, rat! They talk about a white van on the radio!|Do devíti doma, kryso! V rádiu mluví o bílé dodávce!
+c3|kid|A white van. Driving very slowly. That's never a good sign.|Bílá dodávka. Jede hrozně pomalu. To nikdy není dobré znamení.
+c3|kid|It's stopping. Why is it stopping?|Zastavuje. Proč zastavuje?
+c3|kid|Lost him. I'm going home. Now.|Ztratil jsem ho. Jdu domů. Hned.
+c3|grey|Ron? Ron, is that you?|Rone? Rone, jsi to ty?
+c3|kid|Wrong kid, mister!|Špatnej kluk, pane!
+c3|grey|Get in, Ron. It's cold outside.|Nastup, Rone. Venku je zima.
+c3|kid|My head. Where am I?|Moje hlava. Kde to jsem?
+c3|kid|Stone walls. A bed. Bars on the window.|Kamenné zdi. Postel. Mříže na okně.
+c3|kid|Okay. This is worse than school. Slightly.|Dobře. Tohle je horší než škola. Trochu.
+c3|kid|Locked. Of course it's locked.|Zamčeno. Jasně že je zamčeno.
+c3|kid|There's a hook on the wall. That's where he keeps the key.|Na zdi je hák. Tam si dává klíč.
+c3|kid|I can reach the window from here.|Odsud dosáhnu na okno.
+c3|kid|The white van. B W four one seven G R. I'll remember that.|Bílá dodávka. B W čtyři jedna sedm G R. To si zapamatuju.
+c3|kid|Rusty bars. But thicker than my arm.|Rezavé mříže. Ale tlustší než moje ruka.
+c3|kid|A bucket. No. No way. Absolutely not.|Kýbl. Ne. Ani náhodou. Rozhodně ne.
+c3|kid|I don't want to talk about it.|Nechci o tom mluvit.
+c3|kid|Dad and me. My boat. To the moon. Some kid lived here.|Táta a já. Moje loď. Na měsíc. Bydlel tu nějaký kluk.
+c3|kid|Ron. Four, five, six, seven, eight. And then nothing.|Ron. Čtyři, pět, šest, sedm, osm. A pak nic.
+c3|kid|A toy train. With a magnet in front. That could be useful.|Vláček. Vepředu má magnet. To by se mohlo hodit.
+c3|kid|Somebody counted the days. Thirty seven of them.|Někdo tu počítal dny. Třicet sedm.
+c3|kid|Help! Is anybody there? Help!|Pomoc! Je tam někdo? Pomoc!
+c3|kid|Nobody. Only trees.|Nikdo. Jenom stromy.
+c3|kid|A train. When it passes, nobody can hear anything.|Vlak. Když jede kolem, není nic slyšet.
+c3|kid|Footsteps. He's coming.|Kroky. Jde sem.
+c3|grey|You're awake. Thank God. I was so worried, Ron.|Jsi vzhůru. Díky bohu. Tolik jsem se bál, Rone.
+c3|kid|My name isn't Ron! Who are you?|Já se nejmenuju Ron! Kdo jste?
+c3|grey|Don't joke like that. I'm your dad.|Takhle nežertuj. Jsem tvůj táta.
+c3|kid|Where am I?|Kde to jsem?
+c3|grey|Home, Ron. You're home. In your room.|Doma, Rone. Jsi doma. Ve svém pokoji.
+c3|kid|Hi, Dad. I had a bad dream.|Ahoj, tati. Měl jsem zlý sen.
+c3|grey|I know, boy. It's over now. It's all over.|Já vím, chlapče. Už je to pryč. Všechno je pryč.
+c3|grey|You always looked at me like that. With those eyes.|Vždycky ses na mě tak díval. Těma očima.
+c3|kid|Let me go home. My parents are looking for me.|Pusťte mě domů. Rodiče mě hledají.
+c3|grey|I looked for you too. Every night. By the lake.|Já tě taky hledal. Každou noc. U jezera.
+c3|kid|Why is the door locked?|Proč jsou zamčené dveře?
+c3|grey|Because last time you went out alone, you didn't come back.|Protože když jsi šel posledně ven sám, už ses nevrátil.
+c3|kid|What happened to me? I can't remember.|Co se mi stalo? Nepamatuju si to.
+c3|grey|The boat. The storm. But we don't talk about that.|Loď. Bouřka. Ale o tom se nebavíme.
+c3|grey|Eat your soup while it's warm. And I count the spoons, Ron.|Sněz polévku, dokud je teplá. A lžíce počítám, Rone.
+c3|kid|He limps on his left leg. And he hangs the key on the hook.|Kulhá na levou nohu. A klíč věší na hák.
+c3|kid|Tastes like carrots and sadness.|Chutná jako mrkev a smutek.
+c3|kid|Half now. Half later. Like in the movies.|Půlku teď. Půlku potom. Jako ve filmu.
+c3|kid|One spoon. My whole toolbox.|Jedna lžíce. Celý můj kufr s nářadím.
+c3|kid|There's a draft behind the bed. One brick is loose.|Za postelí táhne. Jedna cihla je volná.
+c3|kid|I only scratch when the train goes by.|Škrábat budu, jenom když jede vlak.
+c3|kid|Too loud! Bed back, lie down, look innocent!|Moc nahlas! Postel zpátky, lehnout, tvářit se nevinně!
+c3|grey|Ron? Did you hear something?|Rone? Slyšel jsi něco?
+c3|grey|Rats again. Sleep, my boy.|Zase krysy. Spinkej, chlapče.
+c3|grey|What are you doing on the floor? Give me the spoon.|Co děláš na zemi? Dej mi tu lžíci.
+c3|kid|He took the spoon. I need the next meal.|Vzal mi lžíci. Musím počkat na další jídlo.
+c3|kid|Got it! There's something inside. A tin box.|Mám to! Něco tam je. Plechová krabička.
+c3|kid|Ron's diary. Kite string. This kid was a genius.|Ronův deník. Šňůrka na draka. Ten kluk byl génius.
+c3|kid|Magnet train. Kite string. Key on a hook. I love you, Ron.|Magnet z vláčku. Šňůrka. Klíč na háku. Miluju tě, Rone.
+c3|kid|First I put everything back. Then I sleep.|Nejdřív všechno vrátím. Pak budu spát.
+c3|grey|Good morning, Ron. Bread and butter. Your favorite.|Dobré ráno, Rone. Chleba s máslem. Tvůj oblíbený.
+c3|grey|One spoon is missing.|Jedna lžíce chybí.
+c3|kid|It fell into the drain. Sorry, Dad.|Spadla do odtoku. Promiň, tati.
+c3|kid|I ate it. I was very hungry.|Snědl jsem ji. Měl jsem velký hlad.
+c3|kid|What spoon?|Jaká lžíce?
+c3|grey|You were always clumsy. Just like your mother.|Vždycky jsi byl nešika. Celá máma.
+c3|grey|Always the joker. I missed that.|Pořád vtipálek. To mi chybělo.
+c3|grey|Don't lie to me, Ron. Please don't lie to me.|Nelži mi, Rone. Prosím tě, nelži mi.
+c3|kid|Tell me about me. What did I like?|Vyprávějte mi o mně. Co jsem měl rád?
+c3|grey|Trains. Kites. You wanted to fly to the moon.|Vlaky. Draky. Chtěl jsi letět na měsíc.
+c3|kid|Me too. I mean, yes. I still do.|Já taky. Teda jo. Pořád chci.
+c3|kid|Can I go outside? Only for a minute?|Můžu ven? Jenom na minutku?
+c3|grey|Not here. They would see you.|Tady ne. Viděli by tě.
+c3|kid|You can't keep me here forever.|Nemůžete mě tu držet navždy.
+c3|grey|Tomorrow we leave. Far away. Nobody will find us there.|Zítra odjedeme. Daleko. Tam nás nikdo nenajde.
+c3|kid|Tomorrow. So I have one night.|Zítra. Takže mám jednu noc.
+c3|kid|The spoon makes a fine screwdriver.|Lžíce je docela dobrej šroubovák.
+c3|kid|One magnet on a string. Fishing season is open.|Jeden magnet na šňůrce. Rybářská sezóna začíná.
+c3|kid|Come on, little fishy.|Tak pojď, rybičko.
+c3|kid|Missed.|Vedle.
+c3|kid|Yes! I have the key!|Jo! Mám klíč!
+c3|kid|He's awake now. I'll hide the key and wait for the night.|Teď je vzhůru. Schovám klíč a počkám na noc.
+c3|kid|Nobody looks behind a brick.|Za cihlu se nikdo nedívá.
+c3|grey|What's this under your pillow? My key?|Co to máš pod polštářem? Můj klíč?
+c3|grey|I won't be angry. Not today.|Nebudu se zlobit. Dneska ne.
+c3|kid|Great. Fishing season, part two.|Super. Rybářská sezóna, díl druhý.
+c3|grey|Close your eyes, Ron.|Zavři oči, Rone.
+c3|grey|Happy birthday, my boy. The fourteenth of June.|Všechno nejlepší, chlapče. Čtrnáctého června.
+c3|kid|It's not even June.|Vždyť ani není červen.
+c3|grey|Eight candles. I kept them. Make a wish.|Osm svíček. Schoval jsem je. Něco si přej.
+c3|kid|I wish I was home.|Přál bych si být doma.
+c3|kid|I wish you weren't so sad.|Přál bych si, abyste nebyl tak smutný.
+c3|grey|But you are home.|Ale ty jsi přece doma.
+c3|grey|You always said nice things. Always.|Vždycky jsi říkal hezké věci. Vždycky.
+c3|kid|Ron is dead, isn't he?|Ron umřel, že jo?
+c3|grey|I only let go of his hand for a second.|Pustil jsem mu ruku jenom na vteřinu.
+c3|grey|One second.|Na jednu vteřinu.
+c3|kid|I'm sorry. I really am.|Mrzí mě to. Vážně.
+c3|kid|Thanks for the cake, Dad.|Díky za dort, tati.
+c3|grey|Sleep well, Ron. Tomorrow will be a long day.|Dobrou noc, Rone. Zítra bude dlouhý den.
+c3|kid|It's quiet. Tonight or never.|Je ticho. Dneska, nebo nikdy.
+c3|kid|Those hinges scream. I need something greasy.|Ty panty ječí. Potřebuju něco mastného.
+c3|kid|Butter. Breakfast saves lives.|Máslo. Snídaně zachraňuje životy.
+c3|kid|Slowly. Very slowly.|Pomalu. Hrozně pomalu.
+c3|kid|He's asleep in the chair. Don't breathe.|Spí v křesle. Nedýchat.
+c3|kid|The stairs door is nailed shut. There must be another way.|Dveře u schodů jsou zatlučené. Musí tu být jiná cesta.
+c3|kid|Boy lost at Miller's Lake. Walter Grey. So that's his name.|Chlapec se ztratil u Millerova jezera. Walter Grey. Tak takhle se jmenuje.
+c3|kid|He looks like me. That's why.|Vypadá jako já. Tak proto.
+c3|kid|The fourteenth of June. He circled it himself.|Čtrnáctého června. Sám si to zakroužkoval.
+c3|kid|A coal chute! Ron wrote about it.|Šachta na uhlí! Ron o ní psal.
+c3|kid|Four numbers. A day and a month.|Čtyři čísla. Den a měsíc.
+c3|kid|Fourteen, zero six. Thank you, Ron.|Čtrnáct, nula šest. Děkuju, Rone.
+c3|kid|It's too high. I need those crates.|Je to moc vysoko. Potřebuju ty bedny.
+c3|grey|Ron? What are you doing out of bed?|Rone? Co děláš mimo postel?
+c3|grey|You'll catch a cold. Come back.|Nachladíš se. Pojď zpátky.
+c3|kid|Back in the cell. But he put the key on the same hook.|Zpátky v cele. Ale klíč pověsil na ten samý hák.
+c3|grey|Ron? Ron!|Rone? Rone!
+c3|kid|Climb! Climb!|Lez! Lez!
+c3|kid|Air. Real air. Now run, but quietly.|Vzduch. Opravdovej vzduch. A teď utíkat, ale potichu.
+c3|grey|Ron! Come back! It's dangerous out there!|Rone! Vrať se! Venku je to nebezpečné!
+c3|grey|Where are you, boy?|Kde jsi, chlapče?
+c3|grey|There you are!|Tady jsi!
+c3|kid|He's starting the van. Off the path!|Startuje dodávku. Pryč z cesty!
+c3|kid|The road! And a bus stop! Please, please, please.|Silnice! A zastávka! Prosím, prosím, prosím.
+c3|drv|Kid? The whole town is looking for you!|Kluku? Hledá tě celé město!
+c3|kid|Police station, please. One child.|Na policii, prosím. Jednou dětský.
+c3|dete|Three days. We searched the lake, the forest, everything.|Tři dny. Prohledali jsme jezero, les, všechno.
+c3|kid|I was in a basement. A man locked me up. He calls me Ron.|Byl jsem ve sklepě. Zavřel mě tam nějaký muž. Říká mi Ron.
+c3|dete|Then help me find him. Tell me what he looks like.|Tak mi ho pomoz najít. Řekni mi, jak vypadá.
+c3|dete|Good. Now tell me everything you remember.|Dobře. A teď mi řekni všechno, co si pamatuješ.
+c3|dete|That doesn't fit. Think again, son.|To nesedí. Zkus to ještě jednou, synku.
+c3|dete|That's it. Walter Grey. The toy maker. All units!|To je on. Walter Grey. Hračkář. Všem hlídkám!
+c3|dete|Good eyes, son. That's enough for a warrant.|Máš dobré oči, synku. To na příkaz stačí.
+c3|cop|Police! Mister Grey, put your hands where I can see them!|Policie! Pane Greyi, ruce tak, abych na ně viděl!
+c3|grey|Quiet. Please. My boy is sleeping.|Ticho. Prosím vás. Můj chlapec spí.
+c3|grey|He just came back.|Zrovna se mi vrátil.
+c3|dete|Four men. They can't see you. Which one is it?|Čtyři muži. Nevidí tě. Který to je?
+c3|kid|That one. That's him.|Tenhle. To je on.
+c3|dete|Are you sure?|Jsi si jistý?
+c3|kid|He sang to me. I'm sure.|Zpíval mi. Jsem si jistý.
+c3|dete|No. That's the baker. Look again.|Ne. To je pekař. Podívej se znovu.
+c3|grey|Ron? You came to visit.|Rone? Přišel jsi mě navštívit.
+c3|kid|I'm not Ron, Mister Grey.|Já nejsem Ron, pane Greyi.
+c3|grey|I know. I think I always knew.|Já vím. Asi jsem to vždycky věděl.
+c3|kid|He had a great diary. He would have made it to the moon.|Měl skvělý deník. Na ten měsíc by to dotáhl.
+c3|grey|Keep the train, boy. Trains should move.|Ten vláček si nech, chlapče. Vlaky mají jezdit.
+c3|kid|What you did was wrong. Get some help.|To, co jste udělal, bylo špatné. Nechte si pomoct.
+c3|kid|Goodbye, Mister Grey.|Sbohem, pane Greyi.
+c3|mom|Three days without the trash taken out!|Tři dny nikdo nevynesl odpadky!
+c3|kid|I missed you too, Mom.|Taky jsi mi chyběla, mami.
+c3|kid|Three days in a basement. And tomorrow, school.|Tři dny ve sklepě. A zítra škola.
+mkt|kid|Wow. Freshway. It has everything. And I have pockets.|Páni. Freshway. Mají tu všechno. A já mám kapsy.
+mkt|kid|Food, electronics, rockets. If heaven has shelves, this is it.|Jídlo, elektronika, rakety. Jestli má nebe regály, vypadá takhle.
+mkt|sec|I've got my eye on you, kid.|Mám tě na očích, kluku.
+mkt|kid|I need a basket first.|Nejdřív potřebuju košík.
+mkt|kid|Into the basket. Like a normal citizen.|Do košíku. Jako normální občan.
+mkt|kid|Under the jacket. Nobody saw that. Probably.|Pod bundu. Nikdo to neviděl. Snad.
+mkt|kid|Easy. Breathe. Look innocent.|Klid. Dýchej. Tvař se nevinně.
+mkt|kid|My jacket is full. I look like a wardrobe.|Bunda je plná. Vypadám jako skříň.
+mkt|cu2|Hey! I saw that, young man!|Hej! Já to viděla, mladíku!
+mkt|cu1|Did that boy just put something under his jacket?|Ten kluk si teď něco strčil pod bundu?
+mkt|kid|Me? No. That's just my stomach.|Já? Ne. To je jen moje břicho.
+mkt|sec|Put it back. Now. Last warning.|Vrať to. Hned. Poslední varování.
+mkt|cu1|This queue moves slower than my divorce.|Tahle fronta jde pomaleji než můj rozvod.
+mkt|cu2|They changed the shelves again. I've been looking for eggs since Tuesday.|Zase přeházeli regály. Vejce hledám od úterka.
+mkt|cu1|Don't touch the melons, kid.|Nesahej na melouny, kluku.
+mkt|cu2|Why aren't you at school?|Proč nejsi ve škole?
+mkt|gran|One moment, dear. I have it in small coins.|Moment, zlatíčko. Mám to v drobných.
+mkt|evka|That's four ninety-nine. No, love, that's a button.|Čtyři devadesát devět. Ne, drahá, tohle je knoflík.
+mkt|kid|I'll be an adult before I get to the front.|Než se dostanu na řadu, budu dospělý.
+mkt|cu1|Can I pay half by card and half with a coupon from last year?|Můžu půlku kartou a půlku loňským kupónem?
+mkt|evka|No.|Ne.
+mkt|cu2|I forgot the milk. Hold my place!|Zapomněla jsem mléko. Podržte mi místo!
+mkt|evka|Next, please! Oh, hello, sweetie.|Další, prosím! Á, ahoj, zlatíčko.
+mkt|evka|Is that everything, sweetie?|To je všechno, zlatíčko?
+mkt|kid|Yes. That's everything. Why would you ask that?|Ano. To je všechno. Proč se ptáte?
+mkt|kid|And... this. It fell into my jacket.|A... tohle. Spadlo mi to do bundy.
+mkt|evka|Good boy. It happens. Mostly to thieves.|Hodný kluk. To se stává. Hlavně zlodějům.
+mkt|evka|Thank you! Have a lovely day.|Děkuji! Hezký den.
+mkt|evka|You don't have enough, sweetie. I have to take something back.|Nemáš dost, zlatíčko. Něco musím vrátit.
+mkt|evka|Hey! The queue ends back there!|Hej! Fronta končí tamhle vzadu!
+mkt|evka|Stop! He didn't pay! Security!|Stůj! Nezaplatil! Ochranka!
+mkt|kid|Excuse me. Coming through. I didn't find anything.|S dovolením. Nic jsem si nevybral.
+mkt|kid|Now. While she's looking at the till.|Teď. Dokud se dívá do pokladny.
+mkt|kid|I'm through. Walk. Don't run. Walk.|Jsem venku. Jdi. Neutíkej. Jdi.
+mkt|sec|Stop right there, kid. Random check.|Tak stát, kluku. Náhodná kontrola.
+mkt|sec|Open your jacket.|Rozepni si bundu.
+mkt|sec|All clean. Off you go. And tie your shoes.|Čisté. Běž. A zavaž si boty.
+mkt|kid|Told you. I'm an angel.|Já to říkal. Jsem anděl.
+mkt|sec|Well, well. And what is this?|Ale, ale. A copak je tohle?
+mkt|kid|A present. For you?|Dárek. Pro vás?
+mkt|sec|You're coming with me.|Půjdeš se mnou.
+mkt|sec|The gate doesn't beep by itself. Come here!|Brána nepípá sama od sebe. Pojď sem!
+mkt|kid|Free. And slightly heavier than before.|Volný. A o něco těžší než předtím.
+mkt|sec|Sit. Name?|Sedni si. Jméno?
+mkt|kid|Neil Armstrong.|Neil Armstrong.
+mkt|sec|Very funny. I've got four cameras and one of you.|Velmi vtipné. Já mám čtyři kamery a jednoho tebe.
+mkt|sec|Who taught you to steal?|Kdo tě naučil krást?
+mkt|kid|Nobody. I was hungry.|Nikdo. Měl jsem hlad.
+mkt|kid|Your prices.|Vaše ceny.
+mkt|kid|I'm sorry. I won't do it again.|Omlouvám se. Už to neudělám.
+mkt|sec|Hungry? Don't they feed you at home?|Hlad? Doma ti nedávají jíst?
+mkt|kid|Please don't call them. Call the police. Call the army. Not them.|Prosím, jim nevolejte. Zavolejte policii. Armádu. Jen ne jim.
+mkt|sec|Rules are rules. I'm calling your foster parents.|Pravidla jsou pravidla. Volám tvým pěstounům.
+mkt|sec|Hello? Freshway security. We have your boy here.|Haló? Ochranka Freshway. Máme tady vašeho kluka.
+mkt|dad|What did he do?! We're coming!|Co udělal?! Už jedeme!
+mkt|mom|Oh, officer, we are so sorry. We give him everything!|Ach, pane, moc se omlouváme. Dáváme mu všechno!
+mkt|kid|Everything. Except dinner.|Všechno. Kromě večeře.
+mkt|dad|You embarrassed me in front of the whole town. Car. Now!|Ztrapnils mě před celým městem. Do auta. Hned!
+mkt|sec|Hey, kid. Take care of yourself.|Hej, kluku. Dávej na sebe pozor.
+mkt|dad|You like food so much? Two days in the closet. Without any!|Tak rád jíš? Dva dny v komoře. Bez jídla!
+mkt|mom|And not a sound! The neighbours think we're nice people.|A ani hlásku! Sousedé si myslí, že jsme milí lidé.
+mkt|kid|Day one. My stomach is writing them a letter.|Den první. Můj žaludek jim píše dopis.
+mkt|kid|Day two. I started counting nails. They're delicious.|Den druhý. Začal jsem počítat hřebíky. Vypadají k jídlu.
+mkt|maya|Psst. It's me. Half a sandwich. Eat quietly.|Psst. To jsem já. Půlka chleba. Jez potichu.
+mkt|kid|Maya, one day I'll name a rocket after you.|Mayo, jednou po tobě pojmenuju raketu.
+mkt|dad|Out. And if I ever hear about that shop again...|Ven. A jestli o tom obchodě ještě jednou uslyším...
+mkt|kid|Next time I'll pay. Or I'll be faster.|Příště zaplatím. Nebo budu rychlejší.
+mkt|kid|That was the best thing that happened to me today.|To byla nejlepší věc, co se mi dnes stala.
+mkt|kid|The way out leads past the tills. Of course it does.|Cesta ven vede kolem pokladen. No jasně.
+mk|b1|Did he just say Hamburger?|Řekl teď Hamburger?
+mk|b1|Welcome back, zero.|Vítej zpátky, nulo.
+mk|b2|Nice phone, zero. It lives in my locker now.|Hezký mobil, nulo. Teď bydlí v mojí skříňce.
+mk|b2|One Hamburger with extra cheese, please!|Jeden Hamburger s extra sýrem, prosím!
+mk|b2|That's my locker! It was the zero!|To je moje skříňka! Byla to ta nula!
+mk|b2|Watch this. Right in the neck.|Koukejte. Přímo do krku.
+mk|b3|Do you come with fries?|A hranolky jsou k tobě v ceně?
+mk|harp|Enough! Mike, sit next to him. Books open.|Dost! Miku, sedni si vedle něj. Otevřete knížky.
+mk|harp|Quiet! All of you! Sit down!|Ticho! Všichni! Sednout!
+mk|harp|We have a new student. Come in, don't be shy. Tell the class your name.|Máme nového žáka. Pojď dál, nestyď se. Řekni třídě, jak se jmenuješ.
+mk|kid|Great. They found a second target. Hi, Mike.|Skvělé. Našli si druhý terč. Čau, Miku.
+mk|kid|My phone! And a teddy bear? Oh, Edward.|Můj mobil! A plyšový medvídek? Ale, Edwarde.
+mk|kid|Oh no. No, no, no.|Ale ne. Ne, ne, ne.
+mk|kid|Room 102. A zoo with a blackboard.|Učebna 102. Zoo s tabulí.
+mk|kid|Spit balls. How very mature.|Žužlané kuličky. To je tak dospělé.
+mk|kid|Would you believe I'm the locker inspector?|Věřil byste mi, že jsem kontrolor skříněk?
+mk|larry|Go under a pin and push it up. Slowly, my friend.|Najeď pod kolík a tlač ho nahoru. Pomalu, kamaráde.
+mk|larry|Push too hard and the pick snaps. Then everybody knows it was you.|Když přitlačíš moc, šperhák praskne. A všichni budou vědět, žes to byl ty.
+mk|larry|Smash that crow button, and never tell your principal!|Mačkej tlačítko s vránou a nikdy to neříkej řediteli!
+mk|larry|Welcome to Locker Larry! Today: the school locker.|Vítejte u Skříňkáře Larryho! Dneska: školní skříňka.
+mk|larry|When it glows gold, let go. Click! That one is done.|Když zezlátne, pusť. Cvak! Ten máš hotový.
+mk|mike|Hi. I'm Mike. Mike Hambabager.|Ahoj. Já jsem Mike. Mike Hambabager.
+mk|mike|It's Ham-ba-ba-ger. It's a very old name.|Je to Ham-ba-ba-ger. Je to moc staré jméno.
+mk|prin|A broken pick in a locker. And who is standing next to it?|Zlomený šperhák ve skříňce. A kdo u ní stojí?
+mk|vg1|Mine flies better than yours!|Moje letí líp než tvoje!
+mk|vk1|Incoming! Duck!|Pozor, letí to! K zemi!
+rdv|kid|My own bike! Zero horsepower, one zero.|Moje vlastní kolo! Nula koňských sil, jedna nula.
+rdv|kid|Electric. Silent. I'm basically a spy.|Elektrická. Tichá. Jsem v podstatě špion.
+rdv|kid|Ow! Who put a wall there?|Au! Kdo sem dal tu zeď?
+rdv|kid|The brakes are more of a suggestion.|Brzdy jsou spíš jen návrh.
+rdv|kid|Battery's dead. Now it's just a very expensive skateboard.|Baterka je vybitá. Teď je to jen strašně drahý skateboard.
+rdv|kid|Eighty-nine euros for freedom. That's cheap.|Osmdesát devět eur za svobodu. To je levné.
+rdv|kid|I'd have to sell a kidney for that. Maybe Edward's.|Na to bych musel prodat ledvinu. Třeba Edwardovu.
+rdv|kid|That won't fit under my jacket. I tried.|To se mi pod bundu nevejde. Zkoušel jsem to.
+rdv|evka|Take this bag to the bus stop on the paper. Quick, the ice cream is melting!|Odvez tuhle tašku na zastávku, co je na papírku. Rychle, taje zmrzlina!
+rdv|kid|Delivery! Please don't ask why it's wet.|Rozvoz! Neptejte se, prosím, proč je to mokré.
+rdv|kid|Too late. Half the money, all of the shame.|Pozdě. Půlka peněz, ale celá ostuda.
+rdv|kid|I'm a professional now. A wet, tired professional.|Teď jsem profík. Mokrý, unavený profík.
+tw2|kid|The mayor is out. The mayor is always out when something burns.|Starosta tu není. Starosta tu nikdy není, když něco hoří.
+tw2|kid|Justice for all. The small print says not for you.|Spravedlnost pro všechny. Malým písmem: pro tebe ne.
+tw2|kid|The only place in town where nobody yells at me. Of course it's closed.|Jediné místo ve městě, kde na mě nikdo neřve. Samozřejmě je zavřené.
+tw2|kid|Local boy missing. Page nine, right under the lawn mower sale.|Zmizel místní chlapec. Strana devět, hned pod slevou sekaček.
+tw2|kid|There's a very small one in the window. I wish I hadn't looked.|Ve výloze je jedna úplně malá. Kéž bych se nedíval.
+tw2|kid|One swing is missing. So are most of the kids.|Jedna houpačka chybí. A většina dětí taky.
+tw2|kid|Kevin's father paid for these seats. That's why Kevin never loses.|Tyhle sedačky zaplatil Kevinův táta. Proto Kevin nikdy neprohraje.
+tw2|kid|They drained it three summers ago. Nobody will say why.|Vypustili ho před třemi lety. Nikdo neřekne proč.
+tw2|kid|People say don't come here after dark. People here say the same about my street.|Lidi říkají, ať sem po setmění nechodím. Tady říkají totéž o mojí ulici.
+tw2|kid|Vacancy. There's always a vacancy. Nobody stays here twice.|Volné pokoje. Vždycky jsou volné. Nikdo tu nespí dvakrát.
+tw2|kid|If they send me back, I go here. I still know which window was mine.|Když mě vrátí, půjdu sem. Pořád vím, které okno bylo moje.
+tw2|kid|Fourteen and older. I'm too small. For now.|Od čtrnácti let. Jsem moc malý. Zatím.
+tw2|kid|It's just a house. Just a house with a cellar.|Je to jen dům. Jen dům se sklepem.
+tw2|kid|Grey and Son. The sign is all that's left of the son.|Grey a syn. Ze syna zbyla jen ta cedule.
+tw2|kid|This river ends in Miller's Lake. I don't look too long.|Tahle řeka končí v Millerově jezeře. Radši se nedívám dlouho.
+tw2|kid|From up here the whole town is small. Now you know how it feels.|Odsud je celé město malinké. Teď víte, jaké to je.
+cfe|kid|Coffee House. It smells like people who have a home.|Coffee House. Voní to tu jako lidi, co mají domov.
+cfe|kid|Full again. Everybody in this town drinks. Some of them drink coffee.|Zase plno. V tomhle městě pijí všichni. Někteří i kávu.
+cfe|ann|Welcome to H and M Coffee House. I'm Ann. What can I get you?|Vítej v H&M Coffee House. Já jsem Ann. Co ti dám?
+cfe|ann|You again. Good. I start to worry when you don't come.|Zase ty. Dobře. Když nechodíš, začínám se bát.
+cfe|ann|Coffee is for adults. You get the decaf and the same tired face.|Káva je pro dospělé. Ty dostaneš bezkofeinovou a stejně unavený výraz.
+cfe|ann|My grandmother's recipe. From Iloilo. She baked it when somebody came home. Or didn't.|Recept mojí babičky. Z Iloila. Pekla ho, když se někdo vrátil domů. Nebo nevrátil.
+cfe|ann|That's not enough, anak. But the dishes don't wash themselves.|To je málo, anak. Ale nádobí se samo neumyje.
+cfe|ann|Here. Sit down before you fall down.|Tady máš. Sedni si, než spadneš.
+cfe|kid|Why is there a missing poster by the door?|Proč máte u dveří plakát o pohřešovaném?
+cfe|ann|Because everybody else took theirs down.|Protože všichni ostatní už ho sundali.
+cfe|kid|Do you know who gave me this?|Víte, od koho mám tuhle modřinu?
+cfe|ann|I called the police about you once. They bought two coffees and left.|Jednou jsem kvůli tobě volala policii. Koupili si dvě kávy a odešli.
+cfe|kid|How did they take it?|A jakou si dali?
+cfe|ann|Black. Like their conscience.|Černou. Jako svědomí.
+cfe|kid|Where are you from?|Odkud jste?
+cfe|ann|The Philippines. I came for one year. That was in two thousand and nine.|Z Filipín. Přijela jsem na rok. To bylo v roce dva tisíce devět.
+cfe|kid|Why did you stay?|Proč jste zůstala?
+cfe|ann|Somebody has to remember how this town takes its coffee. And what it did.|Někdo si musí pamatovat, jakou kávu tohle město pije. A co udělalo.
+cfe|ann|Ten cups. Clean, not wet. Ten euros.|Deset hrnků. Čistých, ne mokrých. Deset eur.
+cfe|kid|Lipstick, ash, and one tooth. I hope it's a tooth.|Rtěnka, popel a jeden zub. Snad je to zub.
+cfe|ann|Good hands. Here, ten euros. Hide it from your father.|Šikovné ruce. Tady máš deset eur. Schovej je před tátou.
+cfe|ann|Broken cups come out of the pay. Life works the same way.|Rozbité hrnky strhávám z výplaty. V životě je to stejné.
+cfe|ann|That's enough for today. A child should not work every day. Even here.|Pro dnešek stačí. Dítě nemá pracovat každý den. Ani tady.
+cfe|kid|Hot. Sweet. For five minutes nothing hurts.|Horké. Sladké. Pět minut nic nebolí.
+cfe|kid|It's purple. It's the best thing that happened to me this year. That's sad.|Je to fialové. Je to to nejlepší, co se mi letos stalo. To je smutné.
+cfe|kid|Tastes like coffee that gave up.|Chutná to jako káva, co to vzdala.
+cfe|kid|Butter. So that's what rich people's mornings taste like.|Máslo. Takže takhle chutná ráno bohatých.
+cfe|kid|Nobody is yelling. I don't know what to do with my ears.|Nikdo nekřičí. Nevím, co mám dělat s ušima.
+cfe|cu3|They found the Grey boy's boat. Never the boy.|Našli loďku toho kluka od Greyových. Kluka nikdy.
+cfe|cu4|My sister works at the children's home. She doesn't sleep anymore.|Sestra dělá v dětském domově. Už vůbec nespí.
+cfe|cu2|Don't stare. It's that foster kid. Poor thing. Anyway, how was your holiday?|Nekoukej tam. To je ten kluk z pěstounské péče. Chudák. A jaká byla dovolená?
+cfe|cu1|Somebody should do something about that boy. Not me, of course.|S tím klukem by měl někdo něco udělat. Já samozřejmě ne.
+cfe|cu3|The factory closed, the pool closed. The jail got a new wing.|Zavřeli fabriku, zavřeli bazén. Věznice má nové křídlo.
+cfe|cu4|You hear screaming from that house at night. You turn up the TV.|Z toho domu je v noci slyšet křik. Tak si pustíte televizi hlasitěji.
+cfe|cu1|Kevin's father bought the police a new car. Nice man.|Kevinův otec koupil policii nové auto. Hodný člověk.
+cfe|cu2|He's so thin. Maybe it's a diet.|Je tak hubený. Třeba drží dietu.
+cfe|ann|Take care, anak. Really.|Opatruj se, anak. Vážně.
+cfe|kid|Ron Grey, eight years old. The paper is yellow. Nobody replaced it.|Ron Grey, osm let. Papír je zažloutlý. Nikdo ho nevyměnil.
+cfe|kid|Open mic every Friday. I know three chords and all of them are sad.|Otevřený mikrofon každý pátek. Umím tři akordy a všechny jsou smutné.
+bin|kid|Empty. I need the trash bag first. It's in the kitchen.|Prázdný. Nejdřív potřebuju pytel s odpadky. Je v kuchyni.
+bin|kid|The bag is still on the hallway floor. Thanks, Kelko.|Pytel pořád leží na podlaze v předsíni. Díky, Kelko.
+bin|kid|Dead end. The town is at the other end of the street.|Slepá ulice. Město je na druhém konci ulice.
+plc|kid|It's quiet here. Even the floor is afraid to creak.|Je tu ticho. I podlaha se bojí zavrzat.
+plc|kid|Back again. The ceiling hasn't fallen on me yet.|Zase tady. Strop na mě ještě nespadl.
+plc|prst|Come in, child. Sit down. Nobody will ask you anything here.|Pojď dál, dítě. Posaď se. Tady se tě nikdo na nic ptát nebude.
+plc|kid|That's the nicest thing anybody said to me this week.|To je to nejhezčí, co mi tenhle týden někdo řekl.
+plc|prst|Your collar is torn. Who did that?|Máš roztržený límec. Kdo to udělal?
+plc|kid|I fell. On three people.|Upadl jsem. Na tři lidi.
+plc|prst|I baptized all three of them. I sometimes think I should have used more water.|Všechny tři jsem křtil. Občas si říkám, že jsem měl použít víc vody.
+plc|prst|Ron used to sit in the front row. Every Sunday, with his father.|Ron sedával v první řadě. Každou neděli, s tátou.
+plc|kid|Does his father still come?|Chodí sem jeho táta ještě?
+plc|prst|At night. He has a key. He talks to the photograph.|V noci. Má klíč. Mluví na tu fotografii.
+plc|kid|And what does the photograph say?|A co na to ta fotografie?
+plc|prst|We are told that the last shall be first. Look around this town and be patient.|Je psáno, že poslední budou prvními. Rozhlédněte se po tomhle městě a mějte trpělivost.
+plc|prst|Everybody here saw something last winter. And everybody here kept silent.|Každý z vás loni v zimě něco viděl. A každý z vás mlčel.
+plc|prst|A lie is a small stone. This church is built from very big ones.|Lež je malý kámen. Tenhle kostel stojí na hodně velkých.
+plc|prst|Pray for the children who came home late. And for the one who did not.|Modlete se za děti, které přišly domů pozdě. A za to jedno, které nepřišlo.
+plc|prsw|Is that Brenda's boy? He looks thinner every week.|To je ten kluk od Brendy? Každý týden je hubenější.
+plc|prsm|Not our business. Sing.|To není naše věc. Zpívej.
+plc|prsw|Somebody should say something.|Někdo by měl něco říct.
+plc|prsm|Somebody always should.|Někdo by vždycky měl.
+plc|prst|Speak, child. The wall is thin, but I am deaf when I need to be.|Mluv, dítě. Stěna je tenká, ale když je třeba, jsem hluchý.
+plc|kid|I took money from a man's wallet. He never noticed. That's the sad part.|Vzal jsem chlapovi peníze z peněženky. Nevšiml si. To je na tom to smutné.
+plc|kid|I broke a clock over somebody's head. It was a nice clock.|Rozbil jsem někomu hodiny o hlavu. Byly to hezké hodiny.
+plc|kid|I wish they were gone. All three of them.|Přeju si, aby zmizeli. Všichni tři.
+plc|prst|Three prayers. And put back what you can.|Tři modlitby. A vrať, co se vrátit dá.
+plc|prst|Hm. Did it at least hit the right head?|Hm. Trefily ty hodiny aspoň správnou hlavu?
+plc|prst|I know. So do I, sometimes. Go home, child. Do not carry it alone.|Já vím. Já někdy taky. Běž domů, dítě. Nenos to v sobě sám.
+plc|kid|I have nothing to confess. I'm the one things happen to.|Nemám se z čeho zpovídat. Já jsem ten, komu se věci dějí.
+plc|prst|Then sit here for a while. It's the only locked door in town that opens for you.|Tak tu chvíli seď. Jsou to jediné dveře ve městě, které se ti otevřou.
+plc|kid|One euro for a candle. For Ron. Somebody has to.|Euro za svíčku. Za Rona. Někdo musí.
+plc|kid|I don't even have one euro. Sorry, Ron.|Nemám ani jedno euro. Promiň, Rone.
+plc|kid|For those who have less. That's me. It's basically my money.|Pro ty, kdo mají míň. To jsem já. Vlastně jsou to moje peníze.
+plc|kid|Got it. Now I feel sick. Rich, but sick.|Mám to. A je mi špatně. Jsem bohatý, ale je mi špatně.
+plc|prst|Child. If you needed it, you could have asked.|Dítě. Kdybys to potřeboval, stačilo říct.
+plc|kid|The box is empty. Somebody was faster. Oh. It was me.|Pokladnička je prázdná. Někdo byl rychlejší. Aha. Já.
+plc|kid|Hymn number six. Nobody ever gets to number six.|Píseň číslo šest. K šestce se nikdy nikdo nedostane.
+plc|kid|A rocket. Inside a building. Who do I have to be to live here?|Raketa. Uvnitř budovy. Čím musím být, abych tu mohl bydlet?
+plc|kid|My favorite place in this town. Everything here is trying to leave.|Moje nejoblíbenější místo ve městě. Všechno se odsud snaží odletět.
+plc|tkt|Children two euros. Where are your parents?|Děti dvě eura. Kde máš rodiče?
+plc|kid|It says orphans are free.|Píše se tu, že sirotci mají vstup zdarma.
+plc|tkt|Oh. Well. Go on, then. Don't touch anything.|Aha. No. Tak běž. A na nic nesahej.
+plc|tkt|You again. You know the exhibits better than our guide.|Zase ty. Znáš exponáty líp než naše průvodkyně.
+plc|grd|Hands where I can see them, kid.|Ruce tak, abych na ně viděl, kluku.
+plc|kid|They're at the end of my arms. As usual.|Jsou na konci paží. Jako obvykle.
+plc|grd|Thirty years I guard that igniter. Nobody ever tried to steal it. Nobody.|Třicet let hlídám ten zapalovač. Nikdo se ho nikdy nepokusil ukrást. Nikdo.
+plc|kid|You sound disappointed.|To zníte zklamaně.
+plc|grd|Hey! Put that down! Out! And don't come back today!|Hej! Polož to! Ven! A dneska už se nevracej!
+plc|grd|I said not today, kid.|Řekl jsem, že dneska ne, kluku.
+plc|gid|The Hermes flew only once. The pilot said space was quieter than his marriage.|Hermes letěl jen jednou. Pilot řekl, že ve vesmíru je větší ticho než v jeho manželství.
+plc|gid|This suit weighs eighty two kilos. No, you cannot try it on.|Tenhle skafandr váží osmdesát dva kilo. Ne, vyzkoušet si ho nemůžete.
+plc|gid|The big rocket fell into Miller's Lake. We tell the fish it was on purpose.|Velká raketa spadla do Millerova jezera. Rybám říkáme, že to bylo schválně.
+plc|kid|Hermes Four. Flew once, came back twice. In pieces, I guess.|Hermes čtyři. Letěl jednou, vrátil se dvakrát. Asi po kusech.
+plc|kid|A hundred and eighty kilos of fuel every second. And I'm short of one match.|Sto osmdesát kilo paliva za vteřinu. A mně chybí jedna sirka.
+plc|kid|A rock from the Moon. It got out of here. In the wrong direction.|Kámen z Měsíce. Ten se dostal pryč. Akorát špatným směrem.
+plc|kid|An igniter. A real one. Mine keeps failing. This one doesn't.|Zapalovač. Opravdový. Ten můj pořád selhává. Tenhle ne.
+plc|kid|Smell: gunpowder and old socks. So, my closet.|Vůně: střelný prach a staré ponožky. Takže můj kumbál.
+plc|kid|Orion Two, ready for launch. Nobody will miss me.|Orion dva, připraven ke startu. Nikomu chybět nebudu.
+plc|kid|Docked. For ten seconds I was somebody.|Připojeno. Na deset vteřin jsem někdo byl.
+plc|kid|We all died. Even the simulator hates me.|Všichni jsme umřeli. I ten simulátor mě nesnáší.
+plc|kid|Wait until he looks away.|Počkat, až se podívá jinam.
+plc|kid|Now it's mine. Thirty years, and he blinked.|A je můj. Třicet let, a mrkl.
+plc|kid|The glass is empty now. Almost like me.|Vitrína je teď prázdná. Skoro jako já.
+srv|kid|A hand. Somebody built a giant hand just to break things. I get it.|Ruka. Někdo postavil obří ruku jen na to, aby ničila věci. Chápu ho.
+srv|rus|Hey! Who is sitting in my crane?|Hej! Kdo mi to sedí v jeřábu?
+srv|kid|An adult. A very short one.|Dospělý. Jen hodně malý.
+srv|rus|Good enough. Grab a wreck, squeeze it till it snaps, drop it in the press. I pay by the cube.|To stačí. Chyť vrak, mačkej, dokud nepraskne, a hoď ho do lisu. Platím od kostky.
+srv|rus|You again, short adult. The cars are not going to break themselves.|Zase ty, malý dospělý. Ta auta se sama nerozbijou.
+srv|kid|Got you.|Mám tě.
+srv|kid|Come here. This will hurt. You, not me.|Pojď sem. Bude to bolet. Tebe, ne mě.
+srv|kid|I caught air. Very expensive air.|Chytil jsem vzduch. Hodně drahý vzduch.
+srv|kid|One car. Now two. I am a factory.|Jedno auto. Teď dvě. Jsem továrna.
+srv|kid|It broke in the middle. I know the feeling.|Prasklo to uprostřed. Ten pocit znám.
+srv|kid|That one was for Monday.|Tohle bylo za pondělí.
+srv|kid|Nobody laughs at the kid with the giant hand.|Klukovi s obří rukou se nikdo nesměje.
+srv|rus|Listen to that. Better than the radio.|Poslouchej to. Lepší než rádio.
+srv|rus|Whose car was that? Never mind. Nobody's now.|Čí to bylo auto? Nevadí. Teď už ničí.
+srv|rus|Stand clear. The press does not know the difference.|Ustup. Lis nepozná rozdíl.
+srv|rus|Nice cube. The money is yours.|Pěkná kostka. Peníze jsou tvoje.
+srv|kid|From a family car to a coffee table.|Z rodinného auta konferenční stolek.
+srv|rus|A few more and I'll adopt you.|Ještě pár a adoptuju tě.
+srv|kid|That's what the last ones said.|To říkali i ti poslední.
+srv|rus|Out of cars? Fresh ones are on the way.|Došla auta? Čerstvá už jedou.
+srv|kid|And I'm small again.|A zase jsem malý.
+srv|rus|That's already a cube, genius.|To už je kostka, génie.
+hal|kid|Marble. So this is where all the money went.|Mramor. Tak tady skončily všechny ty peníze.
+hal|kid|Back in the temple of paper.|Zase v chrámu papíru.
+hal|prtr|Take a number. Sit down. Give up hope.|Vezmi si číslo. Sedni si. Vzdej se naděje.
+hal|kid|How long does it take?|Jak dlouho to trvá?
+hal|prtr|My father is still waiting. He has number seven.|Můj otec pořád čeká. Má číslo sedm.
+hal|prtr|You again. The queue did not get any shorter.|Zase ty. Fronta se nezkrátila.
+hal|kid|Four hundred and twelve. They are serving nine.|Čtyři sta dvanáct. Obsluhují devítku.
+hal|clka|Next! What do you want, little boy?|Další! Co chceš, chlapečku?
+hal|kid|A driver's license.|Řidičák.
+hal|clka|And how old are you?|A kolik ti je?
+hal|kid|Old enough to hate that question.|Dost na to, abych tu otázku nesnášel.
+hal|clka|Special permits are signed by Mr. Matthews. Second floor. He never signs anything.|Zvláštní povolení podepisuje pan Matthews. Druhé patro. Nikdy nic nepodepíše.
+hal|clka|Matthews. Second floor. Next!|Matthews. Druhé patro. Další!
+hal|clkb|Taxes? You don't even have a wallet.|Daně? Vždyť nemáš ani peněženku.
+hal|kid|Then we both got lucky.|Tak to máme štěstí oba.
+hal|kid|Complaints. Closed since 1987. I'd like to complain about that.|Stížnosti. Zavřeno od roku 1987. Na to bych si rád stěžoval.
+hal|mtw|Who let you in here?|Kdo tě sem pustil?
+hal|kid|I need a permit to drive a car.|Potřebuju povolení řídit auto.
+hal|mtw|To drive. You can't even see over this desk.|Řídit. Vždyť nevidíš ani přes tenhle stůl.
+hal|kid|Then sign it under the desk.|Tak to podepište pod stolem.
+hal|mtw|Listen, you little rat. I decide who drives in this town. You will walk. All your life. Get out.|Poslouchej, ty malá kryso. O tom, kdo v tomhle městě řídí, rozhoduju já. Ty budeš chodit pěšky. Celý život. Vypadni.
+hal|mtw|No. The tape stays in the archive. Shelf thirteen. Nobody ever goes there.|Ne. Kazeta zůstane v archivu. Regál třináct. Nikdo tam nikdy nechodí.
+hal|kid|Nobody. That's me.|Nikdo. To jsem já.
+hal|kid|He doesn't want visitors. I wouldn't either.|Nechce návštěvy. Já bych taky nechtěl.
+hal|kid|Shelf thirteen. Nothing here. Even the sign says so.|Regál třináct. Nic tu není. Píše to i cedulka.
+hal|kid|Somebody wrote nothing on a sign. You only do that when there's something.|Někdo napsal na cedulku nic. To se dělá, jen když tam něco je.
+hal|kid|J. M. Do not copy.|J. M. Nekopírovat.
+hal|kid|I watched it. Once was enough. Then I made copies.|Pustil jsem si to. Jednou stačilo. Pak jsem udělal kopie.
+hal|arch|Hey! This is an archive, not a playground! Out!|Hej! Tohle je archiv, ne hřiště! Ven!
+hal|kid|Grey, Ron. The folder is empty. Somebody signed it out and never brought it back.|Grey, Ron. Složka je prázdná. Někdo si ji půjčil a nikdy nevrátil.
+hal|arch|Nobody comes down here. That's what I like about it.|Sem dolů nikdo nechodí. To se mi na tom líbí.
+hal|cna|The motion to discuss the motion is postponed.|Návrh na projednání návrhu se odkládá.
+hal|cnb|Seconded. When is lunch?|Podporuji. Kdy je oběd?
+hal|cnc|And what about the missing children?|A co ty zmizelé děti?
+hal|cna|That is not on today's paper.|To dnes není na programu.
+hal|kid|Nobody even looked up. Not one of them.|Nikdo ani nezvedl hlavu. Ani jeden.
+hal|kid|You're all asleep! Wake up!|Všichni spíte! Probuďte se!
+hal|cna|Order! Who let a child in? Children are not on the agenda.|Ticho! Kdo sem pustil dítě? Děti nejsou na programu.
+hal|kid|The mayor's chair. Cold. Very cold.|Starostova židle. Studená. Hodně studená.
+hal|kid|A golden phone. No cable. Just gold.|Zlatý telefon. Bez kabelu. Jen zlato.
+hal|scr1|Don't touch anything. We are on a break.|Na nic nesahej. Máme přestávku.
+hal|scr2|The break ends at five. We close at four.|Přestávka končí v pět. Zavíráme ve čtyři.
+hal|mtw|I told you to get out.|Řekl jsem ti, ať vypadneš.
+hal|kid|You forgot something in the archive.|Něco jste si zapomněl v archivu.
+hal|mtw|Where did you get that?|Kde jsi to vzal?
+hal|kid|Shelf thirteen. Nothing there. You wrote it yourself.|Regál třináct. Nic tam není. Sám jste to napsal.
+hal|mtw|Give it to me. Now.|Dej mi to. Hned.
+hal|kid|Sure. But first we watch it together.|Jasně. Ale nejdřív se na to spolu podíváme.
+hal|kid|Nice television. Big. You can see everything.|Pěkná televize. Velká. Je na ní vidět všechno.
+hal|mtw|Turn it off.|Vypni to.
+hal|kid|No. Look at it.|Ne. Dívejte se.
+hal|mtw|I said turn it off!|Řekl jsem, vypni to!
+hal|mtw|I will burn it. I will burn it right now.|Spálím to. Hned teď to spálím.
+hal|kid|Go ahead. Keep it. I have five more.|Klidně. Nechte si ji. Mám jich ještě pět.
+hal|mtw|How much do you want?|Kolik chceš?
+hal|kid|I don't want money. I want to drive.|Nechci peníze. Chci řídit.
+hal|mtw|To drive?|Řídit?
+hal|kid|One paper. Your name at the bottom.|Jeden papír. Vaše jméno dole.
+hal|mtw|You are a child.|Jsi dítě.
+hal|kid|And you are finished. Unless you have a pen.|A vy jste skončil. Pokud teda nemáte pero.
+hal|mtw|And the other five?|A těch dalších pět?
+hal|kid|They sleep well. As long as I drive well.|Spí dobře. Dokud se mi dobře jezdí.
+hal|kid|My first official document. I'm going to frame it.|Můj první úřední dokument. Dám si ho zarámovat.
+hal|kid|An old car. Keys inside. A paper that says I can. What could go wrong?|Staré auto. Klíčky uvnitř. A papír, že můžu. Co by se mohlo pokazit?
+hal|kid|I need a paper first. This town loves papers.|Nejdřív potřebuju papír. Tohle město papíry miluje.
+hal|kid|That tree came out of nowhere.|Ten strom se objevil odnikud.
+hal|kid|I have a permit! Any car! It says so!|Mám povolení! Na jakékoli auto! Píše se to tam!
+hal|kid|It smells like soap and bad news.|Smrdí to tu mýdlem a špatnými zprávami.
+hal|rcp|Name, age, and what hurts.|Jméno, věk a co tě bolí.
+hal|kid|Nobody. Old enough. Everything.|Nikdo. Dost. Všechno.
+hal|rcp|Take a seat. The doctor will see you before Easter.|Posaď se. Doktor tě vezme ještě před Velikonoci.
+hal|rcp|Still alive? Good. Exam room, on the left.|Ještě žiješ? Dobře. Ordinace, vlevo.
+hal|doc|So. Where did you get these bruises?|Tak. Kde jsi přišel k těm modřinám?
+hal|kid|The stairs.|Schody.
+hal|doc|Which stairs?|Které schody?
+hal|kid|The ones at school. They're called Kevin.|Ty ve škole. Jmenují se Kevin.
+hal|doc|I see. I can fix the bruises. I can't fix Kevin.|Chápu. Modřiny spravím. Kevina ne.
+hal|kid|That's fine. I'm working on it.|To nevadí. Pracuju na tom.
+hal|doc|Breathe in. Breathe out. Good. Keep doing that.|Nádech. Výdech. Dobře. V tom pokračuj.
+hal|doc|Nothing broken. Come back when it is.|Nic zlomeného. Přijď, až bude.
+hal|kid|A skull. Everybody has one. Not everybody uses it.|Lebka. Má ji každý. Ne každý ji používá.
+hal|kid|I can read every letter. It's people I can't read.|Přečtu každé písmeno. Číst neumím jen v lidech.
+hal|pta|I came in for a flu shot. That was in May.|Přišel jsem na očkování proti chřipce. To bylo v květnu.
+hal|kid|And what happened?|A co se stalo?
+hal|pta|They lost my shoes. Then they lost me.|Ztratili mi boty. Pak ztratili mě.
+hal|ptb|Don't eat the soup. It's always the same soup.|Nejez tu polévku. Je to pořád ta samá polévka.
+hal|kid|Two euros for chips. That's also a crime.|Dvě eura za brambůrky. To je taky zločin.
+hal|kid|It fell out. I love gravity.|Vypadlo to. Miluju gravitaci.
+hal|nrs|Hey! Stop hitting that machine! It's a patient too!|Hej! Přestaň mlátit do toho automatu! To je taky pacient!
+hal|kid|Wheels. Finally, some respect for my legs.|Kolečka. Konečně trochu úcty k mým nohám.
+hal|nrs|No racing in the corridor!|Na chodbě se nezávodí!
+hal|kid|New record! Somebody call the newspaper!|Nový rekord! Zavolejte někdo do novin!
+hal|kid|I've seen faster soup.|Už jsem viděl i rychlejší polévku.
+hal|nrs|Visiting hours are over. They were over yesterday.|Návštěvní hodiny skončily. Skončily už včera.
+hal|kid|A rubber tube. Or, as I call it, a better slingshot.|Gumová hadička. Neboli lepší prak.
+hal|nrs|Put that back! That is not a toy!|Vrať to! To není hračka!
+hal|kid|A dark room where nobody can see me. My favorite kind.|Tmavá místnost, kde mě nikdo nevidí. Mám je nejradši.
+hal|csh|One ticket? Just one? Nobody with you?|Jeden lístek? Jen jeden? Nikdo s tebou?
+hal|kid|I don't like to share the silence.|Nerad se dělím o ticho.
+hal|csh|Three euros. Hall one. There is no hall two.|Tři eura. Sál jedna. Sál dva neexistuje.
+hal|csh|You don't have enough. The sidewalk is free.|Nemáš dost. Chodník je zadarmo.
+hal|csh|You already have a ticket, sweetheart.|Lístek už máš, zlatíčko.
+hal|usb|No ticket, no movie. No exceptions.|Bez lístku není film. Bez výjimek.
+hal|usb|Enjoy the movie. Somebody has to.|Užij si film. Někdo musí.
+hal|usb|Nice try. Out.|Hezký pokus. Ven.
+hal|kid|The best seat is always the one you didn't pay for.|Nejlepší místo je vždycky to, které sis nezaplatil.
+hal|csh|Popcorn. Two euros. It was made this year.|Popcorn. Dvě eura. Je ještě letošní.
+hal|kid|Tastes like a warm box. I love it.|Chutná jako teplá krabice. Miluju to.
+hal|nar|Once there was a man nobody invited anywhere.|Byl jednou jeden muž, kterého nikdo nikam nezval.
+hal|nar|So he built a rocket. And he invited himself.|Tak postavil raketu. A pozval se sám.
+hal|nar|The whole town came to laugh.|Celé město se přišlo smát.
+hal|nar|Five. Four. Three. Two. One.|Pět. Čtyři. Tři. Dva. Jedna.
+hal|nar|Nobody laughed after that.|Potom už se nikdo nesmál.
+hal|nar|They looked up for the rest of their lives.|Do konce života se dívali vzhůru.
+hal|kid|That's not a movie. That's a plan.|To není film. To je plán.
+hal|ppl|Hey! Who threw that?|Hej! Kdo to hodil?
+hal|kid|It's a movie in three dimensions.|Je to trojrozměrný film.
+hal|kid|New high score. Put my name on it. All of it.|Nový rekord. Napište tam moje jméno. Celé.
+hal|kid|The asteroids cheat.|Ty asteroidy podvádějí.
+hal|kid|Thousands of books. And every single one is quieter than my mom.|Tisíce knih. A každá je tišší než moje máma.
+hal|lbr|Quiet, please!|Ticho, prosím!
+hal|lbr|This is a library. Not a zoo.|Tohle je knihovna. Ne zoo.
+hal|lbr|Out! Come back when you learn to walk!|Ven! Vrať se, až se naučíš chodit!
+hal|lbr|You're new. Nobody your age comes here on purpose.|Ty jsi tu nový. V tvém věku sem nikdo nechodí schválně.
+hal|kid|I'm hiding.|Schovávám se.
+hal|lbr|Best reason there is. Rockets are in the first row.|To je ten nejlepší důvod. Rakety jsou v první řadě.
+hal|lbr|Whisper, please.|Šeptej, prosím.
+hal|kid|I didn't say anything.|Nic jsem neřekl.
+hal|lbr|You were thinking loudly.|Myslel sis to moc nahlas.
+hal|kid|Rocketry for beginners. And other people with no friends. They know me.|Raketová technika pro začátečníky. A další lidi bez kamarádů. Oni mě znají.
+hal|kid|Use more fuel than you think. And don't stand under it.|Použij víc paliva, než si myslíš. A nestůj pod tím.
+hal|kid|I'm borrowing it. For about fifty years.|Půjčuju si ji. Tak na padesát let.
+hal|kid|Local boy still missing. Front page. Then page three. Then page nine.|Místní chlapec se stále pohřešuje. Titulní strana. Pak strana tři. Pak strana devět.
+hal|kid|After that it's just lawn mowers.|Potom už jsou tam jen sekačky na trávu.
+hal|kid|The world. Mostly water, and people who don't like me.|Svět. Většinou voda a lidi, co mě nemají rádi.
+hal|vg1|Are you hiding too?|Taky se schováváš?
+hal|kid|I'm reading.|Čtu si.
+hal|vg1|Your book is upside down.|Máš tu knížku vzhůru nohama.
+hal|kid|It's a rocket book. There is no upside down.|Je o raketách. Tam žádné vzhůru nohama není.
+hal|kid|Oil, rubber and stolen bicycles. Smells like business.|Olej, guma a kradená kola. Voní to obchodem.
+hal|stn|Derek isn't here. Derek was never here. Who's asking?|Derek tu není. Derek tu nikdy nebyl. Kdo se ptá?
+hal|kid|Nobody.|Nikdo.
+hal|stn|Good. Nobody is my best customer.|Dobře. Nikdo je můj nejlepší zákazník.
+hal|stn|What do you need? And don't say answers.|Co potřebuješ? A neříkej, že odpovědi.
+hal|stn|You don't even have a car, kid. Come back with wheels.|Vždyť ani nemáš auto, kluku. Vrať se s koly.
+hal|stn|Fifteen euros. And the car was always that color.|Patnáct eur. A to auto mělo vždycky tuhle barvu.
+hal|stn|Dents? What dents? Ten euros.|Promáčkliny? Jaké promáčkliny? Deset eur.
+hal|stn|It has no dents. Give it a week.|Žádné promáčkliny nemá. Dej tomu týden.
+hal|stn|No money, no miracles.|Bez peněz žádné zázraky.
+hal|kid|It looks fast just standing there.|Vypadá rychle, i když jen stojí.
+hal|kid|Three bikes, no owners. One of them has a pink bell.|Tři kola, žádní majitelé. Jedno má růžový zvonek.
+hal|kid|Nitro. The label says do not lick. This town knows its people.|Nitro. Na štítku je: neolizovat. Tohle město zná svoje lidi.
+hal|stn|Hey! That's worth more than you are!|Hej! To má větší cenu než ty!
+hal|kid|Now my car has a secret.|Teď má moje auto tajemství.
+hal|kid|Up. Down. Up. I could do this all day.|Nahoru. Dolů. Nahoru. Tohle bych mohl dělat celý den.
+hal|kid|Whatever is under there, it's not my problem. Yet.|Ať je pod tím cokoliv, není to můj problém. Zatím.
+hal|kid|A safe. In a garage. Nothing suspicious at all.|Trezor. V garáži. Vůbec nic podezřelého.
+hal|kid|Hold on, hair!|Drž se, účese!

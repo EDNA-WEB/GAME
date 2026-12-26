@@ -1,0 +1,17 @@
+# celá kapitola 3 od začiatku do konca + pokračovanie z uloženia
+import sys
+from playwright.sync_api import sync_playwright
+src=open('ctest.py').read();i=src.index('pg.evaluate("""async()=>{')+len('pg.evaluate("""');PRE=src[i:src.index('""")',i)].replace("await celGo(0,0);await A_(1);","").replace("window.D=","window.CTN=()=>CE.tn;window.D=")
+with sync_playwright() as p:
+    b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=b.new_page(viewport={'width':480,'height':270});pg.set_default_timeout(580000);pg.on('pageerror',lambda e:print('E',(e.stack or str(e))[:700]));pg.on('console',lambda m:m.type in('error','warning') and 'GPU stall' not in m.text and 'KHR' not in m.text and print('C',m.text[:500]))
+    pg.goto('http://localhost:8123/index.html?test=1');pg.wait_for_function("document.body.classList.contains('ready')");pg.evaluate("loadAll().then(()=>window.LH=1)");pg.wait_for_function("window.LH")
+    pg.evaluate(PRE)
+    def r(n,js):
+        try:print(n,'|',pg.evaluate("async()=>{"+js+"}"),flush=True)
+        except Exception as e:print('ERR',n,str(e)[:400],flush=True)
+    r('start',"""window.TT=0;const o=tick;window.WT_=async(c,mx=90)=>{let t=0;while(!c()&&t<mx){D(.25);await W8(4);t+=.25;TT+=.25}return t};window.W1=()=>WT_(()=>G.st==='walk'&&!CE.busy);window.GO=(x,y)=>{TR.x=-4500+x;TR.y=y;G.go=null;D(.1)};window.RUN=async(id)=>{const a=CEAC.find(a=>a.id===id);if(!a.ok())return id+' NEDOSTUPNA '+G.st+' '+CE.busy+' '+CE.s;a.run();await W1();return ''};R.render=()=>{};G.sv=1;G.day=3;save();CE.auto=0;store_('mr_c3',JSON.stringify({s:'s7',st:1,tr:50,c:{pl:'a',lm:'b'},f:{n:7,eat:1,sp:1,br:4,key:1,gr:1,cw:1}}));await celGo(1);await W1();return CE.s+' '+G.st""")
+    r('chodza do dielne',"""window.WK=async(P)=>{for(const [x,y] of P){let n=0;while(Math.hypot(TR.x+4500-x,TR.y-y)>.15&&n++<900&&G.st==='walk'){const a=Math.atan2(x-TR.x-4500,-(y-TR.y));TR.yaw=a;TR.x+=Math.sin(a)*.045;TR.y-=Math.cos(a)*.045;collide(TR);D(.034);if(n%30==0)await W8(2)}if(n>=900)return 'ZASEKNUTY '+(TR.x+4500).toFixed(2)+','+TR.y.toFixed(2)+' pri '+x+','+y}return 'ok'};let r=await WK([[-.6,1.9],[-1.2,1.2],[-1.6,.6],[-3.4,.4],[-5,.1]]);r+=await RUN('c_nw');r+=await WK([[-3.6,-.1]])+await RUN('c_ca');r+=await WK([[-2.05,.6],[-1.3,1.2],[-1.35,5.1],[-2.3,5.1],[-3.2,6.1],[-4.5,6.1],[-5.0,6.9],[-5.0,7.9],[-3.3,9.3]]);return r+' wk '+CE.wk.toFixed(2)+' '+CE.s""")
+    r('zamok+debny+sachta',"let r=await RUN('c_lk');r+=await WK([[-4.6,9.9]])+await RUN('c_cs')+await WK([[-3.2,9.5]]);CEAC.find(a=>a.id==='c_cl').run();await A_(.5);for(let i=0;i<90&&CE.mg;i++){CE.kp[i%2?'l':'r']=1;D(.07)}await W1();return r+CE.s+CE.goal+' '+(TR.x+4500).toFixed(1)+','+TR.y.toFixed(1)")
+    r('dvor',"let r=await WK([[-5.6,16.6],[-6,18.4],[-6.4,22],[-2,24.6],[3.2,26.6],[4,29.2]]);if(CE.s==='s9'){await W1();r+=' chyteny? '+CE.f.cgt;CE.w.x=-4507;CE.w.y=20;CE.w.P=null;GO(4,27);r+=await WK([[4,29.3]])}return r+' '+CE.s+CE.goal+' chyt '+CE.f.cgt")
+    r('les',"let r='';for(let k=0;k<4&&CE.s==='s10';k++){await W1();r+=await WK([[9,33],[13,44],[9,54],[7,64],[9,72],[3,75.6]])+(TR.x+4500).toFixed(1)+','+TR.y.toFixed(1)+' ';await A_(.5);if(CE.bus!==undefined)break}return r+' '+CE.s+' chyt '+CE.f.cgt+' v '+JSON.stringify(CE.vp&&CE.vp.s)")
+    r('koniec',"if(CE.on&&TR.y<75.5&&!CE.busy){GO(2,75.8)}await WT_(()=>!CE.on,400);await A_(2);return G.st+' c3 '+G.c3+' '+zoneOf(TR.x,TR.y)+' stopy '+JSON.stringify(Object.keys(CE.c))+' herny cas scen '+TT+' s, dalej '+(localStorage.mr_c3||'-')")

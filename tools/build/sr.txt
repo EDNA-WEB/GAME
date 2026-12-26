@@ -1,0 +1,22 @@
+sy1|kid|A hand. Somebody built a giant hand just to break things. I get it.|Ruka. Někdo postavil obří ruku jen na to, aby ničila věci. Chápu ho.
+sy2|rus|Hey! Who is sitting in my crane?|Hej! Kdo mi to sedí v jeřábu?
+sy3|kid|An adult. A very short one.|Dospělý. Jen hodně malý.
+sy4|rus|Good enough. Grab a wreck, squeeze it till it snaps, drop it in the press. I pay by the cube.|To stačí. Chyť vrak, mačkej, dokud nepraskne, a hoď ho do lisu. Platím od kostky.
+sy5|rus|You again, short adult. The cars are not going to break themselves.|Zase ty, malý dospělý. Ta auta se sama nerozbijou.
+sg1|kid|Got you.|Mám tě.
+sg2|kid|Come here. This will hurt. You, not me.|Pojď sem. Bude to bolet. Tebe, ne mě.
+sg3|kid|I caught air. Very expensive air.|Chytil jsem vzduch. Hodně drahý vzduch.
+sc1|kid|One car. Now two. I am a factory.|Jedno auto. Teď dvě. Jsem továrna.
+sc2|kid|It broke in the middle. I know the feeling.|Prasklo to uprostřed. Ten pocit znám.
+sc3|kid|That one was for Monday.|Tohle bylo za pondělí.
+sc4|kid|Nobody laughs at the kid with the giant hand.|Klukovi s obří rukou se nikdo nesměje.
+sc5|rus|Listen to that. Better than the radio.|Poslouchej to. Lepší než rádio.
+sc6|rus|Whose car was that? Never mind. Nobody's now.|Čí to bylo auto? Nevadí. Teď už ničí.
+sp1|rus|Stand clear. The press does not know the difference.|Ustup. Lis nepozná rozdíl.
+sp2|rus|Nice cube. The money is yours.|Pěkná kostka. Peníze jsou tvoje.
+sp3|kid|From a family car to a coffee table.|Z rodinného auta konferenční stolek.
+sp4|rus|A few more and I'll adopt you.|Ještě pár a adoptuju tě.
+sp5|kid|That's what the last ones said.|To říkali i ti poslední.
+sn1|rus|Out of cars? Fresh ones are on the way.|Došla auta? Čerstvá už jedou.
+sx1|kid|And I'm small again.|A zase jsem malý.
+st1|rus|That's already a cube, genius.|To už je kostka, génie.

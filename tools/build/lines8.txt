@@ -1,0 +1,120 @@
+win|b|Stay down, freak!|Zůstaň ležet, magore!
+win|b|Is that all you got, loser?|To je všechno, lůzre?
+win|b|Go cry to your mommy!|Běž brečet za maminkou!
+win|b|Pathetic. My little sister hits harder.|Ubohý. Moje malá ségra má větší ránu.
+hurt|b|Ow! You little rat!|Au! Ty krysáku!
+hurt|b|You're dead, freak!|Jsi mrtvej, magore!
+hurt|b|Argh! Lucky shot!|Au! To byla náhoda!
+hurt|b|You'll pay for that!|Za tohle zaplatíš!
+taunt|b|Come on, zero! Hit me!|No tak, nulo! Prašť mě!
+taunt|b|What's wrong? Gonna wet your pants?|Copak? Zase se počůráš?
+taunt|b|You fight like a grandma!|Pereš se jako babička!
+taunt|b|I'm gonna fold you like a lawn chair.|Složím tě jak zahradní židli.
+crowd|b|Fight! Fight! Fight!|Rvačka! Rvačka! Rvačka!
+crowd|b|Smash him!|Rozdrť ho!
+crowd|b|Get the freak!|Nandej tomu magorovi!
+crowd|b|Break his stupid rocket too!|A rozbij mu i tu blbou raketu!
+chase|b|Stop, or you'll regret it!|Stůj, nebo budeš litovat!
+chase|b|Come back here, freak!|Vrať se, magore!
+chase|b|You can't run forever, loser!|Věčně utíkat nemůžeš, lůzre!
+chase|b|Run to your mommy, crybaby!|Utíkej za maminkou, ufňukánku!
+chase|b|When I catch you, you're toast!|Až tě chytím, máš to spočítaný!
+see|b1|Well, well. Look what crawled out of its hole.|Ale, ale. Koukejte, co vylezlo z díry.
+see|b1|Hey, freak! Did I say you could walk here?|Hej, magore! Dovolil jsem ti tudy chodit?
+see|b1|Look, it's the zero! Where's your rocket, dummy?|Hele, nula! Kde máš raketu, trubko?
+yell|b1|What did you just say to me?!|Cos mi to teď řekl?!
+yell|b2|Oh, he's got a big mouth now!|Hele, von má najednou velkou hubu!
+yell|b3|Whoa. He's actually mad.|Ty jo. On je fakt naštvanej.
+spr|b3|Relax, psycho! We were just kidding!|Klid, šílenče! Dělali jsme si srandu!
+no_vg1|vg1|Taken. Get lost, freak.|Obsazeno. Zmizni, magore.
+no_vg1|vg1|Ew. Don't even think about it.|Fuj. Na to ani nemysli.
+no_vg1|vg1|My bag deserves this seat more than you.|Moje taška si to místo zaslouží víc než ty.
+no_vg2|vg2|Shut up and keep walking.|Drž hubu a jdi dál.
+no_vg2|vg2|Sorry, no losers in this row.|Promiň, v týhle řadě lůzři nesedí.
+no_vg2|vg2|You smell like glue. Go away.|Smrdíš lepidlem. Jdi pryč.
+no_vk1|vk1|Get lost, freak.|Zmizni, magore.
+no_vk1|vk1|Shut your mouth and stand.|Drž hubu a stůj.
+no_vk1|vk1|Try the roof, rocket boy.|Zkus střechu, raketo.
+no_vb3|vb3|Nope. Loser section is in the back.|Ne. Sekce pro lůzry je vzadu.
+no_vb3|vb3|Move it, weirdo.|Táhni, podivíne.
+no_vb3|vb3|I'd rather sit with the garbage.|To si radši sednu k odpadkům.
+sh_home|kid|Leave me alone!|Nechte mě být!
+sh_home|kid|Get off my back!|Dejte mi pokoj!
+sh_home|kid|I said I'm coming! Jeez!|Vždyť už jdu! Ježiši!
+sh_home|kid|Nobody listens to me in this house!|V tomhle domě mě nikdo neposlouchá!
+sh_str|kid|What are you looking at?!|Na co čumíte?!
+sh_str|kid|Back off, morons!|Odprejskněte, pitomci!
+sh_str|kid|You want some?! Come on!|Chceš nějakou?! Tak pojď!
+sh_str|kid|Shut your face!|Drž hubu!
+sh_bus|kid|Fine! I didn't want your stupid seat anyway!|Fajn! Stejně jsem to vaše blbý místo nechtěl!
+sh_bus|kid|Shut up! All of you!|Sklapněte! Všichni!
+sh_bus|kid|You're all a bunch of sheep!|Jste jedno velký stádo ovcí!
+mom_hi|mom|Hey! Watch your tone, mister.|Hej! Dej si pozor na tón, mladej pane.
+mom_hi|mom|Honey, there's no need to shout.|Zlato, nemusíš křičet.
+mom_mid|mom|Do not shout at me in this house!|V tomhle domě na mě křičet nebudeš!
+mom_mid|mom|One more word and you're grounded.|Ještě slovo a máš zaracha.
+mom_lo|mom|You want to shout? Then you can cook your own dinner.|Chceš křičet? Tak si uvař večeři sám.
+mom_lo|mom|I'm done with this. Talk to the wall.|Já už toho mám dost. Povídej si se zdí.
+dad_hi|dad|Easy, tiger. What's wrong?|Klid, tygře. Co se děje?
+dad_mid|dad|Try that again and the computer is gone.|Zkus to ještě jednou a počítač je pryč.
+dad_mid|dad|Who do you think you're talking to?|S kým si myslíš, že mluvíš?
+dad_lo|dad|Shout all you want. You're not getting a cent from me.|Křič si, jak chceš. Ode mě nedostaneš ani cent.
+eva_lo|evka|No shouting in my shop! Out!|V mém obchodě se nekřičí! Ven!
+drv_hi|drv|Hey, hey. Volume down, boss.|Hej, hej. Ztlum to, šéfe.
+drv_lo|drv|One more word and you're walking to school.|Ještě slovo a jdeš do školy pěšky.
+bus_lo|vk1|Shut up, freak!|Drž hubu, magore!
+bus_lo|vg2|Oh my God, he's insane.|Ježiši, ten je šílenej.
+bus_lo|vb3|Somebody call his mommy!|Zavolejte mu někdo maminku!
+cold|mom|What is it now?|Co zase chceš?
+cold|dad|What do you want?|Co chceš?
+snark|kid|Wow, you noticed I exist.|Ty jo, tys zaregistrovala, že existuju.
+snark|mom|Excuse me? Try that again, nicely.|Prosím? Zkus to znovu, slušně.
+snark|kid|Nah, I'm good.|Ne, to je dobrý.
+snark|kid|Sorry. Bad day.|Promiň. Mám blbej den.
+snark|mom|Apology accepted. Come here, you.|Omluva přijata. Pojď sem, ty.
+snark|mom|Then go to your room until you find your manners.|Tak jdi do pokoje, než najdeš slušné vychování.
+snark|kid|Nice shirt, Dad. Did you lose a bet?|Hezká košile, tati. Prohráls sázku?
+snark|dad|Ha! You got that mouth from your mother.|Ha! Tu pusu máš po mámě.
+snark|dad|Very funny. No allowance for comedians.|Moc vtipný. Komici kapesné nedostávají.
+snark|kid|Fair enough.|Tak to beru.
+snark|kid|Worth it.|Stálo to za to.
+snark|kid|My grandma drives faster than you.|Moje babička jezdí rychleji než vy.
+snark|drv|Then your grandma can drive you tomorrow.|Tak ať tě zítra veze babička.
+snark|drv|Ha! Your grandma sounds dangerous.|Ha! Tvoje babička zní nebezpečně.
+snark|kid|Are these cookies older than me?|Jsou ty sušenky starší než já?
+snark|evka|Older and sweeter, dear.|Starší a sladší, zlatíčko.
+snark|evka|Rude boys pay double.|Drzouni platí dvojnásob.
+rude|mom|No pancakes for rude boys. You know where the bread is.|Pro drzouny palačinky nejsou. Víš, kde je chleba.
+rude|dad|After the way you talk to me? Forget it.|Po tom, jak se mnou mluvíš? Zapomeň.
+intro|kid|Leave me alone!|Nechte mě být!
+intro|kid|Come on, come on!|Dělej, dělej!
+intro|kid|Please... just let me go home.|Prosím... nechte mě jít domů.
+intro|kid|Great. The pants dream. Again.|Super. Zase ten sen s kalhotama.
+intro|b1|Get him! Don't let him get away!|Chyťte ho! Ať nám neuteče!
+intro|b3|Run, freak, run!|Utíkej, magore, utíkej!
+intro|b1|End of the line, freak.|Konečná, magore.
+intro|b2|Look at him. He's shaking!|Koukejte na něj. Klepe se!
+intro|b3|Oh my God! He wet his pants!|Ty jo! On se počůral!
+intro|b2|Somebody get the baby a diaper!|Sežeňte miminku plenku!
+intro|b1|You're a zero. You've always been a zero. And you'll always be a zero.|Jsi nula. Vždycky jsi byl nula. A vždycky nula zůstaneš.
+misc|kid|Ow. Okay. That could have gone better.|Au. Dobře. Tohle mohlo dopadnout líp.
+misc|kid|I slipped. That's my story.|Uklouzl jsem. To je moje verze.
+misc|kid|Thanks for keeping it warm, genius.|Díky, žes mi ho zahřál, génie.
+misc|kid|Same time tomorrow? No? Shame.|Zítra ve stejnou dobu? Ne? Škoda.
+misc|kid|That's what I thought.|To jsem si myslel.
+misc|mom|Finally, something useful. Start the washing machine. And no, you're not getting paid for it.|Konečně něco užitečného. Zapni pračku. A ne, peníze za to nedostaneš.
+three|b|Three on one, freak. Who said life is fair?|Tři na jednoho, magore. Kdo říkal, že je život fér?
+three|b|What, you thought I'd come alone?|Co, tys myslel, že přijdu sám?
+three|b|Get around him! Don't let him out!|Obklíčte ho! Ať neuteče!
+bomb|b|My eyes! I can't see anything!|Moje oči! Nic nevidím!
+bomb|b|You dirty little rat!|Ty špinavá kryso!
+hold|b|I got him! Hit him!|Mám ho! Prašť ho!
+hold|b|Hold still, freak!|Nehýbej se, magore!
+hold|b|Got your arms, loser. Now what?|Držím tě, nulo. A co teď?
+ko|b|You'll pay for that! Smash him!|Za tohle zaplatíš! Rozmlaťte ho!
+ko|b|He's just a kid! Get him already!|Vždyť je to prcek! Dostaňte ho konečně!
+free|kid|Get off me!|Pusť mě!
+free|kid|Let go, you ape!|Pusť, ty opice!
+flee|kid|Three of you? Yeah, no thanks. Bye!|Tři? Jo, tak to ne, díky. Čau!
+flee|kid|I'm not brave, I'm fast!|Nejsem statečnej, jsem rychlej!
+fair|kid|Three against one, and I still got it back. Run!|Tři na jednoho, a stejně to mám zpátky. Zdrhat!

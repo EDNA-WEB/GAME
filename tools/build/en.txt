@@ -1,0 +1,525 @@
+0|This browser cannot run 3D graphics (WebGL). Try Chrome or Edge.
+1|timed out loading 
+2|network
+3|image
+4|Building the room
+9|Open the door first.|Nejdřív otevři dveře.
+10|Mom
+11|Mom downstairs
+12|Dad
+13|Firefighter
+14|Fire dept
+15|Make the bed
+16|Close the wardrobe
+17|Open the wardrobe
+18|Put on pyjamas
+19|Get dressed
+20|Kick the ball
+21|Look through the telescope
+22|Sit at the desk
+23|Continue (day 
+24|)
+25|New game
+26|Wake up
+27|Get out of bed
+28|Get up
+29|Relax
+30|Close the wallet
+31|Climb down
+32|Play again
+33|Skip
+34|New day
+35|Back
+36|7:00. The alarm is ringing.
+37|Get out of bed
+38|Get ready for the day
+39|Model 01 is waiting to be built
+40|How hard will you kick?
+41|Look around
+42|Treehouse
+43|On the way to school
+44|Use the toilet
+45|Wash your hands
+46|Brush your teeth
+47|Comb your hair
+48|<span class="done">All done</span>
+49|Monday morning
+50|Focusing…
+51|Could not focus the telescope: 
+52|Drag to look, use the slider to zoom
+53|Drag with the mouse, wheel to zoom
+54|Phew… they can't get me here.|Uf… sem za mnou nemůžou.
+55|The gang by the road
+56|It's them… they want to get me again.|To jsou oni… zase na mě chtějí.
+57|They're threatening me. And they're holding a sign.|Vyhrožují mi. A drží nějaký papír.
+58|But they're way over there. And I'm in here. Ha.|Jenže oni jsou tam. A já tady. Ha.
+59|Dad's card. What could possibly go wrong?|Tátova karta. Co by se tak mohlo pokazit?
+60|Dad won't notice. Dad doesn't notice anything.|Táta si nevšimne. Táta si nikdy ničeho nevšimne.
+61|Nope. I like being alive.|Ne. Jsem rád naživu.
+62|Could not load the hallway: 
+63|Locked. Of course it is.|Zamčeno. No jasně.
+64|Locked.|Zamčeno.
+65|Unlocked.|Odemčeno.
+66|Three, two, one… liftoff!|Tři, dva, jedna… start!
+67|Put the rocket back
+68|Take the rocket
+69|Close the door
+70|Open the door
+71|Unlock
+72|Lock
+73|Close the bathroom
+74|Open the bathroom
+75|Close the bedroom
+76|Open the bedroom
+77|Door
+78|Locked. I can't go in there now.|Zamčeno. Tam teď nemůžu.
+79|Stairs down
+80|I can't go down yet.|Dolů zatím nemůžu.
+81|Wash hands
+82|Clean hands. Somebody call the news.|Čisté ruce. Zavolejte televizi.
+83|Brush teeth
+84|Shiny teeth. The ladies will faint.|Zuby se blýskají. Holky omdlí.
+85|Messy. It's called style.|Rozcuchaný. Tomu se říká styl.
+86|Parted to the side. I look like an accountant.|Pěšinka na stranu. Vypadám jak účetní.
+87|Slicked back. Mafia style.|Učesané dozadu. Jak mafián.
+88|Close
+89|Open
+90|Dad's wallet. Hello there.|Tátova peněženka. No nazdar.
+91|Dad's wallet
+92|Click a banknote or the card
+93|Put the rocket back on the shelf first.|Nejdřív vrať raketu na polici.
+94|Mom: „What is that noise?!“|Máma: Co je to za rámus?!
+95|Mom downstairs: „What's going on up there?!“|Máma zdola: Co se to tam nahoře děje?!
+96|Mom is at the door and it's locked. Who do you want to play as?
+97|Switch to Mom
+98|Stay as the boy
+99|Mom: „Did you lock yourself in? Open this door right now!“|Máma: Ty ses zamkl? Okamžitě otevři!
+100|You are Mom. The door is locked. What will you do?
+101|Kick the door down
+102|Call the fire department
+103|Mom: „Hello, fire department? My son locked himself in his room!“|Máma: Haló, hasiči? Syn se mi zamkl v pokoji!
+104|Fire dept: „We're on our way, ma'am.“|Hasiči: Jsme na cestě, paní.
+105|That rocket
+106|That ball
+107|Locking the door on me?! And all that noise!|Zamykat se přede mnou?! A ještě takový rámus!
+108|Who started that lawnmower?! It is not a toy!|Kdo nastartoval tu sekačku?! To není hračka!
+109|What's all that stomping?! No running in the house!|Co je to za dupání?! V domě se neběhá!
+110|What is that noise?! How many times have I told you, no football in your room!|Co je to za rámus?! Kolikrát jsem ti říkala, že v pokoji se nekope!
+111|And where did you get that money?!|A odkud máš ty peníze?!
+112| is mine now!
+113|Mom kicked down the locked door. 
+114|You started the mower and Mom came running. 
+115|You ran around with the rocket until Mom heard you. 
+116|You ran around the house until Mom heard you. 
+117|You kicked too hard and Mom heard you. 
+118|She also found 
+119| was taken away.
+120|Firefighter: „Take it easy, we'll open it without any damage.“|Hasič: Jen klid, dveře otevřeme bez škody.
+121|Firefighter: „Hey there, buddy! Everything okay?“|Hasič: Ahoj, šéfe! Všechno v pořádku?
+122|Mom: „He locks himself in and makes noise. I'm at my wits' end!“|Máma: Zamyká se a dělá rámus. Už si s ním nevím rady!
+123|Mom is getting up…
+124|Mom is coming for you!
+125|Mom is coming upstairs
+126|Mom is in the hallway
+127|Rocketown
+128|ground floor
+129|One moment, preparing more rooms…
+130|Could not load the rooms: 
+131|LIVE
+132|Rocket launch in 
+133|We have liftoff!
+134|Interview with the engineer
+135|the study
+136|the laundry room
+137|the kitchen
+138|the garden door
+139|Close 
+140|Open 
+141|Turn on the computer
+142|Go upstairs
+143|Go downstairs
+144|Washer
+145|Dryer
+146|Turn off the 
+147|Turn on the 
+148|dryer
+149|washer
+150|Laundry is drying. Thrilling.|Prádlo se suší. Napínavý.
+151|It just spins. Kind of like my life.|Jen se to točí. Trochu jako můj život.
+152| stopped.
+153|Go to Dad
+154|Say hi to Dad
+155|Front door
+156|Locked. I can only use the front door with my parents.
+157|Open the package
+158|Close the fridge
+159|Open the fridge
+160|Milk, juice, yoghurt. No pizza. Tragic.|Mléko, džus, jogurt. Žádná pizza. Tragédie.
+161|Say hi to Mom
+162|Mom: „Good morning! What's in your pocket?“ … „Nothing, Mom.“
+163|Mom: „Good morning, sweetheart! Breakfast is almost ready.“|Máma: Dobré ráno, poklade! Snídaně bude za chvilku.
+164|Mom: „Did you wash your hands? And no running in the house!“|Máma: Umyl sis ruce? A v domě se neběhá!
+165|Climb to the treehouse
+166|Start the mower
+167|Whoa! And they say I'm loud!|Uf! A prej že já jsem hlasitej!
+168|Garden shed
+169|Locked. But there's something huge under that cover.|Zamčeno. Ale pod tou plachtou je něco obrovskýho.
+170|Dad: „My bank just texted me: minus 
+171| €. Rocketown?! Was that you?“
+172|Dad: „Good morning! Have you seen my wallet? It feels lighter.“|Táta: Dobré ráno! Neviděl jsi moji peněženku? Zdá se mi nějaká lehčí.
+173|Dad: „Good morning, engineer! Look, a rocket is about to launch.“|Táta: Dobré ráno, konstruktére! Koukej, zrovna startuje raketa.
+174|Dad: „One day yours will be up there too. Come and watch!“|Táta: Jednou tam bude i ta tvoje. Pojď se dívat!
+175|In the package: 
+176|. Yes!
+177|I can see the whole garden from up here. My kingdom of weeds.|Odtud vidím celou zahradu. Moje království plevele.
+178|Ding-dong! The courier left a package in the hall.
+179|Firefighter: „This young man is coming with us to Crazy Hill.“|Hasič: Tenhle mládenec pojede s námi do Crazy Hill.
+180|Later that night…
+181|Firefighter: „Welcome to Crazy Hill.“|Hasič: Vítej v Crazy Hill.
+182|I just wanted to build a rocket…|Chtěl jsem jen postavit raketu…
+183|You locked yourself in and Mom called the fire department. They took you to a correctional centre. Next time, open the door.
+184|Getting dark. Bed soon. Yay.|Stmívá se. Brzo do postele. Hurá.
+185|It's late! Bed, right now!|Je pozdě! Okamžitě do postele!
+186|You passed out from exhaustion…|Usnul jsi únavou…
+187| morning
+188|Alright. Where were we?|Tak jo. Kde jsme to skončili?
+189|Kevin
+190|Rusty
+191|Micky
+192|Eva
+193|cooking
+194|folding laundry
+195|cleaning the bathroom
+196|coming to check on you
+197|sleeping
+198|watching TV
+199|working on the computer
+200|mowing the lawn
+201|fixing the treehouse
+202|working in the shed
+203|Soup and pancakes today.|Dneska bude polévka a palačinky.
+204|Don't boil over, please.|Hlavně ať nic nevykypí.
+205|How many socks can one boy have?|Kolik ponožek může mít jeden kluk?
+206|The flowers need water.|Kytky potřebují vodu.
+207|Finally, a moment for myself.|Konečně chvilka pro sebe.
+208|Who left the toothpaste open?|Kdo tu nechal otevřenou pastu?
+209|There's a rocket launch today. I can't miss it.|Dneska startuje raketa, to nesmím prošvihnout.
+210|Just this report and I'm done.|Ještě tenhle výkaz a mám hotovo.
+211|The grass is knee-high again.|Tráva je zase po kolena.
+212|Let's see if that board holds.|Podívám se, jestli to prkno drží.
+213|Where did I leave that hammer?|Kde jsem jen nechal to kladivo?
+214|Good night, sweetheart. Lights off soon, and dream of rockets.|Dobrou noc, poklade. Za chvíli zhasni a ať se ti zdá o raketách.
+215|Where is that boy again?|Kde je zase ten kluk?
+216|Those stars! One day I'll fly between them.|Ty hvězdy! Jednou mezi nimi poletím.
+217|Nothing. Forget it.|Nic. Zapomeň.
+218|I got a text from the bank. Someone shopped with my card at Rocketown. Was that you?|Přišla mi zpráva z banky. Někdo nakupoval mojí kartou v Rocketownu. Byls to ty?
+219|Yeah. It was me. Surprise.|Jo. Byl jsem to já. Překvápko.
+220|At least you told the truth. Give me the card back, and you'll work it off in the garden.|Aspoň že ses přiznal. Kartu mi vrať a peníze odpracuješ na zahradě.
+221|Okay, Dad. Sorry.|Dobře, tati. Promiň.
+222|Me? I don't even know what a card is.|Já? Já ani nevím, co je to karta.
+223|Lying doesn't pay. No computer, and go to your room!|Lhát se nevyplácí. Počítač má pauzu a ty jdeš do pokoje!
+224|Dad found out you shopped with his card, and then you lied to him. No more computer.
+225|Watch your feet, I'm mowing! What do you need?|Pozor na nohy, seču! Co potřebuješ?
+226|I'm working. What's up, engineer?|Zrovna pracuju. Co se děje, konstruktére?
+227|I'm fixing your treehouse. What do you need?|Opravuju ti domek. Co potřebuješ?
+228|Ah, my helper! What do you need?|Á, pomocník! Co potřebuješ?
+229|Good morning, engineer! What do you need?|Dobré ráno, konstruktére! Co potřebuješ?
+230|Good evening, engineer! What do you need?|Dobrý večer, konstruktére! Co potřebuješ?
+231|Hey, engineer! What do you need?|Ahoj, konstruktére! Co potřebuješ?
+232|Can I go in the shed?|Můžu do kůlny?
+233|Morning chores first. Make your bed, get dressed and brush your teeth. Then come back.|Nejdřív ranní povinnosti. Ustel si, obleč se a vyčisti si zuby. Pak přijď.
+234|Ugh. Fine. I'm on it.|Ach jo. Tak jo. Jdu na to.
+235|Here's the key. Always put the tools back, and leave the saw to me.|Tady máš klíč. Nářadí vracej na místo a pilu nech na mně.
+236|Thanks, Dad!|Díky, tati!
+237|How does a rocket actually fly?|Jak vlastně letí raketa?
+238|The engine pushes gas down, and the gas pushes the rocket up. Action and reaction. Mister Newton figured that out.|Motor tlačí plyn dolů a plyn tlačí raketu nahoru. Akce a reakce. Na to přišel pan Newton.
+239|And why doesn't it tip over?|A proč se nepřevrátí?
+240|Because its weight sits higher than the fins. That's why the nose is heavy and the fins are at the bottom.|Protože má těžiště výš než stabilizátory. Proto je špička těžší a křídla dole.
+241|Okay, that's actually cool.|Dobře, to je vlastně hustý.
+242|Great, thanks!|Super, díky!
+243|Can I get my allowance?|Dostanu kapesné?
+244|Allowance is for finished chores. You're not done yet.|Kapesné je za hotové povinnosti. Ještě ti něco chybí.
+245|Unbelievable. Child labor.|Neuvěřitelný. Dětská práce.
+246|You earned it. Here's five euros, but don't waste it.|Zasloužíš si ho. Tady máš pět eur, ale neutrať je za hlouposti.
+247|Five euros. I'm basically rich.|Pět eur. Jsem prakticky boháč.
+248|Some idiots on the street are after me.|Na ulici po mně jdou nějací idioti.
+249|If they bother you, stand your ground, or run home or to the shop and call me. Never pay them out of fear.|Když tě budou otravovat, braň se, nebo utíkej domů či do obchodu a zavolej mě. Nikdy jim nic nedávej ze strachu.
+250|Okay, I'll call you.|Dobře, zavolám tě.
+251|I'm folding laundry. Do you need something, honey?|Skládám prádlo. Potřebuješ něco, zlatíčko?
+252|I'm watering the flowers. Do you need something, honey?|Zalévám kytky. Potřebuješ něco, zlatíčko?
+253|I'm having a rest. What is it, honey?|Odpočívám. Copak, zlatíčko?
+254|It's bedtime, honey.|Je čas jít spát, zlatíčko.
+255|Good morning, sweetheart! Did you sleep well?|Dobré ráno, poklade! Jak ses vyspal?
+256|Hi, sweetheart! What would you like?|Ahoj, poklade! Co bys rád?
+257|I'm starving. Literally dying.|Umírám hlady. Doslova.
+258|Did you wash your hands? Hands first, then food.|Umyl sis ruce? Nejdřív ruce, pak jídlo.
+259|Going!|Už běžím!
+260|Here's a pancake with jam. Slow down, it won't run away.|Tady máš palačinku s marmeládou. A pomalu, neuteče ti.
+261|Yum, thanks!|Mňam, díky!
+262|Need help? Limited offer.|Chceš pomoct? Omezená nabídka.
+263|you help at home
+264|You're so sweet! Turn on the washer and I'll owe you two euros. Here, take them now.|Ty jsi zlatý! Zapni pračku a máš u mě dvě eura. Tady jsou rovnou.
+265|I'm on it.|Jdu na to.
+266|I need vinegar and baking soda for an experiment.|Potřebuju ocet a sodu na pokus.
+267|Take them from the pantry. But only experiment in the lab downstairs, with your goggles on.|Vezmi si je ze spíže, ale pokusy dělej jen dole v laboratoři a s brýlemi.
+268|Yeah, yeah. Goggles. I promise.|Jo, jo. Brýle. Slibuju.
+269|Mom, I found some money…|Mami, našel jsem peníze…
+270|Really found it? Or were you in Dad's drawer? Put it back, please.|Opravdu našel? Nebo jsi byl v tátově šuplíku? Vrať je, prosím.
+271|Okay, I'll put it back.|Dobře, vrátím je.
+272|I'm glad you told me. I'm proud of you.|Jsem ráda, že ses přiznal. Jsem na tebe pyšná.
+273|Sorry, Mom.|Promiň, mami.
+274|It was on the floor! Finders keepers!|Leželo to na zemi! Kdo najde, ten má!
+275|Hm. I'll ask your dad about that.|Hm. Na to se ještě zeptám táty.
+276|I have to go.|Už musím jít.
+277|Run! A grown-up is coming!|Padáme! Jde dospělej!
+278|Hey, freak! Where do you think you're going?|Hej, magore! Kampak, kampak?
+279|Look, the freak is all alone!|Koukejte, ten magor je tu sám!
+280|Get him!|Chyťte ho!
+281|Oh, great. Time to run!|No super. Čas zdrhat!
+282|Stop, or you'll regret it!|Stůj, nebo budeš litovat!
+283|Give me that rocket, freak!|Dej sem tu raketu, magore!
+284|You can't run forever!|Věčně utíkat nemůžeš!
+285|Run to your mommy, crybaby!|Utíkej za maminkou, ufňukánku!
+286|Home. Safe. Suckers.|Doma. V bezpečí. Trubky.
+287|you escaped the gang
+288|What's going on here? Go home, all of you!|Co se tu děje? Okamžitě jděte domů!
+289|Got you, freak! Hand over the money, or we'll beat you up.|Máme tě, magore! Naval prachy, nebo dostaneš nakládačku.
+291|Give them 5 €
+292|you paid the gang
+293|See, that wasn't so hard, zero. Bring more next time.|Vidíš, že to jde, nulo. A příště přines víc.
+294|Shout for Dad
+295|Dad! Daaad! Help!|Tati! Tatííí! Pomoc!
+296|Break free and run
+297|The gang has you surrounded. What will you do?
+298|Hey! Leave him alone, or I'm calling your parents!|Hej! Nechte ho být, nebo volám vašim rodičům!
+299|Let go of me!|Pusťte mě!
+300|you broke free
+301|Nobody's coming to help you, freak. You're ours now.|Nikdo ti nepomůže, magore. Teď jsi náš.
+302|you weren't afraid to call for help
+303|THEY GOT YOU
+304|The gang kept you on the street until dark and took your 
+305|cap
+306|. Next time fight back, or run home or to the shop.
+307|you hid in the shop
+308|What's all that shouting? Leave him alone or I'm calling the police! Come in, sweetie.|Co je to za křik? Nechte ho, nebo zavolám policii! Pojď dovnitř, zlatíčko.
+309|We're closing, sweetie. Quick, what do you need?|Už zavíráme, zlatíčko. Rychle, co potřebuješ?
+310|Welcome to Eva's! What will it be?|Vítej u Evy! Co to bude?
+311|You don't have enough money for that, sweetie.|Na to ti chybí peníze, zlatíčko.
+312|You have 
+313| €. What will you buy?
+314|Vinegar and baking soda
+315|Vinegar and baking soda. Baking, or experiments?|Ocet a soda. Budeš péct, nebo dělat pokusy?
+316|Ice cream
+317|Here you go, strawberry. It'll give you energy to run.|Prosím, jahodová. Dodá ti sílu na běhání.
+318|Batteries
+319|Batteries for your flashlight. No more fear of the dark.|Baterky do baterky. Tma tě už nepřekvapí.
+320|Leave
+321|Bye then, say hi to your parents!|Tak ahoj, a pozdravuj rodiče!
+322|test tube rainbow
+323|your first little launch
+324|Goggles on, let's do this!|Brýle na oči a jde se na to!
+325|the front door
+326|the shed
+327|the basement door
+328|Talk: 
+329|Go inside
+330|Go out to the street
+331|the basement
+332|In pyjamas? I have some dignity left.|V pyžamu? Zbytek důstojnosti ještě mám.
+333|Close the shed
+334|Open the shed
+335|Locked. Dad has the key.|Zamčeno. Klíč má táta.
+336|Look under the cover
+337|That's a huge rocket! Dad's been hiding this from me?!|To je obrovská raketa! A táta mi ji tajil?!
+338|Return the screwdriver
+339|Borrow the screwdriver
+340|A screwdriver. My precious.|Šroubovák. Můj miláček.
+341|Everything back in its place.|Všechno zpátky na místo.
+342|Do experiments
+343|Microscope
+344|Onion cells. Even the microscope makes me cry.|Buňky cibule. Brečím i z mikroskopu.
+345|Salt crystals. Tiny perfect cubes. Nerdy, but nice.|Krystalky soli. Malé dokonalé kostky. Šprtský, ale hezký.
+346|Read the blackboard
+347|The faster the gas shoots out and the lighter the rocket, the more it speeds up.|Čím rychleji plyn letí ven a čím je raketa lehčí, tím víc zrychlí.
+348|Periodic table
+349|Enter the shop
+350|Lights on
+351|Lights off
+352|Go to sleep
+353|Good night, cruel world.|Dobrou noc, krutý světe.
+354|Hydrogen is the lightest element, and it powers big rockets.|Vodík je nejlehčí prvek a pohání velké rakety.
+355|Not now, someone's in the bedroom.|Teď ne, někdo je v ložnici.
+356|Dad is using the computer right now.|U počítače teď pracuje táta.
+357|Monday
+358|Tuesday
+359|Wednesday
+360|Thursday
+361|Friday
+362|Saturday
+363|Sunday
+364| respect
+365|Nina
+366|Sam
+367|Philip
+368|Lin
+369|David
+370|Emma
+371|Sarah
+372|Oliver
+373|Thomas
+374|Laura
+375|George, bus driver
+376|Girl
+377|Boy
+378|Taken.|Obsazeno.
+379|My friend sits here.|Tady sedí moje kamarádka.
+380|Ew. No.|Fuj. Ne.
+381|Sorry, my bag is here.|Promiň, mám tu tašku.
+382|This seat is for Emma.|Tohle místo je pro Emmu.
+383|I don't want to.|Nechci.
+384|It's taken, rocket boy.|Obsazeno, raketo.
+385|Go sit in the back.|Běž si sednout dozadu.
+386|Not here.|Tady ne.
+387|No. My bag sits here.|Ne. Tady sedí moje taška.
+388|Get lost.|Zmizni.
+389|I'm not sitting with a loser.|S lůzrem sedět nebudu.
+390|Sure, sit down.|Jasně, sedni si.
+391|I heard about your rocket. Does it really fly?|Slyšela jsem o té raketě. Fakt létá?
+392|Hi, it's free.|Ahoj, je tu volno.
+393|Can I come and see your experiments?|Můžu se přijít podívat na tvoje pokusy?
+394|Come on, buddy, sit down.|Pojď, kámo, sedni si.
+395|You stood up to the gang? Legend!|Tys utekl té partě? Frajer!
+396|Okay fine, sit down.|No dobře, sedni si.
+397|I heard you're building a rocket. That's pretty cool.|Prý stavíš raketu. To je docela super.
+398|The school bus is honking in front of the house.|Před domem zatroubil školní autobus.
+399|The bus is waiting! Hurry up!|Autobus čeká! Pospěš si!
+400|You missed the bus! You're staying home and helping me today.|Ujel ti autobus! Dneska zůstaneš doma a pomůžeš mi.
+401|you missed the bus
+402|School in pyjamas? I'm unpopular enough.|Do školy v pyžamu? Už tak jsem dost neoblíbenej.
+403|Ah, our engineer! Hop on, let's go.|Á, náš konstruktér! Nastupuj, vyrážíme.
+404|Morning, boss! Find a seat, we're leaving.|Dobré ráno, šéfe! Najdi si místo, vyrážíme.
+405|Is this seat free?|Je tu volno?
+406|Can I sit here, or is your bag expecting someone?|Můžu si sednout, nebo tvoje taška na někoho čeká?
+407|Wow. Popular as always. Back to the driver, then.|Páni. Oblíbenej jako vždy. Tak zpátky k řidiči.
+408|Come up front, sit with me.|Pojď sem dopředu, sedni si ke mně.
+411|In the basement. Bring snacks and I'll show you.|Ve sklepě. Přines svačinu a ukážu ti ji.
+412|We're at school. Hang in there, boss!|Jsme u školy. Drž se, šéfe!
+413|Why does everyone treat me like a disease?|Proč se ke mně všichni chovají jak k nemoci?
+414|The kids are scared of the gang. Whoever sits with you is next. Show them you're not afraid, and it'll change.|Děcka se bojí party. Kdo sedí s tebou, je na ráně taky. Ukaž jim, že se nebojíš, a změní se to.
+415|And how do I do that?|A jak to mám ukázat?
+416|Don't let them catch you alone. Learn to defend yourself. And finish that rocket. The whole school will talk about it.|Nenech se chytit sám. Nauč se bránit. A dodělej tu raketu, o tom bude mluvit celá škola.
+417|Oh, I'll finish it. And they'll all see.|Já ji dodělám. A všichni uvidí.
+418|keep your head up
+419|How long have you been driving?|Jak dlouho už řídíte?
+420|Thirty-two years. I once drove a boy nobody wanted to sit with. Today he builds airplanes.|Dvaatřicet let. Jednou jsem vozil kluka, vedle kterého nikdo nechtěl sedět. Dneska staví letadla.
+421|Huh. So there's hope for me.|Hm. Takže mám naději.
+422|a good talk
+423|I'd rather stay quiet.|Radši budu zticha.
+424|No luck again? Chin up. The best view is up here anyway.|Zase nic? Hlavu vzhůru. Tady vepředu je stejně nejlepší výhled.
+425| · 8:30 · Outside the school
+426|Kevin, Rusty and Micky are standing at the gate. They're staring right at you. What will you do?
+427|Go home after school
+428|Sneak in through the cafeteria
+429|The cook opened the back door and gave you a bread roll. The gang waited at the gate for nothing, and half the class laughed about it.
+430|you got around the gang
+431|Walk in together: 
+432|They didn't dare take on two of you. 
+436|Walk next to the teacher
+437|You walked next to the teacher and told her about the rocket. She wants to see it in physics class.
+438|the teacher believes in you
+439|Walk right past them
+440|You looked them in the eye and walked past. Nobody said a word. By noon the whole school knew.
+441|you weren't afraid
+442|They blocked your way, dumped your bag out and laughed. You picked everything up alone.
+443|they dumped your bag
+444|Home. I survived. Barely. Rocket time.|Doma. Přežil jsem. Tak tak. Čas na raketu.
+445|Sit down: 
+446| says it's taken
+447|Ask for the seat: 
+448|Sit next to the driver
+449|Driver
+450|Try asking in the back first, boss.|Zkus se nejdřív zeptat vzadu, šéfe.
+451|Get on the bus
+452|Go back to the driver
+453|Find a free seat (
+454|The bus is waiting outside!
+455|The school bus comes at 7:40
+456|Get dressed, the bus comes at 7:40
+457|Free day: work on your rocket
+458|Home today: work on your rocket
+459|Afternoon: work on your rocket, avoid the gang
+460|You took 
+463|Good morning
+464|Today I build my first rocket. Or blow up the house.|Dneska postavím svou první raketu. Nebo vyhodím barák do vzduchu.
+465|Tap where to go, or drag at the bottom left
+466|Mouse: look · WASD: walk · Shift: run · E or click: use · Q: weapon · T: shout · I: backpack · Esc: pause
+467|Bed made. Where's my medal?|Ustláno. Kde mám medaili?
+468|Dressed. Hold your applause.|Oblečený. Potlesk si nechte.
+469|Pyjamas. My natural state.|Pyžamo. Můj přirozený stav.
+470|Home sweet home. No idiots allowed.|Domov, sladký domov. Idiotům vstup zakázán.
+471|Phew, that was close. Mom didn't hear a thing.|Uf, to bylo těsné. Máma nic neslyšela.
+472|Quiet. Like a ninja.|Potichu. Jako nindža.
+473|Dad found out you spent 
+474| € with his card. The shop is refunding it and the computer is off limits.
+475|Done. Now wash your hands.|Hotovo. Ještě si umýt ruce.
+476|Model one: body, nose cone, three fins and a parachute. Easy. Probably.|Model jedna: trup, špička, tři stabilizátory a padák. Lehký. Snad.
+477|Hold the left button
+509|Turning on the light
+510|The device ran out of graphics memory.
+511|Vinegar
+512|Lemon juice
+513|Water
+514|Soapy water
+515|Baking soda
+516|Washing powder
+517|This test tube is full. I'll pick another one.|Tahle zkumavka je plná. Vezmu si jinou.
+518|The rainbow is ready!
+519|Make a rainbow: 
+520|Rocket: needs vinegar and baking soda
+521|Launch the rocket
+522|<div class="lt"><b></b><span>Pick a test tube, then an ingredient. Red cabbage juice changes colour.</span></div><div class="lb"></div><div class="lc"><button class="r"></button><button class="v">Empty the tube</button><button class="x">Done</button></div>
+523|It fizzes! Baking soda and acid make carbon dioxide.|Šumí to! Soda a kyselina dělají oxid uhličitý.
+524|The whole rainbow! Every colour is a different acidity.|Celá duha! Každá barva je jiná kyselost.
+525|It flies! The gas pushed it up!|Letí! Plyn ji vytlačil nahoru!
+526|Body, nose cone, three fins
+527|Rocket motors
+528|Launch pad
+529|Adjustable angle
+530|Large parachute
+531|Soft landing
+532|Paint set
+533|Red, blue, yellow
+534|Two-stage rocket
+535|On-board camera
+536|Films the whole flight
+537|Control station
+538|Countdown and telemetry
+539|<header><b>Rocketown</b><span>the shop for young engineers</span><button data-x aria-label="Turn off the computer">Turn off</button></header>
+541|In cart: ${cart.length}, total <b>${eur(sum())}</b>
+542|Your cart is empty
+543|>Pay</button></footer>
+544|You don't have it. Maybe it's in Dad's wallet.
+545|The card only has 
+546|Remaining: 
+547|><b>Cash to the courier</b><small>
+548|In your pocket: 
+549|Your pocket is empty.
+550|</small></button></main><footer><button class="s" data-back>Back to the shop</button></footer>
+551|<main class="p c"><canvas width="1024" height="646" aria-label="Dad's card"></canvas><div class="f"><label>Name on card<output></output></label><label>Card number<output></output></label><label>Expires<output></output></label><label>CVV<output></output></label></div></main><footer><button class="s" data-pay>Back</button><button data-type>Copy from the card</button></footer>
+552|<main class="m"><h2>Order placed!</h2><p>
+553|</p><button data-back>See more</button></main>
+554|Pay 
+555|The courier is on the way. And Dad just got a text from the bank…
+556|The courier is on the way. Keep your cash ready.
+557|PETER ROCKETEER
+558|Debit card
+559|VALID THRU
+560|GAME CARD
+561|EURO · GAME MONEY
+562|LIBRARY
+563|Church on the hill
+564|Stork on its nest
+565|Deer in the meadow
+566|Who is that by the road?
+567|CORRECTIONAL CENTRE
+435|you have a friend

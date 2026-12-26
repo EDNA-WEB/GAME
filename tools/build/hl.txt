@@ -1,0 +1,67 @@
+hi1|kid|Marble. So this is where all the money went.|Mramor. Tak tady skončily všechny ty peníze.
+hi2|kid|Back in the temple of paper.|Zase v chrámu papíru.
+po1|prtr|Take a number. Sit down. Give up hope.|Vezmi si číslo. Sedni si. Vzdej se naděje.
+po2|kid|How long does it take?|Jak dlouho to trvá?
+po3|prtr|My father is still waiting. He has number seven.|Můj otec pořád čeká. Má číslo sedm.
+po4|prtr|You again. The queue did not get any shorter.|Zase ty. Fronta se nezkrátila.
+nu1|kid|Four hundred and twelve. They are serving nine.|Čtyři sta dvanáct. Obsluhují devítku.
+ca1|clka|Next! What do you want, little boy?|Další! Co chceš, chlapečku?
+ca2|kid|A driver's license.|Řidičák.
+ca3|clka|And how old are you?|A kolik ti je?
+ca4|kid|Old enough to hate that question.|Dost na to, abych tu otázku nesnášel.
+ca5|clka|Special permits are signed by Mr. Matthews. Second floor. He never signs anything.|Zvláštní povolení podepisuje pan Matthews. Druhé patro. Nikdy nic nepodepíše.
+ca6|clka|Matthews. Second floor. Next!|Matthews. Druhé patro. Další!
+cb1|clkb|Taxes? You don't even have a wallet.|Daně? Vždyť nemáš ani peněženku.
+cb2|kid|Then we both got lucky.|Tak to máme štěstí oba.
+cc1|kid|Complaints. Closed since 1987. I'd like to complain about that.|Stížnosti. Zavřeno od roku 1987. Na to bych si rád stěžoval.
+mt1|mtw|Who let you in here?|Kdo tě sem pustil?
+mt2|kid|I need a permit to drive a car.|Potřebuju povolení řídit auto.
+mt3|mtw|To drive. You can't even see over this desk.|Řídit. Vždyť nevidíš ani přes tenhle stůl.
+mt4|kid|Then sign it under the desk.|Tak to podepište pod stolem.
+mt5|mtw|Listen, you little rat. I decide who drives in this town. You will walk. All your life. Get out.|Poslouchej, ty malá kryso. O tom, kdo v tomhle městě řídí, rozhoduju já. Ty budeš chodit pěšky. Celý život. Vypadni.
+mt6|mtw|No. The tape stays in the archive. Shelf thirteen. Nobody ever goes there.|Ne. Kazeta zůstane v archivu. Regál třináct. Nikdo tam nikdy nechodí.
+mt7|kid|Nobody. That's me.|Nikdo. To jsem já.
+ml1|kid|He doesn't want visitors. I wouldn't either.|Nechce návštěvy. Já bych taky nechtěl.
+ar0|kid|Shelf thirteen. Nothing here. Even the sign says so.|Regál třináct. Nic tu není. Píše to i cedulka.
+ar1|kid|Somebody wrote nothing on a sign. You only do that when there's something.|Někdo napsal na cedulku nic. To se dělá, jen když tam něco je.
+ar2|kid|J. M. Do not copy.|J. M. Nekopírovat.
+ar3|kid|I watched it. Once was enough. Then I made copies.|Pustil jsem si to. Jednou stačilo. Pak jsem udělal kopie.
+ar4|arch|Hey! This is an archive, not a playground! Out!|Hej! Tohle je archiv, ne hřiště! Ven!
+ar5|kid|Grey, Ron. The folder is empty. Somebody signed it out and never brought it back.|Grey, Ron. Složka je prázdná. Někdo si ji půjčil a nikdy nevrátil.
+ar6|arch|Nobody comes down here. That's what I like about it.|Sem dolů nikdo nechodí. To se mi na tom líbí.
+co1|cna|The motion to discuss the motion is postponed.|Návrh na projednání návrhu se odkládá.
+co2|cnb|Seconded. When is lunch?|Podporuji. Kdy je oběd?
+co3|cnc|And what about the missing children?|A co ty zmizelé děti?
+co4|cna|That is not on today's paper.|To dnes není na programu.
+co5|kid|Nobody even looked up. Not one of them.|Nikdo ani nezvedl hlavu. Ani jeden.
+co6|kid|You're all asleep! Wake up!|Všichni spíte! Probuďte se!
+co7|cna|Order! Who let a child in? Children are not on the agenda.|Ticho! Kdo sem pustil dítě? Děti nejsou na programu.
+my1|kid|The mayor's chair. Cold. Very cold.|Starostova židle. Studená. Hodně studená.
+my2|kid|A golden phone. No cable. Just gold.|Zlatý telefon. Bez kabelu. Jen zlato.
+rc1|scr1|Don't touch anything. We are on a break.|Na nic nesahej. Máme přestávku.
+rc2|scr2|The break ends at five. We close at four.|Přestávka končí v pět. Zavíráme ve čtyři.
+x1|mtw|I told you to get out.|Řekl jsem ti, ať vypadneš.
+x2|kid|You forgot something in the archive.|Něco jste si zapomněl v archivu.
+x3|mtw|Where did you get that?|Kde jsi to vzal?
+x4|kid|Shelf thirteen. Nothing there. You wrote it yourself.|Regál třináct. Nic tam není. Sám jste to napsal.
+x5|mtw|Give it to me. Now.|Dej mi to. Hned.
+x6|kid|Sure. But first we watch it together.|Jasně. Ale nejdřív se na to spolu podíváme.
+x7|kid|Nice television. Big. You can see everything.|Pěkná televize. Velká. Je na ní vidět všechno.
+x8|mtw|Turn it off.|Vypni to.
+x9|kid|No. Look at it.|Ne. Dívejte se.
+x10|mtw|I said turn it off!|Řekl jsem, vypni to!
+x11|mtw|I will burn it. I will burn it right now.|Spálím to. Hned teď to spálím.
+x12|kid|Go ahead. Keep it. I have five more.|Klidně. Nechte si ji. Mám jich ještě pět.
+x13|mtw|How much do you want?|Kolik chceš?
+x14|kid|I don't want money. I want to drive.|Nechci peníze. Chci řídit.
+x15|mtw|To drive?|Řídit?
+x16|kid|One paper. Your name at the bottom.|Jeden papír. Vaše jméno dole.
+x17|mtw|You are a child.|Jsi dítě.
+x18|kid|And you are finished. Unless you have a pen.|A vy jste skončil. Pokud teda nemáte pero.
+x19|mtw|And the other five?|A těch dalších pět?
+x20|kid|They sleep well. As long as I drive well.|Spí dobře. Dokud se mi dobře jezdí.
+x21|kid|My first official document. I'm going to frame it.|Můj první úřední dokument. Dám si ho zarámovat.
+cr1|kid|An old car. Keys inside. A paper that says I can. What could go wrong?|Staré auto. Klíčky uvnitř. A papír, že můžu. Co by se mohlo pokazit?
+cr2|kid|I need a paper first. This town loves papers.|Nejdřív potřebuju papír. Tohle město papíry miluje.
+cr3|kid|That tree came out of nowhere.|Ten strom se objevil odnikud.
+cr4|kid|I have a permit! Any car! It says so!|Mám povolení! Na jakékoli auto! Píše se to tam!
