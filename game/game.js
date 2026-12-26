@@ -28,7 +28,8 @@ const step = (t) => {
 const Q = new URLSearchParams(location.search),
   TEST = Q.has('test'),
   TSL = TEST && !/[?&]rt=1/.test(location.search);
-const url = (n) => (window.ASSETS && window.ASSETS[n]) || 'a/' + n;
+const TPK = {}; // textúry zo spoločných balíkov (napr. livt.json): názov -> data: adresa
+const url = (n) => TPK[n] || (window.ASSETS && window.ASSETS[n]) || 'a/' + n;
 const mobile = matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches;
 // Slot one keeps the original keys. Graphics, controls and audio stay global.
 let slot = 1;
@@ -5764,6 +5765,9 @@ function livCut(g) {
   for (const q of gr) if (q[1]) g.addGroup(...q);
 }
 async function mkLiv() {
+  const rq = await fetch('a/livt.json');
+  if (!rq.ok) throw Error('livt.json');
+  Object.assign(TPK, await rq.json());
   const F = new Set();
   for (const k in LIVM) if (!LIVM[k].c) for (const q of 'mnr') if (LIVM[k][q]) F.add(LIVM[k][q]);
   for (const n of ['floor', 'floor_n', 'floor_r', 'wal', 'wal_n', 'wal_r', 'plas', 'plas_n', 'ceil', 'wpp', 'wpp_n', 'wpp_r'])
@@ -5775,6 +5779,7 @@ async function mkLiv() {
       binary('probesl.json', 141692),
       ...[...F].map(async (n) => (X[n] = await tex(n, !/_[nr]\.jpg$/.test(n)))),
     ]);
+  for (const n of F) delete TPK[n];
   Object.assign(T, tx);
   envs[7] = mkEnv(pb, 0);
   const v = (n, o = {}) => ({ map: X[`lv_${n}.jpg`], normalMap: X[`lv_${n}_n.jpg`], roughnessMap: X[`lv_${n}_r.jpg`] || null, ...o });
