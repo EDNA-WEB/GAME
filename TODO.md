@@ -7,7 +7,6 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
   Prosím, nemeniť zatiaľ: `game/post.js`, funkcie `mat()`, `build()` a obývačku (`zoneOf` = 'liv').
 
 ## Vhodné pre Codex (kód, bez nových 3D modelov)
-- [ ] Ukladanie hry: automaticky na každom mieste (mesto, interiéry, kapitoly), 3 pozície, tlačidlo Continue pokračuje presne tam, kde hráč skončil. Staré uložené hry musia fungovať.
 - [ ] Ovládač (gamepad) a zmena kláves v nastaveniach.
 - [ ] Reakcie mesta na zbrane: ľudia utekajú, svedok volá políciu, polícia príde a hrdinu odvedie. Bez krvi a zabíjania.
 - [ ] Automatický test, ktorý prejde kapitoly 1 až 3 od začiatku do konca.
@@ -29,4 +28,5 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 - Android nie je otestovaný.
 
 ## Hotovo
+- [Codex] Ukladanie hry do troch pozícií, Continue a podpora starých uložených hier.
 - 0.30: nemocnica, kino, knižnica, garáž.
