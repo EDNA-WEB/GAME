@@ -7,7 +7,6 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
   Prosím, nemeniť zatiaľ: `game/post.js`, funkcie `mat()`, `build()` a vnútro domu.
 
 ## Vhodné pre Codex
-- [Codex] **Hlavná postava Edward: vzhľad, pohyb, mimika, hlas** (na rade ako prvá, všetko naraz). Celé zadanie: `docs/uloha-hrdina.md`.
 - [ ] Ovládač (gamepad) a zmena kláves v nastaveniach.
 - [ ] Reakcie mesta na zbrane: ľudia utekajú, svedok volá políciu, polícia príde a hrdinu odvedie. Bez krvi a zabíjania.
 - [ ] Automatický test, ktorý prejde kapitoly 1 až 3 od začiatku do konca.
@@ -29,6 +28,7 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 - Android nie je otestovaný.
 
 ## Hotovo
+- [Codex] Edward – vzhľad, pohyb, mimika a hlas. [Obrázky](docs/edward/README.md) a [ukážky hlasu](docs/hlas/README.md).
 - [Codex] Ukladanie hry do troch pozícií, Continue a podpora starých uložených hier.
 - [Claude] 0.32: oprava New game (vlastné okno namiesto confirm), prehliadka domu s vysvetlivkami v kapitole 1 (`tourTick`, `TORZ`), nové vety v `game/a/voice_x.json`.
 - [Claude] 0.31: nová obývačka, tlačidlá pozícií v menu.
