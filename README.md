@@ -1,6 +1,6 @@
 # FROM ZERO TO HERO
 
-3D hra o malom chlapcovi, ktorý stavia rakety. Aktuálna verzia: **0.38**.
+3D hra o malom chlapcovi, ktorý stavia rakety. Aktuálna verzia: **0.39**.
 
 ## Spustenie na počítači
 1. Nainštaluj [Node.js](https://nodejs.org).

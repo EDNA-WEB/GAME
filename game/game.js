@@ -1857,41 +1857,44 @@ const zoneOf = (x, y) =>
     ? c1Zone(x, y)
     : x > 40
       ? schZone(x, y)
-      : (y > -11.06 ? x > 5.45 : y > -13.6 ? x > 4.46 : y > -17.06 ? x > 5.46 : x > 8.0)
+      : y < -30
         ? 'str'
-        : x < -4.6 && y > -5.25
-          ? 'bus'
-          : x < -4.32 && y > -11.06 && y < -5.3
-            ? 'lab'
-            : x < -0.5 && y > -11.06 && y < -10.05
-              ? 'bst'
-              : x > 5.32 && x < 7.78 && y < -25.21
-                ? 'she'
-                : y > -11.06
-                  ? x > 2.11 && y < -1.2
-                    ? y > -4.39
-                      ? 'stu'
-                      : 'lau'
-                    : y > -1.86
-                      ? 'room'
-                      : x > 0.69
-                        ? 'hall'
-                        : y > -4.39
-                          ? 'bath'
-                          : 'bed'
-                  : y < -17.06
-                    ? 'gar'
-                    : x < 2.11
-                      ? 'liv'
-                      : y > -13.66
-                        ? 'ves'
-                        : 'kit';
+        : (y > -11.06 ? x > 5.45 : y > -13.6 ? x > 4.46 : y > -17.06 ? x > 5.46 : x > 8.0)
+          ? 'str'
+          : x < -4.6 && y > -5.25
+            ? 'bus'
+            : x < -4.32 && y > -11.06 && y < -5.3
+              ? 'lab'
+              : x < -0.5 && y > -11.06 && y < -10.05
+                ? 'bst'
+                : x > 5.32 && x < 7.78 && y < -25.21
+                  ? 'she'
+                  : y > -11.06
+                    ? x > 2.11 && y < -1.2
+                      ? y > -4.39
+                        ? 'stu'
+                        : 'lau'
+                      : y > -1.86
+                        ? 'room'
+                        : x > 0.69
+                          ? 'hall'
+                          : y > -4.39
+                            ? 'bath'
+                            : 'bed'
+                    : y < -17.06
+                      ? 'gar'
+                      : x < 2.11
+                        ? 'liv'
+                        : y > -13.66
+                          ? 'ves'
+                          : 'kit';
 function collide(p, r = 0.17) {
   if (p.x < -40) return c1Col(p, r);
   if (p.x > 40) return schCol(p, r);
+  if (xtCol(p, r)) return;
   if (WT.on && p.y < -27.9) p.x = max(p.x, 8.06 + r);
   p.x = clamp(p.x, -7.95 + r, 17.75 - r);
-  p.y = clamp(p.y, p.x < 8.05 ? -27.95 + r : (WT.on ? -76 : -31) + r, p.x < 5.5 ? 1.8 - r : 6.98 - r);
+  p.y = clamp(p.y, p.x < 8.05 ? -27.95 + r : (WT.on ? -76 : xtUse() ? -200 : -31) + r, p.x < 5.5 ? 1.8 - r : 6.98 - r);
   for (const [a, b, c, d] of WL) {
     if (p.x < a - 0.4 || p.x > c + 0.4 || p.y < b - 0.4 || p.y > d + 0.4) continue;
     const x = clamp(p.x, a, c),
@@ -2191,6 +2194,17 @@ const CSD = {
     'A hundred euros. Exactly like on her list.': 'Sto eur. Přesně jako na tom seznamu.',
     'What is wrong with this stupid car?!': 'Co je s tím hloupým autem?!',
     'Drive carefully, Mrs. Grimshaw.': 'Jeďte opatrně, paní Grimshawová.',
+    'Nobody saw me. Now act normal and go back in.': 'Nikdo mě neviděl. Teď se chovat normálně a zpátky dovnitř.',
+    'No money, no rocket. I have to do it.': 'Bez peněz není raketa. Musím to udělat.',
+    'Not the card. He counts that one twice a day.': 'Kartu ne. Tu kontroluje dvakrát denně.',
+    'Only the big one. The hundred.': 'Jen tu velkou. Stovku.',
+    "I can't hear a word. But she's showing him how tall I am.": 'Neslyším ani slovo. Ale ukazuje mu, jak jsem vysoký.',
+    "He's writing it down. All of it.": 'Zapisuje si to. Všechno.',
+    'Locked. Think, Edward. Think!': 'Zamčeno. Mysli, Edwarde. Mysli!',
+    'Sorry, plant.': 'Promiň, kytko.',
+    'Ow! Ow, ow, ow!': 'Au! Au, au, au!',
+    "It's only blood. I have more of it. Run!": 'Je to jen krev. Mám jí víc. Utíkej!',
+    "You're screwed now, you little son of a bitch!": 'Jsi v prdeli, ty malý zkurvysynu!',
     'Rat! Mrs. Grimshaw forgot her handbag! Take it to her! Now!': 'Kryso! Paní Grimshawová si zapomněla kabelku! Odnes jí ji! Hned!',
     'What are you staring at, imbecile? This is for you!': 'Co čumíš, imbecile? Tohle je pro tebe!',
     'Aaah! My ball!': 'Ááá! Můj míč!',
@@ -4344,6 +4358,24 @@ function closeWallet() {
   setTimeout(lockM, 0);
   const e = HO.wl.total(),
     c = HO.wl.card();
+  if (XT.wl) {
+    // kapitola 1: berie sa len stovka
+    XT.wl = 0;
+    HO.wl.reset();
+    go('walk', 0.3);
+    if (e < 100) return void kid('No money, no rocket. I have to do it.');
+    G.euro += 100;
+    C1.got = 1;
+    C1.gt = 0;
+    XT.gx = 0;
+    snd.cloth(0.2, 0.3);
+    snd.tone(1047, 0, 0.12, 0.06);
+    snd.tone(1319, 0.12, 0.12, 0.06);
+    kid('A hundred euros. Hello, rocket.');
+    resp(3, 'you took 100 €');
+    ui();
+    return;
+  }
   G.euro = e;
   G.card = c;
   go('walk', 0.3);
@@ -6316,25 +6348,27 @@ const floorZ = (x, y) =>
     ? c1Fz(x, y)
     : x > 40
       ? schFz(x, y)
-      : (y > -11.06 ? x > 5.45 : y > -13.6 ? x > 4.46 : y > -17.06 ? x > 5.46 : x > 8.0)
-        ? y < -11.4 && y > -13.3 && x < 5.7
-          ? lerp(FZ, -2.65, ss(5.3, 5.66, x))
-          : -2.65 - 0.115 * ss(10.38, 10.56, x) * (1 - ss(16.05, 16.22, x))
-        : x < -4.6 && y > -5.25
-          ? 0
-          : x < -4.32 && y > -11.06 && y < -5.3
-            ? -5.1
-            : x < -0.5 && y > -11.06 && y < -10.05
-              ? max(-5.1, FZ + min(0, ((x + 1.5) * 2.58) / 2.8))
-              : x > 5.32 && x < 7.78 && y < -25.21
-                ? -2.64
-                : y > -7.2
-                  ? 0
-                  : y > -10.98
-                    ? max(FZ, ((y + 7.2) * 0.18) / 0.27)
-                    : y > -17.0
-                      ? FZ
-                      : FZ - 0.15 * clamp((-17.15 - y) / 0.5);
+      : y < -30 && x < 8.1
+        ? -2.65
+        : (y > -11.06 ? x > 5.45 : y > -13.6 ? x > 4.46 : y > -17.06 ? x > 5.46 : x > 8.0)
+          ? y < -11.4 && y > -13.3 && x < 5.7
+            ? lerp(FZ, -2.65, ss(5.3, 5.66, x))
+            : -2.65 - 0.115 * ss(10.38, 10.56, x) * (1 - ss(16.05, 16.22, x))
+          : x < -4.6 && y > -5.25
+            ? 0
+            : x < -4.32 && y > -11.06 && y < -5.3
+              ? -5.1
+              : x < -0.5 && y > -11.06 && y < -10.05
+                ? max(-5.1, FZ + min(0, ((x + 1.5) * 2.58) / 2.8))
+                : x > 5.32 && x < 7.78 && y < -25.21
+                  ? -2.64
+                  : y > -7.2 || (x < 0.69 && y > -10.98)
+                    ? 0
+                    : y > -10.98
+                      ? max(FZ, ((y + 7.2) * 0.18) / 0.27)
+                      : y > -17.0
+                        ? FZ
+                        : FZ - 0.15 * clamp((-17.15 - y) / 0.5);
 const isDown = (z) => /^(liv|ves|kit|gar|str|she|bst|lab|bus)$/.test(z);
 function drawTv(t) {
   const x = HM.tvx,
@@ -7945,6 +7979,7 @@ function applyPose(P, C = BOY) {
     const m = o.morphTargetInfluences,
       l = min(m.length, 10);
     for (let i = 0; i < l; i++) m[i] = X[i];
+    if (P.x[0] > 0.8) m[0] = 1.12;
   }
 }
 // ---- hrdina: rozprávanie rukami, nudenie sa v stoji, prešľap pri otáčaní, zábery tela
@@ -8375,6 +8410,7 @@ function mowTick(N, dt) {
 }
 const Vh = new THREE.Vector3();
 function npcPose(N, C, dt) {
+  legs_(C, N.job && N.job.lie && N.st !== 'go' && N.u > 0.7 ? 0 : 1);
   const T = N.T,
     j = N.job,
     t = N.t,
@@ -11305,7 +11341,16 @@ const up = (e) => {
       if (e.pointerType !== 'mouse') tap(e.clientX, e.clientY);
     } else if (G.st === 'wallet') {
       const v = HO.wl.tap((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2);
-      if (v) {
+      if (v && XT.wl) {
+        snd.noise(0.16, 3200, 0.12, 0.8, 0, 0.3);
+        if (v === 100) {
+          $('wsum').textContent = 'You took 100 €';
+          setTimeout(() => G.st === 'wallet' && XT.wl && closeWallet(), TEST ? 5 : 1100);
+        } else {
+          HO.wl.tap((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2);
+          kid(v === 'card' ? 'Not the card. He counts that one twice a day.' : 'Only the big one. The hundred.');
+        }
+      } else if (v) {
         snd.noise(0.16, 3200, 0.12, 0.8, 0, 0.3);
         const e = HO.wl.total(),
           c = HO.wl.card();
@@ -11531,7 +11576,8 @@ function stepWalk(dt) {
     const o = outz(zoneOf(TR.x, TR.y)),
       w = !(C1.snk || C1.push || (C2.food && G.sq === 2)) && (G.toy || G.runT || keys.ShiftLeft || keys.ShiftRight),
       r = w && G.sp > 0.3;
-    G.stam = clamp((G.stam ?? 1) + (r && o ? -dt / (G.fed ? 22 : 14) : r ? 0 : dt / 7));
+    if (G.c1 === 9) G.stam = 1;
+    else G.stam = clamp((G.stam ?? 1) + (r && o ? -dt / (G.fed ? 22 : 14) : r ? 0 : dt / 7));
     if (G.stam <= 0) G.tired = 1;
     else if (G.stam > 0.3) G.tired = 0;
     G.rk = lerp(G.rk || 0, w ? 1 : 0, 1 - exp(-dt * 6));
@@ -11802,9 +11848,11 @@ const camOK = (x, y) => (WT.on && !wtInr() ? (wtCamOK(x, y) ?? camOK0(x, y)) : c
   camOK0 = (x, y) =>
     x < -40
       ? c1Cam(x, y)
-      : x > 40
-        ? schCam(x, y)
-        : (ZR.some((r) => inR(r, x, y)) || Object.keys(ZD).some((k) => (!DR[k] || DR[k].a > 0.7) && inR(ZD[k], x, y))) && !inTall(x, y);
+      : xtCam(x, y)
+        ? true
+        : x > 40
+          ? schCam(x, y)
+          : (ZR.some((r) => inR(r, x, y)) || Object.keys(ZD).some((k) => (!DR[k] || DR[k].a > 0.7) && inR(ZD[k], x, y))) && !inTall(x, y);
 function follow(dt, x0, y0, yaw, R0, h, rate) {
   // kamera za chrbtom; ide len tam, kam naozaj vidno
   const lx = sin(yaw),
@@ -12515,7 +12563,8 @@ function tick(dt) {
     if (!active) G.gait = 0;
     stride(dt, FCLK, G, TR, floorZ, active, gangNear());
   }
-  setDuvet(dt_, br, dK);
+  if (C1.N && C1.N.kel && C1.N.kel.bed && C1.N.kel.C.g.visible) setDuvet(0, 0.5 + 0.5 * sin((G.time || 0) * 1.5), D1);
+  else setDuvet(dt_, br, dK);
   M.chair.position.y = G.chair;
   bC.position.set(0.55, 0.64 + G.chair, 0.004);
   wL.rotation.z = G.wa;
@@ -12527,6 +12576,10 @@ function tick(dt) {
   bM.visible = MOM.g.visible;
   c1Boy();
   if (SF.ik || SF.hd) sfBody();
+  if (XT.two && G.st === 'film') {
+    grHand(BOY, 'L', XT.two[0], [0, -0.35, 1], [-1, 0, 0], 1, 0);
+    grHand(BOY, 'R', XT.two[1], [0, -0.35, 1], [1, 0, 0], 1, 0);
+  }
   boy.updateMatrixWorld(true);
   {
     const a = G.st === 'aim';
@@ -23548,7 +23601,13 @@ function c1Fz(x, y) {
   if (x < -115 && x > -140) return 0;
   if (x < -140) return y < -7 ? -0.12 : 0;
   if (x > -85 || y < 4) return 0;
-  return x > -98.75 ? (y < 7.6 ? UPZ * clamp((y - 4) / 3.6) : UPZ) : UPZ;
+  if (x <= -98.75 || y >= 7.55) return UPZ;
+  {
+    // skutočné stupne (12 × 30 cm), noha je vždy na doske, nie v nej
+    const k = clamp((y - 3.86) / 0.3, 0, 12),
+      n = Math.floor(k);
+    return 0.225 * min(12, n + ss(0, 0.42, k - n));
+  }
 }
 const C1B_ = {
   cup: [KX - 2.0, -1.08, KX - 0.44, 1.72],
@@ -23593,7 +23652,7 @@ function c1Col(p, r = 0.17) {
   if (b) {
     p.x = clamp(p.x, b[0] + r, b[2] - r);
     p.y = clamp(p.y, b[1] + r, b[3] - r);
-  } else p.y = max(p.y, -13.2 + r);
+  } else p.y = max(p.y, (xtUse() && abs(p.x - GX_) < 0.62 ? -13.6 : -13.2) + r);
 }
 function c1Cam(x, y) {
   if (TR.x < -7500) return plCamOK(x, y);
@@ -23607,7 +23666,7 @@ function c1Cam(x, y) {
     m = 0.13;
   if (b && (x < b[0] + m || x > b[2] - m || y < b[1] + m || y > b[3] - m)) return false;
   for (const q of C1.sol || []) if (q[4] > 1.7 && x > q[0] - m && x < q[2] + m && y > q[1] - m && y < q[3] + m) return false;
-  return y > -13.4 || z === 'gf';
+  return y > -13.4 || z === 'gf' || (z === 'gg' && xtUse() && y > -21);
 }
 function c1Path(x0, y0, x1, y1) {
   return [[x1, y1]];
@@ -24024,6 +24083,7 @@ const c1Env = (C, z) => {
   }
 };
 function pose1(C, clip, t, x, y, yaw, z, talk) {
+  if (C.lg === 0 && clip !== 'gr_sleep') legs_(C, 1);
   const P = C.P;
   sample(clip, t % clips[clip].end, P, LOC);
   if (talk) P.x[2] = max(min(P.x[2], 0.25), mouth(talk) * 0.8);
@@ -24043,6 +24103,7 @@ function kPose(n, dt) {
     c = clips[n.w + '_' + a] ? n.w + '_' + a : n.w + '_idle';
   if (n.tk > 0) n.tk -= dt;
   sample(n.bed ? 'sleep' : c, n.tm % clips[n.bed ? 'sleep' : c].end, C.P, LOC);
+  if (n.bed) C.P.x[0] = 1;
   if (T.sp > 0.03) {
     sample(n.w + '_walk', (T.ph || 0) % clips[n.w + '_walk'].end, C.Q, LOC);
     mix(C.P, C.Q, ss(0.05, 0.5, T.sp));
@@ -24192,7 +24253,89 @@ function kidLoop(n, w, dt) {
   n.mv = 1;
   n.mt = 0;
 }
+// pod perinou nohy nekreslíme, inak by kolená trčali cez látku
+const legs_ = (C, on) => {
+  if (C.lg === on) return;
+  C.lg = on;
+  const L = C.g.children.filter((o) => o.isSkinnedMesh);
+  (C.leg ||= L.filter((o) => {
+    const p = o.geometry.attributes.position;
+    let t = -9;
+    for (let i = 0; i < p.count; i += 7) t = max(t, p.getZ(i));
+    return t < 0.95;
+  })).forEach((o) => (o.visible = !!on));
+};
+// Kelko v noci: pyžamo, zatvorené oči, chrápe
+let pyT;
+function kelBed(n, on) {
+  const C = n.C;
+  legs_(C, on ? 0 : 1);
+  if (!C.ms) return;
+  if (!pyT) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const x = c.getContext('2d');
+    x.fillStyle = '#dfe8f2';
+    x.fillRect(0, 0, 128, 128);
+    x.fillStyle = '#5f83b4';
+    for (let i = 0; i < 8; i++) x.fillRect(i * 16, 0, 5, 128);
+    pyT = new THREE.CanvasTexture(c);
+    pyT.colorSpace = THREE.SRGBColorSpace;
+    pyT.wrapS = pyT.wrapT = THREE.RepeatWrapping;
+    pyT.repeat.set(5, 5);
+  }
+  for (const m of [].concat(C.ms[4], C.ms[5]).filter(Boolean)) {
+    m.userData.pm ??= m.map;
+    m.map = on ? pyT : m.userData.pm;
+    m.needsUpdate = true;
+  }
+}
+// Maya v noci spí vo svojej posteli pod ružovou perinou
+function mayBed(n) {
+  legs_(n.C, n.bed ? 0 : 1);
+  if (!n.cv) {
+    const g = new THREE.PlaneGeometry(0.92, 1.2, 26, 34),
+      p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i),
+        y = p.getY(i),
+        e = ss(0.46, 0.3, abs(x)) * ss(-0.6, -0.4, y);
+      p.setZ(
+        i,
+        0.035 * e +
+          0.15 * exp(-(((x + 0.22) / 0.16) ** 2)) * ss(-0.58, -0.3, y) * (0.72 + 0.28 * ss(-0.3, 0.3, y)) +
+          0.007 * sin(x * 31 + y * 9) * sin(y * 23) * e,
+      );
+    }
+    g.computeVertexNormals();
+    const m = cloneM(mat('pnk'));
+    Object.assign(m, { sunRef: C1.sun, envMap: envs[16], envRef: EVN[16], side: 2 });
+    n.cv = new THREE.Mesh(g, m);
+    n.cv.position.set(-73.68, 0.5, 0.545);
+    n.cv.castShadow = n.cv.receiveShadow = true;
+    C1.g.add(n.cv);
+  }
+}
 function kidsTick(dt) {
+  if (C1.N.may.cv) C1.N.may.cv.visible = !!C1.N.may.bed && C1.m.B.visible;
+  {
+    // v noci sú dvere izieb zatvorené
+    const nt = G.clk > 1290 || G.clk < 360;
+    if (nt !== XT.nt) {
+      XT.nt = nt;
+      if (nt) for (const k of ['room', 'bath', 'bed', 'stu', 'lau', 'kit', 'bsm']) if (DR[k] && !DR[k].broken) DR[k].t = 0;
+    }
+  }
+  {
+    const n = C1.N.kel;
+    if (n.bed && n.C.g.visible && G.st !== 'film' && (n.sn = (n.sn || 0) - dt) < 0) {
+      n.sn = 3.3;
+      const q = clamp(1.15 - hypot(TR.x + 1.5, TR.y - 0.9) / 6, 0.1, 1);
+      snd.noise(1.2, 240, 0.2 * q, 1.6, 0, 0.6);
+      snd.tone(74, 0.1, 0.9, 0.035 * q, 'sawtooth', 62);
+      snd.noise(0.9, 700, 0.05 * q, 1.2, 1.5, 0.5);
+    }
+  }
   for (const id of ['kel', 'may']) {
     const n = C1.N[id],
       w = c1Where(id);
@@ -24213,7 +24356,9 @@ function kidsTick(dt) {
       const prev = n.at;
       n.at = w;
       const far = q[0] < -40 || n.T.x < -40 || n.bed || w === 'bed' || !prev || prev === 'off' || hypot(TR.x - n.T.x, TR.y - n.T.y) > 9;
-      n.bed = w === 'bed' ? [0, 0, 0.065] : null;
+      n.bed = w === 'bed' ? [0, 0, -0.1] : w === 'mybed' ? [-72.57, 0.09, 0.2] : null;
+      if (id === 'kel') kelBed(n, w === 'bed');
+      else mayBed(n);
       n.dz = 0;
       if (far) {
         Object.assign(n.T, { x: q[0], y: q[1], yaw: q[2], sp: 0 });
@@ -24251,7 +24396,7 @@ function kidsTick(dt) {
       }
     } else n.T.sp = 0;
     kidLoop(n, w, dt);
-    const nz = n.bed ? 'room' : zoneOf(n.T.x, n.T.y),
+    const nz = n.bed ? (id === 'may' ? 'maya' : 'room') : zoneOf(n.T.x, n.T.y),
       v = c1on(nz) || c1on(hz) ? nz === hz : lvl(nz) === lvl(hz) || (nz === 'hall' && n.T.y < -7.5 && lvl(hz) === 1);
     n.C.g.visible = v && !G.cz && !SH.in;
     const par = c1on(nz) ? C1.g : c1on(hz) ? null : W;
@@ -24579,15 +24724,23 @@ const c1Goal = () => {
   return (
     [
       '',
-      "Get to Gordon's wallet. Don't wake him up!",
+      C1.got
+        ? XT.gx
+          ? 'Go back inside, to the living room'
+          : 'Get out of the house with the money'
+        : "Get to Gordon's wallet. Don't wake him up!",
       'Use the computer in the study: find rocket fuel',
       "Look through the telescope in Kelko's room",
       'Wait for the night: watch TV or sleep',
       'Put on black clothes in your closet',
-      "Sneak out, go down the street to the old lady's house",
+      "Sneak out. Walk down the street to the old lady's house, on the left",
       z === 'gh' ? 'Take the Tucker clock' : 'Get in through the terrace',
       'Get the camera tape from her bedroom upstairs. Quietly!',
-      z === 'gh' ? 'Get out of the house!' : z === 'gg' ? 'Run! Through the garden gate!' : 'Run home!',
+      z === 'gh'
+        ? 'Get out of the house! Down to the terrace door!'
+        : z === 'gg'
+          ? 'Run! Through the garden gate!'
+          : 'Run home! Get to your front door!',
       "Look out of the window in Kelko's room",
       'Go to bed',
     ][s] || ''
@@ -24621,7 +24774,15 @@ const c1Mk = () => {
   if (s === 7) return z === 'gg' ? [GX_, -2.7, 1.6] : [GX_ - 2.8, 0.6, 1.85];
   if (s === 8) return z === 'gh' && TR.y > 3.8 ? [GX_ - 0.6, 8.25, UPZ + 1.3] : [GX_ + 2.1, 3.9, 1.4];
   if (s === 9)
-    return z === 'gh' ? (TR.y > 2.6 ? [GX_ + 1.95, 2.55, 1.4] : [GX_, -2.7, 1.5]) : z === 'gg' ? [GX_, -12.7, 1.4] : h(4.5, -12.8, 1.4);
+    return z === 'gh'
+      ? TR.y > 2.6
+        ? [GX_ + 1.95, 2.55, 1.4]
+        : [GX_, -2.7, 1.5]
+      : z === 'gg'
+        ? TR.y > -10
+          ? [GX_, -12.7, 1.4]
+          : null
+        : h(4.5, -12.8, 1.4);
   if (s === 11) return out ? [KX - 1.5, 0.6, 0.9] : h(KDX, -11.2, 1.1);
   return null;
 };
@@ -24925,43 +25086,17 @@ function c1Wallet() {
       [0.9, () => kid('There it is. Fat and lonely.')],
     ],
     end: () => {
-      go('stalk', 0.2);
-      SH.tk = null;
-      SH.cam = [
-        [-0.55, -6.75, 1.35],
-        [0.4, -7.5, 0.75],
-      ];
-      C1.hold = 1;
-      ask("Gordon's wallet", [
-        [
-          'Take 100 €',
-          () => {
-            C1.hold = 0;
-            G.euro += 100;
-            C1.got = 1;
-            C1.gt = 0;
-            go('walk', 0.3);
-            snd.cloth(0.2, 0.3);
-            snd.tone(1047, 0, 0.12, 0.06);
-            snd.tone(1319, 0.12, 0.12, 0.06);
-            kid('A hundred euros. Hello, rocket.');
-            resp(3, 'you took 100 €');
-            ui();
-          },
-        ],
-        [
-          'Leave it',
-          () => {
-            C1.hold = 0;
-            go('walk', 0.3);
-          },
-        ],
-      ]);
+      if (!HO.wl) return go('walk', 0.3);
+      HO.wl.reset();
+      XT.wl = 1;
+      go('wallet', 0.2);
+      $('wsum').textContent = 'Take the 100 € note';
     },
   });
 }
 function c1Ear() {
   C1.got = 0;
+  XT.gx = 0;
   const b = [TR.x, TR.y, TR.yaw];
   const end = () => {
     C1.fd = null;
@@ -25362,6 +25497,7 @@ function c1Scope() {
     s = G.c1,
     end = () => {
       lens_(0);
+      orange(0);
       c1ActHide();
       C1.d.pol.visible = false;
       const n = C1.N.gra;
@@ -25458,7 +25594,7 @@ const flashP = (t) => {
     o.visible = true;
     C.bones[BI.head].getWorldPosition(v1);
     const h = 1.34;
-    o.position.set(v1.x, -v1.z, v1.y + 0.165 * h);
+    o.position.set(v1.x, -v1.z, v1.y + 0.075 * h);
     o.rotation.set(-0.06, 0, yaw);
     o.scale.setScalar(h * 0.92);
   },
@@ -25488,7 +25624,7 @@ const convS = (c, t, x, y, yaw) => pose1(C1.act.con, c, t, JX + x, y, yaw, 0, 'c
 const FC1pol = [
   {
     d: 6.4,
-    say: [[0.7, 'gran', "He was small, dressed all in black, and he took my Tucker! My husband's clock!"]],
+    say: [[1.4, 'kid', "I can't hear a word. But she's showing him how tall I am."]],
     on() {
       c1Move(1);
       dayE(0);
@@ -25512,7 +25648,7 @@ const FC1pol = [
   },
   {
     d: 5.0,
-    say: [[0.5, 'cop', "Small and all in black. Don't worry, madam. We'll find him."]],
+    say: [[0.5, 'kid', "He's writing it down. All of it."]],
     run(t) {
       hidB();
       him1(EX_ + 2, -11, 0, t);
@@ -25729,7 +25865,6 @@ function c1Eject() {
         go('walk', 0.1);
         c1Step(9);
         kid('Run!');
-        C1.tm = TEST ? 60 : 78;
         music('chase');
         snd.heart(5);
       };
@@ -25920,13 +26055,13 @@ function c1Timer(dt) {
     const l = max(0, 430 - G.clk);
     t = c1Out() ? 'Trash truck is on its way' : 'Trash truck in ' + Math.floor(l) + ':' + String(Math.floor((l % 1) * 60)).padStart(2, '0');
     if (!c1Out() && G.clk >= 429.95 && /^(walk|act)$/.test(G.st) && !C1.mv) truckFail();
-  } else if (s === 9) {
+  } else if (s === 9 && XT.win) {
     if (G.st === 'walk' && !C1.mv) C1.tm -= dt;
     const l = max(0, C1.tm);
     t = 'Police in ' + Math.floor(l / 60) + ':' + String(Math.floor(l % 60)).padStart(2, '0');
     if ((C1.si = (C1.si || 0) - dt) < 0) {
       C1.si = 1.4;
-      const v = clamp(1 - l / 80) * 0.06 + 0.006;
+      const v = clamp(1 - l / 60) * 0.07 + 0.006;
       snd.tone(740, 0, 0.65, v, 'sine', 980);
       snd.tone(980, 0.68, 0.65, v, 'sine', 740);
     }
@@ -25938,8 +26073,9 @@ function c1Timer(dt) {
       $('fade').classList.add('on');
       setTimeout(
         () => {
-          c1Put(GX_ + 1.0, 9.9, PI / 2);
-          C1.tm = 78;
+          c1Put(GX_ + 0.1, -4.4, 0);
+          G.camY = PI;
+          xtStart();
           go('walk', 0);
           $('fade').classList.remove('on');
           kid('Run!');
@@ -26060,13 +26196,17 @@ function c1Tick(dt) {
       if (v) {
         if (n.C.g.parent !== C1.g) C1.g.add(n.C.g);
         c1Env(n.C, 'gh');
+        n.C.P.zz = 1;
         pose1(n.C, 'gr_sleep', G.time || 0, GX_ - 2.18, 10.12, PI / 2, UPZ + 0.1);
+        for (const o of n.C.faces) o.morphTargetInfluences[0] = 1.12;
+        legs_(n.C, 0);
       } else n.C.g.visible = false;
     }
   }
   kidsTick(dt);
   c1Noise(dt);
   c1Timer(dt);
+  xtTick(dt);
   if (inC1()) {
     const g = G.c1;
     if (g === 0 && C1.sub === 1 && !C1.prank && z === 'ves' && s === 'walk') {
@@ -26094,10 +26234,20 @@ function c1Tick(dt) {
       zoneOf(MT.x, MT.y) === 'hall'
     )
       c1Slap(1);
-    if (C1.got && s === 'walk' && z !== 'bed' && (C1.gt += dt) > (C1.nof ? 0.5 : 38)) c1Ear();
+    if (C1.got) {
+      // Gordon ho chytí, až keď sa zvonka vráti do obývačky
+      if (outz(z) && !XT.gx) {
+        XT.gx = 1;
+        if (s === 'walk') kid('Nobody saw me. Now act normal and go back in.');
+        ui();
+      }
+      if (s === 'walk' && z === 'liv' && (XT.gx || C1.nof)) c1Ear();
+    }
     if (g === 4) c1Late();
-    if (g === 9 && z === 'gg' && TR.y < -12.3 && s === 'walk' && !C1.mv) c1Go(11.4, -26.6, PI, null, 0);
-    if (g === 9 && z === 'ves' && s === 'walk') {
+    if (g === 9 && z === 'gh' && !XT.win && TR.y < -0.7 && TR.x < GX_ + 1.5 && s === 'walk' && !C1.mv) xtWin();
+    if (g === 9 && s === 'walk' && (z === 'ves' || (z === 'str' && hypot(TR.x - 6.0, TR.y + 12.35) < 1.4))) {
+      XT.win = XT.thr = 0;
+      if (z !== 'ves') c1Go(3.4, -12.4, -PI / 2, null, 1);
       music(null);
       C1.tdo = 0;
       G.clk = 170;
@@ -26431,25 +26581,6 @@ const CAC = [
     },
   ),
   C1A_(
-    'c1st',
-    'str',
-    () => "Go to the old lady's house",
-    () => st1(6) && TR.y < -24,
-    () => [11.4, -27.2, floorZ(11.4, -27.2) + 1.1],
-    () =>
-      c1Go(
-        GX_,
-        -12.2,
-        PI,
-        () => {
-          title_('Two blocks later', "The old lady's garden");
-          C1.tdo = 0;
-          c1Step(7, 'The terrace. Old people never lock the terrace.', 1800);
-        },
-        0,
-      ),
-  ),
-  C1A_(
     'c1ter',
     'gg',
     () => 'Open the terrace door',
@@ -26518,7 +26649,7 @@ const CAC = [
     () => 'Talk: Maya',
     () => {
       const n = C1.N.may;
-      return n.C.g.visible && hypot(n.T.x - TR.x, n.T.y - TR.y) < 2.4;
+      return n.C.g.visible && !n.bed && hypot(n.T.x - TR.x, n.T.y - TR.y) < 2.4;
     },
     () => {
       const n = C1.N.may;
@@ -49299,7 +49430,890 @@ async function sfEnd() {
   setTimeout(() => G.st === 'walk' && V('rus', 'Take the one by the gate. The owner is not coming back.', null), TEST ? 5 : 3600);
 }
 //SFILM1
+//EXT0
+// ================================================================ v0.39: ulica pokračuje až k domu starej panej – ide sa tam pešo, bez prenášania
+// Dom a záhrada stoja v kapitole 1 na lúke za ulicou. Hrdina prejde bránkou a súradnice sa posunú o pevný kus; obraz sa pri tom nezmení.
+var XT = { ok: 0, on: 0, gx: 0, win: 0, sh: [], bd: [] };
+const XD = [100.2, -120, -2.65], // dom → ulica
+  XY0 = -76.8,
+  XYL = 32.6,
+  XYE = -141.8,
+  XG = 0.2, // bránka
+  xtUse = () => inC1() && G.c1 >= 6 && G.c1 <= 9 && !WT.on,
+  xtHome = (x, y) => xtUse() && x > -40 && x < 40 && y < -30;
+// vyreže trojuholníky, ktorých stred spĺňa podmienku
+function triF(o, f) {
+  const g = o.geometry,
+    p = g.attributes.position,
+    ix = g.index,
+    h = new THREE.BufferGeometry(),
+    I = [];
+  for (const k in g.attributes) h.setAttribute(k, g.attributes[k]);
+  const G_ = g.groups.length ? g.groups : [{ start: 0, count: ix.count, materialIndex: 0 }];
+  for (const q of G_) {
+    const s = I.length;
+    for (let i = q.start; i < q.start + q.count; i += 3) {
+      const a = ix.getX(i),
+        b = ix.getX(i + 1),
+        c = ix.getX(i + 2),
+        x = (p.getX(a) + p.getX(b) + p.getX(c)) / 3,
+        y = (p.getY(a) + p.getY(b) + p.getY(c)) / 3;
+      if (f(x, y)) I.push(a, b, c);
+    }
+    if (I.length > s) h.addGroup(s, I.length - s, q.materialIndex);
+  }
+  h.setIndex(I);
+  const m = new THREE.Mesh(h, o.material);
+  m.frustumCulled = false;
+  m.receiveShadow = true;
+  return m;
+}
+function xtBuild() {
+  if (XT.ok || !LF.strt || !C1.ready) return;
+  XT.ok = 1;
+  const g = (XT.g = new THREE.Group());
+  g.visible = false;
+  W.add(g);
+  // cesta, chodníky a stromy: posledný úsek ulice sa dva razy zopakuje; na západe musí ostať miesto na dom
+  for (let k = 1; k <= 2; k++)
+    for (const n of ['strt', 'folis']) {
+      const a = triF(LF[n], (x, y) => y < XY0 + XYL && y > XY0 - 0.6 && !(k === 2 && x < 7.9) && !(k === 1 && x < 7.9 && y < -65));
+      a.position.y = -XYL * k;
+      g.add(a);
+    }
+  // domy na druhej strane ulice, ďalej od cesty
+  for (const [dy, dx] of [
+    [-47, 9],
+    [-88, 10],
+  ]) {
+    const a = triF(LF.strt, (x, y) => x > 18.3 && x < 30 && y > -42 && y < -4);
+    a.position.set(dx, dy, 0.02);
+    g.add(a);
+  }
+  const mt = (o) => {
+    const m = new THREE.MeshStandardMaterial({ envMap: envs[11], ...o });
+    m.onBeforeCompile = M_ENV(EVN[11], SUN1);
+    return m;
+  };
+  // lúka
+  {
+    const t = T.grass.clone();
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(90, 90);
+    t.needsUpdate = true;
+    const o = new THREE.Mesh(new THREE.PlaneGeometry(230, 230), mt({ map: t, roughness: 1, color: 0x4c5444 }));
+    o.position.set(12, -150, -2.8);
+    g.add(o);
+    const c = new THREE.Mesh(new THREE.PlaneGeometry(9.4, 1.5), mt({ map: T.concr, roughness: 0.95, color: 0xc8c4ba }));
+    c.position.set(3.45, -134.1, -2.655);
+    g.add(c);
+    const d = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.1), c.material);
+    d.position.set(XG, -133.0, -2.642);
+    g.add(d);
+  }
+  // lampy s kužeľom svetla na zemi
+  {
+    const P = new THREE.CylinderGeometry(0.045, 0.07, 4.2, 10);
+    P.rotateX(PI / 2);
+    const pm = mt({ color: 0x23282c, roughness: 0.5, metalness: 0.5 }),
+      hm = new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 3.7, 2.1) }),
+      gm = new THREE.MeshBasicMaterial({
+        map: GLOW.map,
+        color: 0xffb868,
+        transparent: true,
+        opacity: 0.62,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -4,
+      });
+    [-46, -60, -74, -88, -102, -116, -130].forEach((y, i) => {
+      const x = i % 2 ? 17.55 : 8.25,
+        s = i % 2 ? -1 : 1,
+        a = new THREE.Mesh(P, pm),
+        b = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.07, 0.07), pm),
+        c = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.16, 0.05), hm),
+        d = new THREE.Mesh(new THREE.PlaneGeometry(9, 11), gm);
+      a.position.set(x, y, -0.55);
+      b.position.set(x + s * 0.42, y, 1.5);
+      c.position.set(x + s * 0.75, y, 1.45);
+      d.position.set(x + s * 1.6, y, -2.63);
+      g.add(a, b, c, d);
+    });
+  }
+  // plot pozdĺž chodníka pri dome
+  {
+    const G_ = new THREE.BoxGeometry(0.03, 0.4, 1.35),
+      n = 74,
+      I_ = new THREE.InstancedMesh(G_, mt({ color: 0x6e5a44, roughness: 0.9 }), n),
+      m = new THREE.Matrix4();
+    for (let i = 0; i < n; i++) I_.setMatrixAt(i, m.makeTranslation(7.75, -132.6 + i * 0.44, -2.0 + 0.03 * sin(i * 5)));
+    I_.frustumCulled = false;
+    g.add(I_);
+  }
+  // plášť domu: bočné steny, zadná stena a celá strecha (predtým bolo zozadu vidieť dovnútra)
+  {
+    const h = (XT.h = new THREE.Group()),
+      find = (n) =>
+        C1.m.C.material.find(
+          (m) =>
+            m.color && defs[n] && m.color.getHex() === new THREE.Color(defs[n].color ?? 0xffffff).getHex() && !!m.map === !!defs[n].map,
+        ),
+      facM = new THREE.MeshStandardMaterial({ color: 0xa9bcc2, normalMap: T.plaster_n, roughness: 0.95, envMap: envs[17] }),
+      rf = T.roof || (defs.roof && defs.roof.map),
+      roM = new THREE.MeshStandardMaterial({ map: rf || null, color: rf ? 0xffffff : 0x7a3024, roughness: 0.9, envMap: envs[17], side: 2 }),
+      wiM = new THREE.MeshStandardMaterial({ color: 0x1c2830, roughness: 0.08, envMap: envs[17] }),
+      frM = new THREE.MeshStandardMaterial({ color: 0xe8e8e4, roughness: 0.6, envMap: envs[17] }),
+      E_ = { value: new THREE.Vector3(0.1, 0.14, 0.24) };
+    for (const m of [facM, roM, wiM, frM]) m.onBeforeCompile = M_ENV(E_, C1.sun);
+    const q = (P, m, uv) => {
+      const G_ = new THREE.BufferGeometry(),
+        A = [],
+        U = [];
+      for (const i of [0, 1, 2, 0, 2, 3]) {
+        const p = P[min(i, P.length - 1)];
+        A.push(...p);
+        U.push(uv ? uv[i][0] : (p[0] + p[1]) / 1.6, uv ? uv[i][1] : p[2] / 1.6);
+      }
+      G_.setAttribute('position', new THREE.Float32BufferAttribute(A, 3));
+      G_.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2));
+      G_.computeVertexNormals();
+      const o = new THREE.Mesh(G_, m);
+      h.add(o);
+      return o;
+    };
+    const x0 = GX_ - 3.3,
+      x1 = GX_ + 3.3,
+      y0 = -2.6,
+      y1 = 12.35,
+      z1 = 5.6;
+    q(
+      [
+        [x0, y1, 0],
+        [x0, y0, 0],
+        [x0, y0, z1],
+        [x0, y1, z1],
+      ],
+      facM,
+    );
+    q(
+      [
+        [x1, y0, 0],
+        [x1, y1, 0],
+        [x1, y1, z1],
+        [x1, y0, z1],
+      ],
+      facM,
+    );
+    q(
+      [
+        [x1, y1, 0],
+        [x0, y1, 0],
+        [x0, y1, z1],
+        [x1, y1, z1],
+      ],
+      facM,
+    );
+    // strecha: pôvodná predná rovina ide po [y 0,4; z 7,4]; dopočítaný hrebeň, zadná rovina a štíty
+    const yr = 4.9,
+      zr = 9.9,
+      s = (zr - 5.45) / (yr + 3.1);
+    q(
+      [
+        [x0 - 0.4, -3.1, 5.47],
+        [x1 + 0.4, -3.1, 5.47],
+        [x1 + 0.4, yr, zr],
+        [x0 - 0.4, yr, zr],
+      ],
+      roM,
+      [
+        [0, 0],
+        [4, 0],
+        [4, 5],
+        [0, 5],
+      ],
+    );
+    q(
+      [
+        [x1 + 0.4, 12.9, 5.47],
+        [x0 - 0.4, 12.9, 5.47],
+        [x0 - 0.4, yr, zr],
+        [x1 + 0.4, yr, zr],
+      ],
+      roM,
+      [
+        [0, 0],
+        [4, 0],
+        [4, 5],
+        [0, 5],
+      ],
+    );
+    for (const [x, d] of [
+      [x0, 0],
+      [x1, 1],
+    ]) {
+      const P = [
+        [x, y0, z1],
+        [x, y1, z1],
+        [x, yr, zr - 0.05],
+      ];
+      q(d ? P : [P[1], P[0], P[2]], facM);
+    }
+    // okná na bočných stenách a vzadu
+    const win = (x, y, z, r) => {
+      const o = new THREE.Group(),
+        a = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.06, 1.2), frM),
+        b = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.08, 1.04), wiM),
+        c = b.clone();
+      b.position.x = -0.235;
+      c.position.x = 0.235;
+      o.add(a, b, c);
+      o.position.set(x, y, z);
+      o.rotation.z = r;
+      h.add(o);
+    };
+    for (const y of [0.3, 6.2, 10.2]) {
+      win(x0, y, 4.2, PI / 2);
+      win(x1, y, 4.2, PI / 2);
+      if (y < 9) (win(x1, y, 1.5, PI / 2), win(x0, y, 1.5, PI / 2));
+    }
+    win(GX_ - 1.5, y1, 4.2, 0);
+    win(GX_ + 1.5, y1, 1.5, 0);
+    C1.g.add(h);
+  }
+  xtPot();
+  grGray();
+}
+// kvetináč v rohu obývačky, rozbité sklo, kvapky
+function xtPot() {
+  const mk = (o) => {
+    const m = new THREE.MeshStandardMaterial({ envMap: envs[17], ...o });
+    m.onBeforeCompile = M_ENV(EVN[17], C1.sun);
+    return m;
+  };
+  const p = (XT.pot = new THREE.Group()),
+    ter = mk({ color: 0xb8643c, roughness: 0.85, side: 2 }),
+    soil = mk({ color: 0x2c1f16, roughness: 1 }),
+    leaf = mk({ color: 0x4f7a38, roughness: 0.7, side: 2 }),
+    L = new THREE.Mesh(
+      new THREE.LatheGeometry(
+        [
+          [0, 0],
+          [0.13, 0],
+          [0.185, 0.27],
+          [0.205, 0.275],
+          [0.21, 0.34],
+          [0.185, 0.34],
+          [0.175, 0.29],
+          [0, 0.285],
+        ].map((q) => new THREE.Vector2(...q)),
+        36,
+      ),
+      ter,
+    );
+  L.rotation.x = PI / 2;
+  L.castShadow = true;
+  const S = new THREE.Mesh(new THREE.CircleGeometry(0.175, 28), soil);
+  S.position.z = 0.295;
+  p.add(L, S);
+  for (let i = 0; i < 17; i++) {
+    const a = i * 2.4,
+      len = 0.42 + 0.22 * abs(sin(i * 3.7)),
+      ben = 0.25 + 0.3 * abs(sin(i * 1.9)),
+      G_ = new THREE.PlaneGeometry(0.075, len, 2, 8),
+      q = G_.attributes.position;
+    for (let k = 0; k < q.count; k++) {
+      const t = q.getY(k) / len + 0.5,
+        w = q.getX(k) * sin(PI * min(0.97, t * 0.86 + 0.12)) * 1.5,
+        r = 0.03 + ben * t * t,
+        z = 0.29 + len * t * (1 - 0.35 * t * ben);
+      q.setXYZ(k, cos(a) * r - sin(a) * w, sin(a) * r + cos(a) * w, z + 0.03 * abs(w) * 10);
+    }
+    G_.computeVertexNormals();
+    const o = new THREE.Mesh(G_, leaf);
+    o.castShadow = true;
+    p.add(o);
+  }
+  p.scale.setScalar(0.84);
+  p.position.set(GX_ - 2.62, 2.12, 0);
+  C1.g.add(p);
+  C1.sol.push([GX_ - 2.85, 1.9, GX_ - 2.4, 2.35, 0.6]);
+  // črepy
+  const gl = new THREE.MeshStandardMaterial({
+    color: 0xd8ecf2,
+    roughness: 0.05,
+    metalness: 0.1,
+    transparent: true,
+    opacity: 0.6,
+    side: 2,
+    envMap: envs[17],
+    depthWrite: false,
+  });
+  XT.sh = Array.from({ length: 70 }, (_, i) => {
+    const s = 0.04 + 0.13 * abs(sin(i * 7.3)),
+      G_ = new THREE.BufferGeometry();
+    G_.setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute([0, 0, 0, s, 0.15 * s, 0, 0.35 * s, s * (0.7 + 0.5 * abs(sin(i))), 0, -0.3 * s, 0.5 * s, 0.01], 3),
+    );
+    G_.setIndex([0, 1, 2, 0, 2, 3]);
+    G_.computeVertexNormals();
+    const o = new THREE.Mesh(G_, gl);
+    o.visible = false;
+    C1.g.add(o);
+    return o;
+  });
+  // zubaté zvyšky skla v ráme
+  XT.jag = new THREE.Group();
+  for (let i = 0; i < 64; i++) {
+    const per = (i / 64) * 5.9,
+      [x, z, dx, dz] =
+        per < 0.86
+          ? [0.06 + per, 0.07, 0, 1]
+          : per < 2.9
+            ? [0.92, per - 0.86 + 0.07, -1, 0]
+            : per < 3.76
+              ? [0.92 - (per - 2.9), 2.08, 0, -1]
+              : [0.06, 2.08 - (per - 3.76) * 0.93, 1, 0],
+      R1 = abs(sin(i * 12.9)),
+      l = 0.03 + 0.2 * R1 ** 2.4,
+      w = 0.03 + 0.05 * abs(sin(i * 5.3)),
+      sk = 0.09 * sin(i * 8.1),
+      G_ = new THREE.BufferGeometry(),
+      tx = dz ? w : 0,
+      tz = dx ? w : 0;
+    G_.setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute(
+        [x - tx, 0, z - tz, x + tx, 0, z + tz, x + dx * l + (dz ? sk : 0), 0.01 * sin(i), z + dz * l + (dx ? sk : 0)],
+        3,
+      ),
+    );
+    G_.computeVertexNormals();
+    XT.jag.add(new THREE.Mesh(G_, gl));
+  }
+  XT.jag.position.set(GX_, -2.58, 0);
+  XT.jag.visible = false;
+  C1.g.add(XT.jag);
+  // ovládač so zeleným a červeným gombíkom
+  XT.rc = new THREE.Group();
+  const rb = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.022, 0.13), mk({ color: 0x1c1e22, roughness: 0.5 })),
+    r1 = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.012, 16), new THREE.MeshBasicMaterial({ color: 0xff2a18 }));
+  r1.position.set(0, -0.013, 0.03);
+  XT.rc.add(rb, r1);
+  XT.rc.visible = false;
+  C1.g.add(XT.rc);
+  // kvapky krvi na chodníku: malé, tmavé
+  const c = document.createElement('canvas');
+  c.width = c.height = 32;
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff';
+  x.beginPath();
+  x.arc(16, 16, 11, 0, 7);
+  x.fill();
+  const bm = new THREE.MeshStandardMaterial({
+    color: 0x5a0a08,
+    alphaMap: new THREE.CanvasTexture(c),
+    transparent: true,
+    roughness: 0.3,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -4,
+    envMap: envs[11],
+  });
+  bm.onBeforeCompile = M_ENV(EVN[11], SUN1);
+  XT.bd = Array.from({ length: 40 }, () => {
+    const o = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), bm);
+    o.visible = false;
+    return o;
+  });
+}
+// kolízie na predĺženej ulici a na cestičke k bránke
+function xtCol(p, r) {
+  if (!xtHome(p.x, p.y)) return false;
+  p.y = max(p.y, -136 + r);
+  p.x = min(p.x, 17.75 - r);
+  const gate = abs(p.x - XG) < 0.62;
+  if (p.y > -133.3 && p.x < 8.06 + r && !gate) {
+    if (8.06 + r - p.x < p.y + 133.3 || p.y > -132) p.x = 8.06 + r;
+    else p.y = -133.3;
+  }
+  if (p.y < -134.75 && p.x < 8.0) p.y = -134.75;
+  p.x = max(p.x, -1.1);
+  return true;
+}
+const xtCam = (x, y) =>
+  xtUse() && XT.ok && x > -40 && x < 40 && y < -29.5
+    ? x > -4 && x < 19.5 && y > -141 && !(x > -5.9 && x < 6.3 && y > -132.35 && y < -106)
+    : false;
+// prechod bránkou: posun súradníc o pevný kus
+function xtSwap(to) {
+  const s = to ? -1 : 1,
+    dx = XD[0] * s,
+    dy = XD[1] * s,
+    dz = XD[2] * s;
+  TR.x += dx;
+  TR.y += dy;
+  G.cx = (G.cx ?? TR.x) + dx;
+  G.cy = (G.cy ?? TR.y) + dy;
+  G.fz = (G.fz || 0) + dz;
+  cam.position.x += dx;
+  cam.position.y += dz;
+  cam.position.z -= dy;
+  cl.x += dx;
+  cl.y += dz;
+  cl.z -= dy;
+  for (const q of [bones[0].position, P1.h, P0.h]) {
+    q.x += dx;
+    q.y += dy;
+    q.z += dz;
+  }
+  G.go = null;
+  spot.visible = false;
+  c1Move(to);
+  boy.updateMatrixWorld(true);
+  if (to && G.c1 === 6) {
+    title_('Two blocks later', "The old lady's garden");
+    C1.tdo = 0;
+    c1Step(7, 'The terrace. Old people never lock the terrace.', 1800);
+  }
+}
+const xHid = [];
+function xtTick(dt) {
+  if (xtUse()) xtBuild();
+  if (!XT.ok) return;
+  const z = zoneOf(TR.x, TR.y),
+    gh = z === 'gg' || z === 'gh',
+    st = z === 'str',
+    on = xtUse() && (gh || st || z === 'ves' || z === 'liv' || z === 'kit') && !SH.in && !/^(menu|intro|title)$/.test(G.st);
+  if (on && G.st === 'walk' && !C1.mv) {
+    if (st && TR.y > -132.75 && TR.y < -100 && TR.x < 3) return (xtSwap(1), xtTick(0));
+    if (z === 'gg' && TR.y < -13.0) return (xtSwap(0), xtTick(0));
+  }
+  XT.g.visible = on && z !== 'gh';
+  XT.pot.visible = gh && !XT.thr;
+  XT.jag.visible = C1.m.C.visible && !!XT.win;
+  XT.h.visible = C1.m.C.visible;
+  if (XT.win) C1.d.tl[1].visible = false;
+  if (XT.on !== (on ? (gh ? 2 : 1) : 0)) {
+    // zmena strany bránky
+    XT.on = on ? (gh ? 2 : 1) : 0;
+    while (xHid.length) xHid.pop().visible = true;
+    if (XT.on !== 2) {
+      HWG.position.set(0, 0, 0);
+      if (C1.in) HWG.visible = false;
+    }
+    if (!on) C1.g.position.set(0, 0, 0);
+    if (!on && HM.sky) HM.sky.position.set(0, 0, 0);
+  }
+  if (!on) return;
+  const wy = gh ? TR.y + XD[1] : TR.y,
+    sy = -Math.round(max(0, -wy - 24) / 2.5) * 2.5;
+  {
+    const par = gh ? HWG : W;
+    if (XT.g.parent !== par) par.add(XT.g);
+  }
+  if (HM.sky) {
+    HM.sky.position.y = sy;
+    HM.sky.visible = true;
+  }
+  LF.strt.visible = LF.folis.visible = LF.tufs.visible = true;
+  if (gh) {
+    // sme v záhrade alebo v dome: ulica sa kreslí posunutá
+    C1.g.position.set(0, 0, 0);
+    C1.sky[0].n.visible = false;
+    HWG.visible = z === 'gg' || XT.see;
+    HWG.position.set(-XD[0], -XD[1], -XD[2]);
+    if (!xHid.length) {
+      const keep = new Set([LF.strt, LF.folis, LF.tufs, HM.gard, HM.foliage, HM.tufts, HM.sky, XT.g, C1.d.pol].filter(Boolean));
+      for (const o of HWG.children)
+        if (!keep.has(o) && o.visible) {
+          o.visible = false;
+          xHid.push(o);
+        }
+      HM.gard.visible = HM.foliage.visible = HM.tufts.visible = true;
+    }
+  } else {
+    // sme na ulici: dom sa kreslí posunutý
+    const near = TR.y < -45;
+    C1.g.visible = near;
+    if (near) {
+      C1.g.position.set(...XD);
+      for (const k of 'ABDE') C1.m[k].visible = false;
+      C1.m.C.visible = XT.h.visible = true;
+      XT.jag.visible = !!XT.win;
+      C1.d.tl[0].visible = true;
+      C1.d.tl[1].visible = !XT.win;
+      C1.N.gra.C.g.visible = false;
+      for (const s of C1.sky) s.n.visible = s.d.visible = false;
+      C1.sun.value = 0.5;
+    } else C1.g.position.set(0, 0, 0);
+    // svetlo mesiaca sa smerom k domu plynulo zosilní, aby prechod bránkou nebolo vidno
+    const k = ss(-34, -80, TR.y);
+    if (k > 0 && G.st === 'walk') {
+      key(0x9db8ff, lerp(0.5, 3.2, k), 0.45, -0.62, 0.62);
+      keyLight();
+    } else if (G.st === 'walk') KEY.on = false;
+  }
+  xtChase(dt, z);
+}
+// ---- útek: policajné auto za chrbtom a kvapky krvi
+function xtChase(dt, z) {
+  const p = C1.d.pol,
+    run = G.c1 === 9 && XT.win && z === 'str' && G.st === 'walk';
+  if (!run) {
+    if (XT.pc) {
+      XT.pc = 0;
+      p.visible = false;
+      C1.g.add(p);
+      KEY.on = false;
+    }
+    return;
+  }
+  if (!XT.pc) {
+    XT.pc = 1;
+    W.add(p);
+    XT.py = -150;
+  }
+  const gap = 6 + max(0, C1.tm) * 1.55,
+    y = min(TR.y - gap, -4);
+  XT.py = lerp(XT.py, y, 1 - exp(-dt * 1.5));
+  p.visible = XT.py > -141;
+  p.position.set(12.3 + 0.25 * sin(XT.py * 0.05), XT.py, -2.765);
+  p.rotation.z = PI / 2 + 0.03 * sin(XT.py * 0.2);
+  const t = G.time || 0,
+    k = (t * 2.6) % 1 < 0.5;
+  for (const m of p.material) {
+    if (!m.color) continue;
+    const h = (m.userData.c0 ??= m.color.getHex());
+    if (h === 0xd02a20 || h === 0x2050d8) {
+      m.emissive ||= new THREE.Color();
+      m.emissive.set(h === 0xd02a20 ? 0xff2010 : 0x2050ff);
+      m.emissiveIntensity = (h === 0xd02a20) === k ? 6 : 0.1;
+    }
+  }
+  const d = TR.y - XT.py;
+  if (d < 55) {
+    const a = 3.4 * (1 - d / 55);
+    key(k ? 0xff6a50 : 0x6a90ff, 1 + a, 0.2, -1, 0.35);
+    keyLight();
+  }
+  // kvapky
+  if ((XT.dd = (XT.dd || 0) - dt * G.sp) < 0) {
+    XT.dd = 0.9 + Math.random();
+    XT.bi = ((XT.bi || 0) + 1) % XT.bd.length;
+    const o = XT.bd[XT.bi];
+    if (o.parent !== W) W.add(o);
+    o.visible = true;
+    o.position.set(TR.x + (Math.random() - 0.5) * 0.3, TR.y, floorZ(TR.x, TR.y) + 0.006);
+    o.scale.setScalar(0.025 + 0.035 * Math.random());
+  }
+}
+const xtStart = () => {
+  // plný čas behu od terasy po dvere domu, s malou rezervou
+  C1.tm = TEST ? 90 : 63;
+};
+// ---- film: dvere sa zamknú, kvetináč letí cez sklo
+const gH = (c, t, x, y, yaw, z = 0) => gB(c, t, x, y, yaw, z);
+function xtWin() {
+  C1.tdo = 0;
+  XT.see = 1;
+  music(null);
+  const end = () => {
+    XT.see = 0;
+    XT.win = 1;
+    XT.thr = 1;
+    XT.rc.visible = false;
+    for (const o of XT.sh) o.visible = false;
+    C1.N.gra.film = 0;
+    C1.N.gra.C.g.visible = false;
+    G.bl = 2;
+    c1Put(GX_ + 0.1, -4.4, 0);
+    G.camY = PI;
+    G.runT = false;
+    go('walk', 0.1);
+    xtStart();
+    music('chase');
+    kid('Run!');
+    save();
+  };
+  if (C1.nof) return end();
+  film(FC1win, end);
+}
+const wC = (a, b, f, s = 0.7, i = 3.6, col = 0xffd2a0) => {
+    xyW(a, b, f, s);
+    const x = a[0] - b[0],
+      y = a[1] - b[1],
+      l = hypot(x, y) || 1;
+    key(col, i, (x * 0.85 - y * 0.5) / l, (y * 0.85 + x * 0.5) / l, 0.8);
+  },
+  hB_ = (t, c, x, y, yaw) => him1(GX_ + x, y, yaw, t, c),
+  potAt = (x, y, z, a = 0, b = 0) => {
+    XT.pot.visible = true;
+    XT.pot.position.set(GX_ + x, y, z);
+    XT.pot.rotation.set(a, b, 0);
+  },
+  // kvetináč v rukách
+  potHand = () => {
+    const a = new THREE.Vector3(),
+      b = new THREE.Vector3();
+    BOY.g.updateMatrixWorld(true);
+    BOY.bones[BI['hand.L']].getWorldPosition(a);
+    BOY.bones[BI['hand.R']].getWorldPosition(b);
+    a.add(b).multiplyScalar(0.5);
+    XT.pot.visible = true;
+    XT.pot.position.set(a.x, -a.z, a.y - 0.17);
+    XT.pot.rotation.set(0, 0, TR.yaw);
+  };
+const FC1win = [
+  {
+    // dobehne k dverám, tie sa pred nosom zatvoria
+    d: 2.6,
+    on() {
+      C1.tdo = 1;
+      C1.td = 1;
+      this.k = 0;
+    },
+    run(t, u, dt) {
+      FM_.ph = ((FM_.ph || 0) + dt * 1.6) % 0.6;
+      const k = min(1, t / 1.05);
+      Object.assign(TR, { x: GX_ + lerp(1.6, 0.0, k), y: lerp(1.6, -1.95, k), yaw: k < 1 ? -0.42 : 0 });
+      if (k < 1) sample('run', FM_.ph, P1, TR);
+      else sample('f_stum', min(clips.f_stum.end * 0.5, t - 1.05), P1, TR);
+      if (t > 0.75) {
+        C1.tdo = 0;
+        C1.td = max(0, C1.td - dt * 5);
+      }
+      if (t > 0.98 && !this.k) {
+        this.k = 1;
+        snd.thud(1.1);
+        snd.latch();
+        setTimeout(() => snd.latch(), 260);
+        G.jolt = 0.5;
+      }
+      C1.N.gra.C.g.visible = false;
+    },
+    cam(t, u) {
+      wC([GX_ + 1.5 - 0.2 * u, 2.1, 1.5], [GX_ + 0.05, -2.2, 0.95], 50, 1.4);
+      return ['b', 0.5];
+    },
+  },
+  {
+    // stará pani s ovládačom
+    d: 5.0,
+    say: [[1.5, 'gran', "You're screwed now, you little son of a bitch!"]],
+    run(t) {
+      hB_(t, 'f_cower', 0.0, -1.95, PI);
+      gH(t < 1.3 ? 'gr_idle' : 'gr_yell', t, 1.55, 1.95, -0.35);
+      const n = C1.N.gra;
+      grHand(n.C, 'R', [GX_ + 1.28, 1.6, 1.2 + 0.02 * sin(t * 7)], [-0.2, -1, 0.35], [0, 0.3, 1], 0.95, 0);
+      n.C.bones[BI['hand.R']].getWorldPosition(v1);
+      XT.rc.visible = true;
+      XT.rc.position.set(v1.x - 0.02, -v1.z - 0.1, v1.y + 0.03);
+      XT.rc.rotation.set(-1.2, 0, -0.3);
+      XT.rc.children[1].material.color.set(t > 0.7 ? 0xff2a18 : 0x30ff50);
+      if (t > 0.7 && !this.b) {
+        this.b = 1;
+        snd.tone(1400, 0, 0.09, 0.12, 'square');
+        snd.latch();
+      }
+      if (t < 0.5) this.b = 0;
+    },
+    cam(t, u) {
+      const k = ss(0.18, 0.4, u);
+      wC(
+        [GX_ + lerp(0.95, 0.75, k), lerp(1.15, 0.35, k), lerp(1.3, 1.25, k)],
+        [GX_ + lerp(1.3, 1.5, k), 1.75, lerp(1.2, 1.3, k)],
+        lerp(24, 42, k),
+        0.7,
+      );
+      return [lerp(0.7, 1.55, k), 0.7];
+    },
+  },
+  {
+    // zamknuté; čo teraz
+    d: 4.4,
+    say: [[1.7, 'kid', 'Locked. Think, Edward. Think!']],
+    md: ['fear', 0.8],
+    on() {
+      XT.rc.visible = false;
+      snd.heart(5);
+      snd.rattle();
+      setTimeout(() => snd.rattle(), 420);
+    },
+    run(t) {
+      C1.N.gra.C.g.visible = false;
+      hB_(t, 'idle', 0.0, -2.0, t < 1.4 ? 0 : lerp(0, PI + 0.9, ss(1.4, 2.6, t)));
+      if (t < 1.4) {
+        sample('f_shove', 0.25 + 0.1 * sin(t * 18), P2, TR);
+        mix(P1, P2, 0.8);
+      }
+    },
+    cam(t, u) {
+      wC([GX_ - 0.75 + 0.1 * u, -0.85, 1.2], [GX_ + 0.0, -2.0, 1.08], 40, 1.0);
+      return ['b', 1.0];
+    },
+  },
+  {
+    // kvetináč v rohu
+    d: 2.2,
+    on() {
+      potAt(-2.62, 2.12, 0);
+    },
+    run(t, u, dt) {
+      C1.N.gra.C.g.visible = false;
+      FM_.ph = ((FM_.ph || 0) + dt) % 0.98;
+      const k = ss(0.3, 1.7, t);
+      Object.assign(TR, { x: GX_ + lerp(-1.4, -2.3, k), y: lerp(0.4, 1.62, k), yaw: PI + 0.45 });
+      sample(k < 1 ? 'walk' : 'idle', FM_.ph, P1, TR);
+      BOY.g.visible = t > 0.75;
+    },
+    cam(t, u) {
+      wC([GX_ - 1.35 - 0.2 * u, 0.75 + 0.1 * u, 1.0 - 0.1 * u], [GX_ - 2.6, 2.1, 0.42], 44 - 8 * u, 0.6);
+      return [1.75, 0.8];
+    },
+  },
+  {
+    // zdvihne ho nad hlavu a hodí
+    d: 2.7,
+    say: [[0.15, 'kid', 'Sorry, plant.']],
+    on() {
+      BOY.g.visible = true;
+      this.b = 0;
+      for (const o of XT.sh) o.visible = false;
+    },
+    run(t, u, dt) {
+      C1.N.gra.C.g.visible = false;
+      const a = 1.15;
+      hB_(t, 'idle', 0.1, -0.3, 0);
+      sample('f_throw', clamp(0.1 + (t - 0.5) * 0.7, 0.05, clips.f_throw.end - 0.02), P1, TR);
+      if (t < a) {
+        applyPose(P1);
+        const h = 0.95 + 0.42 * ss(0.15, 0.85, t);
+        potAt(0.1, -0.64, h, 0.12 * sin(t * 6), 0);
+        XT.two = [
+          [GX_ - 0.07, -0.6, h + 0.14],
+          [GX_ + 0.27, -0.6, h + 0.14],
+        ];
+      } else {
+        XT.two = null;
+        const k = (t - a) / 0.42;
+        potAt(lerp(0.1, 0.48, k), lerp(-0.7, -2.58, k), lerp(1.37, 1.15, k) + 0.25 * sin(PI * min(1, k)), k * 2.4, k);
+        if (k > 1) {
+          potAt(0.6, lerp(-2.6, -4.1, min(1, (k - 1) / 1.1)), max(0.12, 1.15 - 1.1 * (k - 1) ** 2), k * 2.4, k);
+          if (!this.b) {
+            this.b = 1;
+            XT.win = 1;
+            snd.noise(0.35, 5200, 1.1, 0.8);
+            snd.noise(0.9, 3400, 0.6, 1.2, 0.05, 0.1);
+            for (let i = 0; i < 14; i++) snd.tone(2200 + 2600 * Math.random(), 0.04 + 0.09 * i * Math.random(), 0.16, 0.05, 'triangle');
+            snd.thud(1.2);
+            G.jolt = 0.9;
+            XT.sh.forEach((o, i) => {
+              o.visible = true;
+              o.position.set(GX_ + 0.1 + Math.random() * 0.8, -2.6, 0.25 + 1.7 * Math.random());
+              o.v = [(Math.random() - 0.5) * 2.4, -1 - 3.2 * Math.random(), 1.6 * Math.random()];
+              o.w = [Math.random() * 14, Math.random() * 14];
+            });
+          }
+        }
+      }
+      xtSh(dt);
+    },
+    cam(t, u) {
+      wC([GX_ - 1.75, -0.35 + 0.25 * u, 1.15], [GX_ + 0.0, lerp(-0.6, -2.3, ss(0.35, 0.6, u)), 1.12], 56, t > 1.55 ? 2.4 : 0.8);
+      return [1.75, 0.35];
+    },
+  },
+  {
+    // pretlačí sa cez dieru: vidno len tieň, sklo a ruku
+    d: 3.0,
+    say: [[1.05, 'kid', 'Ow! Ow, ow, ow!']],
+    md: ['pain', 0.9],
+    on() {
+      snd.cloth(0.8, 0.3);
+      XT.thr = 1;
+      XT.pot.visible = false;
+      setTimeout(() => snd.noise(0.5, 4200, 0.3, 1.5, 0, 0.1), 500);
+    },
+    run(t, u, dt) {
+      C1.N.gra.C.g.visible = false;
+      XT.pot.visible = false;
+      const k = ss(0.1, 2.3, t);
+      hB_(t, 'c_sneaki', 0.5, lerp(-1.75, -3.35, k), 0);
+      sample('c_sneak', (t * 0.8) % clips.c_sneak.end, P2, TR);
+      mix(P1, P2, 0.7);
+      P1.h.z -= 0.13 * sin(PI * clamp(k)) - 0.0;
+      G.bl = t > 1.1 ? 2 : 0;
+      if (t > 1.05 && !this.c) {
+        this.c = 1;
+        grunt('kid', 1);
+        G.jolt = 0.35;
+      }
+      if (t < 0.5) this.c = 0;
+      xtSh(dt);
+    },
+    cam(t, u) {
+      wC([GX_ + 0.95 - 0.1 * u, -4.55, 0.95], [GX_ + 0.45, -2.7, 0.9], 48, 1.2, 3.4, 0xa8c4ff);
+      return ['b', 0.8];
+    },
+  },
+  {
+    // porezaný, zadychčaný
+    d: 3.6,
+    say: [[0.7, 'kid', "It's only blood. I have more of it. Run!"]],
+    md: ['pain', 0.6],
+    run(t, u) {
+      C1.N.gra.C.g.visible = false;
+      XT.pot.visible = false;
+      G.bl = 2;
+      hB_(t, 'f_cower', 0.1, -4.1, 0.15);
+      mix(P1, sample('idle', t % 5, P2, TR), 0.62);
+    },
+    cam(t, u) {
+      wC([GX_ + 0.42 - 0.06 * u, -4.95, 1.16], [GX_ + 0.1, -4.1, 1.12], 34, 0.7, 3.6, 0xa8c4ff);
+      return ['b', 1.2];
+    },
+  },
+];
+function xtSh(dt) {
+  for (const o of XT.sh) {
+    if (!o.visible || !o.v) continue;
+    o.v[2] -= 9.5 * dt;
+    o.position.x += o.v[0] * dt;
+    o.position.y += o.v[1] * dt;
+    o.position.z += o.v[2] * dt;
+    if (o.position.z < 0.03) {
+      o.position.z = 0.03;
+      o.v[0] *= 0.6;
+      o.v[1] *= 0.6;
+      o.v[2] = 0;
+      o.rotation.set(0.05, 0.05, o.rotation.z);
+    } else {
+      o.rotation.x += o.w[0] * dt;
+      o.rotation.y += o.w[1] * dt;
+    }
+  }
+}
+//EXT1
 //BSIT0
+function grGray() {
+  if (grGray.k) return;
+  grGray.k = 1;
+  // stará pani má šedivé vlasy
+  const m = C1.N.gra.C.ms[6],
+    c = document.createElement('canvas'),
+    im = m.map.image;
+  c.width = im.width;
+  c.height = im.height;
+  const x = c.getContext('2d');
+  x.filter = 'grayscale(1) brightness(2.6)';
+  x.drawImage(im, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  Object.assign(t, { colorSpace: m.map.colorSpace, flipY: m.map.flipY, wrapS: m.map.wrapS, wrapT: m.map.wrapT, anisotropy: 4 });
+  m.map = t;
+  m.color.set(0xe8e6e2);
+}
 // ================================================================ v0.36: kapitola 3, druhá časť „The Babysitter“ – pestúni na večeri, stráži stará pani, prehľadanie jej auta
 // kroky: 1 čakaj, kým zaspí · 2 kľúče z kabelky · 3 von k autu · 4 prehľadaj auto · 5 kufor · 6 kôlňa: pílka a kliešte · 7 pod autom: krabica · 8 hadičky · 9 schovaj všetko · 10 späť do domu · 11 kumbál, odpočet · 12 dierka vo dverách
 const BS = { on: 0, demo: 0, t: 0, dr: 0, drt: 0, td: 0, tdt: 0, lamp: 0, up: 0, nz: 0, y: 0, o: {}, m: [], n: 0, w: 0, tz: 0.45 },
@@ -49362,21 +50376,7 @@ function bsLoad() {
     }
     get = g0;
     W.add(gr);
-    {
-      // stará pani má šedivé vlasy
-      const m = C1.N.gra.C.ms[6],
-        c = document.createElement('canvas'),
-        im = m.map.image;
-      c.width = im.width;
-      c.height = im.height;
-      const x = c.getContext('2d');
-      x.filter = 'grayscale(1) brightness(2.6)';
-      x.drawImage(im, 0, 0);
-      const t = new THREE.CanvasTexture(c);
-      Object.assign(t, { colorSpace: m.map.colorSpace, flipY: m.map.flipY, wrapS: m.map.wrapS, wrapT: m.map.wrapT, anisotropy: 4 });
-      m.map = t;
-      m.color.set(0xe8e6e2);
-    }
+    grGray();
     BS.lm = [];
     const mk = (n, k, par = gr) => {
       const [g, ms] = E[n],
@@ -56853,7 +57853,7 @@ TWPL.push(
   ),
 );
 TWAC.push(...TWPL.slice(-4));
-if (TEST) Object.assign(window, { GR, BQP, grLoad, FM_, FLM, crFix, crCl, PLL });
+if (TEST) Object.assign(window, { XT, xtWin, c1Scope, c1Ear, GR, BQP, grLoad, FM_, FLM, crFix, crCl, PLL });
 if (TEST) Object.assign(window, { gmTick_: gmTick, GMsum: () => [Math.round(GM.sum / 1048576), GM.cap / 1048576] });
 
 {
