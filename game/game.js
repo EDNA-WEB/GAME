@@ -13109,6 +13109,11 @@ const mBar = () => {
   if ($('mnew')) {
     $('mnew').disabled = false;
     const data = saved();
+    for (const b of $('mslots').querySelectorAll('button')) {
+      const end = b.dataset.s > 1 ? '_' + b.dataset.s : '';
+      b.setAttribute('aria-pressed', b.dataset.s === String(slot));
+      b.classList.toggle('used', !!(localStorage.getItem('mr_save' + end) || localStorage.getItem('mr_continue' + end)));
+    }
     $('mload').disabled = !data;
     $('mload').querySelector('span').textContent = data ? 'Continue · Day ' + data.day : 'Continue';
     const m_ = $('ml_').querySelector('em');
@@ -13201,6 +13206,11 @@ $('mslot').onchange = (e) => {
   loadRides();
   mBar();
 };
+for (const b of $('mslots').querySelectorAll('button'))
+  b.onclick = () => {
+    $('mslot').value = b.dataset.s;
+    $('mslot').dispatchEvent(new Event('change'));
+  };
 const mPos = () => LA.done && FT.ready;
 $('mnew').onclick = () => {
   if (!LA.done) return;
