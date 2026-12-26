@@ -2585,102 +2585,106 @@ const CSD = {
     'My blueprint! Nobody takes my rocket.': 'Můj výkres! Raketu mi nikdo nevezme.',
     "And don't come back!": 'A už se nevracejte!',
     //CZ45
-    "No school today. Let's see what lives out there.": "Dnes není škola. Podíváme se, co tam venku žije.",
-    "A stork. A deer. And three monkeys.": "Čáp. Srnka. A tři opice.",
-    "Hey, bookworm! Where are you going?": "Hej, knihomolko! Kam jdeš?",
-    "Please. I just want to go home.": "Prosím. Chci jen jít domů.",
-    "She said please. How cute.": "Řekla prosím. To je roztomilé.",
-    "Oops. She fell.": "Ups. Spadla.",
-    "Every day it's somebody else. And always the same three.": "Každý den je to někdo jiný. A vždycky ti samí tři.",
-    "It's time to take care of one of them.": "Je čas postarat se o jednoho z nich.",
-    "You. The smallest one. Let's see where you live.": "Ty. Ten nejmenší. Podíváme se, kde bydlíš.",
-    "I'm bored. Coffee house. Move!": "Nudím se. Jdeme do kavárny. Pohyb!",
-    "The coffee house. I need a hood. Nobody looks at a kid in a hood.": "Kavárna. Potřebuju kapuci. Na kluka v kapuci se nikdo nedívá.",
-    "Hood up. Now I'm nobody. As usual.": "Kapuce nahoru. Teď jsem nikdo. Jako obvykle.",
-    "There they are. By the window. A table behind them would be nice.": "Tamhle jsou. U okna. Sednu si o pár stolů dál.",
-    "Who has the loudest burp? Me. Next question.": "Kdo krkne nejhlasitěji? Já. Další otázka.",
-    "My mom works until ten. I have the blue house for myself.": "Máma dělá do deseti. Mám ten modrý dům jen pro sebe.",
-    "The blue one next to the park? It looks like a dollhouse.": "Ten modrý vedle parku? Vypadá jako domeček pro panenky.",
-    "And he still sleeps with the light on! Window at the back, like a lighthouse!": "A pořád spí při světle! Okno vzadu svítí jako maják!",
-    "Do we have to push girls, Kevin? She was crying.": "Musíme strkat do holek, Kevine? Brečela.",
-    "Do you want to be the next one, Micky?": "Chceš být další na řadě, Micky?",
-    "No. No, it was funny.": "Ne. Ne, byla to sranda.",
-    "What are you staring at, hoodie?": "Na co čumíš, kapuco?",
-    "A blue house by the park. Window at the back. The light stays on.": "Modrý dům u parku. Okno vzadu. Světlo svítí celou noc.",
-    "Boys, that's fourteen euros. And please take your feet off my table.": "Kluci, je to čtrnáct eur. A dejte prosím nohy z mého stolu.",
-    "Fourteen euros? For brown water?": "Čtrnáct eur? Za hnědou vodu?",
-    "There you go. Now it's paid.": "Tak prosím. Teď máš zaplaceno.",
-    "My window! I'm calling the police!": "Moje výloha! Volám policii!",
-    "Call them. Kevin's father plays golf with them.": "Jen volej. Kevinův táta s nimi hraje golf.",
-    "She works all night for that window. Go on, Micky. Lead the way.": "Na tu výlohu maká celé noci. Jen běž, Micky. Veď mě.",
-    "We're going downtown. See you tomorrow, baby.": "My jdeme do města. Zítra ahoj, mimino.",
-    "See you. And don't call me that.": "Ahoj. A neříkej mi tak.",
-    "Did you hear that? Somebody is behind us.": "Slyšels to? Někdo je za námi.",
-    "Too close. Again, and this time like a shadow.": "Moc blízko. Znovu, a tentokrát jako stín.",
-    "I lost them. Great detective work, Edward.": "Ztratil jsem je. Skvělá detektivní práce, Edwarde.",
-    "He's home. Now around the house, to the fence at the back.": "Je doma. Teď kolem domu, k plotu vzadu.",
-    "There he is. All alone, with his little lamp.": "Tady je. Úplně sám, se svou lampičkou.",
-    "Good night, lamp. Good night, dinosaur.": "Dobrou noc, lampičko. Dobrou noc, dinosaure.",
-    "He talks to a dinosaur. Don't make me like you now.": "Mluví s dinosaurem. Teď tě nesmím mít rád.",
-    "Now I know exactly where you live. And which room is yours.": "Už přesně vím, kde bydlíš. A který pokoj je tvůj.",
-    "I need something that makes people sleep. And I know who has it. The hospital.": "Potřebuju něco, po čem lidi usnou. A vím, kdo to má. Nemocnice.",
-    "There's a guard. They only let patients in. So I'll be a patient.": "Je tam hlídač. Pustí jen pacienty. Takže budu pacient.",
-    "Stop right there. Patients only.": "Stůj. Dál smějí jen pacienti.",
-    "Striped, too big, and it smells of soup. Perfect.": "Pruhované, velké a smrdí po polévce. Dokonalé.",
-    "A drip. It's only taped on. But it looks like I have a week left.": "Infuze. Je jen přilepená. Ale vypadám, že mi zbývá týden.",
-    "Hey. Where are you going, kid?": "Hej. Kam jdeš, prcku?",
-    "To the toilet. The soup. You know.": "Na záchod. Ta polévka. Však víte.",
-    "Poor thing. Go, go. Slowly.": "Chudáček. Jen běž. Pomalu.",
-    "You're not sick at all! Out! Now!": "Ty vůbec nejsi nemocný! Ven! Hned!",
-    "Okay. Limp more. Smile less.": "Dobře. Víc kulhat. Míň se usmívat.",
-    "The fridge. Behave like you belong here.": "Lednice. Tvař se, že sem patříš.",
-    "Somnofol. One little shot and an elephant snores.": "Somnofol. Jedna malá injekce a chrápe i slon.",
-    "Not this one. I don't want him to grow a beard.": "Tohle ne. Nechci, aby mu narostly vousy.",
-    "Got it. Now out, before somebody measures my temperature.": "Mám to. Teď ven, než mi někdo změří teplotu.",
-    "Midnight. Now home. Quietly.": "Půlnoc. Teď domů. Potichu.",
-    "Well, well, well. Look who decided to come home.": "Ale, ale, ale. Kdopak se to rozhodl přijít domů.",
-    "Kelko. It's midnight. Shouldn't you be eating in bed?": "Kelko. Je půlnoc. Neměl bys jíst v posteli?",
-    "I know everything, rat. I know what you did.": "Vím všechno, kryso. Vím, co jsi udělal.",
-    "I saw you from my window. You crawled out from under the babysitter's car.": "Viděl jsem tě z okna. Lezl jsi zpod auta té chůvy.",
-    "With a piece of the car in your hands!": "S kusem auta v rukách!",
-    "So? What will you give me, so I don't tell?": "No? Co mi dáš, abych to neřekl?",
-    "What are you talking about? I was asleep the whole time.": "O čem to mluvíš? Celou dobu jsem spal.",
-    "Mom! Dad! He was out all night! He came home just now!": "Mami! Tati! Byl celou noc venku! Vrátil se až teď!",
-    "What is this circus? It's midnight!": "Co je to za cirkus? Je půlnoc!",
-    "Out at night? In that hood? To the closet. And no breakfast!": "V noci venku? V té kapuci? Do komory. A bez snídaně!",
-    "Sleep well, rat.": "Hezky se vyspi, kryso.",
-    "I should have offered him a sandwich.": "Měl jsem mu nabídnout chleba.",
-    "And I saw you too. In front of the mirror. Singing. With Maya's hairbrush.": "A já viděl tebe. Před zrcadlem. Jak zpíváš. S Mayiným hřebenem.",
-    "You... You didn't film it.": "Ty... Tys to nenatočil.",
-    "One word to them, and the whole school will sing with you.": "Jedno slovo a bude s tebou zpívat celá škola.",
-    "Fine. But this is not over, rat.": "Fajn. Ale tohle není konec, kryso.",
-    "It never is. Good night, superstar.": "To nikdy není. Dobrou noc, superstar.",
-    "School. Kevin, Rusty and Micky. All in one building.": "Škola. Kevin, Rusty a Micky. Všichni v jedné budově.",
-    "Hold on, kids! Flat tire!": "Držte se, děti! Praskla pneumatika!",
-    "Great. Thirty two years and I still hate Mondays.": "Paráda. Dvaatřicet let a pondělky pořád nesnáším.",
-    "Do you need help? I'm good with tools.": "Potřebujete pomoct? S nářadím to umím.",
-    "Really, boss? Then go to the luggage compartment. Bring the big jack, five tonnes, and the air wrench.": "Vážně, šéfe? Tak běž do zavazadlového prostoru. Přines velký hever, do pěti tun, a pneumatický utahovák.",
-    "The jack and the wrench. Together they weigh more than me.": "Hever a utahovák. Dohromady váží víc než já.",
-    "Good. Wrench on the wheel nut, boss. Hold it tight.": "Dobře. Utahovák na matici, šéfe. A pevně drž.",
-    "It's smoking. Is it supposed to smoke?": "Kouří se z něj. Má se z něj kouřit?",
-    "Hot! Hot! Hot!": "Pálí! Pálí! Pálí!",
-    "Throw it away! Forget the nut. Let's try the jack.": "Zahoď to! Kašli na matici. Zkusíme hever.",
-    "It's going up! Two centimetres. Three.": "Jde nahoru! Dva centimetry. Tři.",
-    "Get back, boss!": "Zpátky, šéfe!",
-    "That's it. I'll call another bus. And a very expensive mechanic.": "Tak to je všechno. Zavolám jiný autobus. A moc drahého mechanika.",
-    "Five more minutes. In my dream nobody hits me.": "Ještě pět minut. V tom snu mě nikdo nebije.",
-    "Everybody out! The new bus is here!": "Všichni ven! Je tu nový autobus!",
-    "You're late, all of you. Sit down. English, past simple.": "Jdete pozdě, všichni. Sedněte si. Angličtina, minulý čas prostý.",
-    "Edward. Give me a sentence in the past.": "Edwarde. Řekni mi větu v minulém čase.",
-    "Yesterday was better.": "Včera bylo líp.",
-    "Correct. And very sad.": "Správně. A moc smutné.",
-    "Hey, zero. Is anybody home?": "Hej, nulo. Je někdo doma?",
-    "Don't turn around. Don't turn around.": "Neotáčej se. Neotáčej se.",
-    "It sounds empty. Listen!": "Zní to prázdně. Poslouchejte!",
-    "Kevin, is there a problem?": "Kevine, děje se něco?",
-    "No, Ms. Harper. I'm helping him think.": "Ne, paní učitelko. Pomáhám mu přemýšlet.",
-    "I have to hold out. Just hold out.": "Musím to vydržet. Jen to vydržet.",
-    "Not today, Kevin. First the little one.": "Dnes ne, Kevine. Nejdřív ten malý.",
+    "No school today. Let's see what lives out there.": 'Dnes není škola. Podíváme se, co tam venku žije.',
+    'A stork. A deer. And three monkeys.': 'Čáp. Srnka. A tři opice.',
+    'Hey, bookworm! Where are you going?': 'Hej, knihomolko! Kam jdeš?',
+    'Please. I just want to go home.': 'Prosím. Chci jen jít domů.',
+    'She said please. How cute.': 'Řekla prosím. To je roztomilé.',
+    'Oops. She fell.': 'Ups. Spadla.',
+    "Every day it's somebody else. And always the same three.": 'Každý den je to někdo jiný. A vždycky ti samí tři.',
+    "It's time to take care of one of them.": 'Je čas postarat se o jednoho z nich.',
+    "You. The smallest one. Let's see where you live.": 'Ty. Ten nejmenší. Podíváme se, kde bydlíš.',
+    "I'm bored. Coffee house. Move!": 'Nudím se. Jdeme do kavárny. Pohyb!',
+    'The coffee house. I need a hood. Nobody looks at a kid in a hood.': 'Kavárna. Potřebuju kapuci. Na kluka v kapuci se nikdo nedívá.',
+    "Hood up. Now I'm nobody. As usual.": 'Kapuce nahoru. Teď jsem nikdo. Jako obvykle.',
+    'There they are. By the window. A table behind them would be nice.': 'Tamhle jsou. U okna. Sednu si o pár stolů dál.',
+    'Who has the loudest burp? Me. Next question.': 'Kdo krkne nejhlasitěji? Já. Další otázka.',
+    'My mom works until ten. I have the blue house for myself.': 'Máma dělá do deseti. Mám ten modrý dům jen pro sebe.',
+    'The blue one next to the park? It looks like a dollhouse.': 'Ten modrý vedle parku? Vypadá jako domeček pro panenky.',
+    'And he still sleeps with the light on! Window at the back, like a lighthouse!': 'A pořád spí při světle! Okno vzadu svítí jako maják!',
+    'Do we have to push girls, Kevin? She was crying.': 'Musíme strkat do holek, Kevine? Brečela.',
+    'Do you want to be the next one, Micky?': 'Chceš být další na řadě, Micky?',
+    'No. No, it was funny.': 'Ne. Ne, byla to sranda.',
+    'What are you staring at, hoodie?': 'Na co čumíš, kapuco?',
+    'A blue house by the park. Window at the back. The light stays on.': 'Modrý dům u parku. Okno vzadu. Světlo svítí celou noc.',
+    "Boys, that's fourteen euros. And please take your feet off my table.": 'Kluci, je to čtrnáct eur. A dejte prosím nohy z mého stolu.',
+    'Fourteen euros? For brown water?': 'Čtrnáct eur? Za hnědou vodu?',
+    "There you go. Now it's paid.": 'Tak prosím. Teď máš zaplaceno.',
+    "My window! I'm calling the police!": 'Moje výloha! Volám policii!',
+    "Call them. Kevin's father plays golf with them.": 'Jen volej. Kevinův táta s nimi hraje golf.',
+    'She works all night for that window. Go on, Micky. Lead the way.': 'Na tu výlohu maká celé noci. Jen běž, Micky. Veď mě.',
+    "We're going downtown. See you tomorrow, baby.": 'My jdeme do města. Zítra ahoj, mimino.',
+    "See you. And don't call me that.": 'Ahoj. A neříkej mi tak.',
+    'Did you hear that? Somebody is behind us.': 'Slyšels to? Někdo je za námi.',
+    'Too close. Again, and this time like a shadow.': 'Moc blízko. Znovu, a tentokrát jako stín.',
+    'I lost them. Great detective work, Edward.': 'Ztratil jsem je. Skvělá detektivní práce, Edwarde.',
+    "He's home. Now around the house, to the fence at the back.": 'Je doma. Teď kolem domu, k plotu vzadu.',
+    'There he is. All alone, with his little lamp.': 'Tady je. Úplně sám, se svou lampičkou.',
+    'Good night, lamp. Good night, dinosaur.': 'Dobrou noc, lampičko. Dobrou noc, dinosaure.',
+    "He talks to a dinosaur. Don't make me like you now.": 'Mluví s dinosaurem. Teď tě nesmím mít rád.',
+    'Now I know exactly where you live. And which room is yours.': 'Už přesně vím, kde bydlíš. A který pokoj je tvůj.',
+    'I need something that makes people sleep. And I know who has it. The hospital.':
+      'Potřebuju něco, po čem lidi usnou. A vím, kdo to má. Nemocnice.',
+    "There's a guard. They only let patients in. So I'll be a patient.": 'Je tam hlídač. Pustí jen pacienty. Takže budu pacient.',
+    'Stop right there. Patients only.': 'Stůj. Dál smějí jen pacienti.',
+    'Striped, too big, and it smells of soup. Perfect.': 'Pruhované, velké a smrdí po polévce. Dokonalé.',
+    "A drip. It's only taped on. But it looks like I have a week left.": 'Infuze. Je jen přilepená. Ale vypadám, že mi zbývá týden.',
+    'Hey. Where are you going, kid?': 'Hej. Kam jdeš, prcku?',
+    'To the toilet. The soup. You know.': 'Na záchod. Ta polévka. Však víte.',
+    'Poor thing. Go, go. Slowly.': 'Chudáček. Jen běž. Pomalu.',
+    "You're not sick at all! Out! Now!": 'Ty vůbec nejsi nemocný! Ven! Hned!',
+    'Okay. Limp more. Smile less.': 'Dobře. Víc kulhat. Míň se usmívat.',
+    'The fridge. Behave like you belong here.': 'Lednice. Tvař se, že sem patříš.',
+    'Somnofol. One little shot and an elephant snores.': 'Somnofol. Jedna malá injekce a chrápe i slon.',
+    "Not this one. I don't want him to grow a beard.": 'Tohle ne. Nechci, aby mu narostly vousy.',
+    'Got it. Now out, before somebody measures my temperature.': 'Mám to. Teď ven, než mi někdo změří teplotu.',
+    'Midnight. Now home. Quietly.': 'Půlnoc. Teď domů. Potichu.',
+    'Well, well, well. Look who decided to come home.': 'Ale, ale, ale. Kdopak se to rozhodl přijít domů.',
+    "Kelko. It's midnight. Shouldn't you be eating in bed?": 'Kelko. Je půlnoc. Neměl bys jíst v posteli?',
+    'I know everything, rat. I know what you did.': 'Vím všechno, kryso. Vím, co jsi udělal.',
+    "I saw you from my window. You crawled out from under the babysitter's car.": 'Viděl jsem tě z okna. Lezl jsi zpod auta té chůvy.',
+    'With a piece of the car in your hands!': 'S kusem auta v rukách!',
+    "So? What will you give me, so I don't tell?": 'No? Co mi dáš, abych to neřekl?',
+    'What are you talking about? I was asleep the whole time.': 'O čem to mluvíš? Celou dobu jsem spal.',
+    'Mom! Dad! He was out all night! He came home just now!': 'Mami! Tati! Byl celou noc venku! Vrátil se až teď!',
+    "What is this circus? It's midnight!": 'Co je to za cirkus? Je půlnoc!',
+    'Out at night? In that hood? To the closet. And no breakfast!': 'V noci venku? V té kapuci? Do komory. A bez snídaně!',
+    'Sleep well, rat.': 'Hezky se vyspi, kryso.',
+    'I should have offered him a sandwich.': 'Měl jsem mu nabídnout chleba.',
+    "And I saw you too. In front of the mirror. Singing. With Maya's hairbrush.":
+      'A já viděl tebe. Před zrcadlem. Jak zpíváš. S Mayiným hřebenem.',
+    "You... You didn't film it.": 'Ty... Tys to nenatočil.',
+    'One word to them, and the whole school will sing with you.': 'Jedno slovo a bude s tebou zpívat celá škola.',
+    'Fine. But this is not over, rat.': 'Fajn. Ale tohle není konec, kryso.',
+    'It never is. Good night, superstar.': 'To nikdy není. Dobrou noc, superstar.',
+    'School. Kevin, Rusty and Micky. All in one building.': 'Škola. Kevin, Rusty a Micky. Všichni v jedné budově.',
+    'Hold on, kids! Flat tire!': 'Držte se, děti! Praskla pneumatika!',
+    'Great. Thirty two years and I still hate Mondays.': 'Paráda. Dvaatřicet let a pondělky pořád nesnáším.',
+    "Do you need help? I'm good with tools.": 'Potřebujete pomoct? S nářadím to umím.',
+    'Really, boss? Then go to the luggage compartment. Bring the big jack, five tonnes, and the air wrench.':
+      'Vážně, šéfe? Tak běž do zavazadlového prostoru. Přines velký hever, do pěti tun, a pneumatický utahovák.',
+    'The jack and the wrench. Together they weigh more than me.': 'Hever a utahovák. Dohromady váží víc než já.',
+    'Good. Wrench on the wheel nut, boss. Hold it tight.': 'Dobře. Utahovák na matici, šéfe. A pevně drž.',
+    "It's smoking. Is it supposed to smoke?": 'Kouří se z něj. Má se z něj kouřit?',
+    'Hot! Hot! Hot!': 'Pálí! Pálí! Pálí!',
+    "Throw it away! Forget the nut. Let's try the jack.": 'Zahoď to! Kašli na matici. Zkusíme hever.',
+    "It's going up! Two centimetres. Three.": 'Jde nahoru! Dva centimetry. Tři.',
+    'Get back, boss!': 'Zpátky, šéfe!',
+    "That's it. I'll call another bus. And a very expensive mechanic.": 'Tak to je všechno. Zavolám jiný autobus. A moc drahého mechanika.',
+    'Five more minutes. In my dream nobody hits me.': 'Ještě pět minut. V tom snu mě nikdo nebije.',
+    'Everybody out! The new bus is here!': 'Všichni ven! Je tu nový autobus!',
+    "You're late, all of you. Sit down. English, past simple.": 'Jdete pozdě, všichni. Sedněte si. Angličtina, minulý čas prostý.',
+    'Edward. Give me a sentence in the past.': 'Edwarde. Řekni mi větu v minulém čase.',
+    'Yesterday was better.': 'Včera bylo líp.',
+    'Correct. And very sad.': 'Správně. A moc smutné.',
+    'Hey, zero. Is anybody home?': 'Hej, nulo. Je někdo doma?',
+    "Don't turn around. Don't turn around.": 'Neotáčej se. Neotáčej se.',
+    'It sounds empty. Listen!': 'Zní to prázdně. Poslouchejte!',
+    'Kevin, is there a problem?': 'Kevine, děje se něco?',
+    "No, Ms. Harper. I'm helping him think.": 'Ne, paní učitelko. Pomáhám mu přemýšlet.',
+    'I have to hold out. Just hold out.': 'Musím to vydržet. Jen to vydržet.',
+    'Not today, Kevin. First the little one.': 'Dnes ne, Kevine. Nejdřív ten malý.',
+    'Not while he is looking.': 'Ne, když se dívá.',
     "Micky stole my rocket blueprint! He's down the street. I'm getting it back.":
       'Micky mi ukradl výkres rakety! Je dole na ulici. Vezmu si ho zpátky.',
     'Give me back my blueprint, Micky!': 'Vrať mi můj výkres, Micky!',
@@ -7800,6 +7804,7 @@ async function restoreScene(o) {
     o,
     SK.filter((k) => k in o),
   );
+  G.c4 = G.kk = 0;
   Object.assign(G, structuredClone(state));
   dress(!!o.dressed);
   setHair(HAIR.length > 1 ? o.hair || 0 : 0);
@@ -43174,6 +43179,7 @@ async function cfGo() {
   try {
     if (!C1.ready) await loadC1();
     await loadCaf();
+    if (c4On()) await c4Clp();
   } catch (e) {
     console.warn('cafe', e);
     FW.ld = 0;
@@ -52421,6 +52427,83 @@ const ADML = [
     ],
   ],
   [
+    'Kapitola 4',
+    [
+      'c4a',
+      'Ďalekohľad a šikana',
+      'Partia sotí dievča, žltý bod nad cieľom',
+      () => (Object.assign(G, { c4: 1, day: 7, clk: 840 }), admP(1.25, 0.25, 0), c4Scope()),
+    ],
+    ['c4b', 'Mikina s kapucňou', 'Skriňa v komore', () => (Object.assign(G, { c4: 2, day: 7, clk: 850 }), admP(KX - 0.9, 0.2, 0, PI))],
+    [
+      'c4c',
+      'Partia v kaviarni',
+      'Počúvanie od stola a rozbitá výloha',
+      async () => {
+        await admT(-160, 6.2, PI);
+        Object.assign(G, { c4: 3, day: 7 });
+        await cfGo();
+        Object.assign(TR, { x: CFX - 3.2, y: 4.9, yaw: PI });
+        G.camY = 0;
+      },
+    ],
+    [
+      'c4d',
+      'Sledovanie Mickyho',
+      'Choď za nimi, nesmú si ťa všimnúť',
+      () => admT(-158.5, 7.2, -PI / 2).then(() => Object.assign(G, { c4: 5, day: 7 })),
+    ],
+    [
+      'c4e',
+      'Micky doma, pohľad cez plot',
+      'Zadná strana modrého domu',
+      () => admT(F4[0], F4[1] - 0.5, PI).then(() => Object.assign(G, { c4: 6, day: 7 })),
+    ],
+    [
+      'c4f',
+      'Nemocnica: pyžamo a infúzia',
+      'Ochranka pustí ďalej len pacientov',
+      async () => {
+        await admT(207, 22, PI);
+        Object.assign(G, { c4: 7, day: 7 });
+        C4.fa = 7;
+        await plGo('hos');
+      },
+    ],
+    [
+      'c4g',
+      'Nemocnica: sklad liekov',
+      'Hraj chorého, chladnička s injekciou',
+      async () => {
+        await admT(207, 22, PI);
+        Object.assign(G, { c4: 10, day: 7 });
+        C4.fa = 7;
+        await plGo('hos');
+        Object.assign(TR, { x: LPX.P.X + 3.4, y: 9.2, yaw: PI / 2 });
+        G.camY = -PI / 2;
+      },
+    ],
+    [
+      'c4h',
+      'Kelko v tme',
+      'Dve možnosti: zaprieť alebo pohroziť',
+      () => (Object.assign(G, { c4: 12, day: 7, clk: 1415 }), admP(2.6, -12.4, -PI / 2)),
+    ],
+    [
+      'c4i',
+      'Defekt autobusu',
+      'Hever, uťahovák a náhradný autobus',
+      () => {
+        Object.assign(G, { c4: 15, day: 8, clk: 470 });
+        admP(IB.x - 0.84, IB.y - 1.93, 1.2);
+        busSet('ride');
+        Object.assign(BU, { rk: 1, d: 80, v: 9, sit: null, stopg: 0 });
+        return c4Flat();
+      },
+    ],
+    ['c4j', 'Angličtina v 103', 'Kevin cvrnká Edwarda po hlave', () => (Object.assign(G, { c4: 17, day: 8, clk: 490 }), c4Eng())],
+  ],
+  [
     'Mesto a miesta',
     ['town', 'Blackwood', 'Voľný pohyb po meste', () => admT()],
     ['square', 'Clock Square', 'Námestie s hodinami a kaviarňou', () => admT(-120, -38, -PI / 2)],
@@ -52479,6 +52562,7 @@ async function admGo(id) {
   go('menu', 0);
   if (BS.ready) bsTick(0);
   if (C1.ready) c1Tick(0);
+  c4Tick(0);
   menuOff();
   music(null);
   ADM.on = 1;
@@ -52530,7 +52614,7 @@ function admOff() {
   if (!ADM.on) return;
   ADM.on = 0;
   ADM.m = {};
-  G.bs = 0;
+  G.bs = G.c4 = 0;
   Object.assign(XT, { win: 0, thr: 0, gx: 0, see: 0 });
   Object.assign(C1, { tdo: 0, lockd: 0, bedOn: 0, push: 0 });
   $('mslot').dispatchEvent(new Event('change'));
@@ -52546,9 +52630,9 @@ function admShow(on) {
 {
   const st = document.createElement('style');
   st.textContent =
-    '#menu nav button{height:clamp(27px,5.1vh,50px);font-size:clamp(19px,3.6vh,34px)}#menu nav{gap:2px}#adm{position:fixed;inset:0;z-index:40;overflow:auto;overscroll-behavior:contain;background:#0d0f13;color:#f2f1ec;font:500 16px/1.35 "Barlow Condensed",sans-serif;padding:0 max(22px,3.4vw) 48px;pointer-events:auto}#adm[hidden]{display:none}#adm header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:18px;background:#0d0f13;padding:16px 0 12px}#adm h1{margin:0;flex:1;font:400 clamp(28px,4vw,44px)/1 Anton,Impact,sans-serif;text-transform:uppercase}#adm h1 small{display:block;font:500 16px/1.3 "Barlow Condensed",sans-serif;text-transform:none;color:#a9aeb8;margin-top:6px}#adm header button{height:46px;padding:0 24px;border:0;border-radius:0;background:#ffc428;color:#14130f;font:700 21px/1 "Barlow Condensed",sans-serif;cursor:pointer}#adm h2{margin:26px 0 12px;font:400 25px/1 Anton,Impact,sans-serif;color:#ffc428}#adm .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}#adm .gr button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;border:0;border-radius:6px;overflow:hidden;background:#1a1d24;color:inherit;text-align:left;cursor:pointer;font:inherit;height:auto}#adm .gr i{display:block;width:100%;aspect-ratio:16/9;background:#262a33 url(a/adm.jpg) 0 0/700% 700%}#adm .gr strong{display:block;font-size:20px;line-height:1.15;font-weight:600;padding:10px 12px 0}#adm .gr span{display:block;padding:3px 12px 12px;color:#b9bec8}#adm button:hover,#adm button:focus-visible{outline:3px solid #ffc428;outline-offset:2px}#adm header button:hover,#adm header button:focus-visible{outline-color:#fff}@media(max-width:560px){#adm .gr{grid-template-columns:1fr 1fr;gap:10px}#adm .gr strong{font-size:17px}#adm .gr span{font-size:14px}}';
+    '#menu nav button{height:clamp(27px,5.1vh,50px);font-size:clamp(19px,3.6vh,34px)}#menu nav{gap:2px}#adm{position:fixed;inset:0;z-index:40;overflow:auto;overscroll-behavior:contain;background:#0d0f13;color:#f2f1ec;font:500 16px/1.35 "Barlow Condensed",sans-serif;padding:0 max(22px,3.4vw) 48px;pointer-events:auto}#adm[hidden]{display:none}#adm header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:18px;background:#0d0f13;padding:16px 0 12px}#adm h1{margin:0;flex:1;font:400 clamp(28px,4vw,44px)/1 Anton,Impact,sans-serif;text-transform:uppercase}#adm h1 small{display:block;font:500 16px/1.3 "Barlow Condensed",sans-serif;text-transform:none;color:#a9aeb8;margin-top:6px}#adm header button{height:46px;padding:0 24px;border:0;border-radius:0;background:#ffc428;color:#14130f;font:700 21px/1 "Barlow Condensed",sans-serif;cursor:pointer}#adm h2{margin:26px 0 12px;font:400 25px/1 Anton,Impact,sans-serif;color:#ffc428}#adm .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}#adm .gr button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;border:0;border-radius:6px;overflow:hidden;background:#1a1d24;color:inherit;text-align:left;cursor:pointer;font:inherit;height:auto}#adm .gr i{display:block;width:100%;aspect-ratio:16/9;background:#262a33 url(a/adm.jpg) 0 0/800% 700%}#adm .gr strong{display:block;font-size:20px;line-height:1.15;font-weight:600;padding:10px 12px 0}#adm .gr span{display:block;padding:3px 12px 12px;color:#b9bec8}#adm button:hover,#adm button:focus-visible{outline:3px solid #ffc428;outline-offset:2px}#adm header button:hover,#adm header button:focus-visible{outline-color:#fff}@media(max-width:560px){#adm .gr{grid-template-columns:1fr 1fr;gap:10px}#adm .gr strong{font-size:17px}#adm .gr span{font-size:14px}}';
   document.head.append(st);
-  let n = 0; // poradie fotky v spoločnom obrázku 7×7
+  let n = 0; // poradie fotky v spoločnom obrázku 8×7
   const e = document.createElement('div');
   e.id = 'adm';
   e.hidden = true;
@@ -52558,7 +52642,7 @@ function admShow(on) {
     '<header><h1>Test misií<small>Klikni na kartu a hra sa načíta priamo tam. Uložené hry sa nezmenia.</small></h1><button id="admx">Späť</button></header>' +
     ADML.map(
       ([h, ...L]) =>
-        `<h2>${h}</h2><div class="gr">${L.map((q) => `<button data-a="${q[0]}"><i style="background-position:${((n % 7) / 6) * 100}% ${(Math.floor(n++ / 7) / 6) * 100}%"></i><strong>${q[1]}</strong><span>${q[2]}</span></button>`).join('')}</div>`,
+        `<h2>${h}</h2><div class="gr">${L.map((q) => `<button data-a="${q[0]}"><i style="background-position:${((n % 8) / 7) * 100}% ${(Math.floor(n++ / 8) / 6) * 100}%"></i><strong>${q[1]}</strong><span>${q[2]}</span></button>`).join('')}</div>`,
     ).join('');
   document.body.append(e);
   e.addEventListener('click', (v) => {
@@ -60333,7 +60417,12 @@ function c4Goal() {
   if (s === 3 && !WT.on) return 'Go to town: the end of the street';
   if (s === 4 && !FW.on) return 'Go into H&M Coffee House';
   if (s >= 8 && s <= 11 && !plIn('hos')) return TX4[7];
-  if (s === 16) return !C4.hat ? 'Open the luggage compartment of the bus' : !C4.got ? 'Take the jack and the air wrench' : 'Bring the tools to the driver';
+  if (s === 16)
+    return !C4.hat
+      ? 'Open the luggage compartment of the bus'
+      : !C4.got
+        ? 'Take the jack and the air wrench'
+        : 'Bring the tools to the driver';
   return TX4[s];
 }
 function c4Step(n, l) {
@@ -60356,6 +60445,17 @@ const ln4 = async (w, t, ex = 0.25) => {
   const d = V(w, t, null);
   await slp((TSL ? 0.05 : d || 2) + ex);
 };
+// pohyby postáv, ktoré kapitola potrebuje (škola, jedáleň, bitky)
+function c4Clp() {
+  return (C4.cp ||= (async () => {
+    if (!clips.b1_menace) await loadFight();
+    if (!clips.g1_walk) await loadPack('schc', 1305824, []);
+    if (!clips.g1_fal) await loadPack('c2c', 412084, []);
+  })().catch((e) => {
+    C4.cp = null;
+    console.warn('c4 pohyby', e);
+  }));
+}
 // ---- oblečenie: mikina s kapucňou a nemocničné pyžamo
 const HR4 = 1.02;
 function c4Hood() {
@@ -60415,7 +60515,9 @@ const h4M = new THREE.Matrix4(),
   h4L = new THREE.Matrix4();
 function c4Tee() {
   // detail trička sa kreslí len na nezafarbenej látke
-  if (dress.n) for (const m of dress.n[0]) if (m.userData.ed) m.userData.ed.value = m.map === T.t_tee && m.color.getHex() === (m.userData.c0 ?? 0xffffff);
+  if (dress.n)
+    for (const m of dress.n[0])
+      if (m.userData.ed) m.userData.ed.value = m.map === T.t_tee && m.color.getHex() === (m.userData.c0 ?? 0xffffff);
 }
 function c4Wear(dt) {
   const s = G.c4 || 0,
@@ -60650,7 +60752,16 @@ const tel = (a, b, f0, f1, s = 0.9) => {
           dx = -0.42 * ss(0, 0.5, k);
         k <= 0
           ? pose1(C4.em, 'g1_cow', 0.3, S4X, S4Y - 0.35, -PI / 2 - 0.3, undefined, 'emi')
-          : pose1(C4.em, k < 0.66 ? 'g1_fal' : 'g1_dwn', k < 0.66 ? k : k - 0.66, S4X + dx, S4Y - 0.35 - 0.1 * ss(0, 0.5, k), PI / 2, undefined, 'emi');
+          : pose1(
+              C4.em,
+              k < 0.66 ? 'g1_fal' : 'g1_dwn',
+              k < 0.66 ? k : k - 0.66,
+              S4X + dx,
+              S4Y - 0.35 - 0.1 * ss(0, 0.5, k),
+              PI / 2,
+              undefined,
+              'emi',
+            );
         gA(0, t > 0.7 ? 'b1_laugh' : 'b1_idle', t, S4X - 1.45, S4Y + 0.1, 1.2);
         gA(1, t > 0.9 ? 'b2_laugh' : 'b2_idle', t, S4X - 0.55, S4Y - 1.35, 2.6);
         gA(2, t < 0.6 ? 'b3_shove' : t < 1.4 ? 'b3_idle' : 'b3_laugh', t < 0.6 ? min(t, 0.52) : t, S4X + 0.6, S4Y - 0.2, -PI / 2);
@@ -60752,7 +60863,7 @@ function c4Scope() {
       G.gang = 0;
       G.looked = true;
       if (!GN.m) await loadGang();
-      await loadC2().catch(() => {});
+      await c4Clp();
       film(FC4A, () => {
         lens_(0);
         gOff();
@@ -60797,7 +60908,12 @@ function c4Mark() {
     if (plIn('hos')) {
       const X = LPX.P.X;
       if (s === 8) return [X + S4H.cart[0], S4H.cart[1], 1.25];
-      if (s === 9) return TR.y < 7.6 ? [X + 0.6, 7.7, 1.7] : TR.y < 10.6 && abs(TR.x - X - 1.15) > 0.9 ? [X + 1.15, 10.2, 1.6] : [X + S4H.iv[0], S4H.iv[1], 1.75];
+      if (s === 9)
+        return TR.y < 7.6
+          ? [X + 0.6, 7.7, 1.7]
+          : TR.y < 10.6 && abs(TR.x - X - 1.15) > 0.9
+            ? [X + 1.15, 10.2, 1.6]
+            : [X + S4H.iv[0], S4H.iv[1], 1.75];
       if (s === 10) return C4.rm ? [X + 9.25, 13.2, 1.75] : TR.y > 10.5 ? [X + 1.15, 10.4, 1.6] : [X + 8.25, 10.35, 1.65];
       if (s === 11) return C4.rm ? [X + 8.25, 10.8, 1.65] : TR.y > 7.7 ? [X, 7.7, 1.7] : [X, 0.4, 1.7];
     }
@@ -60823,7 +60939,14 @@ function c4Mark() {
   if (WT.on || SH.in || CE.on || PO.on || CP.on) return null;
   if (s === 1) return as(3);
   if (s === 2) return as(5);
-  if (s === 3) return z === 'str' ? (TR.y > -20 && TR.x < 8.3 ? h(9.7, -14.5, 1.4) : h(12.6, -30.2, 1.4)) : z === 'cup' ? [KX - 0.8, -0.95, 1.2] : h(5.9, -12.4, 1.3);
+  if (s === 3)
+    return z === 'str'
+      ? TR.y > -20 && TR.x < 8.3
+        ? h(9.7, -14.5, 1.4)
+        : h(12.6, -30.2, 1.4)
+      : z === 'cup'
+        ? [KX - 0.8, -0.95, 1.2]
+        : h(5.9, -12.4, 1.3);
   if (s === 12 || s === 13) return z === 'str' ? h(4.5, -12.8, 1.4) : null;
   if (s === 14) return as(11);
   if (s === 16) return C4.rs ? c4RsM() : null;
@@ -60918,7 +61041,10 @@ function c4Glass(g, x, y, z, w, h, M_) {
       c.strokeStyle = 'rgba(245,252,255,.95)';
       c.stroke();
     }),
-    o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, side: 2, depthWrite: false }));
+    o = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ map: t, transparent: true, side: 2, depthWrite: false }),
+    );
   o.rotation.x = PI / 2;
   o.position.set(x, y, z);
   o.renderOrder = 6;
@@ -60927,7 +61053,15 @@ function c4Glass(g, x, y, z, w, h, M_) {
   const ge = new THREE.BufferGeometry();
   ge.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.05, 0.045, 0, -0.03, -0.03, 0.01, -0.035], 3));
   ge.computeVertexNormals();
-  const m = new THREE.MeshStandardMaterial({ color: 0xcfe6ee, roughness: 0.05, metalness: 0.1, side: 2, transparent: true, opacity: 0.75, envMap: envs[28] }),
+  const m = new THREE.MeshStandardMaterial({
+      color: 0xcfe6ee,
+      roughness: 0.05,
+      metalness: 0.1,
+      side: 2,
+      transparent: true,
+      opacity: 0.75,
+      envMap: envs[28],
+    }),
     S = Array.from({ length: 46 }, (_, i) => {
       const q = new THREE.Mesh(ge, m);
       q.visible = false;
@@ -61108,7 +61242,14 @@ function c4Listen() {
     await ln4('kid', 'A blue house by the park. Window at the back. The light stays on.', 0.4);
     // čašníčka chce zaplatiť
     cP(an, 1.0, 4.1, 0, 'ma_hi');
-    cGo(an, [[1.7, 2.75], [2.95, 2.28]], 1.0);
+    cGo(
+      an,
+      [
+        [1.7, 2.75],
+        [2.95, 2.28],
+      ],
+      1.0,
+    );
     CE.cam = shot([0.4, 3.5, 1.65], [3.2, 1.6, 0.95], 52, [0.8, 3.3, 1.6], [3.2, 1.6, 1.0], 6);
     CE.ct = 0;
     await slp(1.9);
@@ -61139,7 +61280,8 @@ function c4Listen() {
     m.visible = false;
     C4.gl.go(CFX + 2.75, 1.72);
     A[0].clip = 'b1_idle';
-    for (const n of CF.n) if (!n.c4 && n.st && hypot(n.x - CFX - 2.7, n.y - 1) < 6) n.clip = n.w === 'm' ? 'ma_lis' : n.w === 'd' ? 'da_lis' : n.clip;
+    for (const n of CF.n)
+      if (!n.c4 && n.st && hypot(n.x - CFX - 2.7, n.y - 1) < 6) n.clip = n.w === 'm' ? 'ma_lis' : n.w === 'd' ? 'da_lis' : n.clip;
     await slp(1.5);
     CE.cam = shot([2.9, 0.75, 1.42], [2.0, 2.15, 1.36], 40, [2.85, 0.8, 1.42], [2.0, 2.15, 1.36], 5);
     CE.ct = 0;
@@ -61158,7 +61300,15 @@ function c4Listen() {
     await ln4('b2', "Call them. Kevin's father plays golf with them.");
     A.forEach((n, i) => {
       n.clip = n.id;
-      cGo(n, [[1.5 - i * 0.1, 2.5 + i * 0.12], [0.1, 1.7], [0, -1.6]], 1.35);
+      cGo(
+        n,
+        [
+          [1.5 - i * 0.1, 2.5 + i * 0.12],
+          [0.1, 1.7],
+          [0, -1.6],
+        ],
+        1.35,
+      );
     });
     CE.cam = shot([-2.6, 4.4, 1.7], [1.0, 1.4, 1.0], 54, [-2.2, 4.2, 1.65], [0.2, 0.9, 1.0], 4);
     CE.ct = 0;
@@ -61301,7 +61451,13 @@ function tl4Tick(dt) {
   if (T_.al >= 1) return tl4Fail('Too close. Again, and this time like a shadow.');
   if (T_.lo > 9) return tl4Fail('I lost them. Great detective work, Edward.');
   c4Bar(
-    T_.lk > 0.7 && T_.lk < 2.6 ? 'They are looking back. Stand still!' : T_.lo > 1 ? 'You are losing them!' : d < 6.5 ? 'Too close!' : 'Follow them. They must not notice you',
+    T_.lk > 0.7 && T_.lk < 2.6
+      ? 'They are looking back. Stand still!'
+      : T_.lo > 1
+        ? 'You are losing them!'
+        : d < 6.5
+          ? 'Too close!'
+          : 'Follow them. They must not notice you',
     T_.lo > 1 ? T_.lo / 9 : T_.al,
     (T_.lk > 0.7 && T_.lk < 2.6) || d < 6.5 || T_.lo > 1,
   );
@@ -61442,7 +61598,9 @@ function c4Room() {
     [-1.75, 3.08],
   ])
     bx(a, a + 0.05, b, b + 0.05, 0, 0.7, dk);
-  [0xb04a3a, 0x3a6a9a, 0xe0b040, 0x4a8a5a, 0x7a4a8a].forEach((c, i) => bx(-1.7 + i * 0.055, -1.655 + i * 0.055, 2.9, 3.08, 0.74, 0.95 + (i % 3) * 0.02, mt({ color: c })));
+  [0xb04a3a, 0x3a6a9a, 0xe0b040, 0x4a8a5a, 0x7a4a8a].forEach((c, i) =>
+    bx(-1.7 + i * 0.055, -1.655 + i * 0.055, 2.9, 3.08, 0.74, 0.95 + (i % 3) * 0.02, mt({ color: c })),
+  );
   const di = (x) => {
     x.beginPath();
     x.ellipse(250, 300, 105, 62, 0, 0, 7);
@@ -61540,7 +61698,10 @@ function c4Win() {
       x.fillRect(124, 0, 8, 256);
       x.fillRect(0, 122, 256, 8);
     }),
-    o = new THREE.Mesh(new THREE.PlaneGeometry(F4W[2], F4W[3]), new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(1.5, 1.4, 1.25) }));
+    o = new THREE.Mesh(
+      new THREE.PlaneGeometry(F4W[2], F4W[3]),
+      new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(1.5, 1.4, 1.25) }),
+    );
   o.rotation.x = PI / 2;
   o.position.set(F4W[0], -22.13, F4W[1]);
   const s = new THREE.Sprite(GLOW.clone());
@@ -61548,7 +61709,10 @@ function c4Win() {
   s.scale.setScalar(4);
   s.position.set(F4W[0], -22.3, F4W[1]);
   g.add(o, s);
-  const c = new THREE.Mesh(bxG(-0.32, 0.32, -0.24, 0.24, 0, 0.62), new THREE.MeshStandardMaterial({ map: T.plank || null, color: 0xa88862, roughness: 0.9, envMap: envs[31] }));
+  const c = new THREE.Mesh(
+    bxG(-0.32, 0.32, -0.24, 0.24, 0, 0.62),
+    new THREE.MeshStandardMaterial({ map: T.plank || null, color: 0xa88862, roughness: 0.9, envMap: envs[31] }),
+  );
   c.position.set(F4[0], F4[1] + 0.52, twZ(F4[0], F4[1]));
   C4.crt = c;
   g.add(c);
@@ -61737,7 +61901,10 @@ function c4Iv() {
   }
   cy(0.007, 0.24, 0, 0, 1.68, 0, 0);
   g.children[g.children.length - 1].rotation.z = PI / 2;
-  const b = new THREE.Mesh(bxG(0.06, 0.15, -0.022, 0.022, 1.36, 1.6), m(0xdcebf2, { metalness: 0, transparent: true, opacity: 0.82, roughness: 0.12 })),
+  const b = new THREE.Mesh(
+      bxG(0.06, 0.15, -0.022, 0.022, 1.36, 1.6),
+      m(0xdcebf2, { metalness: 0, transparent: true, opacity: 0.82, roughness: 0.12 }),
+    ),
     l = new THREE.Mesh(bxG(0.075, 0.135, -0.024, 0.024, 1.43, 1.51), m(0x3f7fb0, { metalness: 0 }));
   g.add(b, l);
   return g;
@@ -61754,7 +61921,8 @@ function c4HosIn(P) {
   if (!on) return;
   c4GdSet(P);
   FW.goal = TX4[G.c4];
-  if (G.c4 === 8) setTimeout(() => plIn('hos') && V('kid', "There's a guard. They only let patients in. So I'll be a patient.", null), TEST ? 5 : 1600);
+  if (G.c4 === 8)
+    setTimeout(() => plIn('hos') && V('kid', "There's a guard. They only let patients in. So I'll be a patient.", null), TEST ? 5 : 1600);
 }
 function c4GdSet(P) {
   const g = C4.gd;
@@ -61783,7 +61951,8 @@ function c4HosMk(P) {
   {
     const [x, y] = S4H.cart;
     for (const z of [0.16, 0.5, 0.86]) bx(x - 0.28, x + 0.28, y - 0.5, y + 0.5, z, z + 0.025, st);
-    for (const a of [-0.27, 0.27]) for (const b of [-0.48, 0.48]) bx(x + a - 0.012, x + a + 0.012, y + b - 0.012, y + b + 0.012, 0.08, 1.0, st);
+    for (const a of [-0.27, 0.27])
+      for (const b of [-0.48, 0.48]) bx(x + a - 0.012, x + a + 0.012, y + b - 0.012, y + b + 0.012, 0.08, 1.0, st);
     for (const [a, b, z, n, m] of [
       [0, -0.24, 0.885, 4, pj],
       [0, 0.24, 0.885, 3, wh],
@@ -61791,7 +61960,8 @@ function c4HosMk(P) {
       [0, 0.24, 0.525, 4, pj],
       [0, 0, 0.185, 4, wh],
     ])
-      for (let i = 0; i < n; i++) bx(x + a - 0.2 + 0.006 * (i % 2), x + a + 0.2, y + b - 0.17, y + b + 0.17 + 0.006 * (i % 3), z + i * 0.05, z + i * 0.05 + 0.044, m);
+      for (let i = 0; i < n; i++)
+        bx(x + a - 0.2 + 0.006 * (i % 2), x + a + 0.2, y + b - 0.17, y + b + 0.17 + 0.006 * (i % 3), z + i * 0.05, z + i * 0.05 + 0.044, m);
     const q = [P.X + x - 0.3, y - 0.52, P.X + x + 0.3, y + 0.52, 1];
     c4Sol(P, q);
   }
@@ -61822,7 +61992,15 @@ function c4HosMk(P) {
   bx(7.7, 8.8, Y0, Y0 + 0.02, 0, 2.2, mt(0xeef1f0, 0.5));
   bx(7.78, 8.72, Y0 + 0.02, Y0 + 0.03, 0.1, 2.1, mt(0xa8c4c8, 0.5));
   bx(7.86, 7.92, Y0 + 0.03, Y0 + 0.08, 0.98, 1.04, mt(0xd8b04a, 0.3));
-  bx(7.4, 9.2, 12.3, 12.6, H_ - 0.03, H_, P.M_(new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.8 })));
+  bx(
+    7.4,
+    9.2,
+    12.3,
+    12.6,
+    H_ - 0.03,
+    H_,
+    P.M_(new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.8 })),
+  );
   // regály s krabičkami
   const col = [0xd8e4ea, 0xe8d8b0, 0xc8dcc8, 0xe0b8b0, 0xb8c8e0, 0xf0f0ec];
   for (const [a, b, c, d, dir] of [
@@ -61836,7 +62014,9 @@ function c4HosMk(P) {
         const w = 0.13 + ((i * 7 + z * 10) % 5) * 0.03,
           h = 0.13 + ((i * 11 + z * 20) % 4) * 0.055,
           m = mt(col[(i * 5 + ((z * 4) | 0)) % 6], 0.8);
-        dir === 'y' ? bx(a + 0.05, b - 0.05, c + p, c + p + w, z + 0.03, z + 0.03 + h, m) : bx(a + p, a + p + w, c + 0.05, d - 0.05, z + 0.03, z + 0.03 + h, m);
+        dir === 'y'
+          ? bx(a + 0.05, b - 0.05, c + p, c + p + w, z + 0.03, z + 0.03 + h, m)
+          : bx(a + p, a + p + w, c + 0.05, d - 0.05, z + 0.03, z + 0.03 + h, m);
         p += w + 0.02;
       }
     }
@@ -61851,11 +62031,22 @@ function c4HosMk(P) {
     bx(x0 + 0.06, X1, y0, y1, 1.86, 1.98, wh);
     bx(x0 + 0.06, X1, y0, y0 + 0.05, 0.1, 1.9, wh);
     bx(x0 + 0.06, X1, y1 - 0.05, y1, 0.1, 1.9, wh);
-    bx(X1 - 0.06, X1, y0, y1, 0.1, 1.9, P.M_(new THREE.MeshStandardMaterial({ color: 0xdff2ff, emissive: 0xbfe4ff, emissiveIntensity: 1.1 })));
+    bx(
+      X1 - 0.06,
+      X1,
+      y0,
+      y1,
+      0.1,
+      1.9,
+      P.M_(new THREE.MeshStandardMaterial({ color: 0xdff2ff, emissive: 0xbfe4ff, emissiveIntensity: 1.1 })),
+    );
     for (const z of [0.5, 0.92, 1.34]) {
       bx(x0 + 0.1, X1 - 0.06, y0 + 0.05, y1 - 0.05, z, z + 0.015, st);
       for (let i = 0; i < 9; i++) {
-        const o = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.085, 12), mt([0xe8c070, 0x9ac8e8, 0xf0f4f6, 0xd88a7a][(i + ((z * 5) | 0)) % 4], 0.2));
+        const o = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.024, 0.024, 0.085, 12),
+          mt([0xe8c070, 0x9ac8e8, 0xf0f4f6, 0xd88a7a][(i + ((z * 5) | 0)) % 4], 0.2),
+        );
         o.rotation.x = PI / 2;
         o.position.set(x0 + 0.25 + (i % 2) * 0.16, y0 + 0.13 + i * 0.092, z + 0.06);
         g.add(o);
@@ -61863,9 +62054,24 @@ function c4HosMk(P) {
     }
     const d = (C4.fd = new THREE.Group());
     d.position.set(x0 + 0.05, y1, 0);
-    const fr = [bxG(-0.03, 0.01, -1.0, -0.94, 0.12, 1.86), bxG(-0.03, 0.01, -0.06, 0, 0.12, 1.86), bxG(-0.03, 0.01, -1, 0, 0.12, 0.2), bxG(-0.03, 0.01, -1, 0, 1.78, 1.86)];
+    const fr = [
+      bxG(-0.03, 0.01, -1.0, -0.94, 0.12, 1.86),
+      bxG(-0.03, 0.01, -0.06, 0, 0.12, 1.86),
+      bxG(-0.03, 0.01, -1, 0, 0.12, 0.2),
+      bxG(-0.03, 0.01, -1, 0, 1.78, 1.86),
+    ];
     for (const f of fr) d.add(new THREE.Mesh(f, wh));
-    const gl = new THREE.Mesh(bxG(-0.015, -0.005, -0.94, -0.06, 0.2, 1.78), new THREE.MeshStandardMaterial({ color: 0xcfe8f4, transparent: true, opacity: 0.16, roughness: 0.05, envMap: envs[28], depthWrite: false }));
+    const gl = new THREE.Mesh(
+      bxG(-0.015, -0.005, -0.94, -0.06, 0.2, 1.78),
+      new THREE.MeshStandardMaterial({
+        color: 0xcfe8f4,
+        transparent: true,
+        opacity: 0.16,
+        roughness: 0.05,
+        envMap: envs[28],
+        depthWrite: false,
+      }),
+    );
     d.add(gl, new THREE.Mesh(bxG(-0.07, -0.03, -0.93, -0.9, 0.8, 1.2), st));
     g.add(d);
     const t = cTx(256, 64, (x) => {
@@ -61895,7 +62101,8 @@ function c4HosMk(P) {
   c4Cap(C4.gd.C, P.M_);
 }
 function c4Sol(P, q) {
-  for (let i = ((q[0] - 0.5) | 0) - 1; i <= ((q[2] + 0.5) | 0) + 1; i++) for (let j = ((q[1] - 0.5) | 0) - 1; j <= ((q[3] + 0.5) | 0) + 1; j++) (P.gr[i + '_' + j] ||= []).push(q);
+  for (let i = ((q[0] - 0.5) | 0) - 1; i <= ((q[2] + 0.5) | 0) + 1; i++)
+    for (let j = ((q[1] - 0.5) | 0) - 1; j <= ((q[3] + 0.5) | 0) + 1; j++) (P.gr[i + '_' + j] ||= []).push(q);
 }
 function c4Cap(C, M_) {
   // služobná čiapka pevne na kosti hlavy
@@ -61917,12 +62124,19 @@ function c4Cap(C, M_) {
 function c4CapT(C, z, k = 1) {
   if (!C || !C.cap4) return;
   C.g.updateMatrixWorld(true);
-  h4L.compose(new THREE.Vector3(0, -0.012, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.08, 0, 0)), new THREE.Vector3(k, k, k));
+  h4L.compose(
+    new THREE.Vector3(0, -0.012, z),
+    new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.04, 0, 0)),
+    new THREE.Vector3(k, k, k),
+  );
   C.cap4.matrix.copy(C.g.matrixWorld).invert().multiply(C.bones[BI.head].matrixWorld).multiply(C.skel.boneInverses[BI.head]).multiply(h4L);
   C.cap4.matrixWorldNeedsUpdate = true;
 }
 const GDP = [
-  [[0.95, 8.7], [6.4, 9.15]],
+  [
+    [0.95, 8.7],
+    [6.4, 9.15],
+  ],
   [[-0.6, 9.0]],
   [[-7.6, 9.2]],
   [[0.95, 8.7]],
@@ -61930,7 +62144,7 @@ const GDP = [
 function c4HosT(P, dt, s, x, y) {
   const g = C4.gd;
   if (!C4.hg || !C4.hg.visible || !g) return;
-  c4CapT(g.C, 1.312, 0.95);
+  c4CapT(g.C, 1.343, 1.02);
   // infúzia
   const iv = C4.iv;
   if (G.c4 >= 10) {
@@ -61992,7 +62206,13 @@ function c4HosT(P, dt, s, x, y) {
   }
   C4.sus = clamp(C4.sus, 0, 1.01);
   c4Bar(
-    sees ? (sk ? 'He believes you' : PCM.on ? 'The guard is watching! Hold F: act sick' : 'The guard is watching! Act sick') : 'Walk past the guard. Hold F to act sick'.replace('Hold F', PCM.on ? 'Hold F' : 'Hold the button'),
+    sees
+      ? sk
+        ? 'He believes you'
+        : PCM.on
+          ? 'The guard is watching! Hold F: act sick'
+          : 'The guard is watching! Act sick'
+      : 'Walk past the guard. Hold F to act sick'.replace('Hold F', PCM.on ? 'Hold F' : 'Hold the button'),
     C4.sus,
     sees && !sk,
   );
@@ -62050,7 +62270,10 @@ function c4HosT(P, dt, s, x, y) {
         await slp(0.9);
         G.c4 = 9;
         c4Wear(0);
-        cin([x + 1.0, y - 0.3, PI / 2 - 0.5, 'f_shrug'], shot([x + 2.55, y - 1.5, 1.3], [x + 1.0, y - 0.3, 0.86], 40, [x + 2.35, y - 1.35, 1.28], [x + 1.0, y - 0.3, 0.88], 5));
+        cin(
+          [x + 1.0, y - 0.3, PI / 2 - 0.5, 'f_shrug'],
+          shot([x + 2.55, y - 1.5, 1.3], [x + 1.0, y - 0.3, 0.86], 40, [x + 2.35, y - 1.35, 1.28], [x + 1.0, y - 0.3, 0.88], 5),
+        );
         await blk(0, 350);
         await ln4('kid', 'Striped, too big, and it smells of soup. Perfect.');
         lfree(x + 1.1, y - 0.3, PI / 2);
@@ -62159,7 +62382,9 @@ function c4HosT(P, dt, s, x, y) {
               }
               b.disabled = true;
               b.style.opacity = 0.35;
-              N[+b.dataset.i][0] === 'Hormone cream' ? V('kid', "Not this one. I don't want him to grow a beard.", null) : snd.tone(220, 0, 0.12, 0.05);
+              N[+b.dataset.i][0] === 'Hormone cream'
+                ? V('kid', "Not this one. I don't want him to grow a beard.", null)
+                : snd.tone(220, 0, 0.12, 0.05);
             };
           },
         );
@@ -62210,12 +62435,15 @@ const K4 = { h: [1.05, -12.75, -0.75], k: [-0.35, -14.35, 2.35] },
     c1Env(n.C, zoneOf(p[0], p[1]));
     pose1(n.C, c, t, p[0], p[1], p[2], floorZ(p[0], p[1]) + z, 'kelk');
   },
-  k4L = (i = 1.5, c = 0xffc48a) => {
-    key(c, i, -0.55, -0.25, 0.75);
+  // svetlo lampy: sd 1 svieti na Kelka, -1 na hrdinu
+  k4L = (i = 1.5, sd = -1) => {
+    HM.tv && HM.tv.material.color.setScalar(0.02);
+    sd > 0 ? key(0xffc48a, i, 0.75, 0.6, 0.6) : key(0xffc48a, i, -0.7, -0.75, 0.55);
     keyLight();
   },
   k4D = () => {
     // tma: len slabé modré svetlo z okna
+    HM.tv && HM.tv.material.color.setScalar(0.02);
     key(0x7f9cff, 0.9, 0.5, -0.7, 0.45);
     keyLight();
   },
@@ -62225,8 +62453,9 @@ const K4 = { h: [1.05, -12.75, -0.75], k: [-0.35, -14.35, 2.35] },
   },
   k4Fl = (on) => {
     // spomienka: auto na ulici
-    BS.on = BS.car = on ? 1 : 0;
-    bsEnv(on ? 1 : 0);
+    BS.on = 1;
+    BS.car = on ? 1 : 0;
+    bsEnv(1);
     BS.up = 0;
     G.bsf ||= {};
     if (on) {
@@ -62246,6 +62475,8 @@ const FC4C = [
     {
       d: 4.4,
       on() {
+        C4.k3 = 0;
+        bsEnv(0);
         music(null);
         refreshWalls(true);
         snd.latch();
@@ -62276,12 +62507,13 @@ const FC4C = [
       run(t) {
         h4(t, 'f_cower');
         BOY.g.visible = false;
+        t > 0.6 && !C4.k3 && ((C4.k3 = 1), bsEnv(1));
         k4('kk_lean', t);
-        t < 0.6 ? k4D() : k4L(2.6);
+        t < 0.6 ? k4D() : k4L(2.6, 1);
       },
       cam(t, u) {
         const [x, y] = K4.k;
-        xyW([x + 0.95 - 0.15 * u, y + 1.05, FZ + 1.22], [x, y, FZ + 1.12], 36 - 5 * u, 0.4);
+        xyW([x + 0.98 - 0.15 * u, y + 1.1, FZ + 1.3], [x, y, FZ + 1.22], 38 - 5 * u, 0.4);
         return [1.35, 1.5];
       },
     },
@@ -62295,7 +62527,7 @@ const FC4C = [
       },
       cam(t, u) {
         const [x, y] = K4.h;
-        xyW([x - 0.62, y - 0.72, FZ + 1.14], [x, y, FZ + 1.06], 36 - 3 * u, 0.4);
+        xyW([x - 0.68, y - 0.8, FZ + 1.24], [x, y, FZ + 1.15], 38 - 3 * u, 0.4);
         return ['b', 1.8];
       },
     },
@@ -62305,11 +62537,11 @@ const FC4C = [
       run(t) {
         h4(t);
         k4('kk_pnt', t);
-        k4L(2.4);
+        k4L(2.4, 1);
       },
       cam(t, u) {
         const [x, y] = K4.h;
-        xyW([x + 0.55, y + 0.62, FZ + 1.36], [K4.k[0], K4.k[1], FZ + 1.02], 44 - 3 * u, 0.5);
+        xyW([x + 0.75, y + 0.35, FZ + 1.5], [K4.k[0] + 0.25, K4.k[1], FZ + 1.0], 46 - 3 * u, 0.5);
         return [2.1, 1.1];
       },
     },
@@ -62325,7 +62557,7 @@ const FC4C = [
         hidB();
         him1(SC.stand[0], SC.stand[1] - 0.6, 0, t);
         k4('kk_idle', t, [SC.stand[0] - 0.15, SC.stand[1] + 0.15, SC.yaw]);
-        key(0x9db8ff, 2.2, 0.3, 0.9, 0.4);
+        key(0xa8c0ff, 3.4, -0.5, 0.86, 0.35);
         keyLight();
       },
       cam(t, u) {
@@ -62362,7 +62594,7 @@ const FC4C = [
         keyLight();
       },
       cam(t, u) {
-        xyW([6.4, -13.6, 1.5 - 0.1 * u], [10.0, -16.4, -1.75], 34 - 8 * u, 0.7);
+        xyW([8.75, -11.9 - 0.5 * u, 0.4 - 0.2 * u], [10.15, -16.4, -1.95], 40 - 8 * u, 0.7);
         return null;
       },
     },
@@ -62376,11 +62608,11 @@ const FC4C = [
       run(t) {
         h4(t);
         k4('kk_chat', t);
-        k4L(2.4);
+        k4L(2.4, 1);
       },
       cam(t, u) {
         const [x, y] = K4.k;
-        xyW([x + 0.75, y + 0.8, FZ + 1.2], [x, y, FZ + 1.12], 34 - 4 * u, 0.4);
+        xyW([x + 0.85, y + 0.92, FZ + 1.34], [x, y, FZ + 1.27], 36 - 4 * u, 0.4);
         return [1.1, 1.6];
       },
     },
@@ -62417,7 +62649,7 @@ const FC4C = [
       },
       cam(t, u) {
         const [x, y] = K4.h;
-        xyW([x - 0.62, y - 0.72, FZ + 1.14], [x, y, FZ + 1.06], 36, 0.4);
+        xyW([x - 0.68, y - 0.8, FZ + 1.24], [x, y, FZ + 1.15], 38, 0.4);
         return ['b', 1.8];
       },
     },
@@ -62427,7 +62659,7 @@ const FC4C = [
       run(t) {
         h4(t, 'f_cower');
         k4('kk_yell', t);
-        k4L(2.4);
+        k4L(2.4, 1);
         if (t > 0.5 && t < 0.6) G.jolt = 0.3;
       },
       cam(t, u) {
@@ -62448,7 +62680,7 @@ const FC4C = [
         k4('kk_laugh', t, [-0.9, -14.6, 2.1]);
         C1.fd = { x: 1.35, y: -14.75, yaw: PI - 0.2, c: 'd_yell', t };
         C1.fm = { x: 0.55, y: -15.1, yaw: PI - 0.4, c: 'm_idle', t };
-        k4L(4);
+        k4L(4, 1);
       },
       cam(t, u) {
         xyW([1.35, -11.95, FZ + 1.55], [0.95, -14.6, FZ + 1.15], 50 - 3 * u, 0.7);
@@ -62463,7 +62695,7 @@ const FC4C = [
         k4('kk_laugh', t, [-0.9, -14.6, 2.1]);
         C1.fd = { x: 1.35, y: -14.75, yaw: PI - 0.2, c: 'd_idle', t };
         C1.fm = { x: 0.55, y: -14.75, yaw: PI - 0.4, c: 'm_yell', t };
-        k4L(4);
+        k4L(4, 1);
       },
       cam(t, u) {
         xyW([1.0, -13.35, FZ + 1.3], [0.55, -14.75, FZ + 1.42], 44 - 4 * u, 0.6);
@@ -62477,7 +62709,7 @@ const FC4C = [
         h4(t);
         k4('kk_wave', t, [-0.9, -14.6, 2.1]);
         C1.fd = C1.fm = null;
-        k4L(4);
+        k4L(4, 1);
       },
       cam(t, u) {
         xyW([-0.05, -13.55, FZ + 1.2], [-0.9, -14.6, FZ + 1.14], 34, 0.4);
@@ -62506,12 +62738,13 @@ const FC4C = [
       say: [[0.6, 'kelk', "You... You didn't film it."]],
       run(t) {
         h4(t, 'idle', [0.32, -13.6, -0.8]);
+        BOY.g.visible = false;
         k4('kk_cow', t);
-        k4L(2.4);
+        k4L(2.4, 1);
       },
       cam(t, u) {
         const [x, y] = K4.k;
-        xyW([0.72, -13.28, FZ + 1.26], [x, y, FZ + 1.1], 38 - 4 * u, 0.4);
+        xyW([0.5, -13.4, FZ + 1.36], [x, y, FZ + 1.16], 40 - 4 * u, 0.4);
         return [1.35, 1.5];
       },
     },
@@ -62527,7 +62760,7 @@ const FC4C = [
         k4L(2.4);
       },
       cam(t, u) {
-        xyW([-0.42, -14.02, FZ + 1.2], [0.22, -13.7, FZ + 1.07], 38 - 5 * u, 0.35);
+        xyW([-0.42, -14.02, FZ + 1.26], [0.22, -13.7, FZ + 1.15], 38 - 5 * u, 0.35);
         return ['b', 1.9];
       },
     },
@@ -62540,10 +62773,10 @@ const FC4C = [
         k > 0
           ? k4('kk_walk', t, [K4.k[0] - 0.15 + 0.2 * k, K4.k[1] - 0.12 - 1.0 * k, 0.1])
           : k4('kk_pnt', t, [K4.k[0] - 0.15, K4.k[1] - 0.12, K4.k[2]]);
-        k4L(2.4);
+        k4L(2.4, 1);
       },
       cam(t, u) {
-        xyW([0.95, -12.95, FZ + 1.4], [K4.k[0], K4.k[1] - 0.3, FZ + 1.0], 46 - 4 * u, 0.5);
+        xyW([-1.25, -13.0, FZ + 1.45], [K4.k[0] + 0.1, K4.k[1] - 0.2, FZ + 1.05], 48 - 4 * u, 0.5);
         return [2.0, 1.0];
       },
     },
@@ -62556,7 +62789,7 @@ const FC4C = [
         k4L(2.0);
       },
       cam(t, u) {
-        xyW([-0.42, -14.1, FZ + 1.16], [0.22, -13.7, FZ + 1.07], 36, 0.35);
+        xyW([-0.42, -14.1, FZ + 1.24], [0.22, -13.7, FZ + 1.15], 36, 0.35);
         return ['b', 1.8];
       },
     },
@@ -62564,11 +62797,19 @@ const FC4C = [
 function c4KelOff() {
   C1.fd = C1.fm = null;
   k4Fl(0);
+  k4End();
   const n = k4N();
   n.film = 0;
   n.at = null;
   KEY.on = false;
   refreshWalls();
+}
+function k4End() {
+  if (!C4.kn) return;
+  C4.kn = 0;
+  BS.on = BS.car = 0;
+  bsEnv(0);
+  if (HM.tv) HM.tv.material.color.setScalar(1.5);
 }
 async function c4Kel() {
   C4.bz = 1;
@@ -62582,7 +62823,10 @@ async function c4Kel() {
     console.warn('c4 auto', e);
   }
   C4.bz = 0;
-  if (!clips.d_yell || !clips.m_yell) await loadC2().catch(() => {});
+  await c4Clp();
+  C4.kn = 1;
+  BS.on = 1;
+  BS.car = 0;
   film(BS.ready ? FC4C : FC4C.filter((_, i) => i !== 5), c4Ask);
 }
 function c4Ask() {
@@ -62609,7 +62853,7 @@ function c4Ans(n) {
   });
 }
 // ---- 7. školský autobus: defekt
-const Y4 = -96, // stred autobusu
+const Y4 = -55, // stred autobusu
   R4 = { w: [10.87, Y4 + 2.45], h: [10.2, Y4 + 2.6], d: [9.75, Y4 + 3.75], j: [10.62, Y4 + 1.35] };
 function c4Sm(k, x, y, z, s = 1) {
   // dym a plamene
@@ -62628,7 +62872,7 @@ function c4Sm(k, x, y, z, s = 1) {
   p.v = [(Math.random() - 0.5) * 0.25, (Math.random() - 0.5) * 0.25, k ? 0.7 : 0.55];
   p.o.position.set(x + (Math.random() - 0.5) * 0.08, y + (Math.random() - 0.5) * 0.08, z);
   p.o.material.blending = k ? THREE.AdditiveBlending : THREE.NormalBlending;
-  p.o.material.color.set(k ? (Math.random() < 0.5 ? 0xff7a1c : 0xffc040) : 0x55585c);
+  p.o.material.color.set(k ? (Math.random() < 0.5 ? 0xff7a1c : 0xffc040) : 0x34373a);
   p.o.material.needsUpdate = true;
   p.o.visible = true;
 }
@@ -62643,8 +62887,8 @@ function c4SmT(dt) {
     p.o.position.x += p.v[0] * dt;
     p.o.position.y += p.v[1] * dt;
     p.o.position.z += p.v[2] * dt;
-    p.o.scale.setScalar(p.s * (p.k ? 0.2 + 0.16 * u : 0.2 + 0.75 * u));
-    p.o.material.opacity = p.k ? 0.9 * (1 - u) : 0.5 * sin(PI * min(1, u + 0.12));
+    p.o.scale.setScalar(p.s * (p.k ? 0.2 + 0.16 * u : 0.14 + 0.5 * u));
+    p.o.material.opacity = p.k ? 0.9 * (1 - u) : 0.85 * sin(PI * min(1, u + 0.12));
   }
 }
 function c4BusMk() {
@@ -62673,7 +62917,7 @@ function c4BusMk() {
   ad(l, bxG(-0.025, 0, -0.75, 0.75, -0.57, 0), mt(0xdcd8cc, 0.35));
   ad(l, bxG(-0.045, -0.025, -0.12, 0.12, -0.52, -0.48), st);
   b.add(l);
-  b.position.set(-1.225, 0.1, 0);
+  b.position.set(-1.224, 0.1, 0);
   // uťahovák (pištoľ s hadicou)
   const w = (C4.wr = new THREE.Group()),
     cy = (r0, r1, l_) => new THREE.CylinderGeometry(r0, r1, l_, 18);
@@ -62682,13 +62926,15 @@ function c4BusMk() {
   ad(w, cy(0.022, 0.022, 0.09), bk, [0.19, 0, 0], [0, 0, PI / 2]);
   ad(w, bxG(-0.075, -0.025, -0.022, 0.022, -0.2, -0.03), bk);
   ad(w, bxG(-0.022, -0.012, -0.01, 0.01, -0.1, -0.05), st);
-  const hs = new THREE.CatmullRomCurve3([
-    [-0.05, 0, -0.2],
-    [-0.1, 0.02, -0.4],
-    [-0.3, 0.2, -0.52],
-    [-0.35, 0.8, -0.53],
-    [0.1, 1.4, -0.4],
-  ].map((p) => new THREE.Vector3(...p)));
+  const hs = new THREE.CatmullRomCurve3(
+    [
+      [-0.05, 0, -0.2],
+      [-0.1, 0.02, -0.4],
+      [-0.3, 0.2, -0.52],
+      [-0.35, 0.8, -0.53],
+      [0.1, 1.4, -0.4],
+    ].map((p) => new THREE.Vector3(...p)),
+  );
   C4.hose = ad(w, new THREE.TubeGeometry(hs, 40, 0.012, 8), mt(0xd0a020, 0.5));
   w.visible = false;
   // fľašový hever do 5 ton
@@ -62722,8 +62968,8 @@ function c4BusPos() {
   o.visible = true;
   o.position.set(BXx, Y4, -2.765);
   o.rotation.set(0.006, 0.012 - k * 0.35, 0);
-  BU.wh[2].scale.z = 0.9;
-  BU.wh[2].position.z = 0.445 + k * 0.1;
+  BU.wh[2].scale.z = 0.86;
+  BU.wh[2].position.z = 0.43 + k * 0.1;
   C4.lk = lerp(C4.lk || 0, C4.hat ? 1 : 0, 0.12);
   C4.lid.rotation.y = 2.5 * C4.lk;
 }
@@ -62842,6 +63088,7 @@ async function c4Flat() {
   c4Step(16);
   try {
     await loadC1();
+    await c4Clp();
   } catch {}
   film(FC4D, () => {
     C4.bz = 0;
@@ -62862,40 +63109,35 @@ acts.push(
       text: () => (C4.hat ? 'Take the jack and the air wrench' : 'Open the luggage compartment'),
       ok: () => G.c4 === 16 && !!C4.rs && !C4.got && !C4.bz,
       pos: () => [10.55, Y4 + 0.1, floorZ(9.8, Y4) + 0.85],
-      run: () =>
-        walkTo(
-          10.0,
-          Y4 + 0.1,
-          PI / 2,
-          () =>
-            doAct({
-              clip: 'c_reach',
-              dur: 1.3,
-              fol: 1,
-              on: [
-                [
-                  0.6,
-                  () => {
-                    if (!C4.hat) {
-                      C4.hat = 1;
-                      snd.latch();
-                      snd.tone(180, 0, 0.4, 0.05, 'sawtooth', 240);
-                    } else {
-                      snd.rattle();
-                      give('jack5');
-                      give('airw');
-                      C4.got = 1;
-                    }
-                  },
-                ],
-              ],
-              end: () => {
-                C4.got ? kid('The jack and the wrench. Together they weigh more than me.') : 0;
-                ui();
+      run: () => (
+        Object.assign(TR, { x: 10.0, y: Y4 + 0.1, yaw: PI / 2, sp: 0 }),
+        doAct({
+          clip: 'c_reach',
+          dur: 1.3,
+          fol: 1,
+          on: [
+            [
+              0.6,
+              () => {
+                if (!C4.hat) {
+                  C4.hat = 1;
+                  snd.latch();
+                  snd.tone(180, 0, 0.4, 0.05, 'sawtooth', 240);
+                } else {
+                  snd.rattle();
+                  give('jack5');
+                  give('airw');
+                  C4.got = 1;
+                }
               },
-            }),
-          1,
-        ),
+            ],
+          ],
+          end: () => {
+            C4.got ? kid('The jack and the wrench. Together they weigh more than me.') : 0;
+            ui();
+          },
+        })
+      ),
       toy: 1,
     },
     {
@@ -62979,7 +63221,14 @@ function c4Work() {
             V('kid', "It's smoking. Is it supposed to smoke?", null);
           }
         } else w.h = max(0, w.h - dt * 0.04);
-        $('cet').textContent = w.h < 0.12 ? 'Loosen the wheel nut' : w.h < 0.4 ? 'The nut does not move. Too weak!' : w.h < 0.75 ? 'It is getting hot...' : 'IT IS BURNING!';
+        $('cet').textContent =
+          w.h < 0.12
+            ? 'Loosen the wheel nut'
+            : w.h < 0.4
+              ? 'The nut does not move. Too weak!'
+              : w.h < 0.75
+                ? 'It is getting hot...'
+                : 'IT IS BURNING!';
         $('cep').className = w.h > 0.6 ? '' : 'hot';
         $('cep').style.width = clamp(w.h) * 100 + '%';
         if (w.h >= 1 || TSL) mEnd('ok');
@@ -63038,7 +63287,8 @@ function c4Work() {
           j.s = 1;
           V('kid', "It's going up! Two centimetres. Three.", null);
         }
-        $('cet').textContent = 'Lifted: ' + (C4.lift * 100).toFixed(1) + ' cm' + (j.n > 9 ? ' · The jack is bending!' : ' · press A and D in turns');
+        $('cet').textContent =
+          'Lifted: ' + (C4.lift * 100).toFixed(1) + ' cm' + (j.n > 9 ? ' · The jack is bending!' : ' · press A and D in turns');
         $('cep').className = j.n > 9 ? '' : 'hot';
         $('cep').style.width = (j.n / 15) * 100 + '%';
         if (j.n >= 15 || TSL) mEnd('ok');
@@ -63131,7 +63381,8 @@ const b2At = (y) => {
           C4.en = 0.2;
           snd.noise(0.3, 150, 0.3 * (1.1 - k), 0.8, 0, 0.2);
         }
-        for (const w of C4.b2.children) if (abs(w.position.z - 0.5) < 0.01 && abs(abs(w.position.x) - 1.08) < 0.02) w.rotation.x += dt * 10 * (1 - k);
+        for (const w of C4.b2.children)
+          if (abs(w.position.z - 0.5) < 0.01 && abs(abs(w.position.x) - 1.08) < 0.02) w.rotation.x += dt * 10 * (1 - k);
       },
       cam(t, u) {
         xyW([7.9, Y4 + 1.0, -1.0], [11.2, Y4 + 13 - 2 * u, -1.5], 52, 0.8);
@@ -63355,7 +63606,9 @@ const R3 = 21,
         him3('s_bored', t);
       },
       cam(t, u) {
-        t < 2.5 ? FJ3([-12.4, -4.5, 1.42], [-13.9, -5.3, 1.42], 40, 0.5) : FJ3([HS[0] - 0.9, HS[1] + 0.95, 1.35], [HS[0] + 0.9, HS[1], 1.06], 44, 0.5);
+        t < 2.5
+          ? FJ3([-12.4, -4.5, 1.42], [-13.9, -5.3, 1.42], 40, 0.5)
+          : FJ3([HS[0] - 0.9, HS[1] + 0.95, 1.35], [HS[0] + 0.9, HS[1], 1.06], 44, 0.5);
         return t < 2.5 ? [1.6, 1.3] : [2.0, 0.9];
       },
     },
@@ -63389,7 +63642,9 @@ const R3 = 21,
       },
       cam(t, u) {
         const m = GN.m[2].T;
-        t < 2.4 ? FJ3([HS[0] - 0.7, HS[1] - 0.3, 1.1], [HS[0] + 0.08, HS[1], 1.05], 32, 0.3) : FJ([m.x - SX - 1.15, m.y - 0.7, 1.3], [m.x - SX, m.y, 1.06], 42 - 5 * u, 0.4);
+        t < 2.4
+          ? FJ3([HS[0] - 0.7, HS[1] - 0.3, 1.1], [HS[0] + 0.08, HS[1], 1.05], 32, 0.3)
+          : FJ([m.x - SX - 1.15, m.y - 0.7, 1.3], [m.x - SX, m.y, 1.06], 42 - 5 * u, 0.4);
         return t < 2.4 ? ['b', 2.1] : [1.35, 1.4];
       },
     },
@@ -63408,7 +63663,7 @@ async function c4Eng() {
   G.sq = max(10, G.sq || 0);
   await schoolArrive(1);
   say('', 0.1);
-  SH.day.les = 1;
+  SH.day.les = 0;
   SH.nof = 0;
   G.clk = 500;
   SH.ph = 'les';
@@ -63430,6 +63685,7 @@ function c4End() {
   bell();
   Object.assign(TR, { x: SX + 7.2, y: -1.2, yaw: PI });
   SH.ph = '';
+  SH.day.les = 1;
   G.clk = 545;
   gangHide();
   phase();
@@ -63462,7 +63718,7 @@ function c4Tick(dt) {
         SH.brd.position.x -= R3;
       }
       if (C1.ready && C1.N.kel) C1.N.kel.film = 0;
-      k4Fl(0);
+      k4End();
       Object.assign(C4, { tl: null, bz: 0, mn: 0, fa: 0, rm: 0, sus: 0, dt: 0, fw_: 0, dc: null, fly: null, cup: null, gd1: 0 });
       BU.wh && (BU.wh[2].scale.z = 1);
       for (const p of C4.sm || []) p.t = 9;
@@ -63471,7 +63727,20 @@ function c4Tick(dt) {
     return;
   }
   // začiatok kapitoly: voľný deň po stráženej noci
-  if (!G.c4 && G.bs === 20 && s === 'walk' && !WT.on && !CE.on && !FW.on && !CP.on && !PO.on && !SH.in && G.clk > 425 && G.clk < 1150 && !CP.mv) {
+  if (
+    !G.c4 &&
+    G.bs === 20 &&
+    s === 'walk' &&
+    !WT.on &&
+    !CE.on &&
+    !FW.on &&
+    !CP.on &&
+    !PO.on &&
+    !SH.in &&
+    G.clk > 425 &&
+    G.clk < 1150 &&
+    !CP.mv
+  ) {
     G.day = Math.ceil((G.day || 1) / 7) * 7;
     G.clk = 840;
     lifeReset();
@@ -63485,6 +63754,7 @@ function c4Tick(dt) {
   c4SmT(dt);
   if (C4.dt > 0) C4.dt--;
   if (!c4On()) return;
+  if (!C4.cp && LA.done) c4Clp();
   if (C4.cafT) C4.cafT(dt);
   const n = G.c4,
     wk = s === 'walk' && !C4.bz && !CP.mv && !WT.bk && !FW.ld;
@@ -63499,7 +63769,8 @@ function c4Tick(dt) {
     }
   }
   if (n === 5 && !FW.on && WT.on && WT.fr === 'twn' && WT.ready) tl4Tick(dt);
-  else if (n !== 5 && C4.R.twn && !(s === 'film' && FM_.S === FC4B)) for (const q of C4.R.twn) if (q.C.g.visible) q.C.g.visible = q.bl.visible = false;
+  else if (n !== 5 && C4.R.twn && !(s === 'film' && FM_.S === FC4B))
+    for (const q of C4.R.twn) if (q.C.g.visible) q.C.g.visible = q.bl.visible = false;
   if (n >= 8 && n <= 11 && wk && !FW.on && WT.on) {
     c4Bar(null);
     if (n === 11) {
@@ -63509,7 +63780,8 @@ function c4Tick(dt) {
     } else G.c4 = 7;
   }
   if ((n === 12 || n === 13) && wk && !WT.on && !FW.on && !SH.in && /^(ves|liv|kit|hall)$/.test(zoneOf(TR.x, TR.y))) c4Kel();
-  if (n === 14 && G.clk > 415 && G.clk < 700 && G.day % 7 === 1 && s === 'walk') c4Step(15, 'School. Kevin, Rusty and Micky. All in one building.');
+  if (n === 14 && G.clk > 415 && G.clk < 700 && G.day % 7 === 1 && s === 'walk')
+    c4Step(15, 'School. Kevin, Rusty and Micky. All in one building.');
   if (n === 15 && BU.st === 'ride' && BU.rk && BU.d > 70 && /^(walk|busr)$/.test(s) && !C4.bz) c4Flat();
   if (n === 16 && wk && !C4.rs && BU.ready && LF.strt) {
     c4Side();
@@ -63531,6 +63803,17 @@ function c4Tick(dt) {
   // autobus pri ceste
   if (C4.rs) {
     c4BusPos();
+    if (!C4.mn && s !== 'film') {
+      // náradie čaká v odkladacom priestore
+      const v = !!C4.hat && !C4.got;
+      C4.jk.visible = C4.wr.visible = v;
+      if (v) {
+        C4.hose.visible = false;
+        C4.jk.position.set(10.64, Y4 + 0.42, -2.31);
+        C4.wr.position.set(10.62, Y4 - 0.2, -2.12);
+        C4.wr.rotation.set(0, 0, -PI / 2);
+      }
+    }
     if (C4.dc) dv4(C4.dc[0], CE.t || 0, C4.dc[1], C4.dc[2], C4.dc[3]);
     else if (s !== 'film' && !C4.mn) dv4('dr_idle', G.time || 0, ...R4.d, 0.62 + 2);
     const f = C4.fly;
@@ -63601,7 +63884,7 @@ function c4Pose() {
     P1.h.z -= 0.03 * C4.sa;
   }
 }
-if (TEST) Object.assign(window, { C4, c4Step, c4Tick, FC4A, FC4B, FC4C, FC4D, FC4E, FC4S });
+if (TEST) Object.assign(window, { C4, c4Listen, c4Step, c4Tick, FC4A, FC4B, FC4C, FC4D, FC4E, FC4S });
 //CH4B
 if (TEST)
   Object.assign(window, {
