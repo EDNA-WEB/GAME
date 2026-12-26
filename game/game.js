@@ -623,7 +623,7 @@ const zenv = {
   LME = {
     house: 2,
     up2: 5,
-    down: 7,
+    down: 7, liv: 7,
     gard: 9,
     lab: 10,
     strt: 11,
@@ -690,7 +690,7 @@ const V3 = () => ({ value: new THREE.Vector3(1, 1, 1) }),
   EB = V3(),
   EM = V3(),
   ED = V3(),
-  LG = { shell: 'room', furn: 'room', house: 'house', up2: 'up2', down: 'down', gard: 'gard', strt: 'strt', shed: 'shed' },
+  LG = { liv: 'down', shell: 'room', furn: 'room', house: 'house', up2: 'up2', down: 'down', gard: 'gard', strt: 'strt', shed: 'shed' },
   LAMP = {},
   EMI = [];
 for (const k of ['room', 'house', 'up2', 'down', 'gard', 'strt', 'shed']) LAMP[k] = { value: 0 };
@@ -790,7 +790,7 @@ function mat(n, lm, extra = '') {
             THREE.ShaderChunk.lights_fragment_maps
               .replace(
                 'vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapIntensity;',
-                `vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapTexel.rgb * uDay; ${ntx ? 'float nt = texture2D( lmN, vLightMapUv ).r; lightMapIrradiance += nt * nt * uLamp * vec3( 1., .74, .47 );' : ''} lightMapIrradiance *= ${LMAX.toFixed(1)} * lightMapIntensity; lightMapIrradiance = max(lightMapIrradiance, vec3(.22) * max(uDay, vec3(.05, .06, .09))); float occl = ${n === 'metal' ? '.85 * clamp(dot(lightMapIrradiance, vec3(.8)), .05, 1.)' : 'clamp(dot(lightMapIrradiance, vec3(.33)) * .55, .012, 1.)'};`,
+                `vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapTexel.rgb * uDay; ${ntx ? 'float nt = texture2D( lmN, vLightMapUv ).r; lightMapIrradiance += nt * nt * uLamp * vec3( 1., .74, .47 );' : ''} lightMapIrradiance *= ${LMAX.toFixed(1)} * lightMapIntensity; lightMapIrradiance = max(lightMapIrradiance, vec3(${lm === 'liv' ? '.05' : '.22'}) * max(uDay, vec3(.05, .06, .09))); float occl = ${n === 'metal' ? '.85 * clamp(dot(lightMapIrradiance, vec3(.8)), .05, 1.)' : 'clamp(dot(lightMapIrradiance, vec3(.33)) * .55, .012, 1.)'};`,
               )
               .replace('iblIrradiance += getIBLIrradiance( geometryNormal );', ''),
           )
@@ -835,6 +835,16 @@ function mat(n, lm, extra = '') {
               ? '\nreflectedLight.indirectSpecular *= diffuseColor.rgb * 1.6; reflectedLight.directSpecular *= diffuseColor.rgb * 3.2; reflectedLight.indirectSpecular = min(reflectedLight.indirectSpecular, vec3(.35)); reflectedLight.directSpecular = min(reflectedLight.directSpecular, vec3(.5));'
               : ''),
         );
+    if (lm === 'liv') {
+      s.fragmentShader = s.fragmentShader.replace(
+        '#include <envmap_physical_pars_fragment>',
+        THREE.ShaderChunk.envmap_physical_pars_fragment.replace(
+          'vec4 envMapColor = textureCubeUV( envMap, envMapRotation * reflectVec, roughness );',
+          `{ vec3 wp = cameraPosition - transpose(mat3(viewMatrix)) * vViewPosition, sg = mix(vec3(-1.), vec3(1.), step(0., reflectVec)), rd = sg * max(abs(reflectVec), vec3(1e-4)); vec3 a_ = (vec3(2.05, -.07, 17.) - wp) / rd, b_ = (vec3(-4.6, -2.52, 11.12) - wp) / rd, m_ = max(a_, b_); reflectVec = normalize(wp + rd * max(min(min(m_.x, m_.y), m_.z), 0.) - vec3(-1.2, -1.27, 14.6)); }
+			vec4 envMapColor = textureCubeUV( envMap, envMapRotation * reflectVec, roughness );`,
+        ),
+      );
+    }
     if (n === 'tgnd') {
       s.uniforms.kM = { value: T.twmask };
       s.uniforms.kD = { value: T.dirt };
@@ -947,6 +957,7 @@ function mat(n, lm, extra = '') {
   }
   m.customProgramCacheKey = () =>
     (/^(asph|slab|kgnd|tgnd)$/.test(n) ? n : /^fac/.test(n) ? 'fac' : '') +
+    (lm === 'liv' ? 'V' : '') +
     (lm ? 'L' + (n === 'metal') + !!LME[lm] + /gard|strt/.test(lm) + !!ntx + dt : 'd' + dt) +
     (wrap || '') +
     (hair || '') +
@@ -5696,6 +5707,113 @@ async function loadEnvs() {
   const b = await binary('probes2.json', 586436);
   for (let i = 0; i < 5; i++) envs[5 + i] = mkEnv(b, i);
 }
+// ================================================================ obývačka: skenované modely a materiály (CC0), vlastná svetelná mapa
+// c = farba (lineárna), m = farebná textúra, n = normálová, r = drsnosť (zelený kanál), a = priehľadné okraje, me = kov
+const LIVM = {
+  q_modernwoodencabinet: { m: 'lx_modernwoodencabinet.jpg', n: 'lx_modernwoodencabinet_n.jpg', r: 'lx_modernwoodencabinet_r.jpg' },
+  q_pottedplant04: { m: 'lx_pottedplant04.jpg', n: 'lx_pottedplant04_n.jpg', r: 'lx_pottedplant04_r.jpg' },
+  q_brassvase001: { m: 'lx_brassvase001.jpg', n: 'lx_brassvase001_n.jpg', r: 'lx_brassvase001_r.jpg', me: 1 },
+  q_sofa03: { m: 'lx_sofa03.jpg', n: 'lx_sofa03_n.jpg', r: 'lx_sofa03_r.jpg' },
+  q_sofa03fringe: { m: 'lx_sofa03fringe.webp', n: 'lx_sofa03_n.jpg', r: 'lx_sofa03_r.jpg', a: 1 },
+  q_moderncoffeetable01: { m: 'lx_moderncoffeetable01.jpg', n: 'lx_moderncoffeetable01_n.jpg', r: 'lx_moderncoffeetable01_r.jpg' },
+  q_armchair01: { m: 'lx_armchair01.jpg', n: 'lx_armchair01_n.jpg', r: 'lx_armchair01_r.jpg' },
+  q_sidetable01: { m: 'lx_sidetable01.jpg', n: 'lx_sidetable01_n.jpg', r: 'lx_sidetable01_r.jpg' },
+  q_bk3: { c: [0.0467, 0.0685, 0.0343], r: 0.62 },
+  q_bk1: { c: [0.0685, 0.0137, 0.0116], r: 0.62 },
+  q_bk5: { c: [0.0232, 0.0194, 0.0176], r: 0.62 },
+  q_bk4: { c: [0.2542, 0.1441, 0.0395], r: 0.62 },
+  q_bk2: { c: [0.0185, 0.0369, 0.0685], r: 0.62 },
+  q_bookencyclopediaset01cover: { m: 'lx_bookencyclopediaset01cover.jpg', n: 'lx_bookencyclopediaset01cover_n.jpg', r: 'lx_bookencyclopediaset01cover_r.jpg' },
+  q_bookencyclopediaset01paper: { m: 'lx_bookencyclopediaset01paper.jpg', n: 'lx_bookencyclopediaset01paper_n.jpg', ro: 0.3 },
+  q_bk6: { c: [0.4851, 0.3968, 0.2462], r: 0.62 },
+  q_ceramicvase03: { m: 'lx_ceramicvase03.jpg', n: 'lx_ceramicvase03_n.jpg', r: 'lx_ceramicvase03_r.jpg' },
+  q_ceramicvase01: { m: 'lx_ceramicvase01.jpg', n: 'lx_ceramicvase01_n.jpg', r: 'lx_ceramicvase01_r.jpg' },
+  q_diningchair02: { m: 'lx_diningchair02.jpg', n: 'lx_diningchair02_n.jpg', r: 'lx_diningchair02_r.jpg' },
+  q_pottedplant01pot: { m: 'lx_pottedplant01pot.jpg', n: 'lx_pottedplant01pot_n.jpg', r: 'lx_pottedplant01pot_r.jpg' },
+  q_pottedplant01leaves: { m: 'lx_pottedplant01leaves.webp', n: 'lx_pottedplant01leaves_n.jpg', r: 'lx_pottedplant01leaves_r.jpg', a: 1 },
+  q_pottedplant02pot: { m: 'lx_pottedplant02pot.jpg', n: 'lx_pottedplant02pot_n.jpg', r: 'lx_pottedplant02pot_r.jpg' },
+  q_pottedplant02leaves: { m: 'lx_pottedplant02leaves.webp', n: 'lx_pottedplant02leaves_n.jpg', r: 'lx_pottedplant02leaves_r.jpg', a: 1 },
+  q_hangingpictureframe03: { m: 'lx_hangingpictureframe03.jpg', n: 'lx_hangingpictureframe03_n.jpg', r: 'lx_hangingpictureframe03_r.jpg' },
+  q_hangingpictureframe03artwork: { m: 'lx_hangingpictureframe03artwork.jpg', n: 'lx_hangingpictureframe03artwork_n.jpg', ro: 0.38 },
+  q_modernceilingglobe: { m: 'lx_modernceilingglobe.jpg', n: 'lx_modernceilingglobe_n.jpg', r: 'lx_modernceilingglobe_r.jpg' },
+};
+const LIVB = (x, y, z) => x > -4.62 && x < 2.175 && y > -17.14 && y < -10.95 && z > -2.56 && z < -0.04;
+// z pôvodného prízemia vyhodí trojuholníky starej obývačky
+function livCut(g) {
+  const p = g.attributes.position,
+    ix = g.index.array,
+    out = [],
+    gr = [];
+  const inn = (i) => LIVB(p.getX(i), p.getY(i), p.getZ(i));
+  for (const q of g.groups) {
+    const s0 = out.length;
+    for (let i = q.start; i < q.start + q.count; i += 3)
+      if (!(inn(ix[i]) && inn(ix[i + 1]) && inn(ix[i + 2]) && min(p.getX(ix[i]), p.getX(ix[i + 1]), p.getX(ix[i + 2])) < 2.1)) out.push(ix[i], ix[i + 1], ix[i + 2]);
+    gr.push([s0, out.length - s0, q.materialIndex]);
+  }
+  g.setIndex(new THREE.BufferAttribute(new Uint32Array(out), 1));
+  g.clearGroups();
+  for (const q of gr) if (q[1]) g.addGroup(...q);
+}
+async function mkLiv() {
+  const F = new Set();
+  for (const k in LIVM) if (!LIVM[k].c) for (const q of 'mnr') if (LIVM[k][q]) F.add(LIVM[k][q]);
+  for (const n of ['floor', 'floor_n', 'floor_r', 'wal', 'wal_n', 'wal_r', 'plas', 'plas_n', 'ceil', 'wpp', 'wpp_n', 'wpp_r'])
+    F.add('lv_' + n + '.jpg');
+  for (const n of ['rug', 'rug_n', 'curt', 'lin_n', 'plaid', 'plaid_n', 'news']) F.add('lv_' + n + '.jpg');
+  const X = {},
+    [{ h, g1, tx }, pb] = await Promise.all([
+      loadPack('liv', 4233520, ['lm_liv', 'lm_liv_n']),
+      binary('probesl.json', 141692),
+      ...[...F].map(async (n) => (X[n] = await tex(n, !/_[nr]\.jpg$/.test(n)))),
+    ]);
+  Object.assign(T, tx);
+  envs[7] = mkEnv(pb, 0);
+  const v = (n, o = {}) => ({ map: X[`lv_${n}.jpg`], normalMap: X[`lv_${n}_n.jpg`], roughnessMap: X[`lv_${n}_r.jpg`] || null, ...o });
+  Object.assign(defs, {
+    lv_floor: v('floor', { roughness: 1 }),
+    lv_wal: v('wal', { roughness: 1 }),
+    lv_plas: v('plas', { roughness: 0.93, ns: 0.6 }),
+    lv_ceil: v('ceil', { normalMap: X['lv_plas_n.jpg'], roughness: 0.95, ns: 0.6 }),
+    lv_wpp: v('wpp', { roughness: 1 }),
+    lv_rug: v('rug', { roughness: 1 }),
+    lv_curt: v('curt', { normalMap: X['lv_lin_n.jpg'], roughness: 0.95, side: 2 }),
+    lv_plaid: v('plaid', { roughness: 0.97, side: 2 }),
+    lv_news: { map: X['lv_news.jpg'], roughness: 0.85 },
+    lv_trim: { color: 0xd9d2c0, roughness: 0.42 },
+    lv_brs: { color: 0x8a6a34, roughness: 0.34, metalness: 1 },
+    lv_blk: { color: 0x17181a, roughness: 0.5 },
+    lv_wht: { color: 0xdcd8cc, roughness: 0.4 },
+    lv_btl: { color: 0x3a2410, roughness: 0.08 },
+    lv_lbl: { color: 0xb9a26a, roughness: 0.8 },
+    lv_twig: { color: 0x4a3626, roughness: 0.85 },
+    lv_grey: { color: 0x6e6a62, roughness: 0.6 },
+  });
+  for (const k in LIVM) {
+    const e = LIVM[k];
+    defs[k] = e.c
+      ? { color: new THREE.Color(...e.c), roughness: e.r }
+      : {
+          map: X[e.m],
+          normalMap: X[e.n] || null,
+          roughnessMap: X[e.r] || null,
+          roughness: e.ro ?? 1,
+          ...(e.me ? { metalness: 1, metalnessMap: X[e.r] } : {}),
+          ...(e.a ? { alphaTest: 0.5, side: 2 } : {}),
+        };
+  }
+  const g0 = get;
+  get = g1;
+  const b = build(h.mesh[0], 'liv');
+  get = g0;
+  const o = new THREE.Mesh(...b);
+  o.visible = false;
+  W.add(o);
+  HM.liv = o;
+  HM.dnD.push(o);
+  livCut(HM.down.geometry);
+  homeSolids.push(L_(-3.56, -16.62, -2.06, -15.72)); // kreslo a stolček pri okne
+}
 function loadHome() {
   return (HM.p ||= (async () => {
     await loadHouse();
@@ -5959,7 +6077,7 @@ function loadHome() {
         C.g.add(o);
       }
       C.g.scale.setScalar(1.33);
-      C.g.position.set(-1.43, -13.62, FZ + 0.012);
+      C.g.position.set(-1.5, -13.95, FZ + 0.012);
       C.g.rotation.z = -PI / 2;
       C.P = pose();
       C.c = 'd_tv';
@@ -5995,6 +6113,12 @@ function loadHome() {
     try {
       await wait(R.compileAsync(scene, cam), 25000, 'ground floor');
     } catch {}
+    if (!LITE)
+      try {
+        await mkLiv();
+      } catch (e) {
+        console.warn(e); // ostane pôvodná obývačka
+      }
     HM.ready = true;
     lightTick(0);
   })().catch((e) => {
@@ -6423,7 +6547,7 @@ acts.push(
     z: 'liv',
     text: () => (G.spent ? 'Go to Dad' : 'Say hi to Dad'),
     ok: () => MA.ph === 'off',
-    pos: () => [-1.35, -13.62, FZ + 1.42],
+    pos: () => [-1.42, -13.95, FZ + 1.42],
     run: dadAct,
     toy: 1,
   },
@@ -6624,7 +6748,7 @@ function dadAct() {
     2.35,
     () => {
       const D = HM.dad;
-      [G.mx, G.my] = [-1.43, -13.62];
+      [G.mx, G.my] = [-1.5, -13.95];
       G.mz = 'liv';
       cutK = null;
       go('dad', 0.3);
@@ -7628,13 +7752,13 @@ const JOB = {
   cook: { at: [4.42, -15.62, PI / 2], c: 'm_cook', n: 'cooking' },
   fold: { at: [3.5, -6.05, PI / 2], c: 'm_fold', n: 'folding laundry' },
   clean: { at: [-0.4, -2.54, PI], c: 'm_work', n: 'cleaning the bathroom' },
-  read: { at: [-2.05, -14.42, -PI / 2], s: [-1.43, -14.42, -PI / 2], c: 'm_sit', n: 'oddychuje' },
+  read: { at: [-2.05, -14.52, -PI / 2], s: [-1.5, -14.52, -PI / 2], c: 'm_sit', n: 'oddychuje' },
   eatm: { at: [3.62, -15.06, PI], c: 'm_talk', n: 'je' },
   gard: { at: [1.95, -26.72, 0.95], c: 'm_work', n: 'watering the flowers' },
   check: { at: [1.39, -2.55, PI], c: 'm_idle', n: 'coming to check on you' },
   sleepm: { at: [0.4, -6.95, -PI / 2], s: [-0.36, -7.12, PI, 0.11], c: 'm_sleep', n: 'sleeping', lie: 1 },
   eat: { at: [3.1, -15.06, PI], c: 'd_eat', n: 'je' },
-  tv: { at: [-2.05, -13.62, -PI / 2], s: [-1.43, -13.62, -PI / 2], c: 'd_tv', n: 'watching TV' },
+  tv: { at: [-2.05, -13.95, -PI / 2], s: [-1.5, -13.95, -PI / 2], c: 'd_tv', n: 'watching TV' },
   pc: { at: [3.22, -2.62, 2.4], s: [3.75, -2.27, PI], c: 'd_type', n: 'working on the computer' },
   mow: { at: [1.0, -20.55, 0], c: 'd_push', n: 'mowing the lawn', mow: 1 },
   tree: { at: [-3.78, -21.3, 0], s: [-3.72, -23.35, 1.2], c: 'd_hammer', n: 'fixing the treehouse', climb: 1 },
@@ -23469,7 +23593,7 @@ function kPose(n, dt) {
 }
 // kde deti práve sú: [x, y, yaw, čo robí, dz]
 const KPL = {
-  sofa: [-1.43, -12.98, -PI / 2, 'sit', -0.09],
+  sofa: [-1.5, -13.38, -PI / 2, 'sit', -0.05],
   ves: [3.05, -12.35, -PI / 2, 'lean'],
   desk: [0.3, -0.55, 0.2, 'sph'],
   kit: [2.95, -14.35, PI / 2, 'idle'],
