@@ -397,6 +397,14 @@ export function createYard(o) {
             '#include <lights_fragment_end>',
             '#include <lights_fragment_end>\nreflectedLight.directDiffuse*=uS;reflectedLight.directSpecular*=uS;reflectedLight.indirectDiffuse*=uEnv;reflectedLight.indirectSpecular*=uEnv;',
           );
+        // v daždi sú povrchy tmavšie a lesklé
+        s.uniforms.uWet = window.UWET;
+        s.fragmentShader =
+          'uniform float uWet;\n' +
+          s.fragmentShader.replace(
+            '#include <roughnessmap_fragment>',
+            '#include <roughnessmap_fragment>\nroughnessFactor*=mix(1.,.42,uWet);diffuseColor.rgb*=mix(1.,.72,uWet);',
+          );
       };
       m.customProgramCacheKey = () => 'scr';
       mats.push(m);
@@ -1293,9 +1301,9 @@ export function createYard(o) {
     OUT[1] = Y_;
     OUT[3] = k * w2 * 0.95;
   };
-  function mkItem(col, x, y, yaw, z = 0) {
+  function mkItem(col, x, y, yaw, z = 0, cln = 0) {
     const sd = rnd() * 40,
-      u = new THREE.Vector4(0.12 + rnd() * 0.62, rnd() < 0.5 ? 0 : rnd() * 0.3, 0, sd),
+      u = cln ? new THREE.Vector4(0.2, 0, 0, 11) : new THREE.Vector4(0.12 + rnd() * 0.62, rnd() < 0.5 ? 0 : rnd() * 0.3, 0, sd),
       geo = [cp(gA), cp(gB)],
       c = mkCar(col, mats.env || o.env, o.ce, o.cs, { u, geo }),
       g = new THREE.Group(),
@@ -1305,13 +1313,13 @@ export function createYard(o) {
     for (const m of it.inn.children) geo.push(m.geometry);
     for (const w of [...c.children]) {
       if (w.isWh) {
-        if (rnd() < 0.16) {
+        if (!cln && rnd() < 0.16) {
           c.remove(w);
           continue;
         }
         it.wh.push({ o: w, home: w.position.clone() });
       } else if (w.isMir) {
-        if (rnd() < 0.4) c.remove(w);
+        if (!cln && rnd() < 0.4) c.remove(w);
         else it.ex.push({ o: w, home: w.position.clone() });
       }
     }
@@ -1320,7 +1328,7 @@ export function createYard(o) {
     root.add(g);
     track(g);
     for (const m of [c.bd, c.cb]) m.frustumCulled = false;
-    if (rnd() < 0.8) flat(it, V(rnd() - 0.5, rnd() - 0.5, 0.25 * rnd()).normalize(), 0.05 + rnd() * 0.12);
+    if (!cln && rnd() < 0.8) flat(it, V(rnd() - 0.5, rnd() - 0.5, 0.25 * rnd()).normalize(), 0.05 + rnd() * 0.12);
     body(it);
     it.b.position.set(x, y, z + it.com.z + 0.02);
     it.b.quaternion.setFromAxisAngle(new CN.Vec3(0, 0, 1), yaw);
@@ -1734,6 +1742,96 @@ export function createYard(o) {
     }
     root.add(P.build());
   }
+  // ---- pre filmy: vlastné auto na dvore, upratanie, kocka pod kontrolou scény, červená farba
+  Y.put = (col, x, y, yaw) => mkItem(col, x, y, yaw, 0, 1);
+  Y.wipe = (f) => {
+    for (const it of [...Y.it]) if (it !== Y.held && f(it)) rm(it);
+  };
+  Y.bale = () => press.bale || Y.it.filter((q) => q.kind === 'bale').at(-1);
+  Y.hold = (it) => {
+    // kocku ďalej vedie scéna, nie fyzika
+    it.lock = 1;
+    W.removeBody(it.b);
+  };
+  Y.free = (it) => {
+    it.b.position.copy(it.g.position);
+    it.b.quaternion.copy(it.g.quaternion);
+    it.b.velocity.set(0, 0, 0);
+    it.b.angularVelocity.set(0, 0, 0);
+    W.addBody(it.b);
+    it.lock = 0;
+    it.b.sleep();
+  };
+  Y.shade = blobT;
+  const PNT = `float ph(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+    float pn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ph(i),ph(i+vec2(1,0)),f.x),mix(ph(i+vec2(0,1)),ph(i+vec2(1,1)),f.x),f.y);}`;
+  const paintM = (fn, uni) => {
+    const m = mk({ color: 0x9c0509, emissive: 0x240002, roughness: 0.12, metalness: 0, envMapIntensity: 0.32, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -5 }),
+      f = m.onBeforeCompile;
+    if (mats.env) m.envMap = mats.env;
+    m.onBeforeCompile = (s) => {
+      f(s);
+      s.uniforms.uT = uni;
+      s.vertexShader =
+        'varying vec3 vO;varying vec3 vNo;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvO=position;vNo=normal;');
+      s.fragmentShader = 'varying vec3 vO;varying vec3 vNo;uniform float uT;\n' + PNT + fn + s.fragmentShader
+        .replace('#include <map_fragment>', '#include <map_fragment>\nfloat pH=pf(vO,vNo);if(pH<=.02)discard;diffuseColor.rgb*=mix(.62,1.,smoothstep(0.,.5,pH));')
+        .replace(
+          '#include <normal_fragment_maps>',
+          `#include <normal_fragment_maps>
+          {float hh=sqrt(clamp(pH,0.,1.))*PHS;vec3 px=dFdx(vViewPosition),py=dFdy(vViewPosition);vec2 dh=vec2(dFdx(hh),dFdy(hh));vec3 r1=cross(py,normal),r2=cross(normal,px);float dt_=dot(px,r1);
+          vec3 g_=sign(dt_)*(dh.x*r1+dh.y*r2);normal=normalize(abs(dt_)*normal+clamp(g_,-abs(dt_)*2.5,abs(dt_)*2.5));}`,
+        );
+    };
+    m.customProgramCacheKey = () => 'pnt' + fn.length;
+    return m;
+  };
+  // farba z kocky: steká po stenách a na zemi robí mláku; t = sekundy od začiatku
+  Y.paint = (it) => {
+    const uT = { value: 0 },
+      a = new THREE.Mesh(
+        it.g.children[0].geometry,
+        paintM(
+          `float pf(vec3 p,vec3 n){vec3 a=abs(n);float h=0.;
+          if(a.z>.75){ if(n.z<0.)return 0.; float q=pn(p.xy*7.+3.)*.7+pn(p.xy*17.)*.3; return smoothstep(0.,.10,q-1.05+min(.30,uT*.035)); }
+          bool X=a.x>a.y;float s=X?p.y:p.x,F=X?(n.x>0.?1.:2.):(n.y>0.?3.:4.);
+          for(int i=0;i<4;i++){float fi=float(i),N=5.+fi*3.7,u=s*N+fi*.37+F*7.13,c=floor(u);
+            float r1=ph(vec2(c,F+fi*3.1)),r2=ph(vec2(c+3.,F*2.+fi)),r3=ph(vec2(c+9.,F+fi*1.7)),r4=ph(vec2(c+5.,F*3.+fi*5.));
+            if(r4<.34)continue;float z0=mix(-.22,.40,r1),t=max(0.,uT-r2*4.2-fi*.35),L=t*mix(.05,.21,r3)*(1.-.35*smoothstep(2.,7.,t)),tip=z0-L;
+            float w=mix(.010,.030,r3)*smoothstep(0.,.8,t),z=p.z,dx=(fract(u)-.5-.22*(r2-.5))/N+.006*sin(z*31.+r1*9.)+.010*(pn(vec2(z*9.,c))-.5);
+            float bl=1.+.75*exp(-pow((z-tip-w)/(w*1.4+.001),2.))+.9*exp(-pow((z-z0)/(.03),2.));w*=bl;
+            float e=z>z0?length(vec2(dx,(z-z0)*1.6)):(z<tip+w?length(vec2(dx,z-tip-w)):abs(dx));
+            h=max(h,1.-e*e/(w*w+1e-6));}
+          return h;}
+          #define PHS .012
+          `,
+          uT,
+        ),
+      ),
+      b = new THREE.Mesh(
+        new THREE.PlaneGeometry(4.4, 4.4),
+        paintM(
+          `float pf(vec3 p,vec3 n){vec2 q=p.xy;float g=-.06+.62*(1.-exp(-max(0.,uT-2.6)*.17));vec2 d=abs(q)-vec2(.44,.42);
+          float s=length(max(d,0.))+min(max(d.x,d.y),0.);float an=atan(q.y,q.x);
+          float k=g*(1.+.55*sin(an*2.+.6)*.5+.5*(pn(vec2(an*1.9+8.,2.))-.5))+.10*(pn(q*4.+2.)-.5)*smoothstep(0.,.25,g)+.03*(pn(q*13.)-.5);
+          return clamp((k-s)*16.,0.,1.);}
+          #define PHS .010
+          `,
+          uT,
+        ),
+      );
+    a.scale.setScalar(1.006);
+    a.castShadow = false;
+    a.receiveShadow = b.receiveShadow = true;
+    it.g.add(a);
+    b.renderOrder = 3;
+    b.material.envMapIntensity = 0.12;
+    b.material.roughness = 0.22;
+    b.position.set(it.g.position.x, it.g.position.y, 0.05);
+    b.rotation.z = it.g.rotation.z;
+    root.add(b);
+    return { u: uT, a, b, off: () => (a.removeFromParent(), b.removeFromParent()) };
+  };
   const R0 = [
     [0, 9.3, 0.3],
     [6.6, 6.8, 1.0],
@@ -2363,7 +2461,7 @@ export function createYard(o) {
       pool.material.opacity = on ? 0.34 : 0.16;
       pool.position.set(hub.x * 0.85, hub.y * 0.85, 0.05);
     }
-    ret.visible = !!on && !Y.held;
+    ret.visible = !!on && !Y.held && !Y.cut;
     if (ret.visible) {
       const n = near();
       let z = 0.04;

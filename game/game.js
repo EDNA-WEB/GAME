@@ -2109,6 +2109,11 @@ const say = (t, s = 4) => {
 };
 const WHO2 = { Mom: 'mom', 'Mom downstairs': 'mom', Dad: 'dad', Firefighter: 'fire', 'Fire dept': 'dispatch' };
 const CSD = {
+    "You know, in the beginning I just accepted it. Moron. Freak. All of it.": "Víš, na začátku jsem to prostě přijal. Magor. Zrůda. Všechno.",
+    "But that has changed.": "Jenže to se změnilo.",
+    "Just like you are about to change.": "Stejně jako se brzy změníš ty.",
+    "And trust me. It won't be pretty.": "A věř mi. Nebude to hezké.",
+    "Take the one by the gate. The owner is not coming back.": "Vezmi si to u brány. Majitel se už nevrátí.",
     'Hey! Did you just kick my car? I will kick you back to kindergarten!': 'Hej! Tys mi kopl do auta? Nakopu tě zpátky do školky!',
     'I washed this car yesterday! Yesterday!': 'To auto jsem včera umyl! Včera!',
     'Excuse me? That is my car, you little monster!': 'Prosím? To je moje auto, ty malá příšero!',
@@ -7388,6 +7393,7 @@ function newDay() {
   G.beep = 0;
 }
 const SK = [
+  'crsh',
   'day',
   'clk',
   'euro',
@@ -12385,6 +12391,7 @@ function tick(dt) {
   firePose();
   bM.visible = MOM.g.visible;
   c1Boy();
+  if (SF.ik || SF.hd) sfBody();
   boy.updateMatrixWorld(true);
   {
     const a = G.st === 'aim';
@@ -14906,6 +14913,7 @@ function keyLight() {
     l = hypot(x, y, z);
   sun.color.copy(KEY.c);
   sun.intensity = KEY.i * (1 + (RN.f || 0) * 2.5);
+  if (SF.on) return void (SUNC.k = SUNC.v = 1);
   sun.target.position.set(TR.x, floorZ(TR.x, TR.y) + 0.7, -TR.y);
   sun.position.set((x / l) * 6, (z / l) * 6, (-y / l) * 6).add(sun.target.position);
   sun.target.updateMatrixWorld();
@@ -46410,7 +46418,7 @@ function scLoad() {
 }
 function scOn(e, d) {
   const Y = SCR.Y;
-  if (!Y) return;
+  if (!Y || SCR.cut) return;
   if (e === 'grab' && Math.random() < 0.5) scN(scR(['sg1', 'sg2']), 8);
   if (e === 'air') scN('sg3', 12);
   if (e === 'hard') scN('st1', 10);
@@ -46684,6 +46692,7 @@ function scTick(dt) {
     SCR.ce.value.set(k * 1.05, k * 0.92, k * 0.74);
   }
   if (PCM.pau) return;
+  if (SCR.cut) return SCR.cut(dt, Y);
   if (d < 95 || Y.in) {
     const I = {},
       K = SCR.k;
@@ -47995,7 +48004,7 @@ async function crLoad() {
             depthWrite: false,
           }),
         );
-        l.position.set(x, s * 0.62, x > 0 ? 0.625 : 0.7);
+        l.position.set(x, s * 0.57, x > 0 ? 0.625 : 0.7);
         l.rotation.set(PI / 2, (PI / 2) * Math.sign(x), 0);
         g.add(l);
         (CR.li ||= []).push([l, x > 0]);
@@ -48118,6 +48127,908 @@ const crHorn = () => {
     CR.sy = WT.t + 14;
     V(...PLL[k], null);
   };
+//SFILM0
+// ================================================================ v0.34: film „Šrot": hrdina sa rozlúči so svojím autom a nechá ho zlisovať
+// Súradnice sú na dvore (stred = žeriav); fL(...) ich prevedie na súradnice hrdinu.
+var SF = { ik: null, hd: 0, on: 0 };
+const SFC = { x: 3.6, y: 9.2, a: Math.atan2(-21.8, -7.4) }, // kde auto zastane a kam je otočené
+  SFP = [-10.2, 0],
+  fL = (x, y, z) => [x + SCC[0] - 3000, y + SCC[1], z],
+  // bod v súradniciach auta (dopredu, doľava)
+  fA = (u, v, z) => fL(SFC.x + cos(SFC.a) * u - sin(SFC.a) * v, SFC.y + sin(SFC.a) * u + cos(SFC.a) * v, z),
+  fC = (a, b, f, s = 0.7) => CAM(a, b, f, s);
+function sfBody() {
+  // hlava sa skloní k autu, ruka dočiahne na kufor
+  if (SF.hd)
+    for (const [n, k] of [
+      ['neck02', 0.4],
+      ['head', 0.6],
+    ]) {
+      nq.setFromAxisAngle(Xh, SF.hd * k);
+      bones[BI[n]].quaternion.multiply(nq);
+    }
+  if (!SF.ik) return;
+  const [t, w] = SF.ik,
+    B_ = ['forearm.R', 'upperarm.R'].map((n) => bones[BI[n]]),
+    H_ = bones[BI['hand.R']],
+    T_ = toW(t[0], t[1], t[2]),
+    q0 = B_.map((b) => b.quaternion.clone()),
+    qi = new THREE.Quaternion(),
+    qp = new THREE.Quaternion(),
+    a = new THREE.Vector3(),
+    b = new THREE.Vector3();
+  boy.updateMatrixWorld(true);
+  for (let n = 0; n < 10; n++)
+    for (const o of B_) {
+      o.getWorldPosition(a);
+      H_.getWorldPosition(b).sub(a).normalize();
+      qi.setFromUnitVectors(b, a.negate().add(T_).normalize());
+      o.parent.getWorldQuaternion(qp);
+      o.quaternion.premultiply(qp.clone().invert().multiply(qi).multiply(qp));
+      o.updateMatrixWorld(true);
+    }
+  B_.forEach((o, i) => o.quaternion.copy(q0[i].slerp(o.quaternion, w)));
+  B_[1].updateMatrixWorld(true);
+  // dlaň naplocho: prsty smerujú dopredu po plechu
+  const F = bones[BI['finger3-1.R']];
+  if (F) {
+    H_.getWorldPosition(a);
+    F.getWorldPosition(b).sub(a).normalize();
+    const f = new THREE.Vector3(sin(TR.yaw), -0.1, cos(TR.yaw)).normalize();
+    qi.setFromUnitVectors(b, f);
+    H_.parent.getWorldQuaternion(qp);
+    const h0 = H_.quaternion.clone();
+    H_.quaternion.premultiply(qp.clone().invert().multiply(qi).multiply(qp));
+    H_.quaternion.copy(h0.slerp(H_.quaternion, w * 0.85));
+  }
+}
+const sfTry = () => {
+  if (G.crsh || inC1() || SF.on || !SCR.Y || SCR.Y.in || SCR.bz || PLC.on || DR2.on || hypot(CR.x - SCC[0] - 3, CR.y - SCC[1] - 10) > 15) return;
+  sfStart();
+};
+// ---- búrka na šrotovisku a pršiplášť
+function sfCoat() {
+  // kabát = rukávy a hrudník z trička o kúsok ďalej od tela, k tomu sukňa kabáta a kapucňa
+  if (SF.coat) return SF.coat;
+  const src = M.shirt.geometry,
+    sp = src.attributes.position,
+    sn = src.attributes.normal,
+    pos = [],
+    nor = [],
+    si = [],
+    sw = [],
+    ix = [],
+    J_ = (n) => BI[n],
+    put = (p, n, w) => {
+      pos.push(...p);
+      nor.push(...n);
+      for (let k = 0; k < 4; k++) {
+        si.push(w[k] ? J_(w[k][0]) : 0);
+        sw.push(w[k] ? w[k][1] : 0);
+      }
+    };
+  for (let i = 0; i < sp.count; i++) {
+    const x = sp.getX(i),
+      z = sp.getZ(i),
+      e = abs(x) > 0.2 ? 0.014 + 0.012 * ss(0.24, 0.36, abs(x)) : 0.02;
+    pos.push(x + sn.getX(i) * e, sp.getY(i) + sn.getY(i) * e, z + sn.getZ(i) * e);
+    nor.push(sn.getX(i), sn.getY(i), sn.getZ(i));
+    for (let k = 0; k < 4; k++) {
+      si.push(src.attributes.skinIndex.getComponent(i, k));
+      sw.push(src.attributes.skinWeight.getComponent(i, k));
+    }
+  }
+  for (let i = 0; i < src.index.count; i++) ix.push(src.index.getX(i));
+  const grid = (U, V_, f, wf, wrap_) => {
+    const b = pos.length / 3,
+      P = [];
+    for (let j = 0; j <= V_; j++) for (let i = 0; i <= U; i++) P.push(f(i / U, j / V_));
+    for (let j = 0; j <= V_; j++)
+      for (let i = 0; i <= U; i++) {
+        const q = (a, c) => P[clamp(c, 0, V_) * (U + 1) + (wrap_ ? (a + U) % U : clamp(a, 0, U))],
+          a = q(i + 1, j),
+          c = q(i - 1, j),
+          d = q(i, j + 1),
+          e = q(i, j - 1);
+        const n = new THREE.Vector3(a[0] - c[0], a[1] - c[1], a[2] - c[2]).cross(new THREE.Vector3(d[0] - e[0], d[1] - e[1], d[2] - e[2])).normalize().negate(),
+          p = P[j * (U + 1) + i];
+        put(p, [n.x, n.y, n.z], wf(p));
+      }
+    for (let j = 0; j < V_; j++)
+      for (let i = 0; i < U; i++) {
+        const a = b + j * (U + 1) + i,
+          c = a + U + 1;
+        ix.push(a, c, a + 1, a + 1, c, c + 1);
+      }
+  };
+  // sukňa kabáta
+  grid(
+    72,
+    18,
+    (u, v) => {
+      const a = u * 6.28318,
+        z = lerp(0.82, 0.4, v),
+        k = v ** 0.9,
+        f = 1 + 0.05 * k * sin(a * 7 + 1) + 0.03 * k * sin(a * 13);
+      return [sin(a) * lerp(0.158, 0.215, k) * f, -0.032 - cos(a) * lerp(0.137, 0.178, k) * f, z];
+    },
+    (p) => {
+      const k = 0.62 * ss(0.72, 0.5, p[2]),
+        l = ss(-0.12, 0.12, p[0]);
+      return [
+        ['hips', 1 - k],
+        ['thigh.L', k * l],
+        ['thigh.R', k * (1 - l)],
+      ];
+    },
+    true,
+  );
+  // kapucňa: otvor pre tvár vpredu (−y), vzadu do špičky, dole prechádza do goliera
+  grid(
+    56,
+    22,
+    (u, v) => {
+      const b = u * 6.28318,
+        a = lerp(1.0, PI, v ** 0.92),
+        s = sin(a),
+        dn = clamp(-sin(b)) ** 2,
+        n = 0.005 * sin(b * 5 + v * 6) * v;
+      return [
+        cos(b) * s * (0.152 + n) * (1 - 0.18 * dn),
+        -0.044 - cos(a) * 0.178 + 0.03 * v * clamp(sin(b)) * s + 0.02 * dn * s,
+        1.283 + sin(b) * s * (sin(b) > 0 ? 0.163 : 0.178) + 0.012 * v,
+      ];
+    },
+    (p) => {
+      const k = ss(1.12, 1.2, p[2]);
+      return [
+        ['head', k],
+        ['neck01', (1 - k) * 0.6],
+        ['spine01', (1 - k) * 0.4],
+      ];
+    },
+    true,
+  );
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2));
+  g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4));
+  g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4));
+  g.setIndex(ix);
+  const m = cloneM([].concat(M.shirt.material)[0]);
+  m.map = WHT();
+  m.normalMap = m.roughnessMap = m.aoMap = null;
+  m.color.set(0xb57a02);
+  m.roughness = 0.3;
+  m.side = 2;
+  m.envMapIntensity = 1.3;
+  const f0 = m.onBeforeCompile;
+  m.onBeforeCompile = (s, r) => {
+    f0 && f0.call(m, s, r);
+    s.vertexShader = 'varying vec3 vKo;varying vec3 vKn;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvKo=position;vKn=normal;');
+    s.fragmentShader =
+      'varying vec3 vKo;varying vec3 vKn;float kh(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}\nfloat kd(vec2 p){vec2 i=floor(p),f=fract(p)-.5;float r=kh(i);vec2 o=vec2(kh(i+3.),kh(i+7.))*.5-.25;return r<.45?0.:max(0.,1.-dot(f-o,f-o)/(.02+.05*r));}\n' +
+      s.fragmentShader
+        .replace(
+          '#include <map_fragment>',
+          `float kf=step(vKn.y,-.2),kl=(1.-smoothstep(.0012,.0028,abs(vKo.x-.030)))*kf*step(vKo.z,1.12);diffuseColor.rgb*=1.-.6*kl;
+          float kb=0.;for(int i=0;i<6;i++)kb=max(kb,1.-smoothstep(.0085,.0098,length(vec2(vKo.x-.012,vKo.z-(.50+.105*float(i))))));kb*=kf;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.035),kb);
+          diffuseColor.rgb*=1.-.35*(1.-smoothstep(.0,.004,abs(vKo.z-.418)))*step(abs(vKo.x),.3);if(!gl_FrontFacing)diffuseColor.rgb*=.35;`,
+        )
+        .replace(
+          '#include <normal_fragment_maps>',
+          `{float a=abs(vKn.x)>abs(vKn.y)?vKo.y:vKo.x;float hh=(sqrt(kd(vec2(a,vKo.z)*90.))+.7*sqrt(kd(vec2(a,vKo.z)*150.+9.)))*.0011;vec3 px=dFdx(vViewPosition),py=dFdy(vViewPosition),r1=cross(py,normal),r2=cross(normal,px);float dt_=dot(px,r1);
+          vec3 g_=sign(dt_)*(dFdx(hh)*r1+dFdy(hh)*r2);normal=normalize(abs(dt_)*normal+clamp(g_,-abs(dt_),abs(dt_)));}`,
+        );
+  };
+  m.customProgramCacheKey = () => 'kabat';
+  const o = new THREE.SkinnedMesh(g, m);
+  o.bind(BOY.skel, new THREE.Matrix4());
+  o.frustumCulled = false;
+  o.castShadow = o.receiveShadow = true;
+  o.visible = false;
+  BOYM.add(m);
+  M.shirt.parent.add(o);
+  return (SF.coat = o);
+}
+function sfWear(on) {
+  sfCoat().visible = on;
+  M.shirt.visible = !on;
+}
+// mokrá zem dvora: zrkadlí svetlá, žeriav aj blesky; k tomu dopadajúce kvapky
+function sfWet(on) {
+  if (on && !SF.w && !LITE) {
+    mkRain();
+    if (RN.w) {
+      const m0 = RN.w.material;
+      SF.w = new Reflector(new THREE.PlaneGeometry(52, 60), {
+        textureWidth: weakGPU ? 480 : 1280,
+        textureHeight: weakGPU ? 270 : 720,
+        multisample: 0,
+        clipBias: 0.003,
+        shader: {
+          name: 'wetyard',
+          uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, t: { value: 0 }, k: { value: 0.9 } },
+          vertexShader: m0.vertexShader,
+          fragmentShader: m0.fragmentShader
+            .replace('smoothstep(.50, .60, m)', 'smoothstep(.47, .56, m)')
+            .replace('n(g * .55) * .6', 'n(g * .42) * .6'),
+        },
+      });
+      Object.assign(SF.w.material, { transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+      SF.w.renderOrder = 1;
+      const p = fL(3, -1, 0.034);
+      SF.w.position.set(...p);
+      W.add(SF.w);
+    }
+  }
+  if (SF.w) SF.w.visible = !!on;
+  if (on && !SF.sp) {
+    const n = 1500,
+      a = new Float32Array(n * 3);
+    for (let i = 0; i < n * 3; i++) a[i] = Math.random();
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(a, 3));
+    SF.sp = new THREE.Points(
+      g,
+      new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        uniforms: { t: { value: 0 }, c: { value: new THREE.Vector2() }, l: { value: 1 } },
+        vertexShader:
+          'uniform float t;uniform vec2 c;varying float a;void main(){float w=t*2.6+position.z*9.,k=fract(w),s=floor(w);vec2 r=vec2(fract(position.x*3.1+s*.371),fract(position.y+s*.618));vec2 q=c+(fract(r-c/16.)-.5)*16.;vec4 v=viewMatrix*vec4(q.x,.045,q.y,1.);a=(1.-k)*.5*smoothstep(9.,5.,-v.z)*smoothstep(.6,2.2,-v.z);gl_PointSize=min(70.,(2.+13.*k)/-v.z*9.);gl_Position=projectionMatrix*v;}',
+        fragmentShader:
+          'varying float a;uniform float l;void main(){vec2 q=gl_PointCoord*2.-1.;q.y*=2.6;float r=length(q),k=smoothstep(1.,.82,r)*smoothstep(.55,.8,r);if(k<.02)discard;gl_FragColor=vec4(vec3(.42,.5,.6)*l,k*a*.7);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}',
+      }),
+    );
+    SF.sp.frustumCulled = false;
+    SF.sp.renderOrder = 6;
+    scene.add(SF.sp);
+  }
+  if (SF.sp) SF.sp.visible = !!on;
+}
+function sfBolt() {
+  // blesk na oblohe v smere záberu
+  if (!SF.bo) {
+    SF.bo = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 6, 9), side: 2, fog: false, transparent: true }));
+    SF.bo.frustumCulled = false;
+    scene.add(SF.bo);
+  }
+  const P = [],
+    I = [],
+    seg = (x, y, w, n, dx) => {
+      for (let i = 0; i < n && y > 0; i++) {
+        const X = x + (Math.random() - 0.5) * 7 + dx,
+          Y = y - 3 - Math.random() * 4,
+          b = P.length / 3,
+          w2 = w * 0.96;
+        P.push(x - w, y, 0, x + w, y, 0, X - w2, Y, 0, X + w2, Y, 0);
+        I.push(b, b + 2, b + 1, b + 1, b + 2, b + 3);
+        if (w > 0.12 && Math.random() < 0.22) seg(X, Y, w * 0.45, 5 + Math.random() * 6, (Math.random() - 0.5) * 5);
+        x = X;
+        y = Y;
+        w = w2;
+      }
+    };
+  seg(0, 95, 0.32, 40, 0);
+  const g = SF.bo.geometry;
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  g.setIndex(I);
+  const d = cam.getWorldDirection(new THREE.Vector3()),
+    a = Math.atan2(d.x, d.z) + (SF.bs = -(SF.bs || 1)) * (0.18 + 0.2 * Math.random());
+  SF.bo.position.set(cam.position.x + sin(a) * 150, 0, cam.position.z + cos(a) * 150);
+  SF.bo.rotation.y = a + PI;
+}
+function sfStorm(dt) {
+  // počas filmu: blesk rozsvieti celý dvor
+  const f = RN.f || 0,
+    t = G.time || 0;
+  if (SF.w) SF.w.material.uniforms.t.value = t;
+  if (SF.bo) SF.bo.visible = f > 0.12;
+  if (SF.sp) {
+    const u = SF.sp.material.uniforms;
+    u.t.value = t;
+    u.c.value.set(cam.position.x, cam.position.z);
+    u.l.value = 1 + 3 * f;
+  }
+  if (RN.g) RN.g.material.uniforms.l.value = 1.25 + 4 * f;
+  if (RN.s) RN.s.visible = false;
+  if (RN.w) RN.w.visible = false;
+  WT.sun.value = 1;
+  WT.cs.value = 0.85 + 1.6 * f;
+  WT.ce.value.setScalar(1.15 + 1.4 * f);
+  const q = FM_.i > 13 ? 1.45 : 1;
+  SCR.ce.value.set(2.0 * q + 2.2 * f, 1.9 * q + 2.3 * f, 1.8 * q + 2.6 * f);
+  WT.e.value.copy(EVN[30].value).multiplyScalar(0.62 + 0.9 * f);
+  sun.shadow.normalBias = 0.14;
+  sun.shadow.bias = -0.0012;
+  if (SCR.sh) SCR.sh.material.opacity = 0.3 + 0.25 * f;
+  R.toneMappingExposure = SF.ex * (1.3 + 1.3 * f);
+  EB.value.copy(EVN[30].value).multiplyScalar(0.5 + 1.1 * f);
+  if (SF.sk) WT.sky[1].material.color.setScalar(0.55 + 2.6 * f);
+}
+// búrkové mraky namiesto hviezd a mesiaca
+function sfSky(on) {
+  const m = WT.sky[1].material;
+  if (on && !SF.sk) {
+    if (!SF.ct) {
+      const w = 1024,
+        h = 512,
+        c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const x = c.getContext('2d'),
+        I = x.createImageData(w, h),
+        N = 256,
+        L = new Float32Array(N * N).map(() => Math.random()),
+        n = (a, b, p) => {
+          const i = Math.floor(a),
+            j = Math.floor(b),
+            u = ss(0, 1, a - i),
+            v = ss(0, 1, b - j),
+            g = (q, k) => L[((k % N) + N) % N * N + (((q % p) + p) % p)];
+          return lerp(lerp(g(i, j), g(i + 1, j), u), lerp(g(i, j + 1), g(i + 1, j + 1), u), v);
+        };
+      for (let j = 0; j < h; j++)
+        for (let i = 0; i < w; i++) {
+          let v = 0;
+          for (let o = 0, a = 0.5, f = 8; o < 5; o++, a *= 0.55, f *= 2) v += a * n((i / w) * f, (j / h) * f * 1.6 + o * 17, f);
+          const k = ss(0.32, 0.78, v),
+            t = (j * w + i) * 4;
+          I.data[t] = 16 + 46 * k;
+          I.data[t + 1] = 21 + 52 * k;
+          I.data[t + 2] = 32 + 62 * k;
+          I.data[t + 3] = 255;
+        }
+      x.putImageData(I, 0, 0);
+      SF.ct = new THREE.CanvasTexture(c);
+      SF.ct.colorSpace = THREE.SRGBColorSpace;
+      SF.ct.wrapS = THREE.RepeatWrapping;
+    }
+    SF.sk = [m.map, m.color.clone(), WT.sky[1].cap && WT.sky[1].cap.material.color.clone()];
+    m.map = SF.ct;
+    if (SF.sk[2]) WT.sky[1].cap.material.color.setRGB(0.012, 0.017, 0.03);
+  } else if (!on && SF.sk) {
+    m.map = SF.sk[0];
+    m.color.copy(SF.sk[1]);
+    if (SF.sk[2]) WT.sky[1].cap.material.color.copy(SF.sk[2]);
+    SF.sk = null;
+  }
+  m.needsUpdate = true;
+}
+async function sfWeather(on) {
+  if (on) {
+    SF.n0 = WT.n;
+    SF.ex = R.toneMappingExposure;
+    SF.sb = [sun.shadow.normalBias, sun.shadow.bias];
+    sfWear(true);
+    sfWet(true);
+    rain(true);
+    if (!WT.n) await wtNight(1);
+    sfSky(1);
+  } else {
+    sfWear(false);
+    sfSky(0);
+    sfWet(false);
+    rain(false);
+    RN.fl = 0;
+    [sun.shadow.normalBias, sun.shadow.bias] = SF.sb;
+    if (SF.bo) SF.bo.visible = false;
+    R.toneMappingExposure = SF.ex;
+    WT.sun.value = 1;
+    WT.ce.value.setScalar(WT.n ? 0.6 : 1);
+    WT.cs.value = WT.n ? 0.12 : 1;
+    WT.e.value.copy(EVN[30].value).multiplyScalar(WT.n ? 0.55 : 1);
+    if (WT.n !== SF.n0) await wtNight(SF.n0);
+    WT.ln = -1;
+  }
+}
+// hrdina: chôdza a státie na dvore
+const sfW = (p, yaw, v, dt) => {
+    Object.assign(TR, { x: p[0], y: p[1], yaw });
+    SF.ph = ((SF.ph || 0) + (dt * v) / 0.9) % 0.98;
+    sample('walk', SF.ph, P1, TR);
+  },
+  sfI = (p, yaw, t, c = 'idle') => {
+    Object.assign(TR, { x: p[0], y: p[1], yaw });
+    sample(c, t % clips[c].end, P1, TR);
+  },
+  SFY = SFC.a + PI / 2, // hrdina otočený v smere auta
+  sfPat = (t, z = 0) => {
+    const u = -1.99 + 0.07 * sin(t * 1.7);
+    return fA(u, 0.0 + 0.13 * sin(t * 0.85 + 0.5), SF.tz + z + 0.3 * (u + 1.99));
+  },
+  sfTrunk = (t, w = 1) => {
+    sfI(fA(-2.36, 0.12, 0), SFY, t, 'idle');
+    SF.ik = [sfPat(t), w];
+  },
+  // ciele žeriava: uhol, dosah, výška
+  sfGo = (r, d, h, s = 1) => (SF.g = [r, d, h, s]);
+const SFR = Math.atan2(SFC.y, SFC.x),
+  SFD = hypot(SFC.x, SFC.y);
+function sfCut(dt, Y) {
+  // krok žeriava počas filmu
+  const I = {};
+  if (Y.in && SF.g) {
+    const [r, d, h, s] = SF.g;
+    I.x = -clamp((r - Y.rot) * 2.6, -1, 1) * s;
+    I.y = clamp((d - Y.r) * 1.6, -1, 1) * s;
+    I.z = clamp((h - Y.H) * 1.8, -1, 1) * s;
+    I.sq = !!SF.sq;
+  }
+  Y.tick(dt, I);
+  const S = FM_.S === FSCR && FSCR[FM_.i];
+  if (S) {
+    const t = G.t - FM_.t0;
+    for (const q of S.fl || [])
+      if (t >= q && t - dt < q) {
+        flash();
+        sfBolt();
+      }
+    for (const [q, f] of S.ev || []) if (t >= q && t - dt < q) f();
+  }
+  sfStorm(dt);
+  if (Y.jolt > 0.5 && Y.in) G.jolt = max(G.jolt || 0, Y.jolt * 0.35);
+  if (Y.in) scEngT(clamp(0.25 * abs(I.x || 0) + 0.4 * abs(I.y || 0) + 0.5 * abs(I.z || 0) + (I.sq ? 0.8 : 0)));
+}
+const sfSeat = (t) => {
+  scSeat();
+  sample('ch_sim', t % (clips.ch_sim.end || 4), P1, TR);
+  P1.h.z += SCR.z - 0.46;
+};
+const FSCR = [
+  {
+    // príchod
+    fl: [1.1],
+    d: 5.2,
+    on() {
+      SF.ik = null;
+      SF.hd = 0;
+      BOY.g.visible = false;
+      $('fade').classList.remove('on');
+      snd.noise(3.8, 190, 0.3, 0.9, 0.05, 0.6);
+      snd.noise(0.9, 700, 0.12, 0.5, 3.3, 0.2);
+    },
+    run(t, u, dt) {
+      const T = 4.1,
+        k = min(1, t / T),
+        s = 24 * (1 - (1 - k) ** 2.1),
+        o = SF.s ?? 0;
+      SF.s = s;
+      const p = fA(s - 24, 0, 0);
+      CR.x = p[0] + 3000;
+      CR.y = p[1];
+      CR.yaw = SFC.a;
+      CR.st = 0;
+      CR.sq = t < T ? 0.012 + 0.03 * ss(0.4, 0.95, k) : 0.042 * Math.exp(-(t - T) * 5) * cos((t - T) * 13);
+      for (const w of CR.wh) w.spin.rotation.y += ((s - o) / 0.335) * (w.sg || 1);
+      sfI(fA(0, 0, 0), SFY, t);
+    },
+    cam(t, u) {
+      fC(fA(5.6 - 0.5 * u, -2.3, 0.62), fA(-7 + 7.4 * ss(0, 0.75, u), 0, 1.0), 40, 0.6);
+      return null;
+    },
+  },
+  {
+    // vystúpi
+    d: 3.4,
+    on() {
+      SF.s = null;
+      CR.sq = 0;
+      BOY.g.visible = true;
+      snd.latch();
+      snd.tone(180, 0.1, 0.3, 0.03, 'triangle', 120);
+    },
+    ev: [[1.5, () => (snd.thud(0.8), snd.latch())]],
+    run(t, u, dt) {
+      if (t < 1.9) {
+        const k = ss(0.45, 0.95, t);
+        sfI(fA(0.15, 1.12 + 0.2 * k, 0), SFY + (PI / 2) * (0.6 + 0.4 * k), t, 'idle');
+        P1.h.z += 0.42 * (1 - ss(0.45, 0.8, t));
+        BOY.g.visible = t > 0.45;
+      } else sfW(fA(0.15 - (t - 1.9) * 0.95, 1.32, 0), SFY + (PI / 2) * (1 + ss(1.7, 2.3, t)), 0.95, dt);
+    },
+    cam(t, u) {
+      fC(fA(2.7 - 0.2 * u, 2.35, 0.3 + 0.1 * u), fA(0.1 - 0.5 * ss(0.55, 1, u), 1.25, 0.26 + 0.42 * ss(0.4, 0.9, u)), 34, 0.6);
+      return ['b', 0.8];
+    },
+  },
+  {
+    // prejde k zadnému kufru
+    fl: [2.2],
+    d: 3.3,
+    run(t, u, dt) {
+      const k = min(1, t / 2.6),
+        A = [-0.9, 1.32],
+        L1 = 1.62,
+        L = L1 + 1.2,
+        s = k * L;
+      let q, w;
+      if (s < L1) {
+        q = [A[0] - s, A[1]];
+        w = SFY + PI;
+      } else {
+        const e = (s - L1) / 1.2,
+          o = 0.2 * (1 - ss(0.75, 1, e));
+        q = [-2.36 - o, lerp(1.32, 0.12, e)];
+        w = SFY + PI + (PI / 2) * ss(0, 0.35, e) + (PI / 2) * ss(0.7, 1, e);
+      }
+      if (t < 2.6) sfW(fA(q[0], q[1], 0), w, 1.05, dt);
+      else {
+        sfTrunk(t, ss(2.6, 3.3, t));
+      }
+    },
+    cam(t, u) {
+      fC(fA(-5.2 + 0.4 * u, -1.0, 0.95), fA(-1.7 - 0.5 * u, 0.9 - 0.75 * u, 0.98), 38, 0.8);
+      return ['b', 0.9];
+    },
+  },
+  {
+    d: 6.0,
+    fl: [5.6],
+    say: [[0.8, 'kid', 'You know, in the beginning I just accepted it. Moron. Freak. All of it.']],
+    run(t) {
+      sfTrunk(t);
+      SF.hd = 0.32;
+    },
+    cam(t, u) {
+      fC(fA(-0.55 - 0.15 * u, -0.98 + 0.06 * u, 1.5), fA(-2.25, 0.08, 1.03), 35, 0.6);
+      return ['b', 1.3];
+    },
+  },
+  {
+    // ruka na plechu
+    d: 2.6,
+    say: [[0.4, 'kid', 'But that has changed.']],
+    run(t) {
+      sfTrunk(t + 6);
+      SF.hd = 0.3;
+    },
+    cam(t, u) {
+      fC(fA(-1.75 + 0.12 * u, 1.05, 1.22), fA(-2.03, 0.0, 0.94), 30, 0.5);
+      return [1.1, 1.4];
+    },
+  },
+  {
+    // tvár
+    fl: [2.5],
+    d: 3.2,
+    say: [[0.6, 'kid', 'Just like you are about to change.']],
+    run(t) {
+      sfTrunk(t + 8.6);
+      SF.hd = 0.2 - 0.12 * ss(1, 2.4, t);
+    },
+    cam(t, u) {
+      fC(fA(-1.3 - 0.08 * u, -0.22, 1.2), fA(-2.5, 0.12, 1.12), 31, 0.4);
+      return ['b', 1.7];
+    },
+  },
+  {
+    // dva krát potľapká a odíde; za ním žeriav
+    fl: [3.55],
+    d: 5.2,
+    say: [[0.3, 'kid', "And trust me. It won't be pretty."]],
+    on() {
+      SF.hd = 0;
+    },
+    ev: [2.62, 2.97].map((q) => [q, () => (snd.thud(0.4), snd.tone(210, 0, 0.12, 0.06, 'triangle', 130))]),
+    run(t, u, dt) {
+      if (t < 3.6) {
+        sfTrunk(t < 2.5 ? t + 12 : 14.5);
+        if (t > 2.5) SF.ik[0][2] += 0.1 * abs(sin(((t - 2.4) / 0.35) * PI)) * (1 - ss(3.1, 3.3, t));
+        SF.ik[1] = 1 - ss(3.25, 3.6, t);
+        SF.hd = 0.15 * (1 - ss(2.9, 3.5, t));
+      } else {
+        SF.ik = null;
+        SF.hd = 0;
+        const k = ss(3.6, 4.1, t);
+        sfW(fA(-2.36 - 0.25 * k, 0.12 - 1.05 * (t - 3.6), 0), SFY - (PI / 2) * k, 1.05, dt);
+      }
+    },
+    cam(t, u) {
+      fC(fA(-6.1, 1.5 - 0.3 * u, 0.62), fA(-1.6, -0.35, 1.55 + 0.25 * u), 44, 0.6);
+      return ['b', 0.6];
+    },
+  },
+  {
+    // kabína žeriava
+    d: 3.6,
+    on() {
+      const Y = SCR.Y;
+      SF.ik = null;
+      SF.hd = 0;
+      Y.in = 1;
+      Y.view = 0;
+      scEng(1);
+      sfGo(1.95, 9, 6.4);
+      snd.noise(1.2, 120, 0.4, 1.2, 0, 0.3);
+      // žeriav už pracuje so skutočným vrakom, nie s autom na jazdenie
+      CR.g.visible = CR.sh.visible = false;
+      SF.gone = 1;
+      SF.it = Y.put(crCl(), SFC.x, SFC.y, SFC.a);
+      BOY.g.visible = true;
+    },
+    run(t) {
+      sfSeat(t);
+      if (t > 1.5) sfGo(SFR, SFD, 6.2, 0.8);
+    },
+    cam(t, u) {
+      const Y = SCR.Y,
+        [x, y, z, a] = Y.seat(),
+        q = a + 0.12;
+      fC([x + cos(q) * (2.9 - 0.5 * u) - 3000, y + sin(q) * (2.9 - 0.5 * u), z + 0.95], [x - 3000, y, z + 0.52], 34, 0.7);
+      return ['b', 0.8];
+    },
+  },
+  {
+    // čeľuste padajú na auto
+    fl: [0.7],
+    d: 5.4,
+    run(t) {
+      const Y = SCR.Y;
+      sfSeat(t);
+      sfGo(SFR, SFD, t < 1.3 ? 5.6 : 1.2, 1);
+      if (t > 1.3 && !Y.held && (hypot(Y.hubp.x - SFC.x, Y.hubp.y - SFC.y) > 1.2 || Y.H > 2.6)) this.d = max(5.4, t + 0.4);
+      else if (t > 2 && !Y.held && Y.near()) {
+        Y.grab();
+        this.d = t + 1.3;
+      } else if (t > 9) this.d = t;
+    },
+    cam(t, u) {
+      const Y = SCR.Y;
+      fC(fA(3.7, 2.7, 0.55), fL(lerp(SFC.x, Y.hubp.x, 0.6), lerp(SFC.y, Y.hubp.y, 0.6), clamp(Y.hubp.z * 0.5, 1.1, 2.1)), 62, 1);
+      return null;
+    },
+  },
+  {
+    // zdvihne ho a stlačí
+    fl: [2.6],
+    d: 6.2,
+    on() {
+      SF.t0 = 0;
+    },
+    run(t) {
+      const Y = SCR.Y;
+      sfSeat(t);
+      sfGo(SFR, SFD, 4.6, 0.9);
+      const it = Y.held;
+      SF.sq = t > 1.9 && it && (it.k || 0) < 0.68;
+    },
+    cam(t, u) {
+      const Y = SCR.Y,
+        a = Y.rot - 1.25 + 0.35 * u,
+        R_ = 5.6 - 1.1 * ss(0.2, 0.7, u),
+        h = Y.hubp;
+      fC(fL(h.x + cos(a) * R_, h.y + sin(a) * R_, max(0.9, h.z - 1.3)), fL(h.x, h.y, h.z - 0.95), 46, 1.2);
+      return null;
+    },
+  },
+  {
+    // cesta k lisu
+    fl: [1.5],
+    d: 4.6,
+    on() {
+      SF.sq = 0;
+    },
+    run(t) {
+      const Y = SCR.Y;
+      sfSeat(t);
+      sfGo(PI, 10.2, 5.0, 1);
+      if (abs(PI - Y.rot) > 0.05 && t > this.d - 0.4 && t < 9) this.d = t + 0.5;
+    },
+    cam(t, u) {
+      const h = SCR.Y.hubp;
+      fC(fL(-7.6, 13.4, 0.75), fL(h.x * 0.8 - 1, h.y * 0.8, 2.9), 50, 0.8);
+      return null;
+    },
+  },
+  {
+    // pustí ho do lisu, veká sa zavrú
+    d: 4.6,
+    run(t) {
+      const Y = SCR.Y;
+      sfSeat(t);
+      if (Y.held && t > 0.3 && abs(Y.hubp.x - SFP[0]) < 0.6 && abs(Y.hubp.y) < 0.9) {
+        Y.grab();
+        snd.thud(1);
+      }
+      sfGo(PI, 10.2, Y.held ? 4.7 : 6.2, 1);
+      if (Y.held && t < 6) this.d = t + 4.2;
+      if (!Y.held && t < 12) this.d = Y.press.t < 1.45 ? t + 0.2 : t;
+    },
+    cam(t, u) {
+      fC(fL(-5.6 + 0.4 * u, -5.4, 4.1), fL(-10.2, 0.1, 1.7), 48, 0.8);
+      return null;
+    },
+  },
+  {
+    // beran v lise
+    d: 2.2,
+    run(t) {
+      sfSeat(t);
+      this.d = SCR.Y.press.t < 3.1 && t < 6 ? t + 0.15 : t;
+    },
+    cam(t, u) {
+      fC(fL(-8.75, -3.9 + 0.3 * u, 3.15), fL(-10.3, 0.6, 0.9), 50, 1.6);
+      return null;
+    },
+  },
+  {
+    // hrdina sa len pozerá
+    fl: [0.7],
+    d: 1.6,
+    run(t) {
+      sfSeat(t);
+      SF.hd = -0.3;
+    },
+    cam(t, u) {
+      const [x, y, z, a] = SCR.Y.seat(),
+        q = a + 0.3;
+      fC([x + cos(q) * (2.1 - 0.35 * u) - 3000, y + sin(q) * (2.1 - 0.35 * u), z + 0.5], [x - 3000, y, z + 0.62], 25, 0.5);
+      return ['b', 1.4];
+    },
+  },
+  {
+    // kocka vyjde von
+    d: 4.6,
+    on() {
+      SF.b = null;
+    },
+    run(t, u, dt) {
+      const Y = SCR.Y;
+      sfSeat(t);
+      const p = Y.press;
+      if (!SF.b && p.t > 5.86) {
+        const b = p.bale || Y.bale();
+        if (b && !p.bale) {
+          SF.b = b;
+          SF.bt = 0;
+          Y.hold(b);
+          b.g.children[0].material.color.set(crCl()).multiplyScalar(2.1);
+        }
+      }
+      sfBale(dt);
+      if (!SF.b && t < 8) this.d = t + 3.2;
+    },
+    cam(t, u) {
+      fC(fL(-7.7, -9.3 + 0.25 * u, 0.95), fL(-10.2, -4.3 - 0.9 * ss(0.3, 0.9, u), 0.75), 38, 0.6);
+      return null;
+    },
+  },
+  {
+    // ticho; z kocky začne tiecť červená
+    fl: [4.4, 9.7],
+    d: 13.5,
+    on() {
+      scEng(0);
+      const Y = SCR.Y;
+      SF.p = SF.b && Y.paint(SF.b);
+      snd.tone(49, 0, 12.5, 0.05, 'sine', 46);
+      snd.tone(73.6, 2.2, 10, 0.028, 'sine', 69);
+      snd.noise(12, 210, 0.035, 0.6, 0, 3);
+      for (const [q, f] of [
+        [3.4, 900],
+        [4.6, 760],
+        [5.5, 980],
+        [6.3, 820],
+        [7.0, 1010],
+        [7.9, 700],
+        [8.5, 930],
+        [9.4, 860],
+        [10.1, 780],
+        [10.9, 990],
+        [11.6, 840],
+      ])
+        snd.tone(f, q, 0.07, 0.035, 'sine', f * 0.45);
+    },
+    run(t, u, dt) {
+      sfSeat(t);
+      BOY.g.visible = false;
+      SF.bt = 9;
+      sfBale(dt);
+      if (SF.p) SF.p.u.value = max(0, t - 0.7);
+      if (t > 12.3 && !SF.fd) {
+        SF.fd = 1;
+        $('fade').classList.add('on');
+      }
+    },
+    cam(t, u) {
+      const e = ss(0, 1, u);
+      fC(fL(-8.55 + 0.35 * e, -8.9 + 0.55 * e, 0.98 - 0.22 * e), fL(-10.12, -6.2, 0.5 - 0.12 * e), 35 - 3 * e, 0.35);
+      return null;
+    },
+  },
+];
+function sfBale(dt) {
+  // zošmykne sa po plechu a dosadne na zem
+  const b = SF.b;
+  if (!b) return;
+  SF.bt += dt;
+  const t = SF.bt,
+    y = -3.55 - 2.7 * (t < 1.25 ? 1 - cos((clamp(t / 1.25) * PI) / 2) : 1),
+    k = ss(-3.4, -4.3, y) * (1 - ss(-5.2, -5.9, y)),
+    g = lerp(0.36, 0.0, clamp((-2.95 - y - 0.3) / 1.9)) + 0.49;
+  b.g.position.set(SFP[0], y, t > 0.02 ? g : 0.86);
+  if (t >= 1.25) b.g.position.z = 0.49 + 0.05 * abs(sin((t - 1.25) * 11)) * Math.exp(-(t - 1.25) * 7);
+  b.g.rotation.set(0.17 * k, 0, 0.1 * ss(-4.4, -6.2, y));
+  if (t >= 1.25 && !SF.hit) {
+    SF.hit = 1;
+    snd.thud(1);
+    scSnd('thd', 0.9, 0.8);
+    G.jolt = 0.5;
+  }
+  SCR.Y.shade(b);
+  b.bl.visible = true;
+}
+async function sfStart() {
+  if (SF.on) return;
+  const Y = SCR.Y;
+  SF.on = 1;
+  $('fade').classList.add('on');
+  await new Promise((r) => setTimeout(r, TEST ? 5 : 420));
+  await sfWeather(true);
+  CR.on = 0;
+  CR.v = CR.st = 0;
+  crEng(0);
+  if ($('crh')) $('crh').hidden = true;
+  if ($('joy')) $('joy').hidden = true;
+  Object.assign(SF, { ph: 0, s: 0, g: null, sq: 0, b: null, it: null, p: null, hit: 0, fd: 0, gone: 0, ik: null, hd: 0 });
+  crPlace(1);
+  SF.tz = 0.955;
+  Y.wipe((q) => q.kind === 'bale' || q.b.position.y > 0.5 || q.b.position.x < -2);
+  Object.assign(Y, { rot: 2.15, r: 8.6, H: 5.6, in: 0, view: 0, cut: 1 });
+  SCR.cut = sfCut;
+  G.crsh = 1;
+  film(FSCR, sfEnd);
+}
+async function sfEnd() {
+  const Y = SCR.Y;
+  $('fade').classList.add('on');
+  SCR.cut = null;
+  scEng(0);
+  if (SCR.e) scEngT(0);
+  if (Y.held) Y.grab();
+  if (SF.it) Y.wipe((q) => q === SF.it || q.kind === 'half');
+  Object.assign(Y, { in: 0, cut: 0, sq: 0 });
+  Object.assign(Y.press, { t: Y.press.t >= 0 && Y.press.t < 7.4 ? 7.3 : Y.press.t, w: 0 });
+  if (Y.press.L.length) {
+    Y.wipe((q) => Y.press.L.includes(q));
+    Y.press.L = [];
+    Y.press.t = -1;
+  }
+  go('walk', 0);
+  await new Promise((r) => setTimeout(r, TEST ? 5 : 450));
+  await sfWeather(false);
+  Object.assign(SF, { ik: null, hd: 0 });
+  if (SF.b) Y.free(SF.b);
+  if (SF.p) SF.p.u.value = 40;
+  // starý vrak je preč; pri bráne čaká iné auto
+  const c = store('mr_carc') || 'blue',
+    n = c === 'grn' ? 'wht' : 'grn';
+  store('mr_carc', n);
+  carPaint(CR.m, CRC[n][1]);
+  crFix();
+  Object.assign(CR, { x: SCC[0] + 11.6, y: SCC[1] + 27, yaw: PI / 2, v: 0, st: 0, sq: 0, z: 0 });
+  crPlace(1);
+  SF.gone = 0;
+  BOY.g.visible = true;
+  const p = fL(-6.9, -8.6, 0);
+  Object.assign(TR, { x: p[0], y: p[1], yaw: -PI / 2 - 0.5, sp: 0 });
+  WT.lp = [p[0] + 3000, p[1]];
+  G.sp = 0;
+  G.go = null;
+  G.camY = TR.yaw + PI;
+  cutK = null;
+  G.snap = true;
+  go('walk', 0);
+  ui();
+  SF.on = 0;
+  save();
+  setTimeout(() => $('fade').classList.remove('on'), TEST ? 5 : 500);
+  setTimeout(() => G.st === 'walk' && V('rus', 'Take the one by the gate. The owner is not coming back.', null), TEST ? 5 : 3600);
+}
+//SFILM1
 addEventListener(
   'keydown',
   (e) => {
@@ -48461,7 +49372,7 @@ function crTick(dt) {
     d = near ? hypot(TR.x + 3000 - CR.x, TR.y - CR.y) : 1e9;
   if (near && d < 150 && !CR.p && (CR.er || 0) < 3) crLoad();
   if (!CR.g) return;
-  CR.g.visible = CR.sh.visible = d < 200 || CR.on;
+  CR.g.visible = CR.sh.visible = (d < 200 || CR.on) && !SF.gone;
   if (!near) {
     if (CR.on) {
       CR.on = 0;
@@ -48471,8 +49382,10 @@ function crTick(dt) {
     }
     return;
   }
-  if (CR.on && G.st === 'drv' && !PCM.pau) crDrive(min(dt, 0.05));
-  else if (CR.e && AC && (!CR.on || PCM.pau)) CR.e.g.gain.setTargetAtTime(0, AC.currentTime, 0.1);
+  if (CR.on && G.st === 'drv' && !PCM.pau) {
+    crDrive(min(dt, 0.05));
+    sfTry();
+  } else if (CR.e && AC && (!CR.on || PCM.pau)) CR.e.g.gain.setTargetAtTime(0, AC.currentTime, 0.1);
   if (CR.on || d < 60) crPlace(dt);
   for (const [l, f] of CR.li || [])
     l.material.opacity = f
@@ -48483,6 +49396,10 @@ function crTick(dt) {
           ? 0.5
           : 0;
   CR.hl.material.opacity = CR.on && WT.n ? 0.9 : 0;
+  if (SF.on && !SF.gone) {
+    for (const [l, f] of CR.li) l.material.opacity = f ? 1 : FM_.i === 0 ? 1 : 0.75;
+    CR.hl.material.opacity = 1;
+  }
   if (CR.on) {
     BOY.g.visible = false;
     WT.pl = 1;
@@ -51527,6 +52444,18 @@ if (TEST) {
   window.setHair = setHair;
   window.zoneOf = zoneOf;
   Object.assign(window, {
+    SF,
+    AUD: () => [AC, AM, snd],
+    loadVoices,
+    M,
+    BOY,
+    sfStart,
+    twZ,
+    SCR,
+    FM_,
+    BI,
+    crLoad,
+    CR,
     wtNight,
     rdLoad,
     wtFrame,
