@@ -2584,6 +2584,70 @@ const CSD = {
     "Let's get out of here!": 'Padáme odsud!',
     'My blueprint! Nobody takes my rocket.': 'Můj výkres! Raketu mi nikdo nevezme.',
     "And don't come back!": 'A už se nevracejte!',
+    //CZ46
+    'Saved by the bell. Nine more years.': 'Zachránil mě zvonek. Ještě devět let.',
+    'Hey, kid. Stop right there.': 'Hej, chlapče. Stůj.',
+    "I didn't do anything. This time.": 'Nic jsem neudělal. Tentokrát.',
+    'I know about those three. I can help you with them.': 'Vím o těch třech. Můžu ti s nimi pomoct.',
+    'But first you help me. One toilet. Just one.': 'Ale nejdřív pomůžeš ty mně. Jeden záchod. Jenom jeden.',
+    'How bad is it?': 'Jak moc zlé to je?',
+    "I've been here for thirty years, kid. Today I cried.": 'Jsem tu třicet let, chlapče. Dnes jsem plakal.',
+    'One toilet. How bad can one toilet be?': 'Jeden záchod. Jak zlý může být jeden záchod?',
+    'Oh no. No. Who did this? And how?!': 'Ach ne. Ne. Kdo to udělal? A jak?!',
+    'Cleaner first. Then the brush. Then the rag. And breathe through your mouth!': 'Nejdřív čistič. Pak štětka. Pak hadr. A dýchej pusou!',
+    "I can see white. There's a toilet under there!": 'Vidím bílou. Pod tím je záchod!',
+    'Beautiful! I can almost see my face in it. Almost.': 'Nádhera! Skoro v tom vidím svůj obličej. Skoro.',
+    "It shines. I don't. Now Frank owes me some advice.": 'Leskne se. Já ne. Teď mi Frank dluží radu.',
+    'Done. You could eat from it now.': 'Hotovo. Teď by se z něj dalo jíst.',
+    'You promised. How do I get rid of those three?': 'Slíbil jste to. Jak se zbavím těch tří?',
+    "Get rid of bullies? That's easy, kid.": 'Zbavit se násilníků? To je jednoduché, chlapče.',
+    'You grow up. In a couple of years they leave by themselves!': 'Vyrosteš. Za pár let odejdou sami!',
+    'Ha ha ha! A couple of years! Ha ha!': 'Ha ha ha! Za pár let! Ha ha!',
+    'Go flush yourself down that toilet. You and your stupid advice!': 'Běžte do hajzlu. Vy i s tak debilní radou!',
+    "Here's some more advice. For free.": 'Tady máš ještě jednu radu. Zadarmo.',
+    "And don't come back without a hall pass!": 'A bez propustky se už nevracej!',
+    "Fine. I tried it the nice way. Now I'll do it my way.": 'Dobře. Zkusil jsem to po dobrém. Teď to udělám po svém.',
+    'I have the shot in my backpack. Time to follow Micky home.': 'Injekci mám v batohu. Je čas jít za Mickym domů.',
+    'Kevin, Rusty and Micky. Home from school, like good boys.': 'Kevin, Rusty a Micky. Ze školy domů, jako hodní kluci.',
+    'Somnofol. One little shot. And no more Micky for a while.': 'Somnofol. Jedna malá injekce. A od Mickyho bude chvíli pokoj.',
+    'Back in the bag. Tonight.': 'Zpátky do batohu. Dnes v noci.',
+    'Dad fell asleep in front of the TV again. After six beers.': 'Táta zase usnul u televize. Po šesti pivech.',
+    'Tomorrow we get the zero after school. Sleep tight, baby.': 'Zítra si po škole podáme tu nulu. Hezky se vyspi, mimino.',
+    "He's home. I know a nice fence to wait behind.": 'Je doma. Znám pěkný plot, za kterým se dá čekat.',
+    'Now I wait. Heroes in films never have to wait this long.': 'Teď čekám. Hrdinové ve filmech nikdy nečekají tak dlouho.',
+    'Everybody sleeps. Even his lamp is tired. Now or never.': 'Všichni spí. I jeho lampa je unavená. Teď, nebo nikdy.',
+    'Around the house, to the front door. Quietly.': 'Kolem domu, ke vchodovým dveřím. Potichu.',
+    'Locked. Of course. And this lock is better than the last one.': 'Zamčeno. Jak jinak. A tenhle zámek je lepší než ten minulý.',
+    'Is somebody there?': 'Je tam někdo?',
+    "Don't breathe. Don't breathe.": 'Nedýchej. Nedýchej.',
+    'All broken. Good thing I made more in the workshop.': 'Všechny zlomené. Ještě že jsem jich v dílně vyrobil víc.',
+    'And open. Quiet as a mouse now.': 'A otevřeno. Teď potichu jako myška.',
+    'His dad. In front of the TV. When he snores, I walk. When he stops, I stop.':
+      'Jeho táta. U televize. Když chrápe, jdu. Když přestane, stojím.',
+    "Who's there?! I have a slipper and I will use it!": 'Kdo je tam?! Mám pantofli a nebojím se ji použít!',
+    "He's asleep again. Slowly this time.": 'Už zase spí. Teď pomalu.',
+    'Car keys. Thank you, sleeping man.': 'Klíčky od auta. Děkuju, spáči.',
+    'Mmm... not the baby... Kevin...': 'Mmm... nejsem mimino... Kevine...',
+    'One little shot, Micky. Just one.': 'Jedna malá injekce, Micky. Jenom jedna.',
+    'What the... YOU?!': 'Co to... TY?!',
+    'Hold still! Let go!': 'Nehýbej se! Pusť!',
+    'Get off me! Dad! DA...': 'Slez ze mě! Tati! TA...',
+    'Hnnngh!': 'Hnnngh!',
+    'You psycho... I will get y...': 'Ty magore... já tě...',
+    'That was the longest minute of my life.': 'To byla nejdelší minuta mého života.',
+    'Come on, baby. We are going for a ride.': 'Pojď, mimino. Jedeme na výlet.',
+    'He weighs more than he looks. And he looks heavy.': 'Váží víc, než na to vypadá. A vypadá, že váží hodně.',
+    'Now, which one of you is it?': 'Tak které z vás to je?',
+    'Hello, car.': 'Ahoj, auto.',
+    'That old red one. Now the trunk.': 'To staré červené. Teď kufr.',
+    'First class. Do not touch the spare wheel.': 'První třída. Nesahej na rezervu.',
+    'Oh, great. Rain. Of course.': 'No super. Déšť. Jak jinak.',
+    'There is something yellow next to him. A raincoat!': 'Vedle něj je něco žlutého. Pláštěnka!',
+    'A raincoat. Yellow. Very sneaky.': 'Pláštěnka. Žlutá. Fakt nenápadná.',
+    'Good night, Micky. Try to enjoy the ride.': 'Dobrou noc, Micky. Užij si cestu.',
+    'Now the hard part. Driving.': 'Teď to těžké. Řízení.',
+    'Key. Gas. Do not wake the street. How hard can it be?': 'Klíček. Plyn. Nevzbudit ulici. Jak těžké to může být?',
+    'Sleep well, Micky.': 'Hezky se vyspi, Micky.',
     //CZ45
     "No school today. Let's see what lives out there.": 'Dnes není škola. Podíváme se, co tam venku žije.',
     'A stork. A deer. And three monkeys.': 'Čáp. Srnka. A tři opice.',
@@ -7598,7 +7662,7 @@ function clockTick(dt) {
       if (z !== 'room') V('mom', "It's late! Bed, right now!", MT);
     }
     if (G.clk >= 1439) {
-      if (inC1() || (c4On() && G.c4 < 15)) G.clk = 1438;
+      if (inC1() || (c4On() && (G.c4 < 15 || G.c4 >= 23))) G.clk = 1438;
       else sleepNow(true);
     }
   }
@@ -7842,7 +7906,8 @@ async function restoreScene(o) {
   if (!o.pos) return;
   if (o.indoor) {
     const { place, cafe, ret } = o.indoor;
-    if (place) await plGo(place);
+    if (place === 'mic') await c5Go();
+    else if (place) await plGo(place);
     else if (cafe) await cfGo();
     else await mkGo(ret.tw);
     if (!FW.on) return toMenu();
@@ -10294,7 +10359,7 @@ const IB = { x: -6.2, y: -1.7 },
   BXx = 11.95,
   STOPY = -10.0;
 const DNI = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-  school = () => !(G.c4 > 0 && G.c4 < 15) && ((G.day || 1) - 1) % 7 < 5 && !(G.sus >= (G.day || 1) && G.offd);
+  school = () => !(G.c4 > 0 && G.c4 < 15) && !(G.c4 >= 25 && G.c4 < 40) && ((G.day || 1) - 1) % 7 < 5 && !(G.sus >= (G.day || 1) && G.offd);
 const BU = {
   ready: false,
   p: null,
@@ -12686,6 +12751,7 @@ function tick(dt) {
     }
     c1Walk(dt);
     c4Pose();
+    c5Pose();
     c2Walk(dt);
     hPose(dt);
     jPose(dt);
@@ -12777,6 +12843,7 @@ function tick(dt) {
   c1Tick(dt);
   tick40(dt);
   c4Tick(dt);
+  c5Tick(dt);
 
   trfTick(dt);
   rigTick2(dt);
@@ -12847,6 +12914,7 @@ function tick(dt) {
     }
     SUNB.value = c1on(z) ? C1.sun.value : z === 'room' || outz(z) || BS.on ? 1 : 0;
     EB.value.copy(EVN[z === 'room' && bones[0].position.x < -0.55 ? 0 : zenv[z]].value);
+    if (C5.dk) EB.value.multiplyScalar(C5.dk);
     sunTo(zoneOf(TR.x, TR.y));
     const zm = zoneOf(MT.x, MT.y),
       em = envs[zenv[zm]];
@@ -23798,6 +23866,7 @@ function c1Zone(x, y) {
 }
 const UPZ = 2.7;
 function c1Fz(x, y) {
+  if (x < -15000) return mcZ(x, y);
   if (x < -5200) return 0;
   if (x < -4000) return ceFz(x, y);
   if (x < -1500) return twFz(x, y);
@@ -26486,7 +26555,8 @@ function c1Tick(dt) {
   C1.mp = p;
   tourTick(dt);
 }
-const c1Spd = () => (!C1.ready ? 1 : C4.sick ? 0.5 : C1.push ? 0.92 : C1.snk ? 0.52 : (C1.bag && 0) || 1);
+const c1Spd = () =>
+  !C1.ready ? 1 : C4.sick ? 0.5 : c5Cry() ? 0.5 : plIn('mic') ? 0.58 : C1.push ? 0.92 : C1.snk ? 0.52 : (C1.bag && 0) || 1;
 function c1Walk(dt) {
   if (!C1.ready || G.st !== 'walk') return;
   const w = ss(0.02, 0.45, G.sp);
@@ -27458,6 +27528,7 @@ function frkTick(dt) {
     C = nd('jani').C;
   f.t += dt;
   pose1(C, f.c, f.c === 'dr_give' ? min(3.9, f.t) : f.t, f.x, f.y, f.yaw, 0, 'jani');
+  c5Mid(C);
   C.g.visible = true;
   frkBox(C, f);
 }
@@ -33968,7 +34039,7 @@ function wtWalk(dt, P) {
     if (!clips[n.wk] || !clips[n.id]) continue;
     if (!n.on) {
       n.C.g.visible = n.bl.visible = false;
-      if (Math.random() > dt * 1.5) continue;
+      if (C5.qn || Math.random() > dt * 1.5) continue;
       const a = (Math.random() * WN.length) | 0,
         b = WN[a][2][(Math.random() * WN[a][2].length) | 0];
       if (b === undefined) continue;
@@ -43835,7 +43906,7 @@ function dvSpawn(c, P) {
     const s = DV.R + 2 + Math.random() * (l - 2 * DV.R - 12),
       [x, y, ux, uy] = dvLane(a, b, s),
       d = hypot(x - P[0], y - P[1]);
-    if (d < (WT.dv0 ? 62 : 22) || d > 175 || WT.car.some((o) => o.on && hypot(o.x - x, o.y - y) < 13)) continue;
+    if (C5.qn || d < (WT.dv0 ? 62 : 22) || d > 175 || WT.car.some((o) => o.on && hypot(o.x - x, o.y - y) < 13)) continue;
     const v0 = 7.4 + Math.random() * 3.4;
     Object.assign(c, {
       on: 1,
@@ -52253,6 +52324,21 @@ const admP = (x, y, yaw = 0, cy) => {
     cutK = null;
     await wtNear(1);
   },
+  c5Sch = async (n, x, y, yaw) => {
+    await admS(10, { c4: 22 }, x, y, yaw);
+    await c4Clp();
+    Object.assign(G, { c4: n, day: 8, clk: 548 });
+    SH.day.les = 1;
+    if (n === 21) await loadWca();
+    ui();
+  },
+  c5Nt = async (n, x = D5[0], y = D5[1] + 1.5) => {
+    await admT(x, y, 0);
+    await wtNight(1);
+    c4Clk(1430);
+    Object.assign(G, { c4: n, day: 8 });
+    if (n > 30) await c5CarMk();
+  },
   admI = (k) => async () => {
     await admT();
     G.euro = 60;
@@ -52508,6 +52594,32 @@ const ADML = [
     ['c4j', 'Angličtina v 103', 'Kevin cvrnká Edwarda po hlave', () => (Object.assign(G, { c4: 17, day: 8, clk: 490 }), c4Eng())],
   ],
   [
+    'Kapitola 4, 2. časť',
+    ['c5a', 'Školník na chodbe', 'Po zvonení chce Frank pomoc', () => c5Sch(20, 7.2, -1.2, PI)],
+    ['c5b', 'Najhorší záchod', 'Čistič, štetka, handra a vedro', () => c5Sch(21, -9.2, 5.3, PI).then(() => c5Wc())],
+    ['c5c', 'Rada v suteréne', 'Ako sa zbaviť násilníkov', () => c5Sch(22, 4.9, 1.2, PI).then(() => c5Bas())],
+    ['c5d', 'Injekcia a sledovanie', 'Zo školy až k Mickyho domu', () => c5Sch(23, 0, -9.6, 0).then(() => c5Out())],
+    [
+      'c5e',
+      'Čakanie za plotom',
+      'Preskočenie času na 23:50',
+      () => admT(F4[0], F4[1] - 1.7, PI).then(() => (Object.assign(G, { c4: 26, day: 8 }), c4Clk(935))),
+    ],
+    ['c5f', 'Zámok na dverách', 'Päť kolíkov, ktoré sa vracajú', () => c5Nt(27).then(() => c5Lock())],
+    ['c5g', 'Potichu cez obývačku', 'Otec spí pri televízore', () => c5Nt(28).then(() => c5Go())],
+    [
+      'c5h',
+      'Micky sa zobudí',
+      'Boj o injekciu v izbe',
+      () =>
+        c5Nt(28)
+          .then(() => c5Go())
+          .then(() => (Object.assign(TR, { x: MX5 - 1.1, y: 8, yaw: PI / 2 }), c5Room())),
+    ],
+    ['c5i', 'Ktoré auto to je?', 'Kľúč, kufor, búrka a pršiplášť', () => c5Nt(31)],
+    ['c5j', 'Odchod v búrke', 'Auto zájde za zákrutu', () => c5Nt(34, CA5[0], CA5[1] + 1.6).then(() => c5CarMk())],
+  ],
+  [
     'Mesto a miesta',
     ['town', 'Blackwood', 'Voľný pohyb po meste', () => admT()],
     ['square', 'Clock Square', 'Námestie s hodinami a kaviarňou', () => admT(-120, -38, -PI / 2)],
@@ -52567,6 +52679,7 @@ async function admGo(id) {
   if (BS.ready) bsTick(0);
   if (C1.ready) c1Tick(0);
   c4Tick(0);
+  c5Tick(0);
   menuOff();
   music(null);
   ADM.on = 1;
@@ -52634,9 +52747,9 @@ function admShow(on) {
 {
   const st = document.createElement('style');
   st.textContent =
-    '#menu nav button{height:clamp(27px,5.1vh,50px);font-size:clamp(19px,3.6vh,34px)}#menu nav{gap:2px}#adm{position:fixed;inset:0;z-index:40;overflow:auto;overscroll-behavior:contain;background:#0d0f13;color:#f2f1ec;font:500 16px/1.35 "Barlow Condensed",sans-serif;padding:0 max(22px,3.4vw) 48px;pointer-events:auto}#adm[hidden]{display:none}#adm header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:18px;background:#0d0f13;padding:16px 0 12px}#adm h1{margin:0;flex:1;font:400 clamp(28px,4vw,44px)/1 Anton,Impact,sans-serif;text-transform:uppercase}#adm h1 small{display:block;font:500 16px/1.3 "Barlow Condensed",sans-serif;text-transform:none;color:#a9aeb8;margin-top:6px}#adm header button{height:46px;padding:0 24px;border:0;border-radius:0;background:#ffc428;color:#14130f;font:700 21px/1 "Barlow Condensed",sans-serif;cursor:pointer}#adm h2{margin:26px 0 12px;font:400 25px/1 Anton,Impact,sans-serif;color:#ffc428}#adm .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}#adm .gr button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;border:0;border-radius:6px;overflow:hidden;background:#1a1d24;color:inherit;text-align:left;cursor:pointer;font:inherit;height:auto}#adm .gr i{display:block;width:100%;aspect-ratio:16/9;background:#262a33 url(a/adm.jpg) 0 0/800% 700%}#adm .gr strong{display:block;font-size:20px;line-height:1.15;font-weight:600;padding:10px 12px 0}#adm .gr span{display:block;padding:3px 12px 12px;color:#b9bec8}#adm button:hover,#adm button:focus-visible{outline:3px solid #ffc428;outline-offset:2px}#adm header button:hover,#adm header button:focus-visible{outline-color:#fff}@media(max-width:560px){#adm .gr{grid-template-columns:1fr 1fr;gap:10px}#adm .gr strong{font-size:17px}#adm .gr span{font-size:14px}}';
+    '#menu nav button{height:clamp(27px,5.1vh,50px);font-size:clamp(19px,3.6vh,34px)}#menu nav{gap:2px}#adm{position:fixed;inset:0;z-index:40;overflow:auto;overscroll-behavior:contain;background:#0d0f13;color:#f2f1ec;font:500 16px/1.35 "Barlow Condensed",sans-serif;padding:0 max(22px,3.4vw) 48px;pointer-events:auto}#adm[hidden]{display:none}#adm header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:18px;background:#0d0f13;padding:16px 0 12px}#adm h1{margin:0;flex:1;font:400 clamp(28px,4vw,44px)/1 Anton,Impact,sans-serif;text-transform:uppercase}#adm h1 small{display:block;font:500 16px/1.3 "Barlow Condensed",sans-serif;text-transform:none;color:#a9aeb8;margin-top:6px}#adm header button{height:46px;padding:0 24px;border:0;border-radius:0;background:#ffc428;color:#14130f;font:700 21px/1 "Barlow Condensed",sans-serif;cursor:pointer}#adm h2{margin:26px 0 12px;font:400 25px/1 Anton,Impact,sans-serif;color:#ffc428}#adm .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}#adm .gr button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;border:0;border-radius:6px;overflow:hidden;background:#1a1d24;color:inherit;text-align:left;cursor:pointer;font:inherit;height:auto}#adm .gr i{display:block;width:100%;aspect-ratio:16/9;background:#262a33 url(a/adm.jpg) 0 0/800% 800%}#adm .gr strong{display:block;font-size:20px;line-height:1.15;font-weight:600;padding:10px 12px 0}#adm .gr span{display:block;padding:3px 12px 12px;color:#b9bec8}#adm button:hover,#adm button:focus-visible{outline:3px solid #ffc428;outline-offset:2px}#adm header button:hover,#adm header button:focus-visible{outline-color:#fff}@media(max-width:560px){#adm .gr{grid-template-columns:1fr 1fr;gap:10px}#adm .gr strong{font-size:17px}#adm .gr span{font-size:14px}}';
   document.head.append(st);
-  let n = 0; // poradie fotky v spoločnom obrázku 8×7
+  let n = 0; // poradie fotky v spoločnom obrázku 8×8
   const e = document.createElement('div');
   e.id = 'adm';
   e.hidden = true;
@@ -52646,7 +52759,7 @@ function admShow(on) {
     '<header><h1>Test misií<small>Klikni na kartu a hra sa načíta priamo tam. Uložené hry sa nezmenia.</small></h1><button id="admx">Späť</button></header>' +
     ADML.map(
       ([h, ...L]) =>
-        `<h2>${h}</h2><div class="gr">${L.map((q) => `<button data-a="${q[0]}"><i style="background-position:${((n % 8) / 7) * 100}% ${(Math.floor(n++ / 8) / 6) * 100}%"></i><strong>${q[1]}</strong><span>${q[2]}</span></button>`).join('')}</div>`,
+        `<h2>${h}</h2><div class="gr">${L.map((q) => `<button data-a="${q[0]}"><i style="background-position:${((n % 8) / 7) * 100}% ${(Math.floor(n++ / 8) / 7) * 100}%"></i><strong>${q[1]}</strong><span>${q[2]}</span></button>`).join('')}</div>`,
     ).join('');
   document.body.append(e);
   e.addEventListener('click', (v) => {
@@ -60386,7 +60499,7 @@ TWAC.push(...TWPL.slice(-4));
 // kroky G.c4: 1 ďalekohľad · 2 mikina · 3 do kaviarne · 4 počúvanie · 5 sledovanie · 6 plot · 7 do nemocnice · 8 pyžamo · 9 infúzia · 10 liek · 11 von
 // 12 domov · 13 Kelko · 14 spánok · 15 školský autobus · 16 defekt · 17 angličtina · 20 koniec
 var C4 = { sg: 0, wear: '', R: {}, h: 0, sus: 0, t: 0, fa: 0 };
-var c4On = () => G.c4 > 0 && G.c4 < 20;
+var c4On = () => G.c4 > 0 && G.c4 < 40;
 Object.assign(WHO, { emi: 'Emily', grd2: 'Guard' });
 IT.somn = ['Somnofol', 'One little shot and an elephant snores.'];
 IT.jack5 = ['Bottle jack, 5 t', 'Good for a car. A small one.'];
@@ -60414,8 +60527,13 @@ const TX4 = {
   P4 = () => [TR.x + 3000, TR.y],
   inT = () => WT.on && WT.fr === 'twn' && !FW.on;
 function c4Goal() {
-  if (!c4On() || SH.in) return null;
   const s = G.c4;
+  if (s === 20 && SH.in && SH.sec !== 'c103') return 'Break: walk along the corridor';
+  if (SH.in && s >= 20 && s <= 23) return C2.on ? null : TX4[s];
+  if (!c4On() || SH.in) return null;
+  if (s >= 20 && s <= 22) return G.clk > 505 ? 'Tomorrow at school: Frank wants something' : null;
+  if (s === 28 && !FW.on) return 'Go in, quietly';
+  if (s === 31 && FW.on) return 'Go out, quietly';
   if (s === 15) return null;
   if (s === 1 && G.st === 'scope') return 'Find the stork and the deer';
   if (s === 3 && !WT.on) return 'Go to town: the end of the street';
@@ -60525,7 +60643,8 @@ function c4Tee() {
 }
 function c4Wear(dt) {
   const s = G.c4 || 0,
-    w = !c4On() || SH.in ? '' : (s >= 3 && s <= 8) || (s >= 12 && s <= 14) ? 'hood' : s >= 9 && s <= 11 ? 'pyj' : '',
+    w =
+      !c4On() || SH.in ? '' : (s >= 3 && s <= 8) || (s >= 12 && s <= 14) || (s >= 25 && s <= 33) ? 'hood' : s >= 9 && s <= 11 ? 'pyj' : '',
     k = C4.fw ?? w;
   if (!dress.n) return;
   if (k !== C4.wear || (k && !G.dressed)) {
@@ -61377,19 +61496,21 @@ function c4Town() {
   }));
 }
 function tl4Start() {
-  const A = c4Town();
+  const A = c4Town(),
+    [sx, sy, sa] = tq4().s,
+    al = sa === 0;
   C4.tl = { A, ph: 0, al: 0, lo: 0, lb: 12, lk: 0, t: 0 };
   A.forEach((n, i) => {
     Object.assign(n, {
       on: 1,
-      x: -172 - [0, 0.95, 0.4][i],
-      y: 6.5 + [0.1, 0.6, -0.55][i],
-      yaw: -PI / 2,
+      x: sx - (al ? [0.1, -0.6, 0.55][i] : [0, 0.95, 0.4][i]),
+      y: sy + (al ? -[0, 0.95, 0.4][i] : [0.1, 0.6, -0.55][i]),
+      yaw: sa,
       sp: 0,
       sv: 1.32,
       clip: n.id,
       yt: undefined,
-      P: TLP[0].map((p) => [p[0] + [0, 0.7, 0.35][i], p[1] + [0, -0.35, -0.7][i]]),
+      P: tq4().P[0].map((p) => [p[0] + [0, 0.7, 0.35][i], p[1] + [0, -0.35, -0.7][i]]),
       res: null,
     });
   });
@@ -61398,9 +61519,10 @@ function tl4Fail(l) {
   C4.tl.end = 1;
   c4Bar(null);
   cpFade(async () => {
-    wtFrame('twn', -158.5, 7.2);
-    TR.yaw = -PI / 2;
-    G.camY = PI / 2;
+    const h = tq4().h;
+    wtFrame('twn', h[0], h[1]);
+    TR.yaw = h[2];
+    G.camY = h[2] + PI;
     G.snap = true;
     cutK = null;
     tl4Start();
@@ -61430,7 +61552,9 @@ function tl4Tick(dt) {
     snd.tone(330, 0, 0.16, 0.06, 'triangle');
     if (!T_.sd) {
       T_.sd = 1;
-      V('b2', 'Did you hear that? Somebody is behind us.', { x: A[1].x - 3000, y: A[1].y });
+      G.c4 === 25
+        ? V('b3', 'Dad fell asleep in front of the TV again. After six beers.', { x: A[2].x - 3000, y: A[2].y })
+        : V('b2', 'Did you hear that? Somebody is behind us.', { x: A[1].x - 3000, y: A[1].y });
     }
   }
   if (T_.lk > 0) {
@@ -61472,15 +61596,20 @@ function tl4Tick(dt) {
     m.yt = A[0].yt + PI;
     A[0].clip = 'b1_chat';
     const q = (n) => ({ x: n.x - 3000, y: n.y }),
-      a = V('b1', "We're going downtown. See you tomorrow, baby.", q(A[0])) || 3;
+      a =
+        V(
+          'b1',
+          G.c4 === 25 ? 'Tomorrow we get the zero after school. Sleep tight, baby.' : "We're going downtown. See you tomorrow, baby.",
+          q(A[0]),
+        ) || 3;
     setTimeout(() => C4.tl === T_ && V('b3', "See you. And don't call me that.", q(m)), TEST ? 5 : a * 1000 + 200);
     T_.pd = a + 3;
   } else if (T_.ph === 1 && (T_.pt += dt) > (TEST ? 0.3 : T_.pd)) {
     T_.ph = 2;
     A[0].clip = A[0].id;
-    A[0].P = TLP[2].map((p) => [...p]);
-    A[1].P = TLP[2].map((p) => [p[0] + 0.5, p[1] - 0.7]);
-    m.P = TLP[1].map((p) => [...p]);
+    A[0].P = tq4().P[2].map((p) => [...p]);
+    A[1].P = tq4().P[2].map((p) => [p[0] + 0.5, p[1] - 0.7]);
+    m.P = tq4().P[1].map((p) => [...p]);
     for (const n of A) n.yt = undefined;
     T_.lb = 9;
   } else if (T_.ph === 2) {
@@ -61492,7 +61621,9 @@ function tl4Tick(dt) {
       A[0].on = A[1].on = 0;
       for (const n of A) mkMan(n, dt);
       c4Bar(null);
-      c4Step(6, "He's home. Now around the house, to the fence at the back.");
+      G.c4 === 25
+        ? c4Step(26, "He's home. I know a nice fence to wait behind.")
+        : c4Step(6, "He's home. Now around the house, to the fence at the back.");
     }
   }
 }
@@ -63705,7 +63836,6 @@ function c4End() {
   G.c4 = 20;
   go('walk', 0.2);
   cutK = null;
-  title_('Chapter 4', 'To be continued');
   resp(8, 'you held out');
   save();
   ui();
@@ -63782,8 +63912,8 @@ function c4Tick(dt) {
     }
   }
   if (n === 5 && !FW.on && WT.on && WT.fr === 'twn' && WT.ready) tl4Tick(dt);
-  else if (n !== 5 && C4.R.twn && !(s === 'film' && FM_.S === FC4B))
-    for (const q of C4.R.twn) if (q.C.g.visible) q.C.g.visible = q.bl.visible = false;
+  else if (n !== 5 && n !== 25 && C4.R.twn && !(s === 'film' && FM_.S === FC4B))
+    for (const q of C4.R.twn) if (q.C.g.visible && s !== 'film' && !(q === C4.R.twn[2] && c5Cry())) q.C.g.visible = q.bl.visible = false;
   if (n >= 8 && n <= 11 && wk && !FW.on && WT.on) {
     c4Bar(null);
     if (n === 11) {
@@ -63804,6 +63934,7 @@ function c4Tick(dt) {
     ui();
   }
   if (n === 17 && wk && !SH.in) c4Eng();
+  if (n === 25 && !FW.on && WT.on && WT.fr === 'twn' && WT.ready) tl4Tick(dt);
   c4Way();
   // hranie chorého
   if (plIn('hos')) {
@@ -63812,7 +63943,7 @@ function c4Tick(dt) {
     C4.sick = a && (C4.sk || C4.kf) ? 1 : 0;
   } else {
     $('c4s').hidden = true;
-    if (n !== 5 && $('c4h') && !$('c4h').hidden) c4Bar(null);
+    if (n !== 5 && n !== 25 && !plIn('mic') && $('c4h') && !$('c4h').hidden) c4Bar(null);
   }
   // autobus pri ceste
   if (C4.rs) {
@@ -63878,7 +64009,7 @@ function c4Tick(dt) {
   // žltý bod
   if (C1.ready && C1.mk) {
     const o = c4Mrk(),
-      p = s === 'walk' && !CE.busy ? c4Mark() : null;
+      p = s === 'walk' && !CE.busy ? (G.c4 >= 20 ? c5Mark() : c4Mark()) : null;
     if (p) {
       o.visible = WT.on && !FW.on ? hypot(p[0] - TR.x, p[1] - TR.y) < 90 : abs(p[2] - floorZ(TR.x, TR.y)) < 2.9;
       o.scale.setScalar(0.34 * (WT.on && !FW.on ? clamp(hypot(p[0] - cam.position.x, p[1] + cam.position.z) / 9, 1, 4) : 1));
@@ -63900,6 +64031,3565 @@ function c4Pose() {
 }
 if (TEST) Object.assign(window, { C4, c4Listen, c4Step, c4Tick, FC4A, FC4B, FC4C, FC4D, FC4E, FC4S });
 //CH4B
+//CH5A
+// ================================================================ v0.46: KAPITOLA 4, 2. časť – školník, záchod, rada, injekcia, dom Mickyho, búrka
+// kroky G.c4: 20 školník na chodbe · 21 záchod · 22 suterén · 23 von zo školy · 25 sledovanie · 26 za plotom · 27 zámok · 28 dnu a hore
+// 30 s Mickym dolu · 31 kľúč od auta · 32 kufor · 33 pršiplášť · 34 štart · 40 koniec
+var C5 = { st: 0, nz: 0, cy: 0 };
+Object.assign(WHO, { mdad: "Micky's dad" });
+IT.ckey4 = ['Car keys', 'They belong to a man who sleeps like a stone.'];
+Object.assign(TX4, {
+  20: 'Go out into the corridor',
+  21: "Clean the toilet: boys' toilet, third door",
+  22: 'Go down to Frank in the basement',
+  23: 'Leave the school: front door',
+  25: 'Follow Micky again. Keep your distance!',
+  26: "Hide behind the fence of Micky's house",
+  27: "23:50. Go to Micky's front door",
+  28: "Sneak through the living room and up to Micky's room",
+  30: 'Carry him down. The car keys are by the front door',
+  31: 'Which car is it? Press the key',
+  32: 'Put him in the trunk',
+  33: 'Take the raincoat from the trunk',
+  34: 'Get in the car',
+});
+// ---- drobné pomôcky
+const m5 = (c, r = 0.6, o = {}, e = 14) => {
+    const q = new THREE.MeshStandardMaterial({ color: c, roughness: r, envMap: envs[e], ...o });
+    q.sunRef = SH.sun;
+    q.envRef = SH.er;
+    return q;
+  },
+  jan5 = () => nd('jani'),
+  jp5 = (x, y, yaw, act = 'idle') => {
+    const n = jan5();
+    put_(n, [x, y, yaw, 0, act]);
+    n.hid = 0;
+  },
+  say5 = (id, w, t) => V(w, t, null);
+// ---- 1. školník zastaví hrdinu na chodbe
+// scéna je zapísaná v osiach naprieč a pozdĺž chodby
+const hs5 = (x, y, yaw, t, c) => him1(SX + y, x, -PI / 2 - yaw, t, c),
+  fs5 = (a, b, f, s) => FJ([a[1], a[0], a[2]], [b[1], b[0], b[2]], f, s),
+  js5 = (x, y, yaw, act) => jp5(y, x, -PI / 2 - yaw, act);
+const FC5A = [
+  {
+    d: 4.2,
+    say: [[1.5, 'kid', 'Saved by the bell. Nine more years.']],
+    on() {
+      bell();
+      SH.day.les = 1;
+      js5(1.0, 1.2, PI, 'mop');
+      BOY.g.visible = true;
+    },
+    run(t) {
+      const k = min(1, t / 3.6);
+      hs5(-1.7 + 1.3 * k, 7.2 - 1.4 * k, 0.72, (t * 0.98) % 0.98, 'walk');
+    },
+    cam(t, u) {
+      fs5([1.7, 3.6, 1.55], [-0.9, 6.7, 1.0], 48 - 3 * u, 0.7);
+      return null;
+    },
+  },
+  {
+    d: 3.8,
+    say: [[0.6, 'jani', 'Hey, kid. Stop right there.']],
+    on() {
+      js5(0.55, 3.4, PI - 0.25, 'chat');
+      snd.thud(0.4);
+    },
+    run(t) {
+      hs5(-0.2, 5.1, 0.25, t);
+    },
+    cam(t, u) {
+      fs5([-0.62, 5.75, 1.22], [0.5, 3.4, 1.35], 42 - 3 * u, 0.5);
+      return [2.4, 1.1];
+    },
+  },
+  {
+    d: 3.8,
+    say: [[0.4, 'kid', "I didn't do anything. This time."]],
+    run(t) {
+      hs5(-0.2, 5.1, 0.25, t, 'b_talk');
+    },
+    cam(t, u) {
+      fs5([0.42, 3.95, 1.24], [-0.2, 5.1, 1.12], 38 - 3 * u, 0.4);
+      return ['b', 1.6];
+    },
+  },
+  {
+    d: 7.4,
+    say: [
+      [0.4, 'jani', 'I know about those three. I can help you with them.'],
+      [3.9, 'jani', 'But first you help me. One toilet. Just one.'],
+    ],
+    on() {
+      jan5().tk = 7;
+    },
+    run(t) {
+      hs5(-0.2, 5.1, 0.25, t);
+    },
+    cam(t, u) {
+      fs5([-0.42, 4.55, 1.28], [0.55, 3.4, 1.42], 36 - 4 * u, 0.4);
+      return [1.5, 1.6];
+    },
+  },
+  {
+    d: 3.0,
+    say: [[0.4, 'kid', 'How bad is it?']],
+    run(t) {
+      hs5(-0.2, 5.1, 0.25, t, 'b_talk');
+    },
+    cam(t, u) {
+      fs5([0.3, 4.1, 1.2], [-0.2, 5.1, 1.12], 34 - 3 * u, 0.4);
+      return ['b', 1.8];
+    },
+  },
+  {
+    d: 5.6,
+    say: [[0.6, 'jani', "I've been here for thirty years, kid. Today I cried."]],
+    on() {
+      jan5().tk = 4;
+    },
+    run(t) {
+      hs5(-0.2, 5.1, 0.25, t);
+    },
+    cam(t, u) {
+      fs5([1.9, 5.6, 1.6], [0.1, 4.2, 1.1], 46 - 3 * u, 0.6);
+      return null;
+    },
+  },
+];
+async function c5Jan() {
+  C4.bz = 1;
+  C4.sg = 1;
+  try {
+    await loadC2();
+    await loadWca();
+    await c4Clp();
+  } catch (e) {
+    console.warn('c5', e);
+  }
+  if (G.c4 !== 20 || !SH.in || G.st !== 'walk') return void (C4.bz = C4.sg = 0);
+  gangHide();
+  for (const g of GN.m) g.C.g.visible = false;
+  film(FC5A, () => {
+    C4.bz = 0;
+    C4.sg = 0;
+    Object.assign(TR, { x: SX + 5.1, y: -0.2, yaw: -PI / 2 - 0.25 });
+    go('walk', 0.2);
+    cutK = null;
+    js5(0.9, 3.0, PI, 'mop');
+    c4Step(21, 'One toilet. How bad can one toilet be?');
+  });
+}
+// ---- 2. minihra: záchod
+const Q5 = [0, 300], // stojí ďaleko za školou
+  F5 = { y: [[196, 160, 34], 0.66], n: 0 };
+function c5Geo() {
+  const L = (P, sx, sy, seg = 64) => {
+      const g = new THREE.LatheGeometry(
+        P.map((q) => new THREE.Vector2(q[0], q[1])),
+        seg,
+      );
+      g.rotateX(PI / 2);
+      g.scale(sx, sy, 1);
+      g.computeVertexNormals();
+      return g;
+    },
+    ho = L(
+      [
+        [0.17, 0.0],
+        [0.165, 0.03],
+        [0.13, 0.08],
+        [0.115, 0.16],
+        [0.13, 0.24],
+        [0.17, 0.32],
+        [0.198, 0.372],
+        [0.203, 0.39],
+        [0.196, 0.402],
+        [0.17, 0.402],
+      ],
+      0.98,
+      1.2,
+    ),
+    inn = L(
+      [
+        [0.172, 0.402],
+        [0.17, 0.385],
+        [0.162, 0.34],
+        [0.146, 0.28],
+        [0.118, 0.225],
+        [0.082, 0.185],
+        [0.05, 0.165],
+        [0.0, 0.16],
+      ],
+      0.98,
+      1.2,
+    ),
+    seat = L(
+      [
+        [0.15, 0.412],
+        [0.149, 0.423],
+        [0.156, 0.433],
+        [0.18, 0.437],
+        [0.204, 0.433],
+        [0.212, 0.422],
+        [0.21, 0.41],
+      ],
+      0.98,
+      1.2,
+    );
+  return { ho, inn, seat };
+}
+function c5WcMk() {
+  if (C5.wc) return C5.wc;
+  const g = (C5.wc = new THREE.Group()),
+    W5 = (C5.w5 = { S: [], T: {} }),
+    { ho, inn, seat } = c5Geo(),
+    por = m5(0xf1f3f0, 0.12, { envMapIntensity: 1.25, side: 2 }),
+    sm = m5(0xe9ebe6, 0.22, { envMapIntensity: 1.2, side: 2 }),
+    met = m5(0xc4ccd0, 0.2, { metalness: 0.85 }),
+    teal = m5(0x44747e, 0.4),
+    add = (ge, m, x = 0, y = 0, z = 0) => {
+      const o = new THREE.Mesh(ge, m);
+      o.position.set(x, y, z);
+      o.castShadow = o.receiveShadow = true;
+      g.add(o);
+      return o;
+    },
+    tile = (w, h, n, c, gr) => {
+      const t = cTx(256, 256, (x) => {
+        x.fillStyle = gr;
+        x.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 4; i++)
+          for (let j = 0; j < 4; j++) {
+            const k = 0.94 + 0.06 * (((i * 7 + j * 13) % 5) / 4);
+            x.fillStyle = `rgb(${c.map((v) => (v * k) | 0)})`;
+            x.fillRect(i * 64 + 2, j * 64 + 2, 60, 60);
+            x.fillStyle = 'rgba(255,255,255,.10)';
+            x.fillRect(i * 64 + 2, j * 64 + 2, 60, 3);
+          }
+      });
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(w / n, h / n);
+      t.anisotropy = 8;
+      return t;
+    };
+  g.position.set(SX + Q5[0], Q5[1], 0);
+  g.scale.setScalar(1.0);
+  // podlaha, stena, priečky
+  const fg = new THREE.PlaneGeometry(1.5, 1.55),
+    wg = new THREE.PlaneGeometry(1.5, 2.4);
+  wg.rotateX(PI / 2);
+  add(fg, m5(0xffffff, 0.3, { map: tile(1.5, 1.55, 0.8, [128, 140, 146], '#4a5256') }), 0, -0.2, 0);
+  add(wg, m5(0xffffff, 0.22, { map: tile(1.5, 2.4, 0.6, [226, 228, 220], '#9a9a90') }), 0, 0.52, 1.2);
+  for (const s of [-1, 1]) add(bxG(-0.015, 0.015, -0.95, 0.55, 0.16, 2.0), teal, s * 0.735);
+  // misa, sedadlo, nádržka, zdvihnutá doska
+  add(ho, por);
+  add(inn, por);
+  add(seat, sm);
+  const rb = (w, d, h, r) => {
+    const s = new THREE.Shape(),
+      a = w / 2,
+      b = d / 2;
+    s.moveTo(-a + r, -b);
+    s.lineTo(a - r, -b);
+    s.quadraticCurveTo(a, -b, a, -b + r);
+    s.lineTo(a, b - r);
+    s.quadraticCurveTo(a, b, a - r, b);
+    s.lineTo(-a + r, b);
+    s.quadraticCurveTo(-a, b, -a, b - r);
+    s.lineTo(-a, -b + r);
+    s.quadraticCurveTo(-a, -b, -a + r, -b);
+    return new THREE.ExtrudeGeometry(s, {
+      depth: h,
+      bevelEnabled: true,
+      bevelSize: 0.008,
+      bevelThickness: 0.008,
+      bevelSegments: 3,
+      curveSegments: 8,
+    });
+  };
+  add(rb(0.4, 0.17, 0.33, 0.04), por, 0, 0.4, 0.44);
+  add(rb(0.425, 0.195, 0.03, 0.045), por, 0, 0.4, 0.785);
+  add(rb(0.2, 0.22, 0.38, 0.05), por, 0, 0.32, 0);
+  {
+    const b = add(new THREE.CylinderGeometry(0.026, 0.026, 0.02, 24), met, 0, 0.4, 0.832);
+    b.rotation.x = PI / 2;
+    W5.fb = b;
+    const l = add(new THREE.CylinderGeometry(0.205, 0.205, 0.018, 48), sm, 0, 0.268, 0.68);
+    l.scale.set(0.98, 1, 1.18);
+    l.rotation.x = -0.14;
+  }
+  // voda v mise
+  const wa = (W5.wa = add(
+    new THREE.CircleGeometry(0.098, 40),
+    m5(0x6b5a2a, 0.04, { transparent: true, opacity: 0.86, envMapIntensity: 1.6 }),
+    0,
+    0,
+    0.212,
+  ));
+  wa.scale.set(0.98, 1.2, 1);
+  wa.castShadow = false;
+  // vedro s vodou
+  {
+    const b = new THREE.Group(),
+      P = [
+        [0.0, 0.004],
+        [0.105, 0.004],
+        [0.14, 0.27],
+        [0.147, 0.275],
+        [0.147, 0.262],
+      ].map((q) => new THREE.Vector2(...q)),
+      ge = new THREE.LatheGeometry(P, 36);
+    ge.rotateX(PI / 2);
+    const o = new THREE.Mesh(ge, m5(0x2a62b8, 0.35, { side: 2 }));
+    o.castShadow = true;
+    const w = (W5.bw = new THREE.Mesh(new THREE.CircleGeometry(0.128, 32), m5(0x9cc4cc, 0.05, { transparent: true, opacity: 0.85 })));
+    w.position.z = 0.205;
+    const h = new THREE.Mesh(new THREE.TorusGeometry(0.143, 0.004, 6, 30, PI), met);
+    h.position.z = 0.27;
+    h.rotation.x = -0.5;
+    b.add(o, w, h);
+    b.position.set(-0.47, -0.42, 0);
+    g.add(b);
+    W5.bk = b;
+  }
+  // náradie: čistič, štetka, handra
+  {
+    const a = new THREE.Group(),
+      cy = (r0, r1, l, x, y, z, m, p) => {
+        const o = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, l, 20), m);
+        o.rotation.x = PI / 2;
+        o.position.set(x, y, z);
+        o.castShadow = true;
+        p.add(o);
+        return o;
+      },
+      gr = m5(0x3f9a4a, 0.35),
+      wh = m5(0xf4f4f0, 0.4),
+      rd = m5(0xc23a2c, 0.45);
+    cy(0.036, 0.04, 0.17, 0, 0, 0.0, gr, a);
+    cy(0.016, 0.034, 0.03, 0, 0, 0.1, gr, a);
+    cy(0.041, 0.041, 0.075, 0, 0, -0.01, wh, a);
+    const n = new THREE.Mesh(bxG(-0.014, 0.014, -0.02, 0.07, 0.115, 0.145), rd);
+    a.add(n);
+    W5.T.c = a;
+    const b = new THREE.Group();
+    cy(0.009, 0.011, 0.34, 0, 0, 0.21, wh, b);
+    cy(0.014, 0.012, 0.09, 0, 0, 0.36, m5(0x2f7f86, 0.4), b);
+    const br = m5(0xdfe4df, 0.95);
+    for (let i = 0; i < 9; i++)
+      for (let j = 0; j < 12; j++) {
+        const q = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 0.036, 4), br),
+          c = (j / 12) * 2 * PI + i * 0.3;
+        q.position.set(cos(c) * 0.018, sin(c) * 0.018, 0.008 + i * 0.009 - 0.02);
+        q.rotation.set(0, 0, c - PI / 2);
+        b.add(q);
+      }
+    W5.T.b = b;
+    const r = new THREE.Group(),
+      rg = new THREE.PlaneGeometry(0.17, 0.15, 18, 16),
+      p = rg.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i),
+        y = p.getY(i);
+      p.setZ(i, 0.012 + 0.011 * sin(x * 70 + 1) * cos(y * 55) + 0.016 * exp(-(x * x + y * y) * 260));
+      p.setX(i, x * (1 + 0.08 * sin(y * 60)));
+    }
+    rg.computeVertexNormals();
+    W5.rm = m5(0xe0b040, 0.95, { side: 2 });
+    const o = new THREE.Mesh(rg, W5.rm);
+    o.castShadow = true;
+    r.add(o);
+    W5.T.r = r;
+    for (const k in W5.T) {
+      W5.T[k].visible = false;
+      g.add(W5.T[k]);
+    }
+  }
+  // špinavé povrchy: mriežka množstva + obrázok
+  const surf = (k, ge, w, h, su, sv, o = {}) => {
+    const K = 3,
+      cW = w * K,
+      cH = h * K,
+      c = document.createElement('canvas');
+    c.width = cW;
+    c.height = cH;
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    const m = m5(0xffffff, 0.42, {
+        map: t,
+        transparent: true,
+        depthWrite: false,
+        side: 2,
+        polygonOffset: true,
+        polygonOffsetFactor: -3,
+        polygonOffsetUnits: -3,
+      }),
+      e = new THREE.Mesh(ge, m);
+    e.position.copy(o.p || new THREE.Vector3());
+    e.renderOrder = 3;
+    e.receiveShadow = true;
+    g.add(e);
+    const x = c.getContext('2d'),
+      N = new Float32Array(cW * cH),
+      N2 = new Float32Array(cW * cH),
+      R_ = (i, j, s) => {
+        const q = sin(i * 127.1 + j * 311.7 + s * 74.7) * 43758.5453;
+        return q - Math.floor(q);
+      },
+      vn = (a, b, s, pu) => {
+        const i = Math.floor(a),
+          j = Math.floor(b),
+          u = ss(0, 1, a - i),
+          v = ss(0, 1, b - j),
+          z = (p, q) => R_(((p % pu) + pu) % pu, q, s);
+        return lerp(lerp(z(i, j), z(i + 1, j), u), lerp(z(i, j + 1), z(i + 1, j + 1), u), v);
+      };
+    const pu = max(4, Math.round(su / 0.03));
+    for (let j = 0; j < cH; j++)
+      for (let i = 0; i < cW; i++) {
+        const a = (i / cW) * pu,
+          b = ((j / cH) * sv) / 0.03;
+        N[j * cW + i] = 0.55 * vn(a, b, 1, pu) + 0.3 * vn(a * 3, b * 3, 2, pu * 3) + 0.15 * vn(a * 8, b * 8, 3, pu * 8);
+        N2[j * cW + i] = vn(a * 5, b * 5, 4, pu * 5);
+      }
+    const q = {
+      k,
+      m: e,
+      w,
+      h,
+      su,
+      sv,
+      wr: o.wr,
+      b: new Float32Array(w * h),
+      y: new Float32Array(w * h),
+      s: new Float32Array(w * h),
+      cW,
+      cH,
+      K,
+      x,
+      t,
+      I: x.createImageData(cW, cH),
+      N,
+      N2,
+      dr: 1,
+      n0: 1,
+      n: 1,
+    };
+    W5.S.push(q);
+    return q;
+  };
+  surf('bowl', inn, 90, 36, 0.86, 0.34, { wr: 1 });
+  surf('seat', seat, 100, 12, 1.2, 0.11, { wr: 1 });
+  surf('floor', fg, 96, 99, 1.5, 1.55, { p: new THREE.Vector3(0, -0.2, 0.001) });
+  surf('wall', wg, 80, 128, 1.5, 2.4, { p: new THREE.Vector3(0, 0.519, 1.2) });
+  g.visible = false;
+  SH.gr.add(g);
+  return g;
+}
+function c5Dirt() {
+  // hnedé škvrny (b) a žlté kaluže (y)
+  const R_ = Math.random,
+    blob_ = (q, F, u, v, r, a, el = 1) => {
+      for (let j = 0; j < q.h; j++)
+        for (let i = 0; i < q.w; i++) {
+          let du = (i + 0.5) / q.w - u;
+          if (q.wr) du -= Math.round(du);
+          const d = hypot(du * q.su, (((j + 0.5) / q.h - v) * q.sv) / el) / r;
+          if (d < 1.25) F[j * q.w + i] = min(1, F[j * q.w + i] + a * (1 - ss(0.45, 1.25, d)));
+        }
+    };
+  for (const q of C5.w5.S) {
+    q.b.fill(0);
+    q.y.fill(0);
+    q.s.fill(0);
+    if (q.k === 'bowl') {
+      // len tam, kam je z kabínky vidieť
+      const U = () => 0.26 + 0.48 * R_();
+      for (let i = 0; i < 8; i++) blob_(q, q.b, U(), 0.15 + 0.4 * R_(), 0.045 + 0.035 * R_(), 1, 1.5);
+      for (let i = 0; i < 4; i++) blob_(q, q.b, U(), 0.15 + 0.2 * R_(), 0.018, 0.9, 4);
+      for (let i = 0; i < 4; i++) blob_(q, q.y, U(), 0.2 + 0.3 * R_(), 0.06, 0.8);
+      for (let j = 0; j < q.h; j++)
+        for (let i = 0; i < q.w; i++) if (i / q.w < 0.24 || i / q.w > 0.76 || j / q.h > 0.57) q.b[j * q.w + i] = q.y[j * q.w + i] = 0;
+    } else if (q.k === 'seat') {
+      for (let i = 0; i < 9; i++) blob_(q, q.y, R_(), 0.3 + 0.4 * R_(), 0.04 + 0.03 * R_(), 0.9);
+      for (const u of [0.18, 0.41, 0.86]) blob_(q, q.b, u, 0.5, 0.04, 1);
+    } else if (q.k === 'floor') {
+      // stred misy je na u .5, v ~ .63
+      for (const [u, v, r] of [
+        [0.33, 0.45, 0.13],
+        [0.42, 0.33, 0.12],
+        [0.62, 0.36, 0.15],
+        [0.7, 0.52, 0.09],
+        [0.27, 0.62, 0.07],
+      ])
+        blob_(q, q.y, u, v, r, 0.95, 0.8);
+      for (const [u, v, r] of [
+        [0.55, 0.3, 0.05],
+        [0.35, 0.36, 0.04],
+        [0.73, 0.42, 0.035],
+      ])
+        blob_(q, q.b, u, v, r, 1);
+    } else {
+      for (const [u, v, r] of [
+        [0.27, 0.3, 0.07],
+        [0.76, 0.33, 0.06],
+        [0.74, 0.22, 0.05],
+      ])
+        blob_(q, q.b, u, v, r, 1);
+      for (const [u, v] of [
+        [0.25, 0.22],
+        [0.29, 0.17],
+        [0.77, 0.2],
+      ])
+        blob_(q, q.b, u, v, 0.016, 0.9, 6);
+      for (const u of [0.22, 0.79]) blob_(q, q.y, u, 0.12, 0.09, 0.8, 1.6);
+    }
+    c5Cnt(q);
+    q.n0 = q.n || 1;
+    q.dr = 1;
+  }
+}
+const c5Cnt = (q) => {
+    let n = 0;
+    for (let i = 0; i < q.b.length; i++) n += (q.b[i] > 0.12 ? q.b[i] : 0) + (q.y[i] > 0.12 ? q.y[i] : 0);
+    q.n = n;
+  },
+  c5Left = () => {
+    const S_ = C5.w5.S;
+    return S_.reduce((a, q) => a + (q.n / q.n0) * { bowl: 0.4, seat: 0.2, floor: 0.25, wall: 0.15 }[q.k], 0);
+  };
+function c5Draw(q) {
+  const { w, h, cW, cH, I, N, N2, b, y, s, K } = q,
+    D = I.data;
+  for (let j = 0; j < cH; j++) {
+    const v = cH - 1 - j,
+      gy = clamp(v / K - 0.33, 0, h - 1.001),
+      j0 = gy | 0,
+      fy = gy - j0,
+      A = j0 * w,
+      B_ = A + w;
+    for (let i = 0; i < cW; i++) {
+      const gx = i / K - 0.33,
+        i0 = gx < 0 ? 0 : gx | 0,
+        i1 = i0 + 1 < w ? i0 + 1 : q.wr ? 0 : i0,
+        fx = gx < 0 ? 0 : gx - i0,
+        L = (F) => (F[A + i0] * (1 - fx) + F[A + i1] * fx) * (1 - fy) + (F[B_ + i0] * (1 - fx) + F[B_ + i1] * fx) * fy,
+        k = v * cW + i,
+        o = (j * cW + i) * 4,
+        vb = L(b),
+        vy = L(y);
+      if (vb < 0.02 && vy < 0.02) {
+        const f = L(s);
+        D[o] = D[o + 1] = D[o + 2] = 245;
+        D[o + 3] = f > 0.1 && N2[k] > 0.72 ? 170 * min(1, f) : 0;
+        continue;
+      }
+      const n = N[k],
+        n2 = N2[k],
+        ab = ss(n * 0.7, n * 0.7 + 0.16, vb),
+        ay = 0.68 * ss(n * 0.5, n * 0.5 + 0.35, vy),
+        f = L(s),
+        d = 0.55 + 0.75 * n;
+      let r = lerp(112, 176, 0.55 * f) * d,
+        g = lerp(70, 138, 0.55 * f) * d,
+        l = lerp(30, 84, 0.55 * f) * d;
+      const t = ab / max(0.001, ab + ay * (1 - ab));
+      r = lerp(206, r, t);
+      g = lerp(168, g, t);
+      l = lerp(40, l, t);
+      let a = ab + ay * (1 - ab);
+      if (f > 0.15 && n2 > 0.66) {
+        const z = min(1, (n2 - 0.66) * 9) * min(1, f);
+        r = lerp(r, 246, z);
+        g = lerp(g, 250, z);
+        l = lerp(l, 244, z);
+        a = max(a, 0.8 * z);
+      }
+      D[o] = r;
+      D[o + 1] = g;
+      D[o + 2] = l;
+      D[o + 3] = 255 * a;
+    }
+  }
+  q.x.putImageData(I, 0, 0);
+  q.t.needsUpdate = true;
+  q.dr = 0;
+}
+// použitie nástroja na mieste u, v
+function c5Rub(q, u, v, tool, dt, sp) {
+  const W5 = C5.w5,
+    r = { c: 0.115, b: 0.068, r: 0.1 }[tool],
+    ru = Math.ceil((r / q.su) * q.w) + 1,
+    rv = Math.ceil((r / q.sv) * q.h) + 1,
+    cu = (u * q.w) | 0,
+    cv = (v * q.h) | 0,
+    mv = 0.3 + min(2.2, sp * 5);
+  let hit = 0,
+    dry = 0;
+  for (let j = max(0, cv - rv); j <= min(q.h - 1, cv + rv); j++)
+    for (let a = cu - ru; a <= cu + ru; a++) {
+      let i = a;
+      if (q.wr) i = ((a % q.w) + q.w) % q.w;
+      else if (i < 0 || i >= q.w) continue;
+      const d = hypot(((a + 0.5) / q.w - u) * q.su, ((j + 0.5) / q.h - v) * q.sv) / r;
+      if (d > 1) continue;
+      const f = 1 - ss(0.55, 1, d),
+        k = j * q.w + i;
+      if (tool === 'c') {
+        const o = q.s[k];
+        q.s[k] = min(1, o + dt * 5 * f);
+        if (q.s[k] !== o) hit = 1;
+      } else if (tool === 'b') {
+        if (q.b[k] > 0) {
+          const e = q.s[k] > 0.4 ? 3.4 : 0.05;
+          q.b[k] > 0.2 && e < 1 && (dry += 1);
+          q.b[k] = max(0, q.b[k] - dt * e * f * mv);
+          hit = 1;
+        }
+        if (q.y[k] > 0 && q.k === 'bowl') q.y[k] = max(0, q.y[k] - dt * 3 * f * mv);
+        if (q.b[k] <= 0) q.s[k] = max(0, q.s[k] - dt * 2 * f);
+      } else {
+        const e = W5.rd >= 1 ? 0 : 1;
+        if (q.y[k] > 0) {
+          q.y[k] = max(0, q.y[k] - dt * 5.5 * f * e * mv);
+          hit = 1;
+          W5.rd = min(1, W5.rd + dt * 0.0011 * f * mv);
+        }
+        if (q.b[k] > 0) {
+          const z = q.s[k] > 0.4 ? 4 * e : 0;
+          q.b[k] > 0.2 && !z && e && (dry += 1);
+          q.b[k] = max(0, q.b[k] - dt * z * f * mv);
+          if (z) {
+            hit = 1;
+            W5.rd = min(1, W5.rd + dt * 0.0022 * f * mv);
+          }
+        }
+        if (e && q.b[k] <= 0 && q.y[k] <= 0) q.s[k] = max(0, q.s[k] - dt * 4 * f);
+      }
+    }
+  if (hit) {
+    c5Cnt(q);
+    if (q.n / q.n0 < (q.k === 'bowl' ? 0.12 : 0.08) && q.n > 0) {
+      q.b.fill(0);
+      q.y.fill(0);
+      q.s.fill(0);
+      q.n = 0;
+      snd.tone(1318, 0, 0.12, 0.06);
+      snd.tone(1760, 0.1, 0.25, 0.06);
+      W5.ok = [q.k, 1.8];
+    }
+  }
+  q.dr = 1;
+  return [hit, dry];
+}
+// špina zostane len tam, kam sa z pohľadu kamery dá dosiahnuť
+function c5Reach(rc, ms) {
+  const S_ = C5.w5.S,
+    M_ = S_.map((q) => new Uint8Array(q.w * q.h)),
+    v = new THREE.Vector2();
+  let ht = 0;
+  cam.updateMatrixWorld();
+  C5.wc.updateWorldMatrix(true, true);
+  for (let j = 0; j <= 80; j++)
+    for (let i = 0; i <= 120; i++) {
+      rc.setFromCamera(v.set(-0.98 + (1.96 * i) / 120, -0.6 + (1.57 * j) / 80), cam);
+      const h = rc.intersectObjects(ms, false)[0];
+      if (!h) continue;
+      ht++;
+      const k = ms.indexOf(h.object),
+        q = S_[k],
+        r = 0.012,
+        cu = (h.uv.x * q.w) | 0,
+        cv = (h.uv.y * q.h) | 0,
+        ru = Math.ceil((r / q.su) * q.w),
+        rv = Math.ceil((r / q.sv) * q.h);
+      for (let b = max(0, cv - rv); b <= min(q.h - 1, cv + rv); b++)
+        for (let a = cu - ru; a <= cu + ru; a++) {
+          const c = q.wr ? ((a % q.w) + q.w) % q.w : a;
+          if (c >= 0 && c < q.w) M_[k][b * q.w + c] = 1;
+        }
+    }
+  if (ht < 2500) return false;
+  S_.forEach((q, k) => {
+    for (let i = 0; i < q.b.length; i++) if (!M_[k][i]) q.b[i] = q.y[i] = 0;
+    c5Cnt(q);
+    q.n0 = q.n || 1;
+    q.dr = 1;
+  });
+  return true;
+}
+const N5 = { bowl: 'Bowl', seat: 'Seat', floor: 'Floor', wall: 'Wall' };
+function c5Hud(on) {
+  let e = $('w5');
+  if (!e) {
+    e = document.createElement('div');
+    e.id = 'w5';
+    const s = document.createElement('style');
+    s.textContent =
+      '#w5{position:absolute;right:max(18px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:5;pointer-events:auto}#w5[hidden]{display:none}#w5 button{position:relative;min-width:108px;height:58px;padding:0 16px;border:2px solid #fff5;border-radius:8px;background:rgba(14,18,26,.82);color:#fff;font:700 19px/1.1 "Barlow Condensed",sans-serif;cursor:pointer;touch-action:manipulation}#w5 button small{display:block;font-weight:500;font-size:14px;opacity:.75}#w5 button.on{background:#ffc428;color:#14130f;border-color:#ffc428}#w5 button.al{border-color:#ff5a3a;animation:w5a .6s infinite alternate}@keyframes w5a{to{background:#8a2a1a}}#w5p{position:absolute;left:18px;top:64px;color:#fff;font:600 18px/1.35 "Barlow Condensed",sans-serif;text-shadow:0 2px 0 #000a;pointer-events:none}#w5p[hidden]{display:none}#w5p i{display:block;width:150px;height:7px;margin:2px 0 8px;background:#0009;border-radius:4px;overflow:hidden}#w5p i b{display:block;height:100%;background:#ffc428}#w5p .ok{color:#9be37a}#w5p .ok b{background:#6fce4a}';
+    document.head.append(s);
+    e.innerHTML =
+      '<button data-t="c">Cleaner<small>1 · spray</small></button><button data-t="b">Brush<small>2 · bowl</small></button><button data-t="r">Rag<small>3 · wipe</small></button><button data-t="w">Bucket<small>4 · rinse the rag</small></button>';
+    const p = document.createElement('div');
+    p.id = 'w5p';
+    hud.append(e, p);
+    for (const b of e.children)
+      b.addEventListener('pointerdown', (q) => {
+        q.preventDefault();
+        q.stopPropagation();
+        c5Pick(b.dataset.t);
+      });
+    const mv = (q) => {
+      if (!C5.wp) return;
+      C5.wp.x = (q.clientX / innerWidth) * 2 - 1;
+      C5.wp.y = 1 - (q.clientY / innerHeight) * 2;
+      C5.wp.k = 0;
+    };
+    addEventListener('pointermove', mv, true);
+    addEventListener(
+      'pointerdown',
+      (q) => {
+        if (!C5.wp || (q.target.closest && q.target.closest('#w5,#pause,#ceh button'))) return;
+        mv(q);
+        C5.wp.d = 1;
+      },
+      true,
+    );
+    for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => C5.wp && (C5.wp.d = 0), true);
+    addEventListener(
+      'keydown',
+      (q) => {
+        if (!C5.wp || PCM.pau) return;
+        const t = { Digit1: 'c', Digit2: 'b', Digit3: 'r', Digit4: 'w', KeyR: 'w' }[q.code];
+        if (t) c5Pick(t);
+        if (/^(Key[WASD]|Arrow)/.test(q.code)) {
+          C5.wp.K[q.code] = 1;
+          C5.wp.k = 1;
+        }
+      },
+      true,
+    );
+    addEventListener('keyup', (q) => C5.wp && (C5.wp.K[q.code] = 0), true);
+  }
+  e.hidden = $('w5p').hidden = !on;
+}
+function c5Pick(t) {
+  const W5 = C5.w5;
+  if (!C5.wp) return;
+  if (t === 'w') {
+    if (C5.wp.rs > 0) return;
+    C5.wp.rs = 1.0;
+    W5.dw = min(1, (W5.dw || 0) + 0.35 * W5.rd);
+    snd.noise(0.5, 900, 0.35, 0.8, 0, 0.08);
+    snd.noise(0.5, 1500, 0.2, 0.8, 0.45, 0.1);
+    return;
+  }
+  if (W5.t !== t) snd.cloth(0.4, 0.05);
+  W5.t = t;
+}
+function c5Wc() {
+  if (G.st !== 'walk' || C4.bz) return;
+  C4.bz = 1;
+  C4.mn = 1;
+  CE.van = 1;
+  CE.bx = SX;
+  ceDom();
+  const g = c5WcMk(),
+    W5 = C5.w5,
+    X = Q5[0],
+    Y = Q5[1],
+    sh = [];
+  ceS(async () => {
+    cin([-9.35, 5.95, PI, 'idle'], shot([-8.1, 4.5, 1.55], [-9.35, 6.7, 1.05], 48, [-8.35, 4.8, 1.5], [-9.35, 6.7, 1.05], 5));
+    snd.latch();
+    snd.noise(0.6, 420, 0.1, 0.6, 0.1);
+    if (WCA.D[2]) WCA.D[2].t = 1.5;
+    await slp(1.2);
+    CE.h = [-9.35, 5.85, PI, 'f_cower'];
+    CE.cam = shot([-9.05, 7.4, 1.35], [-9.35, 5.85, 1.12], 40);
+    CE.ct = 0;
+    await ln4('kid', 'Oh no. No. Who did this? And how?!');
+    CE.h[3] = 'f_gut';
+    await slp(0.9);
+    await blk(1, 450);
+    // hrdina sa schová, kamera je pred misou
+    g.visible = true;
+    c5Dirt();
+    for (const q of W5.S) c5Draw(q);
+    Object.assign(W5, { t: 'c', rd: 0, dw: 0, ok: null, fl: 0, rch: 0 });
+    C5.wp = { x: 0, y: -0.1, d: 0, k: 0, K: {}, rs: 0, lx: 0, ly: 0 };
+    c5Hud(1);
+    const rc = new THREE.Raycaster(),
+      pv = new THREE.Vector2(),
+      ms = W5.S.map((q) => q.m),
+      eye = [X + 0.02, Y - 1.12, 1.24],
+      lk = [X, Y + 0.02, 0.38];
+    setTimeout(
+      () => C5.wp && V('jani', 'Cleaner first. Then the brush. Then the rag. And breathe through your mouth!', null),
+      TEST ? 5 : 900,
+    );
+    $('fade').classList.remove('on');
+    let ls = [0, 0, 0],
+      th = 0;
+    await mini({
+      title: ' ',
+      btn: [],
+      h: [X, Y - 1.6, PI, 'idle'],
+      cam: () => {
+        const P = C5.wp || { x: 0, y: 0 };
+        CAM(
+          [SX + eye[0] + P.x * 0.05, eye[1], eye[2] + P.y * 0.03],
+          [SX + lk[0] + P.x * 0.1, lk[1], lk[2] + (P.y > 0.3 ? (P.y - 0.3) * 0.22 : 0)],
+          cam.aspect < 1.2 ? 66 : 50,
+          0.15,
+        );
+        return null;
+      },
+      tick(dt) {
+        BOY.g.visible = false;
+        const P = C5.wp,
+          T_ = W5.T;
+        if (CE.mg.t > 0.1 && W5.rch < 30) W5.rch = c5Reach(rc, ms) ? 99 : W5.rch + 1;
+        if (P.k) {
+          const s = dt * 0.9;
+          P.x = clamp(P.x + s * ((P.K.KeyD || P.K.ArrowRight ? 1 : 0) - (P.K.KeyA || P.K.ArrowLeft ? 1 : 0)), -1, 1);
+          P.y = clamp(P.y + s * 1.6 * ((P.K.KeyW || P.K.ArrowUp ? 1 : 0) - (P.K.KeyS || P.K.ArrowDown ? 1 : 0)), -1, 1);
+        }
+        const on = (P.d || CE.k.a) && P.rs <= 0 && !W5.fl,
+          sp = hypot(P.x - P.lx, P.y - P.ly) / max(dt, 0.008);
+        P.sp = lerp(P.sp || 0, sp, 0.35);
+        P.lx = P.x;
+        P.ly = P.y;
+        cam.updateMatrixWorld();
+        rc.setFromCamera(pv.set(P.x, P.y), cam);
+        const h = rc.intersectObjects(ms, false)[0];
+        if (P.rs > 0) {
+          // vyplákať handru vo vedre
+          P.rs -= dt;
+          const k = sin(PI * clamp(1 - P.rs));
+          for (const q in T_) T_[q].visible = q === 'r';
+          T_.r.position.set(-0.47, -0.42, 0.3 - 0.1 * abs(sin(P.rs * 14)) * k);
+          T_.r.rotation.set(0, 0, P.rs * 2);
+          if (P.rs <= 0) {
+            W5.rd = 0;
+            W5.t = 'r';
+          }
+        } else {
+          for (const q in T_) T_[q].visible = q === W5.t && !!h && !W5.fl;
+          if (h) {
+            const t = T_[W5.t],
+              q = W5.S[ms.indexOf(h.object)],
+              p = h.point,
+              n = h.face.normal.clone().transformDirection(h.object.matrixWorld);
+            if (n.dot(rc.ray.direction) > 0) n.negate();
+            const L = [p.x - SX - X, -p.z - Y, p.y],
+              nn = [n.x, -n.z, n.y],
+              jt = on ? 0.004 * sin((G.time || 0) * 60) : 0;
+            if (W5.t === 'c') {
+              t.position.set(L[0] + 0.05, L[1] - 0.24, L[2] + 0.13);
+              t.rotation.set(-0.35, 0, 0);
+            } else if (W5.t === 'b') {
+              t.position.set(L[0] + nn[0] * 0.03 + jt, L[1] + nn[1] * 0.03, L[2] + nn[2] * 0.03);
+              t.rotation.set(0.42, 0.22, 0);
+            } else {
+              t.position.set(L[0] + nn[0] * 0.008 + jt, L[1] + nn[1] * 0.008, L[2] + nn[2] * 0.008);
+              h2.set(nn[0], nn[1], nn[2]);
+              t.quaternion.setFromUnitVectors(h3.set(0, 0, 1), h2);
+            }
+            if (on) {
+              const [hit, dry] = c5Rub(q, h.uv.x, h.uv.y, W5.t, dt, P.sp * 0.2);
+              if (W5.t === 'b' && q.k !== 'bowl' && q.k !== 'seat') W5.ms = ['The brush is for the bowl. Use the rag here.', 1.2];
+              else if (W5.t === 'r' && W5.rd >= 1) W5.ms = ['The rag is dirty! Rinse it in the bucket.', 1.2];
+              else if (dry > 3) W5.ms = ["It's dried on. Spray the cleaner first.", 1.2];
+              if ((th -= dt) < 0) {
+                th = W5.t === 'c' ? 0.09 : 0.11;
+                W5.t === 'c' ? snd.noise(0.09, 5200, 0.12, 0.6) : P.sp > 0.15 && snd.noise(0.1, W5.t === 'b' ? 1900 : 900, 0.16, 1);
+              }
+            }
+          }
+        }
+        // jemné mokré žliabky a hudba pod prstami netreba: stačí voda
+        const lf = c5Left(),
+          bl = W5.S[0].n / W5.S[0].n0;
+        W5.rm.color.setRGB(lerp(0.72, 0.2, W5.rd), lerp(0.42, 0.13, W5.rd), lerp(0.05, 0.03, W5.rd));
+        W5.bw.material.color.setRGB(lerp(0.34, 0.14, W5.dw || 0), lerp(0.55, 0.1, W5.dw || 0), lerp(0.6, 0.04, W5.dw || 0));
+        if (!W5.fl) W5.wa.material.color.setRGB(lerp(0.2, 0.15, bl), lerp(0.4, 0.1, bl), lerp(0.45, 0.02, bl));
+        for (const q of W5.S)
+          if (q.dr && ((G.time * 24) | 0) !== (q.lt | 0)) {
+            q.lt = (G.time * 24) | 0;
+            c5Draw(q);
+          }
+        if (W5.ms && (W5.ms[1] -= dt) < 0) W5.ms = null;
+        if (W5.ok && (W5.ok[1] -= dt) < 0) W5.ok = null;
+        $('cep').className = 'hot';
+        $('cep').style.width = (1 - lf) * 100 + '%';
+        const dn = lf <= 0.0001;
+        $('cet').textContent = W5.fl
+          ? 'Whoosh!'
+          : dn
+            ? 'Everything is clean. Press E to flush!'
+            : W5.ms
+              ? W5.ms[0]
+              : W5.ok
+                ? N5[W5.ok[0]] + ': clean!'
+                : {
+                    c: 'Hold and spray the brown stains',
+                    b: 'Hold and scrub the bowl',
+                    r: 'Hold and wipe. Yellow first, brown after the cleaner',
+                  }[W5.t];
+        const ph = W5.S.map((q) => {
+          const p = Math.round((1 - q.n / q.n0) * 100);
+          return `<div class="${p >= 100 ? 'ok' : ''}">${N5[q.k]} ${p >= 100 ? 'clean' : p + ' %'}<i><b style="width:${p}%"></b></i></div>`;
+        }).join('');
+        if (ph !== W5.ph) $('w5p').innerHTML = W5.ph = ph;
+        for (const b of $('w5').children)
+          b.className = (b.dataset.t === W5.t ? 'on' : '') + (b.dataset.t === 'w' && W5.rd > 0.85 ? ' al' : '');
+        const tl = [0.35, 0.7].findIndex((v, i) => 1 - lf > v && !sh[i]);
+        if (tl >= 0) {
+          sh[tl] = 1;
+          V(
+            ...[
+              ['kid', "I can see white. There's a toilet under there!"],
+              ['jani', 'Beautiful! I can almost see my face in it. Almost.'],
+            ][tl],
+            null,
+          );
+        }
+        if (dn && !W5.fl && (CE.kp.a || P.d)) {
+          W5.fl = 0.001;
+          wFlush();
+          W5.fb.position.z -= 0.012;
+        }
+        if (W5.fl) {
+          W5.fl += dt;
+          const k = W5.fl;
+          W5.wa.rotation.z = -k * 9;
+          W5.wa.scale.setScalar(k < 1.2 ? lerp(1.1, 0.35, k / 1.2) : lerp(0.35, 1.1, min(1, (k - 1.2) / 1)));
+          W5.wa.material.color.setRGB(0.25, 0.5, 0.56);
+          if (k > 2.6) mEnd('ok');
+        }
+        if (TSL) mEnd('ok');
+      },
+    });
+    C5.wp = null;
+    c5Hud(0);
+    $('cep').className = '';
+    await blk(1, 450);
+    g.visible = false;
+    W5.fb.position.z = 0.832;
+    if (WCA.D[2]) WCA.D[2].t = 0.35;
+    BOY.g.visible = true;
+    cin([-9.35, 5.2, 0.1, 'f_shrug'], shot([-8.9, 3.6, 1.35], [-9.35, 5.2, 1.0], 42));
+    await blk(0, 350);
+    await ln4('kid', "It shines. I don't. Now Frank owes me some advice.");
+    C4.mn = 0;
+    CE.van = 0;
+    CE.h = CE.cam = null;
+    IN.dof = null;
+    Object.assign(TR, { x: SX - 9.35, y: 4.9, yaw: 0, sp: 0 });
+    C4.bz = 0;
+    G.camY = PI;
+    G.snap = true;
+    cutK = null;
+    go('walk', 0.3);
+    resp(3, 'you cleaned the worst toilet in town');
+    c4Step(22);
+  });
+}
+const h2 = new THREE.Vector3(),
+  h3 = new THREE.Vector3();
+// ---- 3. rada v suteréne
+const FC5B = [
+  {
+    d: 4.4,
+    say: [[0.7, 'kid', 'Done. You could eat from it now.']],
+    on() {
+      frk(1, -208.7, 0.35, PI / 2 - 0.2, 'dr_idle');
+      music(null);
+    },
+    run(t) {
+      him1(-207.35, 0.85, -PI / 2 - 0.3, t, 'b_talk');
+    },
+    cam(t, u) {
+      xw5([-206.2 - 0.2 * u, -1.35, 1.6], [-208.1, 0.6, 1.05], 48, 0.6);
+      return null;
+    },
+  },
+  {
+    d: 4.4,
+    say: [[0.4, 'kid', 'You promised. How do I get rid of those three?']],
+    run(t) {
+      him1(-207.35, 0.85, -PI / 2 - 0.3, t, 'b_talk');
+    },
+    cam(t, u) {
+      xw5([-208.25, 0.15, 1.3], [-207.35, 0.85, 1.12], 38 - 3 * u, 0.4);
+      return ['b', 1.6];
+    },
+  },
+  {
+    d: 8.2,
+    say: [
+      [0.5, 'jani', "Get rid of bullies? That's easy, kid."],
+      [3.6, 'jani', 'You grow up. In a couple of years they leave by themselves!'],
+    ],
+    on() {
+      C2.fr.c = 'dr_talk';
+    },
+    run(t) {
+      him1(-207.35, 0.85, -PI / 2 - 0.3, t);
+    },
+    cam(t, u) {
+      xw5([-207.75, 0.95, 1.3], [-208.7, 0.35, 1.45], 38 - 5 * u, 0.4);
+      return [1.3, 1.6];
+    },
+  },
+  {
+    d: 3.6,
+    say: [[0.2, 'jani', 'Ha ha ha! A couple of years! Ha ha!']],
+    run(t) {
+      him1(-207.35, 0.85, -PI / 2 - 0.3, t);
+      C2.fr.c = 'dr_shrg';
+    },
+    cam(t, u) {
+      xw5([-207.0, 1.6, 1.35], [-208.2, 0.5, 1.15], 44 - 2 * u, 0.6);
+      return [1.5, 1.2];
+    },
+  },
+  {
+    d: 5.0,
+    say: [[0.4, 'kid', 'Go flush yourself down that toilet. You and your stupid advice!']],
+    run(t) {
+      him1(-207.35, 0.85, -PI / 2 - 0.3, t, 'f_shout');
+    },
+    cam(t, u) {
+      xw5([-208.1, 0.35, 1.24], [-207.35, 0.85, 1.12], 34 - 4 * u, 0.5);
+      return ['b', 1.8];
+    },
+  },
+  {
+    d: 3.4,
+    say: [[1.3, 'jani', "Here's some more advice. For free."]],
+    on() {
+      C2.fr.c = 'dr_idle';
+    },
+    run(t) {
+      him1(-207.35, 0.85, -PI / 2 - 0.3, t);
+      C5.mid = ss(0.35, 0.8, t);
+    },
+    cam(t, u) {
+      xw5([-207.85, 0.98, 1.32], [-208.62, 0.42, 1.42], 40 - 5 * u, 0.4);
+      return [1.0, 1.4];
+    },
+  },
+  {
+    d: 1.5,
+    on() {
+      C5.mid = 0;
+      frk(1, -207.5, 1.5, PI / 2, 'dr_idle');
+    },
+    run(t) {
+      him1(-206.75, 1.6, PI / 2, t);
+      C2.fr.c = t > 0.2 && clips.m_kick ? 'm_kick' : 'dr_idle';
+      if (C2.fr.c === 'm_kick' && C5.kk !== 1) {
+        C5.kk = 1;
+        C2.fr.t = 0;
+      }
+    },
+    cam(t, u) {
+      xw5([-207.4, -0.9, 1.3], [-207.0, 1.6, 0.95], 46, 0.8);
+      return null;
+    },
+  },
+];
+const xw5 = (a, b, f, s = 0.6) => CAM(a, b, f, s);
+// prostredník: kosti sa natočia priamo do smeru, ostatné prsty sú v pästi
+const a5p = new THREE.Vector3(),
+  a5q = new THREE.Vector3(),
+  a5d = new THREE.Vector3(),
+  a5r = new THREE.Quaternion(),
+  a5w = new THREE.Quaternion(),
+  a5v = new THREE.Quaternion();
+function aim5(C, b, ch, x, y, z, k = 1) {
+  // smer v osiach hry (z hore)
+  const B_ = C.bones[BI[b]],
+    H_ = C.bones[BI[ch]];
+  if (!B_ || !H_) return;
+  B_.updateWorldMatrix(true, true);
+  B_.getWorldPosition(a5p);
+  H_.getWorldPosition(a5q);
+  a5q.sub(a5p).normalize();
+  a5d.set(x, z, -y).normalize();
+  if (k < 1) a5d.lerpVectors(a5q, a5d, k).normalize();
+  a5r.setFromUnitVectors(a5q, a5d);
+  B_.getWorldQuaternion(a5w);
+  B_.parent.getWorldQuaternion(a5v);
+  B_.quaternion.copy(a5v.invert().multiply(a5r.multiply(a5w)));
+  B_.updateWorldMatrix(false, true);
+}
+function c5Mid(C) {
+  const k = C5.mid || 0;
+  if (!k || !C) return;
+  const a = C.g.rotation.z,
+    f = [sin(a), -cos(a)], // dopredu
+    r = [-cos(a), -sin(a)]; // k jeho pravej ruke
+  C.g.updateMatrixWorld(true);
+  const D = (b, c, u, v, w) => aim5(C, b, c, f[0] * u + r[0] * v, f[1] * u + r[1] * v, w, k);
+  D('upperarm.R', 'forearm.R', 0.55, 0.35, -0.75);
+  D('forearm.R', 'hand.R', 0.5, 0.0, 0.86);
+  D('hand.R', 'finger3-1.R', 0.12, 0, 1);
+  for (const n of [2, 4, 5]) {
+    D(`finger${n}-1.R`, `finger${n}-2.R`, -0.95, 0, 0.25);
+    D(`finger${n}-2.R`, `finger${n}-3.R`, -0.15, 0, -1);
+  }
+  D('finger3-1.R', 'finger3-2.R', 0, 0, 1);
+  D('finger3-2.R', 'finger3-3.R', 0, 0, 1);
+}
+const h5q = new THREE.Quaternion(),
+  h5r = new THREE.Quaternion(),
+  h5e = new THREE.Euler();
+const FC5B2 = [
+  {
+    d: 3.6,
+    say: [[1.5, 'jani', "And don't come back without a hall pass!"]],
+    on() {
+      C5.kk = 0;
+      jp5(4.9, 3.6, PI, 'idle');
+      snd.thud(1.2);
+      snd.noise(0.25, 500, 0.5, 0.8);
+      G.jolt = 0.9;
+    },
+    run(t) {
+      const k = ss(0, 0.55, t);
+      if (t < 0.55) him1(SX + 4.9 - 0.1 * k, 1.9 - 1.5 * k, 0, min(0.5, t), 'f_stum');
+      else him1(SX + 4.8, 0.4 - 0.25 * ss(0.55, 1.0, t), 0, min(clips.f_fall.end - 0.03, t - 0.55), 'f_fall');
+      if (t > 0.9 && !C5.kk) {
+        C5.kk = 1;
+        snd.thud(0.8);
+        snd.cloth(0.8);
+      }
+    },
+    cam(t, u) {
+      FJ([3.3, -1.7, 0.95], [4.85, 1.2, 0.75], 52 - 3 * u, 0.9);
+      return null;
+    },
+  },
+  {
+    d: 3.0,
+    on() {
+      snd.latch();
+      snd.thud(0.9);
+      C5.kk = 0;
+    },
+    run(t) {
+      him1(SX + 4.8, 0.15, 0, min(clips.f_up.end - 0.03, max(0, t - 0.7)), t < 0.7 ? 'f_down' : 'f_up');
+      if (t > 1.8) him1(SX + 4.8, 0.15, 0, t);
+    },
+    cam(t, u) {
+      FJ([4.2, -1.6, 0.8], [4.8, 0.2, 0.6], 44, 0.6);
+      return null;
+    },
+  },
+  {
+    d: 5.6,
+    say: [[0.5, 'kid', "Fine. I tried it the nice way. Now I'll do it my way."]],
+    run(t) {
+      him1(SX + 4.8, 0.15, 0, t);
+    },
+    cam(t, u) {
+      FJ([4.45, -0.85, 1.2], [4.8, 0.15, 1.12], 36 - 5 * u, 0.4);
+      return ['b', 1.8];
+    },
+  },
+];
+function c5Bas() {
+  if (C1.mv || C4.bz) return;
+  C4.bz = 1;
+  C4.sg = 1;
+  c2In(-207.35, 0.85, -PI / 2, () => {
+    film(FC5B, () => {
+      C5.mid = 0;
+      C5.kk = 0;
+      $('fade').classList.add('on');
+      c2Off();
+      SH.fl = 0;
+      SH.sec = '';
+      Object.assign(TR, { x: SX + 4.9, y: 1.4, yaw: 0 });
+      film(FC5B2, () => {
+        C4.bz = 0;
+        C4.sg = 0;
+        jp5(0.9, 12, PI, 'mop');
+        Object.assign(TR, { x: SX + 4.8, y: 0.15, yaw: 0 });
+        G.camY = PI;
+        G.snap = true;
+        go('walk', 0.2);
+        cutK = null;
+        c4Step(23, 'I have the shot in my backpack. Time to follow Micky home.');
+      });
+    });
+  });
+}
+{
+  const a5 = (id, text, ok, pos, run) => {
+    const a = mkAct({
+      id,
+      z: 'sch',
+      text: typeof text === 'function' ? text : () => text,
+      ok: () => SH.in && SH.ready && !C4.bz && ok(),
+      pos,
+      run,
+      toy: 1,
+    });
+    acts.push(a);
+  };
+  a5(
+    's_c5wc',
+    'Clean the toilet',
+    () => G.c4 === 21 && SH.fl === 0 && hypot(TR.x - SX + 9.35, TR.y - 6.2) < 1.9,
+    () => [SX - 9.35, 6.75, 1.3],
+    () => c5Wc(),
+  );
+  a5(
+    's_c5ot',
+    'Leave the school',
+    () => G.c4 === 23 && SH.fl === 0 && hypot(TR.x - SX, TR.y + 10.6) < 3,
+    () => [SX, -11.2, 1.3],
+    () => c5Out(),
+  );
+  const b = acts.find((q) => q.id === 'k_bas');
+  if (b) {
+    const r = b.run,
+      t = b.text;
+    b.text = () => (G.c4 === 22 ? 'Go down to Frank' : t());
+    b.run = () => (G.c4 === 22 ? c5Bas() : r());
+  }
+}
+
+// ---- 4. injekcia z batohu a druhé sledovanie
+function c5Syr() {
+  if (C5.sy) return C5.sy;
+  const g = (C5.sy = new THREE.Group()),
+    m = (c, r = 0.3, o = {}) => {
+      const q = new THREE.MeshStandardMaterial({ color: c, roughness: r, envMap: envs[30] || envs[11], ...o });
+      return q;
+    },
+    cy = (a, b, l, y, q) => {
+      const o = new THREE.Mesh(new THREE.CylinderGeometry(a, b, l, 18), q);
+      o.position.y = y;
+      o.castShadow = true;
+      g.add(o);
+      return o;
+    },
+    wh = m(0xf2f4f2);
+  cy(0.0085, 0.0085, 0.062, 0, m(0xe8f4f8, 0.08, { transparent: true, opacity: 0.42, depthWrite: false }));
+  cy(0.0072, 0.0072, 0.044, 0.006, m(0x49a8d8, 0.2, { emissive: 0x0b3a58 }));
+  cy(0.0072, 0.0072, 0.006, -0.018, m(0x20262a, 0.6));
+  cy(0.0028, 0.0028, 0.05, -0.046, wh);
+  cy(0.0105, 0.0105, 0.003, -0.032, wh);
+  cy(0.0095, 0.0095, 0.004, -0.072, wh);
+  cy(0.0034, 0.0045, 0.012, 0.037, wh);
+  C5.cap = cy(0.0036, 0.0042, 0.03, 0.056, m(0xe8702a, 0.4));
+  g.scale.setScalar(1.55);
+  g.visible = false;
+  W.add(g);
+  return g;
+}
+const h5a = new THREE.Vector3(),
+  h5b = new THREE.Vector3();
+function c5Hand(k = 1, C = BOY) {
+  // injekcia v pravej ruke, ihlou dopredu
+  const o = c5Syr();
+  o.visible = !!k;
+  if (!k) return;
+  C.g.updateMatrixWorld(true);
+  const v = at('hand.R', C);
+  h5a.set(v.x, -v.z, v.y);
+  const w = C.bones[BI['finger2-1.R']].getWorldPosition(vB);
+  h5b.set(w.x, -w.z, w.y);
+  o.position.copy(h5a).lerp(h5b, 1.02);
+  o.position.z += 0.012;
+  h5b.set(sin(TR.yaw), -cos(TR.yaw), C5.sz ?? 0.75).normalize();
+  o.quaternion.setFromUnitVectors(h5a.set(0, 1, 0), h5b);
+}
+const HC5 = 'k1_ph',
+  A5 = [-235.0, 76],
+  wq = (x, y, z) => [A5[0] - 3000 + x, A5[1] + y, twZ(A5[0], A5[1]) + z],
+  FC5I = [
+    {
+      d: 4.8,
+      say: [[1.2, 'kid', 'Kevin, Rusty and Micky. Home from school, like good boys.']],
+      on() {
+        title_(hhmm(905), 'After school');
+        c5Syr();
+        C5.cap.visible = true;
+        music(null);
+        c5Hand(0);
+      },
+      run(t) {
+        him1(A5[0] - 3000, A5[1], 0, t);
+        c5Gang(t);
+      },
+      cam(t, u) {
+        xyW(wq(0.95, 2.1 - 0.2 * u, 1.75), wq(-0.15, -6, 0.95), 46 - 6 * u, 0.6);
+        return null;
+      },
+    },
+    {
+      d: 4.4,
+      on() {
+        snd.cloth(1, 0.15);
+      },
+      run(t) {
+        const c = clips.c_bag;
+        him1(A5[0] - 3000, A5[1], 0.5, min(t, c.end - 0.05), 'c_bag');
+        if (t > 2.9) him1(A5[0] - 3000, A5[1], 0.5, t, HC5);
+        c5Hand(t > 2.9);
+        if (t > 2.9 && !C5.kk) {
+          C5.kk = 1;
+          snd.tone(1480, 0, 0.08, 0.04);
+        }
+      },
+      cam(t, u) {
+        xyW(wq(0.75, -1.35, 1.25), wq(0, 0, 0.88), 42 - 4 * u, 0.5);
+        return null;
+      },
+    },
+    {
+      d: 6.4,
+      say: [[0.6, 'kid', 'Somnofol. One little shot. And no more Micky for a while.']],
+      on() {
+        C5.kk = 0;
+        snd.heart(6);
+      },
+      run(t) {
+        him1(A5[0] - 3000, A5[1], 0.5, t, HC5);
+        c5Hand(1);
+      },
+      cam(t, u) {
+        const o = C5.sy.position;
+        xyW([o.x + 0.22 - 0.05 * u, o.y - 0.3 + 0.06 * u, o.z + 0.05], [o.x, o.y, o.z + 0.012], 30, 0.2);
+        return [0.24, 2.6];
+      },
+    },
+    {
+      d: 4.6,
+      say: [[0.4, 'kid', 'Back in the bag. Tonight.']],
+      run(t) {
+        him1(A5[0] - 3000, A5[1], 0.35, t, t < 1.1 ? HC5 : 'idle');
+        c5Hand(t < 1.1);
+        if (t > 1.1 && !C5.kk) {
+          C5.kk = 1;
+          snd.cloth(0.7, 0.05);
+        }
+      },
+      cam(t, u) {
+        xyW(wq(0.42, -0.95, 1.22), wq(0, 0, 1.13), 38 - 5 * u, 0.4);
+        return ['b', 1.7];
+      },
+    },
+  ];
+function c5Gang(t) {
+  // chrbty partie pred hrdinom
+  const A = c4Town();
+  A.forEach((n, i) => {
+    const x = A5[0] + [-0.1, 0.55, -0.55][i],
+      y = A5[1] - 13 - [0, 0.8, 0.5][i] - t * 0.9;
+    pose1(n.C, n.w + '_walk', t * 0.95 + i * 0.3, x, y, 0, twZ(x, y), n.vo);
+  });
+}
+async function c5Out() {
+  if (C4.bz || G.st !== 'walk') return;
+  C4.bz = 1;
+  go('dett', 0);
+  C1.stay = 1;
+  $('fade').classList.add('on');
+  snd.latch();
+  say('Loading Blackwood...', 12);
+  await new Promise((r) => setTimeout(r, TEST ? 5 : 600));
+  // zo školy rovno do mesta
+  SH.in = 0;
+  SH.lv = 0;
+  SH.lim = null;
+  busPark(0);
+  document.body.classList.remove('insch');
+  schMove(0);
+  for (const g of GN.m) {
+    g.fx = null;
+    g.P = null;
+    [g.T.x, g.T.y, g.T.yaw] = GH[g.i];
+    g.C.g.visible = false;
+  }
+  busSet('off');
+  G.c4 = 25;
+  await townGo();
+  if (!WT.on) {
+    C4.bz = 0;
+    G.c4 = 23;
+    return void go('walk', 0);
+  }
+  $('fade').classList.add('on');
+  await c5At(A5[0], A5[1], 0);
+  c4Clk(905);
+  c4Town().forEach((n) => (n.on = 0));
+  C5.kk = 0;
+  C4.tl = null;
+  C4.bz = 0;
+  film(FC5I, () => {
+    c5Hand(0);
+    c5At(A5[0], A5[1], 0);
+    go('walk', 0.2);
+    cutK = null;
+    C4.tl = null;
+    c4Step(25);
+  });
+}
+const c5At = async (x, y, yaw) => {
+  wtFrame('twn', x, y);
+  WT.lp = [x, y];
+  TR.yaw = yaw;
+  G.camY = yaw + PI;
+  G.snap = true;
+  cutK = null;
+  await wtNear(1);
+};
+// cesty partie: 0 = z kaviarne, 1 = zo školy
+const TLQ = [
+  { P: TLP, s: [-172, 6.5, -PI / 2], h: [-158.5, 7.2, -PI / 2] },
+  {
+    P: [
+      [
+        [-235.0, 7],
+        [-235.0, -6.4],
+      ],
+      TLP[1],
+      [
+        [-235.0, -26],
+        [-235.0, -48],
+      ],
+    ],
+    s: [-235.0, 60, 0],
+    h: [-235.0, 75, 0],
+  },
+];
+const tq4 = () => TLQ[G.c4 === 25 ? 1 : 0];
+// ---- 5. čakanie za plotom
+const FC5W = [
+    {
+      d: 5.2,
+      say: [[0.8, 'kid', 'Now I wait. Heroes in films never have to wait this long.']],
+      run(t) {
+        him1(F4[0] - 3000, F4[1] - 0.35, PI, t, 'c_flsit');
+      },
+      cam(t, u) {
+        const z = twZ(F4[0], F4[1]);
+        xyW(wT([F4[0] + 2.0 - 0.3 * u, F4[1] - 2.3, z + 1.2]), wT([F4[0] - 0.1, F4[1] + 0.1, z + 0.72]), 46, 0.6);
+        return null;
+      },
+    },
+    {
+      d: 4.4,
+      on() {
+        $('fade').classList.add('on');
+        C5.nw = 0;
+        wtNight(1).then(() => (C5.nw = 1));
+        c4Clk(1430);
+        c4Win();
+        setTimeout(() => $('fade').classList.remove('on'), TEST ? 5 : 900);
+      },
+      run(t) {
+        him1(F4[0] - 3000, F4[1] - 0.35, PI, t, 'c_flsit');
+        if (t > 1.2 && !C5.kk) {
+          C5.kk = 1;
+          title_('23:50', 'Nearly nine hours later');
+        }
+      },
+      cam(t, u) {
+        const z = twZ(F4[0], F4[1]);
+        xyW(wT([F4[0] + 1.7, F4[1] - 2.3, z + 1.2]), wT([F4[0] - 0.1, F4[1] + 0.1, z + 0.78]), 44 - 3 * u, 0.6);
+        return null;
+      },
+    },
+    {
+      d: 5.0,
+      say: [[0.5, 'kid', 'Everybody sleeps. Even his lamp is tired. Now or never.']],
+      on() {
+        C5.kk = 0;
+      },
+      run(t) {
+        him1(F4[0] - 3000, F4[1] - 0.1, PI, t);
+        P1.h.z += 0.0;
+      },
+      cam(t, u) {
+        const z = twZ(F4[0], F4[1]);
+        xyW(wT([F4[0] + 0.55, F4[1] + 0.85, z + 1.42]), wT([F4[0], F4[1] - 0.1, z + 1.12]), 38 - 5 * u, 0.4);
+        return ['b', 1.6];
+      },
+    },
+  ],
+  D5 = [-242.85, -13.0]; // vchodové dvere
+TWAC.push(
+  ...[
+    TWA_(
+      't_c5w',
+      'Hide and wait',
+      F4[0],
+      F4[1] + 0.2,
+      () => {
+        if (CP.mv || !$('ask').hidden) return;
+        ask('It is ' + hhmm(G.clk) + '. Micky will be awake for hours.', [
+          [
+            'Wait until 23:50',
+            () => {
+              C5.kk = 0;
+              film(FC5W, () => {
+                c4Clk(1430);
+                Object.assign(TR, { x: -237.4 - 3000, y: -28, yaw: PI / 2 });
+                G.camY = -PI / 2;
+                go('walk', 0.2);
+                cutK = null;
+                c4Step(27, 'Around the house, to the front door. Quietly.');
+              });
+            },
+          ],
+          ['Not yet', () => {}],
+        ]);
+      },
+      () => G.c4 === 26,
+      1.5,
+      2.2,
+    ),
+    TWA_(
+      't_c5d',
+      () => (G.c4 === 27 ? 'Pick the lock' : 'Go in, quietly'),
+      D5[0],
+      D5[1],
+      () => (G.c4 === 27 ? c5Lock() : c5Go()),
+      () => G.c4 === 27 || G.c4 === 28,
+      1.25,
+      1.9,
+    ),
+  ],
+);
+
+// ---- 6. zámok: päť kolíkov, zlé poradie a hlučné chyby zobudia otca
+function c5LkUi(on) {
+  let e = $('l5');
+  if (!e) {
+    e = document.createElement('div');
+    e.id = 'l5';
+    e.innerHTML = '<canvas></canvas>';
+    const s = document.createElement('style');
+    s.textContent =
+      '#l5{position:absolute;left:50%;top:max(58px,8vh);transform:translateX(-50%);width:min(760px,90vw,118vh);pointer-events:none}#l5[hidden]{display:none}#l5 canvas{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 40px #000a)}';
+    document.head.append(s);
+    hud.append(e);
+  }
+  e.hidden = !on;
+  return e.firstChild;
+}
+function c5LkNew() {
+  const o = [0, 1, 2, 3, 4];
+  for (let i = 4; i > 0; i--) {
+    const j = (Math.random() * (i + 1)) | 0;
+    [o[i], o[j]] = [o[j], o[i]];
+  }
+  return {
+    o, // poradie, v akom kolíky držia
+    p: o.map((_, i) => ({ h: 0, v: 0, set: 0, z: 0.5 + 0.32 * Math.random(), L: 0.3 + 0.12 * ((i * 3) % 4), hold: 0 })),
+    s: 0,
+    nz: 0,
+    pk: 3,
+    n: 0,
+    sh: 0,
+    ms: null,
+    a: 0,
+  };
+}
+function c5LkDraw(c, w) {
+  const S_ = 2,
+    W_ = 760,
+    H_ = 372;
+  if (c.width !== W_ * S_) {
+    c.width = W_ * S_;
+    c.height = H_ * S_;
+  }
+  const x = c.getContext('2d');
+  x.setTransform(S_, 0, 0, S_, 0, 0);
+  x.clearRect(0, 0, W_, H_);
+  const jx = w.sh > 0 ? (Math.random() - 0.5) * 9 * w.sh : 0;
+  x.translate(jx, 0);
+  const rr = (a, b, d, e, r, f) => {
+      x.beginPath();
+      x.roundRect(a, b, d, e, r);
+      x.fillStyle = f;
+      x.fill();
+    },
+    gr = (y0, y1, ...q) => {
+      const g = x.createLinearGradient(0, y0, 0, y1);
+      q.forEach((k, i) => g.addColorStop(i / (q.length - 1), k));
+      return g;
+    },
+    SHR = 196, // deliaca čiara
+    PX = (i) => 196 + i * 88;
+  // teleso zámku v reze
+  rr(60, 14, 640, 296, 26, gr(14, 310, '#c9a75a', '#8f6c2c', '#5d441a'));
+  rr(68, 22, 624, 280, 20, gr(22, 302, '#a9853c', '#7d5d26', '#4c3714'));
+  // valček
+  rr(68, SHR, 624, 106, 6, gr(SHR, SHR + 106, '#d9bd78', '#a98440', '#6d5020'));
+  rr(68, SHR + 46, 600, 44, 8, gr(SHR + 46, SHR + 90, '#120d06', '#2a2010'));
+  for (let i = 0; i < 40; i++) {
+    x.fillStyle = `rgba(255,240,200,${0.02 + 0.02 * (i % 3)})`;
+    x.fillRect(70 + ((i * 97) % 610), 24 + ((i * 53) % 270), 60, 1);
+  }
+  w.p.forEach((q, i) => {
+    const X = PX(i),
+      cw = 34,
+      up = q.h * 74, // zdvih
+      kl = 62, // dĺžka kľúčového kolíka
+      yb = SHR + 60 - up, // spodok kolíka
+      cut = yb - kl + 2 + (1 - q.z) * 0; // rez medzi kolíkmi
+    // komora
+    rr(X - cw / 2 - 3, 40, cw + 6, SHR + 50 - 40, 4, '#0d0a05');
+    // pružina
+    x.strokeStyle = '#b9c2c6';
+    x.lineWidth = 3;
+    x.beginPath();
+    const y0 = 46,
+      dl = 44 + 26 * q.L,
+      yt = cut - dl;
+    for (let k = 0; k <= 48; k++) {
+      const a = k / 48,
+        yy = lerp(y0, yt, a),
+        xx = X + sin(a * 6 * PI * 2) * (cw / 2 - 5);
+      k ? x.lineTo(xx, yy) : x.moveTo(xx, yy);
+    }
+    x.stroke();
+    // horný a kľúčový kolík
+    rr(X - cw / 2, yt, cw, dl - 1.5, 4, gr(0, 1, '#9aa6ac', '#9aa6ac'));
+    rr(X - cw / 2 + 4, yt + 3, 7, dl - 8, 3, '#dfe7ea');
+    const g = q.set ? ['#8fd87a', '#dcf7d2'] : ['#d8a23a', '#ffe3a0'];
+    x.beginPath();
+    x.moveTo(X - cw / 2, cut);
+    x.lineTo(X + cw / 2, cut);
+    x.lineTo(X + cw / 2, yb - 12);
+    x.lineTo(X + 5, yb);
+    x.lineTo(X - 5, yb);
+    x.lineTo(X - cw / 2, yb - 12);
+    x.closePath();
+    x.fillStyle = g[0];
+    x.fill();
+    rr(X - cw / 2 + 4, cut + 4, 7, kl - 22, 3, g[1]);
+    // správna výška
+    const zy = SHR + 60 - q.z * 74 - kl + 2;
+    if (!q.set) {
+      x.fillStyle = 'rgba(255,255,255,.16)';
+      x.fillRect(X - cw / 2 - 9, zy - 5, 6, 10);
+      x.fillRect(X + cw / 2 + 3, zy - 5, 6, 10);
+      if (i === w.s && abs(q.h - q.z) < c5Tol(w)) {
+        x.fillStyle = '#ffe27a';
+        x.fillRect(X - cw / 2 - 11, zy - 6, 9, 12);
+        x.fillRect(X + cw / 2 + 2, zy - 6, 9, 12);
+      }
+    } else {
+      // ako dlho ešte drží
+      x.strokeStyle = q.hold < 5 ? '#ff6a4a' : '#8fd87a';
+      x.lineWidth = 5;
+      x.beginPath();
+      x.arc(X, 332, 12, -PI / 2, -PI / 2 + 2 * PI * clamp(q.hold / HOLD5));
+      x.stroke();
+    }
+    if (i === w.s) {
+      x.fillStyle = '#ffc428';
+      x.beginPath();
+      x.moveTo(X, 318);
+      x.lineTo(X - 10, 334);
+      x.lineTo(X + 10, 334);
+      x.fill();
+    }
+  });
+  // šperhák
+  const q = w.p[w.s],
+    X = PX(w.s),
+    y = SHR + 60 - q.h * 74 * (q.set ? 0 : 1) + 6;
+  x.strokeStyle = '#1c2024';
+  x.lineWidth = 11;
+  x.lineCap = 'round';
+  x.lineJoin = 'round';
+  const pth = () => {
+    x.beginPath();
+    x.moveTo(-20, SHR + 92);
+    x.lineTo(60, SHR + 78);
+    x.quadraticCurveTo(X - 60, SHR + 78, X - 16, y + 12);
+    x.lineTo(X, y);
+  };
+  pth();
+  x.stroke();
+  x.strokeStyle = '#aeb9bf';
+  x.lineWidth = 6;
+  pth();
+  x.stroke();
+  // zvyšné šperháky
+  for (let i = 0; i < 3; i++) {
+    x.globalAlpha = i < w.pk ? 1 : 0.2;
+    rr(618 + i * 26, 324, 6, 34, 3, i < w.pk ? '#d5dde1' : '#6a7074');
+    rr(615 + i * 26, 344, 12, 18, 4, i < w.pk ? '#c23a2c' : '#4a3a38');
+  }
+  x.globalAlpha = 1;
+}
+const HOLD5 = 34,
+  c5Tol = (w) => 0.105 - 0.011 * w.n;
+function c5Lock() {
+  if (C4.bz || CP.mv) return;
+  C4.bz = 1;
+  C4.mn = 1;
+  CE.van = 1;
+  CE.bx = -3000;
+  ceDom();
+  ceS(async () => {
+    const z = twZ(D5[0], D5[1] + 0.8),
+      H = [D5[0] + 0.12, D5[1] + 0.62, 0, 'c_reach'];
+    cin(
+      H,
+      shot(
+        [D5[0] + 1.7, D5[1] + 2.7, z + 1.5],
+        [D5[0], D5[1] + 0.1, z + 1.0],
+        46,
+        [D5[0] + 1.2, D5[1] + 1.9, z + 1.35],
+        [D5[0], D5[1], z + 1.0],
+        5,
+      ),
+    );
+    await ln4('kid', 'Locked. Of course. And this lock is better than the last one.');
+    let r = 'x';
+    while (r !== 'ok') {
+      const w = (C5.lk = c5LkNew()),
+        cv_ = c5LkUi(1);
+      r = await mini({
+        title: ' ',
+        btn: [
+          ['◀ Pin (A)', 'l'],
+          ['Lift (hold E)', 'a'],
+          ['Pin (D) ▶', 'r'],
+          ['Leave (Q)', 'x'],
+        ],
+        h: [...H.slice(0, 3), 'idle'],
+        cam: () => {
+          CAM([CE.bx + D5[0] + 0.42, D5[1] + 1.0, z + 1.12], [CE.bx + D5[0] - 0.1, D5[1], z + 0.98], 40, 0.25);
+          return null;
+        },
+        tick(dt) {
+          const q = w.p[w.s],
+            on = CE.k.a && !q.set,
+            bd = w.o[w.n] === w.s; // tento kolík práve drží
+          BOY.g.visible = false;
+          w.sh = max(0, w.sh - dt * 4);
+          if (w.ms && (w.ms[1] -= dt) < 0) w.ms = null;
+          if (!on && !w.a) {
+            const d = (CE.kp.r ? 1 : 0) - (CE.kp.l ? 1 : 0);
+            if (d) {
+              w.s = (w.s + d + 5) % 5;
+              snd.tone(900, 0, 0.03, 0.03);
+            }
+          }
+          if (on) {
+            w.a = 1;
+            // kolík, ktorý drží, ide ťažko a trhane; ostatné behajú voľne
+            const sp = bd ? 0.42 + 0.26 * sin((G.time || 0) * 9 + w.s) : 1.5;
+            q.h = min(1, q.h + dt * sp);
+            if (bd && (w.tk = (w.tk || 0) - dt) < 0) {
+              w.tk = 0.13;
+              snd.tone(1250 + 500 * q.h, 0, 0.018, 0.05, 'square');
+              w.sh = max(w.sh, 0.12);
+            }
+            if (q.h >= 1) {
+              // až na doraz: šperhák sa ohýba
+              w.nz = min(1, w.nz + dt * 0.55);
+              w.sh = max(w.sh, 0.4);
+              if ((w.bn = (w.bn || 0) + dt) > 0.7) {
+                w.bn = 0;
+                c5LkBad(w, 'Too far! The pick is bending.', 1);
+              }
+            }
+          } else {
+            if (w.a) {
+              w.a = 0;
+              w.bn = 0;
+              const ok = abs(q.h - q.z) < c5Tol(w);
+              if (ok && bd) {
+                q.set = 1;
+                q.h = q.z;
+                q.hold = HOLD5;
+                w.n++;
+                snd.tone(1900, 0, 0.05, 0.14, 'square');
+                snd.tone(2500, 0.05, 0.12, 0.08);
+                w.ms = [w.n < 5 ? 'Click! One more pin is set.' : 'Click!', 1.4];
+              } else if (q.h > 0.25) {
+                if (bd) c5LkBad(w, q.h > q.z ? 'Too high. It slipped.' : 'Too low. It slipped.', 0);
+                else {
+                  w.ms = ['This pin is loose. Another one is holding.', 1.3];
+                  w.nz = min(1, w.nz + 0.05);
+                  snd.tone(700, 0, 0.03, 0.05);
+                }
+              }
+            }
+            if (!q.set) q.h = max(0, q.h - dt * 5);
+          }
+          w.p.forEach((k, i) => {
+            if (k !== q && !k.set) k.h = max(0, k.h - dt * 5);
+            if (k.set && w.n < 5 && (k.hold -= dt) <= 0) {
+              // kolík povolil: vráti sa a znova je na rade
+              k.set = 0;
+              const a = w.o.indexOf(i);
+              w.o.splice(a, 1);
+              w.n--;
+              w.o.splice(w.n, 0, i);
+              snd.tone(420, 0, 0.12, 0.12, 'square', 200);
+              w.ms = ['A pin slipped back!', 1.5];
+            }
+          });
+          w.nz = max(0, w.nz - dt * 0.035);
+          $('cet').textContent = w.ms
+            ? w.ms[0]
+            : w.nz > 0.6
+              ? "Quiet! Micky's dad is moving..."
+              : on
+                ? bd
+                  ? 'This one is holding. Let go when it lights up!'
+                  : 'It moves too easily...'
+                : 'Find the pin that holds. Lift it and let go at the light. Noise:';
+          $('cep').className = w.nz > 0.6 ? '' : 'hot';
+          $('cep').style.width = w.nz * 100 + '%';
+          c5LkDraw(cv_, w);
+          if (w.n >= 5 || TSL) return mEnd('ok');
+          if (w.nz >= 1) return mEnd('dad');
+          if (w.pk <= 0) return mEnd('pk');
+          if (CE.kp.x) return mEnd('x');
+        },
+      });
+      $('cep').className = '';
+      c5LkUi(0);
+      BOY.g.visible = true;
+      if (r === 'ok') break;
+      if (r === 'x') {
+        C4.mn = 0;
+        CE.van = 0;
+        CE.h = CE.cam = null;
+        C4.bz = 0;
+        cutK = null;
+        return void go('walk', 0.2);
+      }
+      cin(
+        [D5[0] + 0.9, D5[1] + 0.75, 0.4, 'f_cower'],
+        shot([D5[0] + 2.4, D5[1] + 2.6, z + 1.25], [D5[0] + 0.7, D5[1] + 0.6, z + 0.75], 46),
+      );
+      if (r === 'dad') {
+        await ln4('mdad', 'Is somebody there?', 0.8);
+        await ln4('kid', "Don't breathe. Don't breathe.", 1.2);
+      } else await ln4('kid', 'All broken. Good thing I made more in the workshop.');
+      cin(H);
+    }
+    // otvorené
+    snd.latch();
+    snd.noise(0.9, 300, 0.1, 0.9, 0.35, 0.2);
+    cin(H, shot([D5[0] + 1.35, D5[1] + 1.9, z + 1.35], [D5[0], D5[1] + 0.1, z + 1.0], 44));
+    await ln4('kid', 'And open. Quiet as a mouse now.');
+    C4.mn = 0;
+    CE.van = 0;
+    CE.h = CE.cam = null;
+    C4.bz = 0;
+    G.c4 = 28;
+    save();
+    autosave();
+    c5Go();
+  });
+}
+function c5LkBad(w, t, hard) {
+  w.ms = [t, 1.5];
+  w.sh = 1;
+  w.nz = min(1, w.nz + 0.17);
+  snd.tone(240, 0, 0.16, 0.2, 'square', 120);
+  snd.noise(0.12, 2600, 0.3, 0.9);
+  // stratí sa posledný nastavený kolík
+  if (w.n > 0) {
+    w.n--;
+    const k = w.p[w.o[w.n]];
+    k.set = 0;
+  }
+  w.er = (w.er || 0) + 1;
+  if (hard || w.er >= 3) {
+    w.er = 0;
+    w.pk--;
+    snd.tone(2100, 0.05, 0.08, 0.2, 'square', 700);
+    w.ms = [w.pk > 0 ? 'Crack! The pick broke.' : 'Crack! That was the last one.', 1.6];
+  }
+}
+// ---- 7. dom: chodba, obývačka so spiacim otcom, schody, Mickyho izba
+const MX5 = -16000,
+  R5 = [1.4, 7.0, 1.7], // Mickyho izba (stred, okno, výška)
+  UP5 = 1.7,
+  CAN5 = [
+    [-2.35, 3.05],
+    [-3.1, 3.75],
+    [-4.0, 2.95],
+    [-4.45, 3.9],
+    [-5.15, 3.35],
+  ];
+PLS.mic = {
+  k: 'mic',
+  n: "Micky's house",
+  n_: "Micky's house",
+  N: [],
+  A: [],
+  o: {},
+  f: {},
+  X: MX5,
+  out: [D5[0], D5[1] + 0.9, PI],
+  key: [0x9fb8e8, 0.55, 0.35, -0.5, 0.8],
+  pr: [0.46, 0.5, 0.64],
+  b: [-6.05, 0.2, 3.1, 10.1],
+  cy: 2.5,
+};
+const mcZ = (x, y) =>
+  y < 4.6 || x - MX5 > -4.85 ? (y > 7.0 ? UP5 : 0) : y >= 7.3 ? UP5 : 0.17 * min(10, Math.floor((y - 4.6) / 0.27 + 0.35) + 0);
+async function c5McMk(P) {
+  await loadPl('hos'); // spoločné prostredie a pohyby interiérov
+  for (const n of ['plank', 'plank_n', 'carpet', 'carpet_n', 'walnut', 'rug', 'velr'])
+    if (!T[n]) {
+      T[n] = await tex(n + '.jpg', !/_n/.test(n));
+      T[n].wrapS = T[n].wrapT = THREE.RepeatWrapping;
+    }
+  const g = (P.g = new THREE.Group());
+  g.visible = false;
+  C1.g.add(g);
+  P.ei = { value: new THREE.Vector3(...P.pr) };
+  P.sun = { value: 0.5 };
+  P.gl = [];
+  P.gr = {};
+  P.E = {};
+  const mt = (c, r = 0.8, o = {}) => {
+      const m = new THREE.MeshStandardMaterial({ color: c, roughness: r, envMap: envs[28], ...o });
+      m.envRef = P.ei;
+      m.sunRef = P.sun;
+      m.onBeforeCompile = M_ENV(P.ei, P.sun);
+      return m;
+    },
+    add = (ge, m, x = 0, y = 0, z = 0, sh = 1) => {
+      const o = new THREE.Mesh(ge, m);
+      o.position.set(P.X + x, y, z);
+      o.castShadow = !!sh;
+      o.receiveShadow = true;
+      g.add(o);
+      return o;
+    },
+    // kváder s UV v metroch
+    bx = (x0, x1, y0, y1, z0, z1, m, sh = 1) => {
+      const ge = bxG(x0, x1, y0, y1, z0, z1),
+        p = ge.attributes.position,
+        n = ge.attributes.normal,
+        u = ge.attributes.uv,
+        k = m.userData.k;
+      if (k)
+        for (let i = 0; i < p.count; i++) {
+          const a = abs(n.getX(i)),
+            c = abs(n.getZ(i));
+          c > 0.5
+            ? u.setXY(i, p.getX(i) / k[0], p.getY(i) / k[1])
+            : a > 0.5
+              ? u.setXY(i, p.getY(i) / k[0], p.getZ(i) / k[1])
+              : u.setXY(i, p.getX(i) / k[0], p.getZ(i) / k[1]);
+        }
+      return add(ge, m, 0, 0, 0, sh);
+    },
+    sol = (x0, y0, x1, y1, h = 3) => c4Sol(P, [P.X + x0, y0, P.X + x1, y1, h]),
+    wt_ = (w, h, f, k) => {
+      const t = cTx(w, h, f);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      const m = mt(0xffffff, 0.92, { map: t });
+      m.userData.k = k;
+      return m;
+    },
+    wpG = wt_(
+      256,
+      256,
+      (x) => {
+        x.fillStyle = '#7f8f72';
+        x.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 8; i++) {
+          x.fillStyle = i % 2 ? '#8b9a7d' : '#76866a';
+          x.fillRect(i * 32, 0, 32, 256);
+          x.fillStyle = '#a7b295';
+          x.fillRect(i * 32, 0, 2, 256);
+        }
+      },
+      [1.1, 1.1],
+    ),
+    wpL = wt_(
+      512,
+      512,
+      (x) => {
+        x.fillStyle = '#a5785a';
+        x.fillRect(0, 0, 512, 512);
+        for (let i = 0; i < 4; i++)
+          for (let j = 0; j < 4; j++) {
+            const X = i * 128 + (j % 2) * 64,
+              Y = j * 128 + 64;
+            for (const dx of [0, -512]) {
+              x.fillStyle = '#8e6247';
+              x.beginPath();
+              x.ellipse(X + dx + 64, Y, 38, 52, 0, 0, 7);
+              x.fill();
+              x.fillStyle = '#b98b68';
+              x.beginPath();
+              x.ellipse(X + dx + 64, Y, 22, 32, 0, 0, 7);
+              x.fill();
+            }
+          }
+      },
+      [1.5, 1.5],
+    ),
+    wh = mt(0xdcd8cc, 0.6),
+    ce_ = mt(0xcfcabc, 0.95),
+    wd = mt(0x7a5233, 0.6, { map: T.walnut }),
+    dk = mt(0x3a2a1e, 0.6),
+    met = mt(0x9aa4aa, 0.3, { metalness: 0.7 }),
+    pl = mt(0xb08a62, 0.45, { map: T.plank, normalMap: T.plank_n }),
+    cp = mt(0xa4aec0, 0.97, { map: T.carpet, normalMap: T.carpet_n });
+  pl.userData.k = [1.2, 1.2];
+  cp.userData.k = [1, 1];
+  wd.userData.k = [1, 1];
+  const wall = (x0, x1, y0, y1, z0, z1, m) => {
+      // stena so soklom a so soklovou lištou
+      bx(x0, x1, y0, y1, z0, z1, m);
+      if (z0 < 0.05 || abs(z0 - UP5) < 0.01) bx(x0 - 0.012, x1 + 0.012, y0 - 0.012, y1 + 0.012, z0, z0 + 0.1, wh, 0);
+    },
+    H = 2.55;
+  // podlahy a stropy
+  bx(-6.2, -1.25, 0, 4.7, -0.1, 0, cp, 0);
+  bx(-1.25, 1.35, 0, 4.7, -0.1, 0, pl, 0);
+  bx(-6.2, 1.35, 0, 4.7, H, H + 0.1, ce_, 0);
+  bx(-6.2, -0.4, 7.3, 8.8, UP5 - 0.1, UP5, pl, 0);
+  bx(-6.2, -0.4, 4.6, 8.8, UP5 + H, UP5 + H + 0.1, ce_, 0);
+  // steny: chodba
+  wall(1.25, 1.35, 0, 4.7, 0, H, wpG);
+  wall(-1.25, -0.52, -0.1, 0, 0, H, wpG);
+  wall(0.52, 1.35, -0.1, 0, 0, H, wpG);
+  bx(-0.52, 0.52, -0.1, 0, 2.12, H, wpG);
+  wall(-1.25, 1.35, 4.6, 4.7, 0, H, wpG);
+  // medzi chodbou a obývačkou, otvor 1.7–2.9
+  for (const [a, b] of [
+    [0, 1.7],
+    [2.9, 4.6],
+  ]) {
+    wall(-1.3, -1.25, a, b, 0, H, wpG);
+    wall(-1.35, -1.3, a, b, 0, H, wpL);
+    sol(-1.35, a, -1.25, b);
+  }
+  bx(-1.35, -1.25, 1.7, 2.9, 2.15, H, wpL);
+  for (const y of [1.66, 2.88]) bx(-1.38, -1.22, y, y + 0.06, 0, 2.18, wh);
+  bx(-1.38, -1.22, 1.66, 2.94, 2.12, 2.2, wh);
+  // obývačka
+  wall(-6.2, -6.1, 0, 4.7, 0, H, wpL);
+  wall(-6.2, -1.35, -0.1, 0, 0, H, wpL);
+  wall(-4.9, -1.35, 4.6, 4.7, 0, H, wpL);
+  bx(-6.2, -4.9, 4.6, 4.7, 2.3, H, wpL);
+  sol(-4.9, 4.6, 1.4, 4.8);
+  sol(-6.4, -0.3, -0.52, 0.0);
+  sol(0.52, -0.3, 1.4, 0.0);
+  sol(1.25, 0, 1.5, 4.8);
+  sol(-6.4, 0, -6.1, 8.9);
+  // schody
+  for (let i = 0; i < 10; i++) {
+    bx(-6.1, -4.9, 4.6 + i * 0.27, 7.35, 0.17 * i, 0.17 * (i + 1) - 0.03, wh);
+    bx(-6.1, -4.9, 4.58 + i * 0.27, 4.6 + (i + 1) * 0.27, 0.17 * (i + 1) - 0.03, 0.17 * (i + 1), wd);
+  }
+  wall(-4.9, -4.8, 4.7, 7.3, 0, UP5 + H, wpG);
+  wall(-6.2, -6.1, 4.7, 8.8, 0, UP5 + H, wpG);
+  sol(-4.9, 4.6, -4.75, 7.3);
+  {
+    // zábradlie
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 3.2, 12), wd);
+    r.position.set(P.X - 4.97, 5.95, 1.72);
+    r.rotation.x = 0.562;
+    r.castShadow = true;
+    g.add(r);
+  }
+  // horná chodba
+  wall(-4.8, -0.4, 7.2, 7.3, UP5, UP5 + H, wpG);
+  wall(-6.2, -0.4, 8.8, 8.9, UP5, UP5 + H, wpG);
+  sol(-4.8, 7.1, -0.4, 7.3);
+  sol(-6.3, 8.8, -0.4, 9.0);
+  // stena s dverami do izby (dvere y 7.55–8.45)
+  wall(-0.5, -0.42, 7.2, 7.55, UP5, UP5 + H, wpG);
+  wall(-0.5, -0.42, 8.45, 8.9, UP5, UP5 + H, wpG);
+  bx(-0.5, -0.42, 7.55, 8.45, UP5 + 2.08, UP5 + H, wpG);
+  sol(-0.55, 7.1, -0.37, 7.55);
+  sol(-0.55, 8.45, -0.37, 9.0);
+  for (const y of [7.51, 8.43]) bx(-0.54, -0.36, y, y + 0.06, UP5, UP5 + 2.1, wh);
+  bx(-0.54, -0.36, 7.51, 8.49, UP5 + 2.05, UP5 + 2.13, wh);
+  const door = (w, h, sg) => {
+    const d = new THREE.Group(),
+      m = mt(0xc9b48e, 0.55),
+      p = (a, b, c, e, q, y) => {
+        const o = new THREE.Mesh(bxG(a, b, -y, y, c, e), q);
+        o.castShadow = o.receiveShadow = true;
+        d.add(o);
+      };
+    p(0, w, 0.01, h, m, 0.02);
+    for (const [c, e] of [
+      [0.18, 0.95],
+      [1.1, h - 0.16],
+    ])
+      for (const k of [0, 1]) p(0.1 + (k * (w - 0.1)) / 2, w / 2 - 0.04 + (k * (w - 0.1)) / 2, c, e, mt(0xb49d76, 0.6), 0.027);
+    p(w - 0.1, w - 0.06, 1.0, 1.04, met, 0.07);
+    p(w - 0.2, w - 0.06, 1.0, 1.03, met, 0.075);
+    if (sg) {
+      const t = cTx(256, 160, (x) => {
+          x.fillStyle = '#f0d9a0';
+          x.fillRect(0, 0, 256, 160);
+          x.fillStyle = '#c23a2c';
+          x.font = '700 40px Impact,sans-serif';
+          x.textAlign = 'center';
+          x.fillText("MICKY'S", 128, 52);
+          x.fillText('ROOM', 128, 98);
+          x.font = '700 24px Impact,sans-serif';
+          x.fillStyle = '#2f5a48';
+          x.fillText('NO GIRLS. NO BATHS.', 128, 138);
+        }),
+        o = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.225), mt(0xffffff, 0.8, { map: t }));
+      o.rotation.set(PI / 2, PI, 0);
+      o.position.set(w / 2, 0.031, 1.42);
+      d.add(o);
+    }
+    g.add(d);
+    return d;
+  };
+  P.d1 = door(1.0, 2.1); // vchod
+  P.d1.position.set(P.X - 0.5, -0.05, 0);
+  P.d2 = door(0.86, 2.04, 1); // izba
+  P.d2.position.set(P.X - 0.46, 7.57, UP5);
+  P.d2.rotation.z = PI / 2;
+  {
+    const k = door(0.9, 2.06);
+    k.position.set(P.X + 0.45, 4.6, 0);
+    k.rotation.z = PI;
+  }
+  // chodba: polička s kľúčmi, vešiak, topánky, rohož, zrkadlo
+  bx(1.0, 1.25, 1.15, 1.95, 0.98, 1.02, wd);
+  bx(1.18, 1.25, 1.15, 1.95, 1.02, 1.12, wd);
+  for (const y of [1.22, 1.86]) bx(1.1, 1.25, y, y + 0.03, 0.82, 0.98, dk);
+  {
+    const b = add(new THREE.CylinderGeometry(0.075, 0.05, 0.035, 24), mt(0x3a6a9a, 0.3), 1.1, 1.4, 1.038);
+    b.rotation.x = PI / 2;
+    const k = (P.ky = new THREE.Group()),
+      r = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.003, 8, 20), met),
+      f = new THREE.Mesh(bxG(-0.016, 0.016, -0.05, 0.0, -0.006, 0.006), mt(0x15181c, 0.4)),
+      l = new THREE.Mesh(bxG(-0.005, 0.005, 0.0, 0.045, -0.002, 0.002), met),
+      d = new THREE.Mesh(new THREE.SphereGeometry(0.014, 12, 10), mt(0xc23a2c, 0.4));
+    d.position.set(0.03, 0.012, 0);
+    k.add(r, f, l, d);
+    k.position.set(P.X + 1.1, 1.68, 1.03);
+    k.rotation.z = 0.6;
+    k.scale.setScalar(1.3);
+    g.add(k);
+  }
+  bx(1.2, 1.25, 2.5, 3.7, 1.55, 1.63, wd);
+  [0x3a4a5a, 0x7a3a2a, 0x5a5a3a].forEach((c, i) => {
+    const ge = new THREE.CylinderGeometry(0.07, 0.17, 0.85, 14, 6, false),
+      p = ge.attributes.position;
+    for (let j = 0; j < p.count; j++) p.setX(j, p.getX(j) * (0.55 + 0.1 * sin(p.getY(j) * 14 + i)));
+    ge.computeVertexNormals();
+    const o = add(ge, mt(c, 0.95), 1.13, 2.7 + i * 0.4, 1.2);
+    o.rotation.x = PI / 2;
+  });
+  bx(0.9, 1.25, 2.5, 3.6, 0, 0.32, wd);
+  sol(0.92, 2.45, 1.3, 3.65, 0.4);
+  sol(1.0, 1.1, 1.3, 2.0, 1.1);
+  bx(-0.45, 0.45, 0.25, 0.85, 0, 0.015, mt(0x5a4632, 1), 0);
+  // obývačka: kreslo s otcom, televízor, stolík, knižnica, gauč, okná
+  const so = mt(0x8a9a72, 0.95),
+    ax = -3.35,
+    ay = 1.95;
+  bx(ax - 0.42, ax + 0.42, ay - 0.4, ay + 0.42, 0.1, 0.4, so);
+  bx(ax - 0.5, ax + 0.5, ay + 0.3, ay + 0.5, 0.1, 1.08, so);
+  for (const s of [-1, 1]) bx(ax + s * 0.42 - 0.09, ax + s * 0.42 + 0.09, ay - 0.42, ay + 0.42, 0.1, 0.6, so);
+  bx(ax - 0.34, ax + 0.34, ay - 0.36, ay + 0.3, 0.38, 0.47, mt(0x9aaa80, 0.95));
+  sol(ax - 0.52, ay - 0.45, ax + 0.52, ay + 0.52, 1.1);
+  bx(-4.2, -2.5, 0.06, 0.5, 0, 0.46, wd);
+  sol(-4.25, 0, -2.45, 0.55, 1);
+  {
+    bx(-3.95, -2.75, 0.24, 0.3, 0.52, 1.24, mt(0x101214, 0.3));
+    bx(-3.5, -3.2, 0.2, 0.34, 0.46, 0.52, dk);
+    const t = (P.tv = cTx(128, 72, (x) => {
+      const q = x.createLinearGradient(0, 0, 0, 72);
+      q.addColorStop(0, '#5f8fd0');
+      q.addColorStop(0.55, '#b8d0e8');
+      q.addColorStop(0.56, '#3a6a4a');
+      q.addColorStop(1, '#1f3a2a');
+      x.fillStyle = q;
+      x.fillRect(0, 0, 128, 72);
+      x.fillStyle = '#e8d8b0';
+      x.fillRect(54, 26, 20, 30);
+      x.fillStyle = '#d8a080';
+      x.beginPath();
+      x.arc(64, 22, 8, 0, 7);
+      x.fill();
+    }));
+    const o = add(new THREE.PlaneGeometry(1.14, 0.66), (P.tvm = new THREE.MeshBasicMaterial({ map: t })), -3.35, 0.304, 0.88, 0);
+    o.rotation.set(PI / 2, PI, 0);
+  }
+  bx(-3.75, -2.95, 0.85, 1.2, 0.36, 0.4, wd);
+  for (const [a, b] of [
+    [-3.72, 0.88],
+    [-3.02, 0.88],
+    [-3.72, 1.13],
+    [-3.02, 1.13],
+  ])
+    bx(a, a + 0.05, b, b + 0.05, 0, 0.36, dk);
+  sol(-3.78, 0.82, -2.92, 1.23, 0.5);
+  const canG = new THREE.CylinderGeometry(0.031, 0.031, 0.115, 18),
+    canM = mt(0xc9a23a, 0.3, { metalness: 0.6 });
+  for (const [a, b] of [
+    [-3.6, 1.0],
+    [-3.45, 1.08],
+    [-3.2, 0.98],
+  ]) {
+    const o = add(canG, canM, a, b, 0.458);
+    o.rotation.x = PI / 2;
+  }
+  P.can = CAN5.map(([a, b], i) => {
+    const o = add(canG, canM, a, b, i % 2 ? 0.031 : 0.058);
+    i % 2 ? (o.rotation.z = i * 1.3) : (o.rotation.x = PI / 2);
+    return { o, x: a, y: b, h0: o.position.clone(), t: -1, i };
+  });
+  // knižnica pri zadnej stene
+  bx(-3.9, -2.4, 4.3, 4.6, 0, 1.9, wd);
+  for (let k = 0; k < 4; k++) {
+    bx(-3.84, -2.46, 4.285, 4.31, 0.1 + k * 0.45, 0.48 + k * 0.45, dk, 0);
+    for (let i = 0, p = 0; p < 1.2; i++) {
+      const w = 0.03 + ((i * 7 + k * 3) % 4) * 0.011,
+        h = 0.22 + ((i * 5 + k) % 4) * 0.035;
+      if ((i * 3 + k) % 7)
+        bx(
+          -3.8 + p,
+          -3.8 + p + w,
+          4.262,
+          4.3,
+          0.1 + k * 0.45,
+          0.1 + k * 0.45 + h,
+          mt([0x8a3a2a, 0x2f5a78, 0xb08a3a, 0x3f6a48, 0x6a4a7a, 0xcfc4a8][(i * 5 + k) % 6], 0.8),
+          0,
+        );
+      p += w + 0.004;
+    }
+  }
+  sol(-3.95, 4.2, -2.35, 4.7, 1.9);
+  // gauč pri ľavej stene
+  bx(-6.05, -5.25, 0.7, 2.5, 0.08, 0.42, so);
+  bx(-6.08, -5.85, 0.7, 2.5, 0.08, 0.9, so);
+  for (const y of [0.62, 2.42]) bx(-6.05, -5.25, y, y + 0.16, 0.08, 0.6, so);
+  sol(-6.1, 0.6, -5.2, 2.6, 0.9);
+  const ru = add(new THREE.PlaneGeometry(2.6, 1.7), mt(0x9a6a5a, 1, { map: T.rug }), -3.35, 1.5, 0.008, 0);
+  ru.receiveShadow = true;
+  // okná: nočná obloha a závesy
+  const nt = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.035, 0.055, 0.12) }),
+    cu = mt(0x6a3230, 0.95, { side: 2 });
+  for (const x of [-5.3, -1.95]) {
+    bx(x - 0.42, x + 0.42, 0.0, 0.03, 1.0, 2.1, wh, 0);
+    bx(x - 0.38, x + 0.38, 0.0, 0.035, 1.04, 2.06, nt, 0);
+    bx(x - 0.015, x + 0.015, 0.0, 0.05, 1.04, 2.06, wh, 0);
+    for (const s of [-1, 1])
+      for (let i = 0; i < 4; i++) {
+        const o = add(new THREE.CylinderGeometry(0.035, 0.04, 1.35, 9), cu, x + s * (0.52 - i * 0.06), 0.09 + (i % 2) * 0.025, 1.52);
+        o.rotation.x = PI / 2;
+      }
+  }
+  // horná chodba: obrázky a nočné svetlo
+  for (const [x, c] of [
+    [-3.6, '#c9873a'],
+    [-2.2, '#3a6a9a'],
+  ]) {
+    const t = cTx(128, 160, (q) => {
+      q.fillStyle = '#e8e2d2';
+      q.fillRect(0, 0, 128, 160);
+      q.fillStyle = c;
+      q.fillRect(14, 14, 100, 132);
+      q.fillStyle = '#f0c8a0';
+      q.beginPath();
+      q.arc(64, 70, 24, 0, 7);
+      q.fill();
+      q.fillStyle = '#6a3a20';
+      q.beginPath();
+      q.arc(64, 58, 25, PI, 2 * PI);
+      q.fill();
+      q.fillStyle = '#4a5a3a';
+      q.fillRect(34, 98, 60, 48);
+    });
+    bx(x - 0.17, x + 0.17, 8.775, 8.8, UP5 + 1.25, UP5 + 1.68, dk);
+    const o = add(new THREE.PlaneGeometry(0.29, 0.37), mt(0xffffff, 0.7, { map: t }), x, 8.772, UP5 + 1.465, 0);
+    o.rotation.x = PI / 2;
+  }
+  bx(-1.6, -1.52, 8.77, 8.8, UP5 + 0.3, UP5 + 0.4, new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 1.9, 0.8) }), 0);
+  // Mickyho izba: tá istá ako cez okno
+  {
+    const r = c4Room(),
+      q = new THREE.Group(),
+      own = new Map();
+    for (const o of r.children) {
+      if (o.isMesh && !o.material.transparent && o.geometry.boundingBox === null) o.geometry.computeBoundingBox();
+      const b = o.isMesh && o.geometry.boundingBox;
+      // ľavá stena s dverami je nová
+      if (b && b.max.x < -1.75 && b.min.x > -1.95 && b.max.z > 2.4) continue;
+      const c = o.clone();
+      c.traverse((k) => {
+        if (k.isMesh && k.material.isMeshStandardMaterial) {
+          if (!own.has(k.material)) {
+            const m = k.material.clone();
+            m.envMap = envs[28];
+            m.envMapIntensity = 1;
+            m.envRef = P.ei;
+            m.sunRef = P.sun;
+            m.onBeforeCompile = M_ENV(P.ei, P.sun);
+            own.set(k.material, m);
+          }
+          k.material = own.get(k.material);
+        }
+      });
+      q.add(c);
+      if (o === C4.dino) P.dino = c;
+    }
+    q.position.set(P.X + R5[0], R5[1], R5[2]);
+    g.add(q);
+    P.rg = q;
+    if (P.dino) {
+      P.dino.position.set(0.38, 2.92, 0.6);
+      P.dino.rotation.z = -2.2;
+    }
+    const wl = [...own.values()].find((m) => m.map && m.map.repeat.x === 1.6) || wpG;
+    for (const [a, b, c, d] of [
+      [7.0, 7.55, 0, 2.5],
+      [8.45, 10.2, 0, 2.5],
+      [7.55, 8.45, 2.08, 2.5],
+    ]) {
+      const o = add(bxG(-0.42, -0.38, a, b, UP5 + c, UP5 + d), wl);
+      o.receiveShadow = true;
+    }
+    sol(-0.5, 8.45, -0.38, 10.3);
+    sol(-0.4, 6.8, 3.3, 7.05);
+    sol(-0.4, 10.18, 3.3, 10.4);
+    sol(3.2, 7, 3.4, 10.3);
+    const [a, b] = R5;
+    sol(a + 0.72, b + 1.0, a + 1.85, b + 3.2, 0.9);
+    sol(a - 0.1, b + 2.65, a + 0.6, b + 3.2, 0.9);
+    sol(a - 1.8, b + 2.4, a - 0.7, b + 3.2, 0.9);
+  }
+  // svetlá: televízor, nočné svetlo na chodbe, Mickyho lampa, mesiac v chodbe
+  const pt = (c, i, d, x, y, z) => {
+    const l = new THREE.PointLight(c, i, d, 1.6);
+    l.position.set(P.X + x, y, z);
+    g.add(l);
+    return l;
+  };
+  P.l = [
+    pt(0x8fb4ff, 9, 8, -3.35, 0.75, 1.25),
+    pt(0xffa050, 2.2, 5.5, -1.56, 8.3, UP5 + 0.75),
+    pt(0xffb060, 4.2, 5, R5[0] + 0.12, R5[1] + 2.6, UP5 + 1.05),
+    pt(0x8fb0ff, 1.7, 5, 0, 1.0, 2.2),
+  ];
+  // ľudia
+  const { ad } = cfMaker(
+    g,
+    P.N,
+    (P.M_ = (m) => {
+      const c = cloneM(m);
+      c.sunRef = P.sun;
+      c.envMap = envs[28];
+      c.envRef = P.ei;
+      return c;
+    }),
+    28,
+    P.ei,
+    P.sun,
+  );
+  P.dad = ad('d', i4G(0xb8b0a0, 0x3a4250, 0x6a2f14, { beard: 1 }), 1.33, { vo: 'mdad', sv: 0.9, st: 1 });
+  const m = (P.mk = c4Rig('c', g, 28, P.ei, P.sun));
+  m.C.g.visible = m.bl.visible = false;
+  P.out_ = add(new THREE.PlaneGeometry(4, 3), nt, 0, -1.6, 1.2, 0);
+  P.out_.rotation.x = PI / 2;
+  ceDom();
+  if (!$('mkh')) {
+    const e = document.createElement('div');
+    e.id = 'mkh';
+    e.hidden = true;
+    hud.append(e);
+  }
+  for (const a of P.A) if (!a.el) acts.push(mkAct(a));
+  P.ready = 1;
+}
+const DAD5 = [-3.35, 1.98];
+// Micky na chrbte: póza v sede, zdvihnutá za hrdinu
+function c5Pig(C, x, y, z, yaw, t) {
+  const o = C5.pg || [0.28, 0.4, 0.2],
+    b = 0.02 * sin(t * 6);
+  pose1(C, 'b3_sit', 0.5, x - sin(yaw) * o[0], y + cos(yaw) * o[0], yaw, z + o[1] + b * 0.5);
+  C.P.x[0] = 1;
+  applyPose(C.P, C);
+  const q = (n, a, c = 0, d = 0) => {
+    const k = C.bones[BI[n]];
+    k && k.quaternion.multiply(h5r.setFromEuler(h5e.set(a, c, d)));
+  };
+  const L = C5.pq || {};
+  for (const n in L) q(n, ...L[n]);
+  C.g.rotation.order = 'ZXY';
+  C.g.rotation.x = o[2];
+  C.g.updateMatrixWorld(true);
+}
+async function c5Go() {
+  if (FW.ld || FW.on) return;
+  const P = PLS.mic;
+  FW.ld = 1;
+  go('dett', 0.1);
+  C1.stay = 1;
+  $('fade').classList.add('on');
+  say("Loading Micky's house...", 12);
+  try {
+    await (P.p ||= c5McMk(P).catch((e) => {
+      P.p = null;
+      throw e;
+    }));
+  } catch (e) {
+    console.warn('mic', e);
+    FW.ld = 0;
+    $('fade').classList.remove('on');
+    go('walk', 0);
+    say('This place could not be loaded. Try again.', 4);
+    return;
+  }
+  FW.ld = 0;
+  await plGo('mic');
+}
+PLF.mic = {
+  goal: TX4[28],
+  make() {},
+  enter(P) {
+    P.key[1] = 0.55;
+    C5.nz = 0;
+    C5.cy = 0;
+    C5.qt = 0;
+    C5.wk = 0;
+    lP(P, P.dad, ...DAD5, 0, 'd_tv', { st: 1, z: 0.0 });
+    P.ky.visible = G.c4 < 31;
+    for (const c of P.can) {
+      c.t = -1;
+      c.o.position.copy(c.h0);
+      c.hit = 0;
+    }
+    P.dr1 = 0;
+    P.dr2 = 0;
+    FW.goal = TX4[G.c4] || TX4[28];
+    if (G.c4 === 28)
+      setTimeout(
+        () => plIn('mic') && V('kid', 'His dad. In front of the TV. When he snores, I walk. When he stops, I stop.', null),
+        TEST ? 5 : 1500,
+      );
+  },
+  tick(P, dt, s, x, y) {
+    const t = (G.time || 0) + 0;
+    // blikanie televízora
+    const f = 0.75 + 0.25 * sin(t * 2.3) * sin(t * 5.1 + 1) + 0.12 * sin(t * 13);
+    P.l[0].intensity = 9 * f;
+    P.tvm.color.setScalar(0.8 + 0.5 * f);
+    P.l[2].intensity = C5.lm ?? 4.2;
+    P.d2.rotation.z = PI / 2 - 1.75 * (P.dr2 = lerp(P.dr2, C5.o2 ? 1 : 0, 1 - exp(-dt * 3)));
+    P.d1.rotation.z = 0;
+    for (const c of P.can) {
+      const o = c.o;
+      if (c.t >= 0 && c.t < 1.2) {
+        c.t += dt;
+        const k = min(1, c.t / 1.0);
+        o.position.set(P.X + c.x + c.v[0] * k * (2 - k), c.y + c.v[1] * k * (2 - k), 0.031);
+        o.rotation.set(0, 0, c.a + 0.0);
+        o.rotateY(k * 14);
+      }
+    }
+    // spiaci otec: hlava na prsiach, dýchanie
+    const D = P.dad;
+    if (D.on && D.C.g.visible) {
+      D.C.P.x[0] = C5.wk ? 0 : 1;
+      applyPose(D.C.P, D.C);
+      const q = (n, a, b = 0, c = 0) => D.C.bones[BI[n]] && D.C.bones[BI[n]].quaternion.multiply(h5r.setFromEuler(h5e.set(a, b, c)));
+      q('spine03', 0.012 * sin(t * 1.5));
+      if (!C5.wk) {
+        q('neck02', C5.dn ?? 0.3);
+        q('head', (C5.dn ?? 0.3) + 0.02 * sin(t * 1.5));
+      }
+    }
+    c5Snk(P, dt, s, x, y);
+  },
+};
+// ---- zakrádanie: keď otec chrápe, dá sa ísť; keď stíchne, stáť
+function c5Snk(P, dt, s, x, y) {
+  if (s !== 'walk' || CE.busy) return void (s !== 'walk' && s !== 'dett' && c4Bar(null));
+  const dn = y < 4.75,
+    mv = G.sp > 0.1,
+    run = G.rk > 0.5 && mv;
+  C5.cy += dt;
+  const per = 7.6,
+    c = C5.cy % per,
+    qt = c > 5.0; // posledné 2.6 s je ticho
+  if (dn) {
+    if (!qt && c < 4.6 && (C5.sn = (C5.sn || 0) - dt) < 0) {
+      C5.sn = 1.65;
+      snd.noise(0.75, 170, 0.5, 2.2, 0, 0.35);
+      snd.tone(74, 0, 0.7, 0.07, 'sawtooth', 58);
+      snd.noise(0.55, 900, 0.07, 1.2, 0.85, 0.3);
+    }
+    if (qt && !C5.qt) snd.tone(330, 0, 0.16, 0.05, 'triangle');
+  }
+  C5.qt = qt;
+  let a = mv ? (dn ? (run ? 0.95 : c > 5.35 ? 0.62 : 0.0) : run ? 0.4 : 0) : 0;
+  if (dn)
+    for (const q of P.can)
+      if (q.t < 0 && hypot(x - q.x, y - q.y) < 0.27) {
+        q.t = 0;
+        const d = hypot(x - q.x, y - q.y) || 1;
+        q.v = [((q.x - x) / d) * 0.7 + 0.1, ((q.y - y) / d) * 0.5];
+        q.x = q.o.position.x - P.X;
+        q.a = Math.atan2(q.v[1], q.v[0]) + 0;
+        C5.nz += 0.42;
+        for (let i = 0; i < 5; i++) snd.tone(1500 + 700 * Math.random(), i * 0.09, 0.06, 0.1 * (1 - i * 0.15), 'square', 900);
+      }
+  C5.nz = clamp(C5.nz + (a ? a * dt : -dt * (qt ? 0.05 : 0.14)), 0, 1.01);
+  c4Bar(
+    dn
+      ? qt
+        ? 'He stopped snoring. Stand still!'
+        : run
+          ? "Don't run!"
+          : 'He is snoring. Walk, and watch out for the cans'
+      : C5.nz > 0.02
+        ? 'Quiet...'
+        : null,
+    C5.nz,
+    (dn && qt) || C5.nz > 0.6,
+  );
+  if (C5.nz >= 1) {
+    C5.nz = 0;
+    c4Bar(null);
+    ceS(async () => {
+      CE.bx = P.X;
+      const D = P.dad;
+      C5.wk = 1;
+      cin(null, shot([DAD5[0] + 0.75, DAD5[1] - 1.0, 1.35], [DAD5[0], DAD5[1], 1.0], 42));
+      CE.h = [x, y, TR.yaw, 'f_cower'];
+      await ln4('mdad', "Who's there?! I have a slipper and I will use it!");
+      await blk(1, 600);
+      C5.wk = 0;
+      D.clip = 'd_tv';
+      const cr = G.c4 === 30;
+      cr ? lfree(-1.1, 8.0, -PI / 2) : lfree(0, 0.9, PI);
+      for (const c of P.can) {
+        c.t = -1;
+        c.o.position.copy(c.h0);
+        [c.x, c.y] = CAN5[c.i];
+        c.o.rotation.set(c.i % 2 ? 0 : PI / 2, 0, c.i % 2 ? c.i * 1.3 : 0);
+      }
+      C5.cy = 0;
+      await blk(0, 400);
+      kid("He's asleep again. Slowly this time.");
+    });
+  }
+}
+{
+  const A_ = (...a) => PLA_('mic', ...a);
+  A_(
+    'i_c5r',
+    "Open Micky's door",
+    -0.95,
+    8.0,
+    UP5 + 1.15,
+    () => c5Room(),
+    () => G.c4 === 28,
+    1.3,
+  );
+  A_(
+    'i_c5k',
+    'Take the car keys',
+    1.05,
+    1.6,
+    1.15,
+    () =>
+      ceS(async () => {
+        const P = LPX.P;
+        CE.bx = P.X;
+        cin([0.62, 1.62, PI / 2, 'idle'], shot([0.35, 0.75, 1.42], [1.1, 1.66, 1.02], 40, [0.5, 0.95, 1.38], [1.1, 1.67, 1.02], 4));
+        await slp(1.0);
+        P.ky.visible = false;
+        snd.tone(2300, 0, 0.06, 0.09, 'square');
+        snd.tone(2900, 0.07, 0.08, 0.07, 'square');
+        await ln4('kid', 'Car keys. Thank you, sleeping man.');
+        lfree(0.4, 1.4, 0);
+        G.c4 = 31;
+        save();
+        FW.goal = 'Go out, quietly';
+        ui();
+      }),
+    () => G.c4 === 30,
+    1.2,
+  );
+}
+
+// ---- 8. scéna v izbe: bez krvi, samotné pichnutie nie je vidieť
+const p5 = (x, y, z) => [MX5 + x, y, z],
+  BD5 = () => C5.bd || [2.72, 9.25, UP5 + 0.645], // boky Mickyho na posteli
+  BS5 = [1.86, 8.95], // hrdina pri posteli
+  mk5 = () => PLS.mic.mk.C,
+  lie5 = (t, e = 1, dx = 0) => {
+    const C = mk5(),
+      b = BD5();
+    pose1(C, 'sleep', t, MX5, 0, 0, 0);
+    C.P.x[0] = e;
+    C.P.h.set(b[0] + dx, b[1], b[2]);
+    applyPose(C.P, C);
+    C.g.updateMatrixWorld(true);
+  },
+  sit5 = (t, c, o = {}) => {
+    const C = mk5();
+    pose1(C, c, t, MX5 + (o.x ?? 2.45), o.y ?? 8.95, o.a ?? -PI / 2, UP5 + (o.z ?? 0.1), 'b3');
+    C.P.x[0] = o.e || 0;
+    applyPose(C.P, C);
+    C.g.updateMatrixWorld(true);
+  },
+  hr5 = (x, y, yaw, t, c = 'idle', z = 0) => {
+    BOY.g.visible = true;
+    him1(MX5 + x, y, yaw, t, c);
+    P1.h.z += z;
+  },
+  c5Ex = () => {
+    PLS.mic.l[2].intensity = C5.lm ?? 4.2;
+  };
+const FC5R = [
+  {
+    d: 5.0,
+    say: [[2.6, 'b3', 'Mmm... not the baby... Kevin...']],
+    on() {
+      C5.o2 = 1;
+      c5Syr();
+      C5.cap.visible = false;
+      snd.noise(0.9, 320, 0.08, 0.9, 0.1, 0.2);
+      c5Hand(0);
+    },
+    run(t) {
+      lie5(t);
+      const k = ss(0.3, 3.2, t);
+      hr5(-1.0 + 1.0 * k, 8.0 + 0.05 * k, PI / 2, t, 'c_sneak');
+      c5Hand(1);
+    },
+    cam(t, u) {
+      xyW(p5(2.3 - 0.2 * u, 7.35, UP5 + 1.55), p5(0.1, 8.15, UP5 + 0.85), 50 - 3 * u, 0.6);
+      return null;
+    },
+  },
+  {
+    d: 4.6,
+    on() {
+      for (let i = 0; i < 2; i++) {
+        snd.noise(0.8, 240, 0.35, 2, i * 2.1 + 0.2, 0.35);
+        snd.noise(0.6, 1100, 0.07, 1.2, i * 2.1 + 1.2, 0.3);
+      }
+    },
+    run(t) {
+      hidB();
+      c5Hand(0);
+      him1(MX5 + 0.4, 8.2, PI / 2, t);
+      lie5(t);
+    },
+    cam(t, u) {
+      const b = mk5().bones[BI.head].getWorldPosition(vB);
+      xyW([b.x - 0.72 + 0.12 * u, -b.z - 0.42, b.y + 0.42], [b.x, -b.z, b.y - 0.02], 36, 0.3);
+      return [0.95, 1.6];
+    },
+  },
+  {
+    d: 5.4,
+    say: [[1.0, 'kid', 'One little shot, Micky. Just one.']],
+    on() {
+      snd.heart(12);
+    },
+    run(t) {
+      lie5(t);
+      const k = ss(0, 4.6, t);
+      hr5(0.5 + 1.1 * k, 8.3 + 0.55 * k, PI / 2 + 0.35 * (1 - k), t, 'c_sneak');
+      c5Hand(1);
+    },
+    cam(t, u) {
+      xyW(p5(1.3 + 1.0 * u, 7.5 + 0.2 * u, UP5 + 1.3), p5(0.75 + 1.05 * u, 8.5 + 0.35 * u, UP5 + 1.0), 40 - 4 * u, 0.5);
+      return ['b', 1.4];
+    },
+  },
+  {
+    d: 2.6,
+    run(t) {
+      hidB();
+      him1(MX5 + BS5[0], BS5[1], PI / 2, t);
+      c5Hand(0);
+      lie5(1.2, t < 1.1 ? 1 : 0);
+      if (t > 1.1 && !C5.kk) {
+        C5.kk = 1;
+        snd.tone(1480, 0, 0.5, 0.18, 'sawtooth', 1200);
+        snd.noise(0.4, 2400, 0.25, 0.8);
+      }
+    },
+    cam(t, u) {
+      const b = mk5().bones[BI.head].getWorldPosition(vB);
+      const k = t > 1.1 ? 1 : 0;
+      xyW([b.x - 0.34 + 0.05 * k, -b.z - 0.16, b.y + 0.42 - 0.05 * k], [b.x, -b.z, b.y], 34 - 5 * k, 0.2 + k);
+      return [0.55, 2.4];
+    },
+  },
+  {
+    d: 3.2,
+    say: [[0.1, 'b3', 'What the... YOU?!']],
+    on() {
+      C5.kk = 0;
+      snd.cloth(1, 0.1);
+      snd.thud(0.6);
+      G.jolt = 0.8;
+    },
+    run(t) {
+      sit5(min(t, clips.b3_grab.end - 0.02), 'b3_grab');
+      hr5(BS5[0] - 0.05, BS5[1], PI / 2, t % 0.8, 'f_held');
+      c5Hand(1);
+    },
+    cam(t, u) {
+      xyW(p5(1.7, 7.45, UP5 + 1.35), p5(2.15, 8.95, UP5 + 0.98), 44 - 5 * u, 1.6);
+      return null;
+    },
+  },
+  {
+    d: 4.4,
+    say: [
+      [0.3, 'kid', 'Hold still! Let go!'],
+      [2.2, 'b3', 'Get off me! Dad! DA...'],
+    ],
+    run(t) {
+      const j = 0.05 * sin(t * 11);
+      sit5((t * 1.2) % 0.78, 'b3_held', { x: 2.45 + j });
+      hr5(BS5[0] + j, BS5[1] + 0.03 * sin(t * 7), PI / 2 + 0.1 * sin(t * 6), (t * 1.1) % 0.78, 'f_grab' in clips ? 'f_hold' : 'f_held');
+      c5Hand(1);
+      if ((C5.th = (C5.th || 0) - 1 / 60) < 0) {
+        C5.th = 0.32;
+        snd.cloth(0.8, 0.02);
+        Math.random() < 0.5 && snd.thud(0.3);
+        G.jolt = max(G.jolt || 0, 0.35);
+      }
+    },
+    cam(t, u) {
+      xyW(p5(2.25 + 0.25 * sin(t * 1.3), 7.85, UP5 + 1.25), p5(2.15, 8.95, UP5 + 1.05), 36, 2.4);
+      return null;
+    },
+  },
+  {
+    // v rozhodujúcej chvíli je vidieť len tvár hrdinu
+    d: 2.2,
+    say: [[0.1, 'kid', 'Hnnngh!']],
+    run(t) {
+      const j = 0.02 * sin(t * 22);
+      mk5().g.visible = false;
+      hr5(BS5[0] + j + 0.12 * ss(1.4, 1.6, t), BS5[1], PI / 2, 0.4 + 0.1 * sin(t * 9), 'f_hold');
+      c5Hand(1);
+      if (t > 1.5 && !C5.kk) {
+        C5.kk = 1;
+        G.jolt = 1;
+        snd.thud(1.4);
+        snd.tone(90, 0, 0.6, 0.4, 'sine', 45);
+      }
+      $('fade').classList.toggle('on', t > 1.62);
+    },
+    cam(t, u) {
+      const b = at('head');
+      xyW([b.x + 0.5, -b.z - 0.42, b.y + 0.14], [b.x, -b.z, b.y + 0.06], 36 - 6 * u, 1.8);
+      return ['b', 1.9];
+    },
+  },
+  {
+    d: 5.4,
+    say: [[1.0, 'b3', 'You psycho... I will get y...']],
+    on() {
+      $('fade').classList.remove('on');
+      C5.kk = 0;
+    },
+    run(t) {
+      const k = ss(2.7, 3.6, t);
+      if (t < 2.7) sit5(t % clips.b3_dizzy.end, 'b3_dizzy', { e: 0.25 + 0.6 * ss(0.8, 2.7, t) });
+      else lie5(t, 1);
+      hr5(BS5[0] - 0.3, BS5[1] + 0.25, PI / 2, t);
+      c5Hand(0);
+      if (k > 0.1 && !C5.kk) {
+        C5.kk = 1;
+        snd.cloth(1);
+        snd.thud(0.6);
+      }
+    },
+    cam(t, u) {
+      xyW(p5(1.6, 7.75, UP5 + 1.42), p5(2.55, 9.05 + 0.2 * ss(2.6, 3.4, t), UP5 + 1.05 - 0.35 * ss(2.6, 3.4, t)), 44, 0.6);
+      return null;
+    },
+  },
+  {
+    d: 6.4,
+    say: [[2.6, 'kid', 'That was the longest minute of my life.']],
+    on() {
+      C5.kk = 0;
+    },
+    run(t) {
+      lie5(t, 1, t < 0.9 ? 0 : 0.14);
+      if (t < 0.9) hr5(BS5[0] + 0.1, BS5[1] - 0.45, PI / 2, t, 'f_dizzy');
+      else {
+        // vysilený padne vedľa neho
+        const q = C5.hb || [2.36, 9.2, UP5 + 0.64];
+        hr5(q[0], q[1], 0, t, 'sleep');
+        P1.h.set(MX5 + q[0], q[1], q[2] - UP5);
+        P1.x[0] = 0.15;
+        if (!C5.kk) {
+          C5.kk = 1;
+          snd.cloth(1);
+          snd.thud(0.7);
+        }
+      }
+    },
+    cam(t, u) {
+      xyW(p5(1.2, 8.05 + 0.1 * u, UP5 + 1.75), p5(2.5, 9.2, UP5 + 0.55), 44 - 4 * u, 0.5);
+      return null;
+    },
+  },
+  {
+    d: 4.6,
+    say: [[0.5, 'kid', 'Come on, baby. We are going for a ride.']],
+    run(t) {
+      mk5().g.visible = false;
+      hr5(0.9, 8.3, -PI / 2 + 0.25, t);
+      c5Pig(mk5(), TR.x, TR.y, UP5, TR.yaw, t);
+    },
+    cam(t, u) {
+      xyW(p5(-0.15 - 0.05 * u, 7.65, UP5 + 1.2), p5(0.9, 8.3, UP5 + 0.98), 46 - 5 * u, 0.5);
+      return ['b', 1.6];
+    },
+  },
+];
+function c5Room() {
+  if (C4.bz) return;
+  C4.bz = 1;
+  c4Bar(null);
+  C5.kk = 0;
+  snd.latch();
+  film(FC5R, () => {
+    c5Hand(0);
+    C4.bz = 0;
+    mk5().g.visible = false;
+    $('fade').classList.remove('on');
+    G.c4 = 30;
+    save();
+    lfree(-1.0, 8.0, -PI / 2);
+    FW.goal = TX4[30];
+    snd.tone(660, 0, 0.09, 0.05);
+    snd.tone(990, 0.09, 0.16, 0.05);
+    ui();
+    setTimeout(() => G.st === 'walk' && kid('He weighs more than he looks. And he looks heavy.'), TEST ? 5 : 900);
+  });
+}
+// ---- 9. auto Mickyho otca, búrka a pršiplášť
+const CA5 = [-250.5, -3.55, 0]; // zaparkované, čelom na východ
+async function c5CarMk() {
+  if (C5.cp) return C5.cp;
+  return (C5.cp = (async () => {
+    const m = await import('./car.js'),
+      u = new THREE.Vector4(0, 0, 0, 11),
+      c = m.mkCar(0xb8342a, envs[31], (C5.ce = { value: new THREE.Vector3(1, 1, 1) }), WT.cs, { u, geo: m.carGeo(120, 90, 90, 30) }),
+      g = (C5.car = new THREE.Group()),
+      b = blob(1.15, 2.6, 0.75);
+    g.add(c);
+    c.traverse((o) => {
+      if (o.isMesh) {
+        o.castShadow = true;
+        for (const q of [].concat(o.material)) if (q.envMap && !WT.dm.includes(q)) WT.dm.push(q);
+      }
+    });
+    b.removeFromParent();
+    b.rotation.z = PI / 2;
+    b.position.z = 0.02;
+    g.add(b);
+    C5.cu = u;
+    C5.cw = c.children.filter((o) => o.isWh);
+    // svetlá
+    C5.cl = [];
+    for (const s of [1, -1])
+      for (const [x, k, y, w] of [
+        [2.135, 0xfff2c8, 0.57, 0.3],
+        [-2.135, 0xff2010, 0.6, 0.26],
+        [2.13, 0xff8a10, 0.76, 0.1],
+        [-2.13, 0xff8a10, 0.76, 0.1],
+      ]) {
+        const l = new THREE.Mesh(
+          new THREE.PlaneGeometry(w, 0.1),
+          new THREE.MeshBasicMaterial({
+            color: new THREE.Color(k).multiplyScalar(3.4),
+            transparent: true,
+            opacity: 0,
+            side: 2,
+            depthWrite: false,
+          }),
+        );
+        l.position.set(x, s * y, x > 0 ? 0.625 : 0.7);
+        l.rotation.set(PI / 2, (PI / 2) * Math.sign(x), 0);
+        g.add(l);
+        C5.cl.push({ l, k: k === 0xff8a10 ? 'b' : x > 0 ? 'f' : 'r' });
+        const h = new THREE.Sprite(GLOW.clone());
+        h.material.color.set(k);
+        h.material.opacity = 0;
+        h.scale.setScalar(k === 0xff8a10 ? 0.9 : 1.3);
+        h.position.set(x * 1.03, s * y, x > 0 ? 0.625 : 0.7);
+        g.add(h);
+        C5.cl.push({ l: h, k: k === 0xff8a10 ? 'b' : x > 0 ? 'f' : 'r', h: 1 });
+      }
+    // veko kufra a tmavý vnútrajšok
+    const pt = new THREE.MeshPhysicalMaterial({
+        color: 0xb8342a,
+        roughness: 0.38,
+        metalness: 0.25,
+        clearcoat: 1,
+        envMap: envs[31],
+        side: 2,
+      }),
+      dk = new THREE.MeshStandardMaterial({ color: 0x0b0c0e, roughness: 1 }),
+      ld = (C5.lid = new THREE.Group()),
+      lm = new THREE.Mesh(bxG(-0.56, 0, -0.66, 0.66, -0.012, 0.012), pt),
+      li = new THREE.Mesh(bxG(-0.52, -0.03, -0.6, 0.6, -0.02, -0.013), dk);
+    WT.dm.push(pt);
+    pt.onBeforeCompile = M_ENV(C5.ce, WT.cs);
+    dk.envMap = envs[31];
+    dk.onBeforeCompile = M_ENV(C5.ce, WT.cs);
+    lm.castShadow = true;
+    ld.add(lm, li);
+    ld.position.set(-1.52, 0, 0.945);
+    ld.visible = false;
+    C5.tk = new THREE.Mesh(bxG(-2.02, -1.54, -0.6, 0.6, 0.93, 0.955), dk);
+    C5.tk.visible = false;
+    g.add(ld, C5.tk);
+    C5.bl = 0;
+    C5.lt = 0;
+    WT.g.add(g);
+    c5CarAt(...CA5);
+    g.visible = false;
+    try {
+      await R.compileAsync(g, cam, scene);
+    } catch {}
+  })().catch((e) => {
+    C5.cp = null;
+    console.warn('c5 auto', e);
+  }));
+}
+function c5CarAt(x, y, a, st = 0, sp = 0) {
+  const g = C5.car;
+  g.position.set(x, y, twZ(x, y) + 0.01);
+  g.rotation.set(0, 0, a);
+  for (const w of C5.cw) {
+    w.rotation.z = (w.sg > 0 ? 0 : PI) + (w.position.x > 0 ? st : 0);
+    if (sp && w.spin) w.spin.rotation.y += ((w.sg || 1) * sp) / 0.334;
+  }
+}
+const c5CP = (a, b, z = 0) => {
+    // bod pri aute v jeho osiach (a dopredu, b doľava) v súradniciach hry
+    const g = C5.car,
+      c = cos(g.rotation.z),
+      s = sin(g.rotation.z);
+    return [g.position.x + a * c - b * s - 3000, g.position.y + a * s + b * c, g.position.z + z];
+  },
+  c5Lid = (k) => {
+    C5.lid.visible = C5.tk.visible = k > 0.01;
+    C5.lid.rotation.y = 1.25 * k;
+  };
+function c5Storm(on) {
+  if (!!on === !!C5.rn) return;
+  C5.rn = on ? 1 : 0;
+  if (on) {
+    C5.ex = R.toneMappingExposure;
+    sfWet(true);
+    if (SF.w) SF.w.visible = false;
+    rain(true);
+    sfSky(1);
+    C5.ft = 0.5;
+  } else {
+    sfSky(0);
+    sfWet(false);
+    rain(false);
+    RN.fl = 0;
+    if (SF.bo) SF.bo.visible = false;
+    if (WT.ce) {
+      WT.ce.value.setScalar(WT.n ? 0.6 : 1);
+      WT.cs.value = WT.n ? 0.12 : 1;
+      WT.e.value.copy(EVN[30].value).multiplyScalar(WT.n ? 0.55 : 1);
+    }
+    R.toneMappingExposure = C5.ex;
+  }
+}
+function c5StormT(dt) {
+  if (!C5.rn) return;
+  const f = RN.f || 0,
+    t = G.time || 0;
+  if ((C5.ft -= dt) < 0) {
+    C5.ft = 5 + Math.random() * 6;
+    flash();
+    sfBolt();
+  }
+  if (SF.bo) SF.bo.visible = f > 0.12;
+  if (SF.sp) {
+    const u = SF.sp.material.uniforms;
+    u.t.value = t;
+    u.c.value.set(cam.position.x, cam.position.z);
+    u.l.value = 1 + 3 * f;
+  }
+  if (RN.s) RN.s.visible = false;
+  if (RN.w) RN.w.visible = false;
+  if (WT.n) {
+    WT.cs.value = 0.12 + 1.4 * f;
+    WT.ce.value.setScalar(0.6 + 1.5 * f);
+    WT.e.value.copy(EVN[30].value).multiplyScalar(0.55 + 1.0 * f);
+    R.toneMappingExposure = C5.ex * (1.05 + 0.9 * f);
+  }
+}
+function c5Wear(on) {
+  if (!!C5.co === !!on) return;
+  C5.co = on ? 1 : 0;
+  C4.fw = on ? '' : undefined;
+  sfWear(!!on);
+}
+// blikne raz po stlačení kľúča
+const FC5K = [
+  {
+    d: 3.4,
+    say: [[0.3, 'kid', 'Now, which one of you is it?']],
+    run(t) {
+      him1(D5[0] - 3000 - 0.6, D5[1] + 5.0, PI - 0.7, t, t > 1.6 ? HC5 : 'idle');
+      c5Bk(t);
+      if (t > 2.9 && !C5.kk) {
+        C5.kk = 1;
+        snd.tone(1900, 0, 0.05, 0.05);
+      }
+    },
+    cam(t, u) {
+      const z = twZ(D5[0], D5[1] + 5);
+      xyW(wT([D5[0] - 1.1, D5[1] + 7.1, z + 1.35]), wT([D5[0] - 0.6, D5[1] + 5, z + 1.0]), 42 - 3 * u, 0.5);
+      return ['b', 1.3];
+    },
+  },
+  {
+    d: 4.6,
+    say: [[1.6, 'kid', 'Hello, car.']],
+    on() {
+      C5.kk = 0;
+    },
+    run(t) {
+      him1(D5[0] - 3000 - 0.6, D5[1] + 5.0, PI + 0.95, t, HC5);
+      c5Bk(t);
+      C5.bl = t > 0.5 && t < 0.8 ? 1 : t > 1.05 && t < 1.35 ? 1 : 0;
+      if (C5.bl && !C5.kb) {
+        snd.tone(1175, 0, 0.09, 0.14, 'square');
+        snd.thud(0.25);
+      }
+      C5.kb = C5.bl;
+    },
+    cam(t, u) {
+      xyW(wT([D5[0] + 1.4, D5[1] + 5.0, 1.75]), wT([CA5[0] + 0.6, CA5[1], 0.75]), 40 - 5 * u, 0.6);
+      return null;
+    },
+  },
+];
+const c5Bk = (t) => {
+  // Micky na chrbte v meste
+  const C = c4Town()[2].C;
+  c5Pig(C, TR.x + 3000, TR.y, twZ(TR.x + 3000, TR.y), TR.yaw, t || G.time || 0);
+};
+const FC5T = [
+  {
+    // zdvihnuté veko zakrýva, čo je za ním
+    d: 5.2,
+    say: [[1.0, 'kid', 'First class. Do not touch the spare wheel.']],
+    on() {
+      snd.latch();
+      C5.kk = 0;
+    },
+    run(t) {
+      const k = ss(0.1, 0.8, t);
+      c5Lid(k);
+      const p = c5CP(-2.55, 0);
+      him1(p[0], p[1], C5.car.rotation.z + PI / 2, t, t > 1.0 ? 'f_gut' : 'idle');
+      if (t < 1.5) c5Bk(t);
+      else {
+        c4Town()[2].C.g.visible = false;
+        if (!C5.kk) {
+          C5.kk = 1;
+          snd.thud(0.8);
+          snd.cloth(1);
+        }
+      }
+    },
+    cam(t, u) {
+      const a = c5CP(3.6, 2.1 - 0.3 * u, 1.5),
+        b = c5CP(-1.6, 0, 1.0);
+      xyW(a, b, 38, 0.5);
+      return null;
+    },
+  },
+  {
+    d: 4.6,
+    say: [[0.9, 'kid', 'Oh, great. Rain. Of course.']],
+    on() {
+      C5.kk = 0;
+      c5Storm(1);
+      flash();
+      sfBolt();
+    },
+    run(t) {
+      const p = c5CP(-2.62, 0);
+      him1(p[0], p[1], C5.car.rotation.z + PI / 2 - 0.6, t, t > 2.6 ? ('f_look' in clips ? 'f_look' : 'idle') : 'idle');
+    },
+    cam(t, u) {
+      const a = c5CP(-3.75, -0.9, 0.95),
+        b = c5CP(-2.62, 0, 1.25);
+      xyW(a, b, 48, 0.7);
+      return null;
+    },
+  },
+];
+const FC5C = [
+  {
+    d: 3.6,
+    say: [[0.7, 'kid', 'A raincoat. Yellow. Very sneaky.']],
+    on() {
+      c5Lid(1);
+    },
+    run(t) {
+      const p = c5CP(-2.6, 0);
+      him1(p[0], p[1], C5.car.rotation.z + PI / 2, t, 'c_reach');
+      if (t > 1.4 && !C5.kk) {
+        C5.kk = 1;
+        snd.cloth(1.2);
+      }
+    },
+    cam(t, u) {
+      xyW(c5CP(-4.4, 1.7, 1.45), c5CP(-2.3, 0, 0.95), 42 - 3 * u, 0.6);
+      return null;
+    },
+  },
+  {
+    d: 5.0,
+    say: [[1.2, 'kid', 'Good night, Micky. Try to enjoy the ride.']],
+    on() {
+      c5Wear(1);
+      snd.cloth(1.2);
+      flash();
+      sfBolt();
+      C5.kk = 0;
+    },
+    run(t) {
+      const p = c5CP(-2.75, 0),
+        k = 1 - ss(3.2, 3.55, t);
+      him1(p[0], p[1], C5.car.rotation.z - PI / 2 + (t > 2.9 ? PI : 0), t, t > 2.9 ? 'c_reach' : 'idle');
+      c5Lid(k);
+      if (k < 0.05 && !C5.kk) {
+        C5.kk = 1;
+        snd.thud(1.3);
+        snd.latch();
+        G.jolt = 0.5;
+      }
+    },
+    cam(t, u) {
+      xyW(c5CP(-4.6, 0.75 - 0.3 * u, 1.3), c5CP(-2.7, 0, 1.12), 40 - 3 * u, 0.6);
+      return null;
+    },
+  },
+];
+// odchod: pomaly k rohu a za zákrutu
+const DR5 = (s) => {
+  const [x0, y0] = CA5;
+  // výjazd z kraja, rovinka, oblúk doprava za dom
+  if (s < 7) {
+    const u = s / 7;
+    return [x0 + s, y0 + 1.55 * ss(0, 1, u), 0.33 * sin(PI * u) * 1.0];
+  }
+  const xs = -238.6,
+    r = 6.6,
+    y1 = y0 + 1.55,
+    L1 = xs - (x0 + 7);
+  if (s < 7 + L1) return [x0 + s, y1, 0];
+  const q = s - 7 - L1,
+    al = (PI / 2) * r;
+  if (q < al) {
+    const a = q / r;
+    return [xs + r * sin(a), y1 - r * (1 - cos(a)), -a];
+  }
+  return [xs + r, y1 - r - (q - al), -PI / 2];
+};
+const c5Dv = (dt, v) => {
+  C5.ds = (C5.ds || 0) + v * dt;
+  const a = DR5(C5.ds),
+    b = DR5(C5.ds + 0.6);
+  c5CarAt(a[0], a[1], a[2], clamp((b[2] - a[2]) * 3, -0.5, 0.5), v * dt);
+  if ((C5.en = (C5.en || 0) - dt) < 0) {
+    C5.en = 0.12;
+    snd.tone(52 + v * 5, 0, 0.16, 0.1, 'sawtooth', 48 + v * 5);
+    snd.noise(0.16, 190 + 30 * v, 0.16, 0.8);
+  }
+};
+const FC5D = [
+  {
+    d: 6.0,
+    say: [[0.4, 'kid', 'Key. Gas. Do not wake the street. How hard can it be?']],
+    on() {
+      C5.ds = 0;
+      C5.kk = 0;
+    },
+    run(t) {
+      const p = c5CP(0.1, 1.22),
+        a = C5.car.rotation.z;
+      him1(p[0], p[1], a + 0.35, t, t > 2.4 ? 'c_reach' : 'idle');
+      if (t > 3.3) hidB();
+      if (t > 3.3 && !C5.kk) {
+        C5.kk = 1;
+        snd.latch();
+        snd.thud(1.1);
+        for (let i = 0; i < 7; i++) snd.noise(0.07, 420, 0.3, 1, 0.7 + i * 0.1);
+        snd.noise(1.2, 150, 0.6, 0.9, 1.45, 0.1);
+      }
+      if (t > 4.7 && !C5.lt) {
+        C5.lt = 1;
+        G.jolt = 0.4;
+      }
+    },
+    cam(t, u) {
+      xyW(c5CP(4.3 - 0.5 * u, 3.0, 1.35), c5CP(0.5, 0.75, 0.85), 40 - 2 * u, 0.6);
+      return null;
+    },
+  },
+  {
+    d: 6.5,
+    on() {
+      flash();
+      sfBolt();
+    },
+    run(t, u, dt) {
+      hidB();
+      const p = c5CP(0.05, 0.36);
+      him1(p[0], p[1], 0, t);
+      hidB();
+      c5Dv(dt, 1.9 * ss(0.4, 3, t));
+    },
+    cam(t, u) {
+      xyW(wT([CA5[0] + 7.5, CA5[1] + 4.6, 0.75]), wT([C5.car.position.x + 0.4, C5.car.position.y, 0.75]), 44, 0.7);
+      return null;
+    },
+  },
+  {
+    d: 10.8,
+    say: [[1.2, 'kid', 'Sleep well, Micky.']],
+    on() {
+      C5.fl = 0;
+    },
+    run(t, u, dt) {
+      const p = c5CP(0.05, 0.36);
+      him1(p[0], p[1], 0, t);
+      hidB();
+      c5Dv(dt, lerp(1.9, 2.3, ss(0, 4, t)));
+      if (t > 6 && !C5.fl) {
+        C5.fl = 1;
+        flash();
+        sfBolt();
+      }
+      $('fade').classList.toggle('on', t > 9.7);
+    },
+    cam(t, u) {
+      xyW(wT([CA5[0] - 4.2, CA5[1] + 2.9, 1.15 + 0.35 * u]), wT([lerp(-243, -233.5, u), CA5[1] + 0.9 - 1.2 * u, 0.95]), 44 - 14 * u, 0.7);
+      return null;
+    },
+  },
+];
+{
+  const pA = (id, text, pos, run, ok, far = 2.4) => {
+    const a = {
+      id,
+      z: 'twn',
+      text: () => text,
+      ok: () => inT() && !C4.bz && ok() && hypot(TR.x - pos()[0], TR.y - pos()[1]) < far,
+      pos,
+      run,
+      toy: 1,
+    };
+    TWAC.push(a);
+  };
+  pA(
+    't_c5k',
+    'Press the car key',
+    () => {
+      const p = [TR.x, TR.y];
+      return [p[0] + 0.35 * cos(TR.yaw), p[1] + 0.35 * sin(TR.yaw), twZ(p[0] + 3000, p[1]) + 1.15];
+    },
+    () => {
+      C5.kk = 0;
+      film(FC5K, () => {
+        C5.bl = 0;
+        Object.assign(TR, { x: D5[0] - 3000 - 0.6, y: D5[1] + 5.0, yaw: PI + 0.95 });
+        go('walk', 0.2);
+        cutK = null;
+        c4Step(32, 'That old red one. Now the trunk.');
+      });
+    },
+    () => G.c4 === 31 && C5.car,
+    9,
+  );
+  pA(
+    't_c5t',
+    'Open the trunk',
+    () => c5CP(-2.4, 0, 1.15),
+    () => {
+      film(FC5T, () => {
+        c4Town()[2].C.g.visible = false;
+        c5Lid(1);
+        const p = c5CP(-3.1, 0.2);
+        Object.assign(TR, { x: p[0], y: p[1], yaw: PI / 2 });
+        go('walk', 0.2);
+        cutK = null;
+        c4Step(33, 'There is something yellow next to him. A raincoat!');
+      });
+    },
+    () => G.c4 === 32 && C5.car,
+  );
+  pA(
+    't_c5c',
+    'Put on the raincoat',
+    () => c5CP(-2.4, 0, 1.15),
+    () => {
+      C5.kk = 0;
+      film(FC5C, () => {
+        c5Lid(0);
+        c5Wear(1);
+        const p = c5CP(-3.0, 0.3);
+        Object.assign(TR, { x: p[0], y: p[1], yaw: PI });
+        go('walk', 0.2);
+        cutK = null;
+        c4Step(34, 'Now the hard part. Driving.');
+      });
+    },
+    () => G.c4 === 33 && C5.car,
+  );
+  pA(
+    't_c5g',
+    'Get in the car',
+    () => c5CP(0.2, 1.05, 1.1),
+    () => {
+      snd.latch();
+      film(FC5D, c5End);
+    },
+    () => G.c4 === 34 && C5.car,
+  );
+}
+async function c5End() {
+  $('fade').classList.add('on');
+  G.c4 = 40;
+  C5.lt = 0;
+  go('dett', 0);
+  C1.stay = 1;
+  c5Off();
+  townOff();
+  // ďalší deň ráno doma v komore
+  G.day = (G.day || 1) + 1;
+  G.clk = 420;
+  if (G.dressed) dress(false);
+  c1Put(KX - 0.95, 0.35, 0);
+  lifeReset();
+  G.camY = PI;
+  G.snap = true;
+  cutK = null;
+  go('walk', 0);
+  title_('Chapter 4', 'To be continued');
+  resp(5, 'one bully less');
+  save();
+  ui();
+  setTimeout(() => $('fade').classList.remove('on'), TEST ? 5 : 1200);
+}
+function c5Off() {
+  c5Storm(0);
+  c5Wear(0);
+  c5Hand(0);
+  C5.mid = 0;
+  C5.dk = 0;
+  C5.wk = 0;
+  C5.qn = 0;
+  C5.ds = 0;
+  if (C5.sy) C5.sy.visible = false;
+  if (C5.car) {
+    C5.car.visible = false;
+    c5Lid(0);
+    C5.bl = C5.lt = 0;
+    c5CarAt(...CA5);
+  }
+  C5.wp = null;
+  c5Hud(0);
+  if ($('l5')) c5LkUi(0);
+  if (C5.wc) C5.wc.visible = false;
+}
+// ---- žltý bod
+function c5Mark() {
+  const s = G.c4;
+  if (SH.in) {
+    const S_ = (x, y, z) => [SX + x, y, z];
+    if (C2.on || SH.fl) return null;
+    if (s === 20) return SH.sec === 'c103' ? S_(7.2, -2.5, 1.7) : S_(4.0, 0.2, 1.9);
+    if (s === 21) return SH.sec === 'boys' ? S_(-9.35, 6.6, 1.75) : S_(-5.72, 2.35, 1.8);
+    if (s === 22) return S_(4.9, 2.1, 1.8);
+    if (s === 23) return S_(0, -11.2, 1.8);
+    return null;
+  }
+  if (plIn('mic')) {
+    const x = plX(),
+      y = TR.y,
+      q = (a, b, c) => [MX5 + a, b, c];
+    if (s === 28) return y > 7.3 || (y > 4.5 && x < -4.8) ? q(-0.75, 8.0, UP5 + 1.5) : x > -1.3 ? q(-1.3, 2.3, 1.5) : q(-5.5, 4.7, 1.5);
+    if (s === 30)
+      return y > 4.6 ? (y > 7.3 ? q(-5.5, 8.0, UP5 + 1.4) : q(-5.5, 4.3, 1.4)) : x < -1.35 ? q(-1.3, 2.3, 1.5) : q(1.08, 1.68, 1.35);
+    if (s === 31) return y > 4.6 ? q(-5.5, 4.3, 1.4) : x < -1.35 ? q(-1.3, 2.3, 1.5) : q(0, 0.35, 1.6);
+    return null;
+  }
+  if (inT()) {
+    const w = (a, b, c) => [a - 3000, b, twZ(a, b) + c];
+    if (s === 25) {
+      const p = c4Mic();
+      return w(p[0], p[1], p[2]);
+    }
+    if (s === 26) {
+      const P = P4();
+      return P[1] > -20 ? (P[0] < -235.5 ? w(-234.2, -8, 1.6) : w(-234.2, -27.8, 1.6)) : w(F4[0], F4[1], 1.6);
+    }
+    if (s === 27 || s === 28) {
+      const P = P4();
+      return P[1] < -20 ? (P[0] < -235.8 ? w(-234.2, -27.8, 1.6) : w(-234.2, -8, 1.6)) : w(D5[0], D5[1], 1.75);
+    }
+    if (C5.car) {
+      if (s === 32 || s === 33) return c5CP(-2.4, 0, 1.5);
+      if (s === 34) return c5CP(0.2, 1.05, 1.6);
+    }
+  }
+  return null;
+}
+// ---- každý snímok druhej časti
+function c5Tick(dt) {
+  const n = G.c4,
+    s = G.st;
+  if (/^(menu|intro|title)$/.test(s)) {
+    if (C5.on_) {
+      C5.on_ = 0;
+      c5Off();
+      C5.o2 = 0;
+    }
+    return;
+  }
+  if (n < 20 || n >= 40) return void (C5.on_ && s !== 'dett' && ((C5.on_ = 0), c5Off()));
+  C5.on_ = 1;
+  const wk = s === 'walk' && !C4.bz && !CP.mv && !WT.bk && !FW.ld;
+  C5.dk = plIn('mic') ? 0.62 : 0;
+  if (!plIn('mic')) C5.o2 = 0;
+  c5StormT(dt);
+  // školník čaká na chodbe
+  if (
+    n === 20 &&
+    wk &&
+    SH.in &&
+    SH.ready &&
+    !C2.on &&
+    !SH.fl &&
+    SH.sec !== 'c103' &&
+    !/^(c10|boys|jan|nurse|det|staff|prin|gym|caf)/.test(SH.sec || '') &&
+    SH.g !== 'chase'
+  )
+    c5Jan();
+  if (WT.on && WT.fr === 'twn' && !FW.on) {
+    if (n >= 26) c5CarMk();
+    if (C5.car) {
+      C5.car.visible = true;
+      C5.ce.value.copy(WT.ce.value).multiplyScalar(WT.n ? 2.6 : 1);
+      const bl = C5.bl;
+      for (const q of C5.cl) {
+        const v = q.k === 'b' ? bl : C5.lt;
+        q.l.material.opacity = q.h ? 0.55 * v : v;
+      }
+      if (n < 34 || s === 'walk') {
+        // do auta sa nedá vojsť
+        const dx = TR.x + 3000 - CA5[0],
+          dy = TR.y - CA5[1];
+        if (s === 'walk' && abs(dx) < 2.4 && abs(dy) < 1.05) {
+          if (2.4 - abs(dx) < 1.05 - abs(dy)) TR.x += Math.sign(dx) * (2.4 - abs(dx));
+          else TR.y += (Math.sign(dy) || 1) * (1.05 - abs(dy));
+        }
+      }
+    }
+    if (n >= 27 && !C5.qn) {
+      // po polnoci je ulica prázdna
+      C5.qn = 1;
+      for (const c of WT.car) c.on = 0;
+      for (const q of WT.ped) q.on = 0;
+    }
+    // po načítaní hry sa počasie a oblečenie vráti
+    if (n >= 33 && !C5.rn && s === 'walk') c5Storm(1);
+    if (n === 34) c5Wear(1);
+    if (n === 33 && C5.car && s === 'walk') c5Lid(1);
+    if (n >= 27 && !WT.n && s === 'walk' && !C5.nn) {
+      C5.nn = 1;
+      wtNight(1).finally(() => (C5.nn = 0));
+      c4Clk(1430);
+    }
+  } else if (C5.car) C5.car.visible = false;
+  // po načítaní uprostred domu sa začína pri dverách
+  if (n === 30 && wk && WT.on && !FW.on) G.c4 = 28;
+  if (n === 31 && wk && inT() && P4()[1] < -11.9) TR.y = max(TR.y, -12.6);
+  if (n === 23 && !SH.in && wk && !WT.on) c5Out();
+}
+// hrdina nesie Mickyho: predklon, ruky dozadu
+function c5Pose() {
+  if (G.st !== 'walk') return;
+  const a = plIn('mic') && (G.c4 === 30 || G.c4 === 31),
+    b = inT() && (G.c4 === 31 || G.c4 === 32);
+  if (!a && !b) return;
+  const C = a ? mk5() : c4Town()[2].C;
+  c5Pig(C, a ? TR.x : TR.x + 3000, TR.y, a ? mcZ(TR.x, TR.y) : twZ(TR.x + 3000, TR.y), TR.yaw, G.sp > 0.1 ? G.time : 0);
+}
+const c5Cry = () => G.c4 >= 30 && G.c4 <= 32 && (plIn('mic') || inT());
+if (TEST)
+  Object.assign(window, {
+    C5,
+    c5Storm,
+    c5Wear,
+    c5Wc,
+    c5Jan,
+    c5Bas,
+    c5Out,
+    c5Lock,
+    c5Go,
+    c5Room,
+    c5End,
+    FC5A,
+    FC5B,
+    FC5B2,
+    FC5I,
+    FC5W,
+    FC5R,
+    FC5K,
+    FC5T,
+    FC5C,
+    FC5D,
+  });
+//CH5B
 if (TEST)
   Object.assign(window, {
     ADM,
