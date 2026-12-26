@@ -1,6 +1,6 @@
 # FROM ZERO TO HERO – instructions for coding agents (Codex, Claude, …)
 
-3D story game for PC (Electron; Steam planned) and browser. A small bullied boy, Edwin Taylor, builds rockets in the dark town of Blackwood.
+3D story game for PC (Electron; Steam planned) and browser. A small bullied boy, Edward, builds rockets in the dark town of Blackwood.
 Tone: harsh, dark, ironic, in the spirit of "Bully". Written in plain JavaScript + three.js r170. No bundler, no framework.
 
 **The owner speaks Slovak, usually without diacritics. Answer him in simple Slovak, short. Tell him progress during long work.**
