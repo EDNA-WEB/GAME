@@ -632,7 +632,8 @@ const zenv = {
   LME = {
     house: 2,
     up2: 5,
-    down: 7, liv: 7,
+    down: 7,
+    liv: 7,
     gard: 9,
     lab: 10,
     strt: 11,
@@ -2108,16 +2109,63 @@ const say = (t, s = 4) => {
 };
 const WHO2 = { Mom: 'mom', 'Mom downstairs': 'mom', Dad: 'dad', Firefighter: 'fire', 'Fire dept': 'dispatch' };
 const CSD = {
-    "Nobody is watching me yet. Time to look around the house.": "Ještě mě nikdo nehlídá. Je čas porozhlédnout se po domě.",
-    "The living room. I may walk through it. Quickly.": "Obývák. Smím jím projít. Rychle.",
-    "The kitchen. Brenda counts the slices of bread. Good thing she counts badly.": "Kuchyně. Brenda počítá krajíce chleba. Naštěstí počítá špatně.",
-    "The front door. My favourite part of the house.": "Vchodové dveře. Moje nejoblíbenější část domu.",
-    "Gordon snores behind this door. When the snoring stops, run.": "Za těmi dveřmi chrápe Gordon. Když přestane, utíkej.",
-    "The bathroom. The only lock in this house that is on my side.": "Koupelna. Jediný zámek v domě, který je na mé straně.",
-    "The laundry. My shirts come out smaller every week. Or I grow. No, they come out smaller.": "Prádelna. Moje trička jsou každý týden menší. Nebo rostu. Ne, jsou menší.",
-    "Gordon's study. His password is password. I wish I was joking.": "Gordonova pracovna. Heslo má heslo. Kéž bych si dělal legraci.",
-    "Kelko's room. He owns a telescope and has never seen a star.": "Kelkův pokoj. Má dalekohled a v životě neviděl hvězdu.",
-    "Good. Now I know where everything is. Time for the trash.": "Dobře. Teď vím, kde co je. Čas na odpadky.",
+    'Hey! Did you just kick my car? I will kick you back to kindergarten!': 'Hej! Tys mi kopl do auta? Nakopu tě zpátky do školky!',
+    'I washed this car yesterday! Yesterday!': 'To auto jsem včera umyl! Včera!',
+    'Excuse me? That is my car, you little monster!': 'Prosím? To je moje auto, ty malá příšero!',
+    'I still pay for this door! Eleven more months!': 'Ty dveře ještě splácím! Dalších jedenáct měsíců!',
+    'Are you alive? Good. Then why are you lying on my road?': 'Žiješ? Dobře. Tak proč mi ležíš na silnici?',
+    'You jumped out like a rabbit! A stupid rabbit!': 'Vyskočil jsi jako zajíc! Hloupý zajíc!',
+    'Oh my God, are you hurt? And who pays for my bumper?': 'Proboha, jsi v pořádku? A kdo mi zaplatí nárazník?',
+    'Look left, look right! Does nobody teach you anything?': 'Podívej se vlevo, vpravo! Copak tě nikdo nic neučí?',
+    'Hello, police? A small criminal with big hair. Yes, I can see him.': 'Haló, policie? Malý zločinec s velkými vlasy. Ano, vidím ho.',
+    'Police? A boy is destroying cars. No, he does not look sorry.': 'Policie? Nějaký kluk ničí auta. Ne, lítost na něm nevidím.',
+    'Get lost before I change my mind.': 'Zmiz, než si to rozmyslím.',
+    'Fine. But I will remember that face.': 'Dobře. Ale ten obličej si zapamatuju.',
+    'Ten. For the paint and for my nerves.': 'Deset. Za lak a za moje nervy.',
+    'Ten will do. I hope it was your last ten.': 'Deset stačí. Doufám, že bylo tvoje poslední.',
+    'Yeah, run! The police run faster!': 'Jo, utíkej! Policie běhá rychleji!',
+    'Run, run! They have cars, you know!': 'Jen utíkej! Oni mají auta, víš?',
+    'Hey! Move it, kid! The road is for cars!': 'Hej! Uhni, kluku! Silnice je pro auta!',
+    'Here. Ten. You never saw me, I never saw you.': 'Tady máš deset. Tys mě neviděl a já tebe taky ne.',
+    'Your other leg this time? Nice try.': 'Teď ta druhá noha? Hezký pokus.',
+    'Are you out of your mind? I have a bad back!': 'Zbláznil ses? Mám nemocná záda!',
+    'Watch where you ride, you little menace!': 'Koukej, kam jedeš, ty postrachu!',
+    'My knees! Do you know what knees cost?': 'Moje kolena! Víš, co stojí kolena?',
+    'I will find out whose child you are!': 'Já si zjistím, čí jsi!',
+    "Hey! That's not funny!": 'Hej! To není vtipné!',
+    "Are you blind? I'm telling!": 'Jsi slepý? Já to řeknu!',
+    'Stop right there, son!': 'Stůj, synku!',
+    'Hey! You with the hair! Stop!': 'Hej! Ty s těmi vlasy! Stůj!',
+    'Kicking cars, scaring people. Busy day for someone your size.': 'Kopeš do aut, děsíš lidi. Na svou velikost máš nabitý den.',
+    'Smart boy. Next time I call your parents.': 'Chytrý kluk. Příště volám rodičům.',
+    "Ow. I think I'm a part of the car now.": 'Au. Myslím, že jsem teď součást auta.',
+    'I saw my whole life. It was short and mostly lunch.': 'Viděl jsem celý svůj život. Byl krátký a hlavně oběd.',
+    "I'm fine. My pants are not.": 'Já jsem v pohodě. Kalhoty ne.',
+    'Cars are harder than they look.': 'Auta jsou tvrdší, než vypadají.',
+    'That was a person. I was riding a person.': 'To byl člověk. Jel jsem na člověku.',
+    'That felt good. My toe disagrees.': 'To bylo příjemné. Palec nesouhlasí.',
+    'Sorry, car. It was you or my sister.': 'Promiň, auto. Buď ty, nebo moje sestra.',
+    'They lost me. Being small finally pays off.': 'Ztratili mě. Konečně se vyplatí být malý.',
+    'One hour on a wooden bench. The bench was nicer than my bed.': 'Hodina na dřevěné lavici. Byla hezčí než moje postel.',
+    'The police brought me home. Now the whole street knows my name.': 'Policie mě přivezla domů. Teď zná moje jméno celá ulice.',
+    'Muuum! The fridge is empty again!': 'Mamíííí! Lednice je zase prázdná!',
+    'Three more episodes and I start my homework.': 'Ještě tři díly a začnu dělat úkoly.',
+    'I am not fat. I am a big hero.': 'Nejsem tlustý. Jsem velký hrdina.',
+    "Hi, it's me. No, my brother is still weird.": 'Ahoj, to jsem já. Ne, brácha je pořád divný.',
+    'Mirror, mirror. Yes, still me.': 'Zrcadlo, zrcadlo. Ano, pořád já.',
+    'Who took my pink pen? I will find you.': 'Kdo mi vzal růžové pero? Já si tě najdu.',
+    'Nobody is watching me yet. Time to look around the house.': 'Ještě mě nikdo nehlídá. Je čas porozhlédnout se po domě.',
+    'The living room. I may walk through it. Quickly.': 'Obývák. Smím jím projít. Rychle.',
+    'The kitchen. Brenda counts the slices of bread. Good thing she counts badly.':
+      'Kuchyně. Brenda počítá krajíce chleba. Naštěstí počítá špatně.',
+    'The front door. My favourite part of the house.': 'Vchodové dveře. Moje nejoblíbenější část domu.',
+    'Gordon snores behind this door. When the snoring stops, run.': 'Za těmi dveřmi chrápe Gordon. Když přestane, utíkej.',
+    'The bathroom. The only lock in this house that is on my side.': 'Koupelna. Jediný zámek v domě, který je na mé straně.',
+    'The laundry. My shirts come out smaller every week. Or I grow. No, they come out smaller.':
+      'Prádelna. Moje trička jsou každý týden menší. Nebo rostu. Ne, jsou menší.',
+    "Gordon's study. His password is password. I wish I was joking.": 'Gordonova pracovna. Heslo má heslo. Kéž bych si dělal legraci.',
+    "Kelko's room. He owns a telescope and has never seen a star.": 'Kelkův pokoj. Má dalekohled a v životě neviděl hvězdu.',
+    'Good. Now I know where everything is. Time for the trash.': 'Dobře. Teď vím, kde co je. Čas na odpadky.',
     'Open the door first.': 'Nejdřív otevři dveře.',
     "Phew… they can't get me here.": 'Uf… sem za mnou nemůžou.',
     "It's them… they want to get me again.": 'To jsou oni… zase na mě chtějí.',
@@ -3559,6 +3607,7 @@ const CSD = {
     'Thanks, Mom!': 'Díky, mami!',
   },
   CSN = {
+    'Angry driver': 'Naštvaný řidič',
     Mom: 'Máma',
     'Mom downstairs': 'Máma zdola',
     Dad: 'Táta',
@@ -5742,7 +5791,11 @@ const LIVM = {
   q_bk5: { c: [0.0232, 0.0194, 0.0176], r: 0.62 },
   q_bk4: { c: [0.2542, 0.1441, 0.0395], r: 0.62 },
   q_bk2: { c: [0.0185, 0.0369, 0.0685], r: 0.62 },
-  q_bookencyclopediaset01cover: { m: 'lx_bookencyclopediaset01cover.jpg', n: 'lx_bookencyclopediaset01cover_n.jpg', r: 'lx_bookencyclopediaset01cover_r.jpg' },
+  q_bookencyclopediaset01cover: {
+    m: 'lx_bookencyclopediaset01cover.jpg',
+    n: 'lx_bookencyclopediaset01cover_n.jpg',
+    r: 'lx_bookencyclopediaset01cover_r.jpg',
+  },
   q_bookencyclopediaset01paper: { m: 'lx_bookencyclopediaset01paper.jpg', n: 'lx_bookencyclopediaset01paper_n.jpg', ro: 0.3 },
   q_bk6: { c: [0.4851, 0.3968, 0.2462], r: 0.62 },
   q_ceramicvase03: { m: 'lx_ceramicvase03.jpg', n: 'lx_ceramicvase03_n.jpg', r: 'lx_ceramicvase03_r.jpg' },
@@ -5767,7 +5820,8 @@ function livCut(g) {
   for (const q of g.groups) {
     const s0 = out.length;
     for (let i = q.start; i < q.start + q.count; i += 3)
-      if (!(inn(ix[i]) && inn(ix[i + 1]) && inn(ix[i + 2]) && min(p.getX(ix[i]), p.getX(ix[i + 1]), p.getX(ix[i + 2])) < 2.1)) out.push(ix[i], ix[i + 1], ix[i + 2]);
+      if (!(inn(ix[i]) && inn(ix[i + 1]) && inn(ix[i + 2]) && min(p.getX(ix[i]), p.getX(ix[i + 1]), p.getX(ix[i + 2])) < 2.1))
+        out.push(ix[i], ix[i + 1], ix[i + 2]);
     gr.push([s0, out.length - s0, q.materialIndex]);
   }
   g.setIndex(new THREE.BufferAttribute(new Uint32Array(out), 1));
@@ -7381,7 +7435,8 @@ const once = (k, d, w) => {
   }
 };
 // Keep the story checkpoint separate so free roam and Ron can return to it.
-let restoring = false, autoTime = 0;
+let restoring = false,
+  autoTime = 0;
 const chapterKeys = ['sub', 'bgp', 'got', 'took', 'kick', 'tdo', 'bag', 'push', 'prank', 'bp'];
 const pickState = (obj, keys) => Object.fromEntries(keys.map((k) => [k, obj[k]]));
 function autosave() {
@@ -7442,7 +7497,10 @@ async function resume(o = saved()) {
   }
 }
 async function restoreScene(o) {
-  const state = pickState(o, SK.filter((k) => k in o));
+  const state = pickState(
+    o,
+    SK.filter((k) => k in o),
+  );
   Object.assign(G, structuredClone(state));
   dress(!!o.dressed);
   setHair(HAIR.length > 1 ? o.hair || 0 : 0);
@@ -9098,7 +9156,7 @@ function gangTick(dt) {
   if (z === 'str' && !GN.m) loadGang();
   if (!GN.m) return;
   if (G.st !== 'walk') PCM.ex = PCM.ey = 0;
-  const day = G.clk > (school() && !G.miss ? 880 : 510) && G.clk < 1215,
+  const day = G.clk > (school() && !G.miss ? 880 : 510) && G.clk < 1215 && !PLC.on && !DR2.on,
     vis = !G.cz && (day || GN.st === 'menu' || GN.st === 'fight') && (outz(z) || (z === 'ves' && DR.front.a > 0.05));
   GN.t += dt;
   const t = GN.t,
@@ -12359,6 +12417,7 @@ function tick(dt) {
   ceTick(dt);
   fwTick(dt);
   rdTick(dt);
+  uTick(dt);
   UWET.value = lerp(UWET.value, RN.on ? 1 : 0, min(1, dt * 0.8));
   LOOK.wet = UWET.value;
   if (spot.visible) spot.scale.setScalar(1 + 0.12 * sin((G.time || 0) * 7));
@@ -23682,7 +23741,15 @@ function loadC1() {
             mt: o.material,
           })),
       };
-    C1.act.cop = cl(dd, { shirt: 0x24407a, pants: 0x1a2236, hair: 0x2a2420, flat: 1 }, 1.34, 19);
+    C1.cl = cl;
+    C1.dd = dd;
+    C1.mm = {
+      def: H.mom,
+      m: Object.keys(M)
+        .filter((k) => k.startsWith('m_') && M[k].isSkinnedMesh)
+        .map((k) => ({ nm: k.slice(2), g: M[k].geometry, mt: M[k].material })),
+    };
+    C1.act.cop = cl(dd, { shirt: 0x24407a, pants: 0x1a2236, hair: 0x2a2420, socks: 0x15161a, flat: 1 }, 1.34, 19);
     C1.act.con = cl(dd, { shirt: 0xe07a2c, pants: 0xd06a20, hair: 0x15110f, flat: 1 }, 1.72, 18);
     C1.act.con2 = cl(dd, { shirt: 0xe07a2c, pants: 0xd06a20, hair: 0x6a5040, flat: 1 }, 1.38, 18);
     {
@@ -23810,11 +23877,97 @@ function c1Where(id) {
   if (id === 'may') return 'my';
   return s === 0 ? 'ves' : s === 1 ? 'room' : s < 5 ? 'sofa' : 'bed';
 }
+// Kelko a Maya majú vlastný život: na každom mieste dookola striedajú činnosti
+// [x, y, yaw, čo robí, ako dlho, dz, [občasná hláška]]
+const KLP = {
+  kel: {
+    room: [
+      [-0.35, 0.1, 0.6, 'sph', 12],
+      [1.28, 0.55, 2.3, 'work', 11],
+      [1.35, -0.15, PI / 2, 'work', 9],
+      [0.05, 0.6, PI, 'work', 14, 0, 'Three more episodes and I start my homework.'],
+      [-0.2, -0.45, 0.3, 'laugh', 7, 0, 'I am not fat. I am a big hero.'],
+      [-1.0, -0.88, -PI / 2, 'work', 8],
+    ],
+    kit: [
+      [4.2, -14.4, 1.9, 'work', 10, 0, 'Muuum! The fridge is empty again!'],
+      [3.6, -15.5, -0.6, 'idle', 8],
+      [2.75, -16.55, 0, 'lean', 9],
+      [3.4, -15.2, 1.2, 'sph', 12],
+    ],
+    sofa: [
+      [-1.5, -13.38, -PI / 2, 'sit', 34, -0.05],
+      [-3.35, -13.7, -PI / 2, 'laugh', 7],
+      [-1.5, -13.38, -PI / 2, 'sit', 26, -0.05, 'Three more episodes and I start my homework.'],
+      [-0.1, -12.3, 0.4, 'sph', 12],
+      [-3.7, -11.9, PI, 'work', 9],
+    ],
+  },
+  may: {
+    my: [
+      [-76.3, 0.1, -PI / 2, 'wave', 7],
+      [-75.4, 0.78, PI, 'work', 12, 0, 'Who took my pink pen? I will find you.'],
+      [-74.65, -0.35, 0.7, 'sph', 14, 0, "Hi, it's me. No, my brother is still weird."],
+      [-76.0, -0.95, -0.9, 'work', 8, 0, 'Mirror, mirror. Yes, still me.'],
+      [-75.1, -0.1, 0.2, 'laugh', 7],
+      [-74.65, 0.5, PI / 2, 'chat', 9],
+    ],
+    liv: [
+      [-0.1, -12.55, 2.6, 'sph', 13, 0, "Hi, it's me. No, my brother is still weird."],
+      [-2.6, -12.2, -0.9, 'laugh', 7],
+      [-1.5, -14.25, -PI / 2, 'sit', 26, -0.05],
+      [1.4, -12.3, PI / 2, 'chat', 8],
+    ],
+  },
+};
+function kidLoop(n, w, dt) {
+  if (n.mv || n.bed || n.tk > 0 || G.cz) return;
+  const L = KLP[n.id] && KLP[n.id][w],
+    vis = n.C.g.visible;
+  if (!L || (inC1() && w === 'sofa')) {
+    // na mieste, kde ho príbeh potrebuje, strieda aspoň postoj
+    if (w === 'ves' && (n.lt = (n.lt ?? 9) - dt) < 0) {
+      n.act = { lean: 'sph', sph: 'laugh', laugh: 'lean' }[n.act] || 'lean';
+      n.lt = n.act === 'laugh' ? 4.8 : 10;
+    }
+    return;
+  }
+  if ((n.lt = (n.lt ?? L[0][4]) - dt) > 0) return;
+  const i = (n.li = ((n.li ?? 0) + 1) % L.length),
+    q = L[i];
+  n.lt = q[4] * (0.8 + Math.random() * 0.5);
+  n.q = [q[0], q[1], q[2], q[3], q[5] || 0];
+  n.say = q[6];
+  if (!vis) {
+    Object.assign(n.T, { x: q[0], y: q[1], yaw: q[2], sp: 0 });
+    n.act = q[3];
+    n.dz = q[5] || 0;
+    return;
+  }
+  if (q[0] < -40)
+    n.P = [
+      [-75.2, -0.3],
+      [q[0], q[1]],
+    ];
+  else {
+    refreshWalls(true);
+    n.P = path(n.T.x, n.T.y, q[0], q[1]) || [[q[0], q[1]]];
+  }
+  n.act = 'idle';
+  n.dz = 0;
+  n.mv = 1;
+  n.mt = 0;
+}
 function kidsTick(dt) {
   for (const id of ['kel', 'may']) {
     const n = C1.N[id],
-      w = c1Where(id),
-      q = KPL[w];
+      w = c1Where(id);
+    if (n.at !== w) {
+      n.q = null;
+      n.li = 0;
+      n.lt = undefined;
+    }
+    const q = n.q || KPL[w];
     if (G.st === 'film' && n.film) continue;
     if (!q) {
       n.C.g.visible = false;
@@ -23849,9 +24002,21 @@ function kidsTick(dt) {
           n.mv = 0;
           n.act = q[3];
           n.dz = q[4] || 0;
+          if (
+            n.say &&
+            (KLP.sy || 0) < (G.time || 0) &&
+            G.st === 'walk' &&
+            hypot(TR.x - n.T.x, TR.y - n.T.y) < 5 &&
+            zoneOf(TR.x, TR.y) === zoneOf(n.T.x, n.T.y)
+          ) {
+            KLP.sy = (G.time || 0) + 40;
+            V(n.v, n.say, n.T);
+          }
+          n.say = 0;
         }
       }
     } else n.T.sp = 0;
+    kidLoop(n, w, dt);
     const nz = n.bed ? 'room' : zoneOf(n.T.x, n.T.y),
       v = c1on(nz) || c1on(hz) ? nz === hz : lvl(nz) === lvl(hz) || (nz === 'hall' && n.T.y < -7.5 && lvl(hz) === 1);
     n.C.g.visible = v && !G.cz && !SH.in;
@@ -23862,7 +24027,14 @@ function kidsTick(dt) {
 }
 // ---- prehliadka domu: prvé minúty hry naučia ovládanie a ukážu, čo kde je
 // texty: [anglicky, česky]; jazyk sa riadi nastavením titulkov
-const TORCS = { Mouse: 'Myš', Drag: 'Táhni prstem', 'Left thumb': 'Levý palec', Tap: 'Ťukni', 'Right button': 'Pravé tlačítko', Bag: 'Batoh' };
+const TORCS = {
+  Mouse: 'Myš',
+  Drag: 'Táhni prstem',
+  'Left thumb': 'Levý palec',
+  Tap: 'Ťukni',
+  'Right button': 'Pravé tlačítko',
+  Bag: 'Batoh',
+};
 const TOR = { a: 0, q: [], P: [], f: 0, z: '' };
 const TORK = [
   {
@@ -23905,7 +24077,10 @@ const TORZ = {
   liv: {
     p: [0.43, -12.2, 1.2],
     t: ['Living room', 'Obývák'],
-    d: ['The TV makes the hours pass faster. Your closet is under the stairs.', 'U televize rychleji uteče čas. Tvoje komora je pod schody.'],
+    d: [
+      'The TV makes the hours pass faster. Your closet is under the stairs.',
+      'U televize rychleji uteče čas. Tvoje komora je pod schody.',
+    ],
     s: 'The living room. I may walk through it. Quickly.',
     o: [
       [-4.45, -14, 1.25, 'TV: pass the time', 'Televize: zkrátí čas'],
@@ -23927,7 +24102,10 @@ const TORZ = {
   ves: {
     p: [3.0, -12.35, 1.2],
     t: ['Front hall', 'Předsíň'],
-    d: ['The front door leads to the street: school bus, neighbours, trouble.', 'Vchodové dveře vedou na ulici: autobus, sousedé, průšvihy.'],
+    d: [
+      'The front door leads to the street: school bus, neighbours, trouble.',
+      'Vchodové dveře vedou na ulici: autobus, sousedé, průšvihy.',
+    ],
     s: 'The front door. My favourite part of the house.',
     o: [[4.38, -12.3, 1.35, 'Front door: the street', 'Vchod: ulice']],
   },
@@ -23951,7 +24129,10 @@ const TORZ = {
   lau: {
     p: [2.08, -5.65, 1.25],
     t: ['Laundry room', 'Prádelna'],
-    d: ['Useful junk lies around the whole house. Pick it up: you will build things from it.', 'Po celém domě se válí užitečné krámy. Seber je, budeš z nich stavět.'],
+    d: [
+      'Useful junk lies around the whole house. Pick it up: you will build things from it.',
+      'Po celém domě se válí užitečné krámy. Seber je, budeš z nich stavět.',
+    ],
     s: 'The laundry. My shirts come out smaller every week. Or I grow. No, they come out smaller.',
     o: [
       [3.95, -6.05, 1.2, 'Washer and dryer', 'Pračka a sušička'],
@@ -23968,7 +24149,10 @@ const TORZ = {
   room: {
     p: [1.28, -1.8, 1.25],
     t: ["Kelko's room", 'Kelkův pokoj'],
-    d: ['The telescope shows the whole neighbourhood, even the houses you will visit at night.', 'V dalekohledu uvidíš celé okolí i domy, kam půjdeš v noci.'],
+    d: [
+      'The telescope shows the whole neighbourhood, even the houses you will visit at night.',
+      'V dalekohledu uvidíš celé okolí i domy, kam půjdeš v noci.',
+    ],
     s: "Kelko's room. He owns a telescope and has never seen a star.",
     o: [
       [1.7, 0.9, 1.55, 'Telescope', 'Dalekohled'],
@@ -24020,7 +24204,9 @@ function tourCard(c, keys, foot, id) {
   TOR.id = id;
   const mouse = document.body.classList.contains('mouse') || !mobile;
   $('tour').innerHTML =
-    (keys ? '<div class="tk">' + keys[mouse ? 'k' : 'm'].map((k) => '<kbd>' + ((subL === 'cs' && TORCS[k]) || k) + '</kbd>').join('') + '</div>' : '') +
+    (keys
+      ? '<div class="tk">' + keys[mouse ? 'k' : 'm'].map((k) => '<kbd>' + ((subL === 'cs' && TORCS[k]) || k) + '</kbd>').join('') + '</div>'
+      : '') +
     `<h3>${tL(c.t)}</h3><p>${tL(c.d)}</p><div class="tf"><span>${foot}</span><button id="tskip">${tL(['Skip tour', 'Přeskočit prohlídku'])}${mouse ? ' <kbd>K</kbd>' : ''}</button></div>`;
   $('tskip').onclick = () => tourOn() && tourEnd(1);
 }
@@ -29126,6 +29312,23 @@ const TRF = { L: [], ok: 0 },
     return [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
   },
   TLEN = TL_.reduce((a, b) => a + b, 0);
+const carSh = () =>
+  (TRF.sh ||= (() => {
+    const c = document.createElement('canvas');
+    c.width = 64;
+    c.height = 128;
+    const x = c.getContext('2d'),
+      I = x.createImageData(64, 128);
+    for (let j = 0; j < 128; j++)
+      for (let i = 0; i < 64; i++) {
+        const a = max(0, abs(i - 31.5) / 32 - 0.62) / 0.38,
+          b = max(0, abs(j - 63.5) / 64 - 0.74) / 0.26,
+          k = 1 - min(1, hypot(a, b));
+        I.data[(j * 64 + i) * 4 + 3] = 215 * k * k * (3 - 2 * k);
+      }
+    x.putImageData(I, 0, 0);
+    return new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false });
+  })());
 function newCars() {
   if (TRF.ok || !LF.strt) return;
   TRF.ok = 1;
@@ -29165,28 +29368,19 @@ function newCars() {
   for (const [c, s] of [
     [0x33485e, 0],
     [0xc9a227, 48],
+    ...(LITE
+      ? []
+      : [
+          [0x7a2f2a, 92],
+          [0x4a6b4f, 131],
+        ]),
   ]) {
     const r = new THREE.Group(),
       g = mkCar(c, envs[11], EVN[11], TRF.S);
     g.rotation.z = -PI / 2;
     r.add(g);
     {
-      TRF.sh ||= (() => {
-        const c = document.createElement('canvas');
-        c.width = 64;
-        c.height = 128;
-        const x = c.getContext('2d'),
-          I = x.createImageData(64, 128);
-        for (let j = 0; j < 128; j++)
-          for (let i = 0; i < 64; i++) {
-            const a = max(0, abs(i - 31.5) / 32 - 0.62) / 0.38,
-              b = max(0, abs(j - 63.5) / 64 - 0.74) / 0.26,
-              k = 1 - min(1, hypot(a, b));
-            I.data[(j * 64 + i) * 4 + 3] = 215 * k * k * (3 - 2 * k);
-          }
-        x.putImageData(I, 0, 0);
-        return new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false });
-      })();
+      carSh();
       const q = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 5.0), TRF.sh);
       q.position.z = 0.012;
       q.renderOrder = 1;
@@ -29198,7 +29392,7 @@ function newCars() {
     for (const q of [...g.children]) if (!q.isWh) bd.add(q);
     g.add(bd);
     const wh = g.children.filter((q) => q.isWh);
-    TRF.L.push({ g: r, s: -s - 20, v: 6 });
+    TRF.L.push({ g: r, s: -s - 20, v: 6, v0: 5.6 + Math.random() * 2, fem: Math.random() < 0.4 });
     RIG.push({ o: r, R: { b: [], wh: [], r: 0.334 }, bd, wh, p: null, v: 0, a: 0, yw: 0, x: [0, 0, 0, 0, 0, 0] });
   }
 }
@@ -29221,35 +29415,50 @@ function trfTick(dt) {
     }
     const p = c.s > 0 ? tpAt(c.s) : TP[0],
       w = c.g.rotation.z;
-    let tv = c.s > 44 && c.s < 60 ? 3.6 : 6.6;
-    if (c.s > 0)
-      for (const q of [
-        TR,
-        ...(GN.m || []).filter((g) => g.C.g.visible).map((g) => g.T),
-        ...TRF.L.filter((k) => !k.st && k !== c && k.s > 0).map((k) => k.g.position),
-      ]) {
-        const a = q.x - p[0],
-          b = q.y - p[1],
-          f = a * sin(w) - b * cos(w),
-          l = a * cos(w) + b * sin(w);
-        if (f > 0.5 && f < 12 && abs(l) < 1.4) {
-          const m_ = q.isVector3 ? 6.2 : 3.3;
-          tv = min(tv, max(0, (f - m_) * 1.1));
-          if (q === TR && f < 5 && (c.hk = (c.hk || 0) - dt) < 0) {
-            c.hk = 2.4;
-            snd.tone(392, 0, 0.28, 0.07, 'square');
-            snd.tone(494, 0, 0.28, 0.06, 'square');
+    // odstup podľa rýchlosti: autá, hrdina, chlapci, šofér na ceste, policajné auto
+    const v0 = c.s > 44 && c.s < 60 ? 3.6 : c.v0;
+    let gap = 1e9,
+      dv = 0,
+      me = 0;
+    const see = (g, v) => {
+      if (g < gap) {
+        gap = g;
+        dv = c.v - v;
+      }
+    };
+    if (c.s > 0) {
+      const O = [TR, ...(GN.m || []).filter((g) => g.C.g.visible).map((g) => g.T)];
+      for (const a of [DR2, PLC]) if (a.on && a.vis && !WT.on) O.push(a);
+      if (PLC.on && PLC.g && PLC.g.visible && !WT.on && PLC.ps > c.s) see(PLC.ps - c.s - 5.4, PLC.pv);
+      for (const q of O)
+        for (let d = 1.4; d < 5 + c.v * 2.2; d += 1.2) {
+          const e = tpAt(min(TLEN - 0.1, c.s + d));
+          if (hypot(e[0] - q.x, e[1] - q.y) < 1.3) {
+            see(d - 3.3, 0);
+            if (q === TR) me = d;
+            break;
           }
         }
+      if (me && me < 7 && (c.hk = (c.hk || 0) - dt) < 0) {
+        c.hk = 2.4 + Math.random() * 2;
+        snd.tone(392, 0, 0.28, 0.07, 'square');
+        snd.tone(494, 0, 0.28, 0.06, 'square');
       }
-    for (const k of TRF.L) if (!k.st && k !== c && c.s > 0 && k.s > c.s) tv = min(tv, max(0, (k.s - c.s - 6.4) * 0.9));
-    if (c.s > TLEN - 14) tv = min(tv, max(0, (TLEN - 1.8 - c.s) * 0.8));
-    c.v += clamp(tv - c.v, -7 * dt, 2.4 * dt);
+    }
+    for (const k of TRF.L) if (!k.st && k !== c && c.s > 0 && k.s > c.s) see(k.s - c.s - 4.9, k.v);
+    if (c.s > TLEN - 24) see(TLEN - 0.6 - c.s, 0);
+    if ((c.hd || 0) > (G.time || 0) || c.out) see(0.05, 0);
+    const gs = 1.4 + max(0, c.v * 1.1 + (c.v * dv) / 5.4);
+    let ac = 2.3 * (1 - (c.v / v0) ** 4 - (gap < 1e8 ? (gs / max(0.08, gap)) ** 2 : 0));
+    if (gap < 0.5) ac = min(ac, -7);
+    c.v = max(0, c.v + clamp(ac, -9.5, 2.3) * dt);
+    if (gap < 1.5 && c.v < 0.35) c.v = 0;
     c.s += c.v * dt;
     if (c.s > TLEN - 12 && c.v < 0.15) {
       c.pk = (c.pk || 0) + dt;
-      const fx = -sin(G.camY) * (p[0] - TR.x) + cos(G.camY) * (p[1] - TR.y);
-      if (c.pk > 9 && fx < -4) {
+      // auto odíde z ulice, keď ho hráč nevidí (mimo záberu alebo ďaleko)
+      v1.set(p[0], c.g.position.z + 0.7, -p[1]).project(cam);
+      if ((c.pk > 1 && (v1.z > 1 || abs(v1.x) > 1.25 || abs(v1.y) > 1.4)) || (c.pk > 7 && hypot(TR.x - p[0], TR.y - p[1]) > 27)) {
         c.pk = 0;
         c.s = -20 - Math.random() * 70;
       }
@@ -32989,15 +33198,10 @@ function wtCars() {
       (WT.pc ||= []).push(I);
     }
   });
-  for (let i = 0; i < (LITE ? 5 : 9); i++) {
-    const c = mkCar(cols[i % 6], envs[30], WT.ce, WT.cs);
-    c.traverse((o) => {
-      if (o.isMesh && !WT.dm.includes(o.material)) WT.dm.push(o.material);
-    });
-    g.add(c);
-    c.visible = false;
-    WT.car.push({ g: c, wh: c.children.filter((o) => o.isWh), a: 0, b: 0, s: 0, v: 0, on: 0, yaw: 0 });
-  }
+  const n = LITE ? 7 : PCM.q === 'nizka' ? 13 : 24;
+  tvBuild(cols, n + 1, g);
+  for (let i = 0; i < n; i++)
+    WT.car.push({ g: new THREE.Group(), ci: i % 6, fem: Math.random() < 0.4, a: 0, b: 0, s: 0, v: 0, on: 0, yaw: 0, st: 0 });
 }
 const edL = (a, b) => hypot(WN[b][0] - WN[a][0], WN[b][1] - WN[a][1]),
   offR = (a, b) => (abs(WN[a][1]) < 9 && abs(WN[b][1]) < 9 ? 2.2 : 1.75);
@@ -33069,6 +33273,7 @@ function wtPeds() {
     ad(dd, { shirt: 0xb8bcc0, pants: 0x22262e, hair: 0x8a8680 }, 1.33, 'd_walk', 'd_idle'),
     mk('g2', 0x9a70c0, 0x2b2422, 1.0),
   ];
+  ['drf', 'drm', 'vk1', 'vg1', 'drf', 'drm', 'drm', 'vg2'].forEach((v, i) => (L[i].vo = v));
   for (const q of LITE ? L.slice(0, 4) : L) {
     q.C.g.visible = false;
     const b = blob(0.7, 0.7, 0.5);
@@ -33079,7 +33284,6 @@ function wtPeds() {
   }
 }
 function wtWalk(dt, P) {
-  const zc = WCORE;
   for (const n of WT.ped) {
     if (!clips[n.wk] || !clips[n.id]) continue;
     if (!n.on) {
@@ -33095,8 +33299,12 @@ function wtWalk(dt, P) {
         y = lerp(WN[a][1], WN[b][1], s / l),
         d = hypot(x - P[0], y - P[1]);
       if (d < 26 || d > 75) continue;
-      Object.assign(n, { on: 1, a, b, s, sd, k: 0 });
+      Object.assign(n, { on: 1, a, b, s, sd, k: 0, cx: null, kd: null, av: null, lk: 0 });
       n.nw = 1;
+    }
+    if (n.kd) {
+      pedDown(n, dt);
+      continue;
     }
     const A = WN[n.a],
       B_ = WN[n.b],
@@ -33104,33 +33312,87 @@ function wtWalk(dt, P) {
       ux = (B_[0] - A[0]) / l,
       uy = (B_[1] - A[1]) / l,
       of = (abs(A[1]) < 9 && abs(B_[1]) < 9 ? 5.85 : 4.8) * n.sd;
-    const x = A[0] + ux * n.s + uy * of,
+    let x = A[0] + ux * n.s + uy * of,
       y = A[1] + uy * n.s - ux * of,
-      dP = hypot(x - P[0], y - P[1]),
-      f = (P[0] - x) * ux + (P[1] - y) * uy,
+      w = Math.atan2(ux, -uy),
+      want = 1,
+      v = n.v;
+    const c = n.cx;
+    if (c) {
+      // prechod cez cestu: počká na obrubníku, pozrie sa a prejde
+      if (!c.go) {
+        want = 0;
+        c.t += dt;
+        const safe = !WT.car.some((q) => {
+          if (!q.on || q.v < 0.7) return false;
+          const ex = c.mx - q.x,
+            ey = c.my - q.y,
+            f = ex * cos(q.yaw) + ey * sin(q.yaw),
+            sd = abs(-ex * sin(q.yaw) + ey * cos(q.yaw));
+          return f > -3 && f < 5 + q.v * 3 && sd < 6;
+        });
+        if (c.t > 0.7 && (safe || c.t > 14)) c.go = 1;
+        w = c.t < 1.6 ? Math.atan2(c.x1 - c.x0, -(c.y1 - c.y0)) + 0.7 * sin(c.t * 3.4) : Math.atan2(c.x1 - c.x0, -(c.y1 - c.y0));
+        x = c.x0;
+        y = c.y0;
+      } else {
+        const L = hypot(c.x1 - c.x0, c.y1 - c.y0);
+        v = n.v * 1.25;
+        c.d += v * (n.sp ?? 1) * dt;
+        const k = min(1, c.d / L);
+        x = lerp(c.x0, c.x1, k);
+        y = lerp(c.y0, c.y1, k);
+        w = Math.atan2(c.x1 - c.x0, -(c.y1 - c.y0));
+        if (k >= 1) n.cx = null;
+      }
+    }
+    const dP = hypot(x - P[0], y - P[1]),
+      f = (P[0] - x) * sin(w) - (P[1] - y) * cos(w),
       st =
-        (dP < 1.5 && f > -0.2) ||
-        WT.ped.some((o) => o !== n && o.on && !o.nw && (o.x - x) * ux + (o.y - y) * uy > 0.1 && hypot(o.x - x, o.y - y) < 0.8);
-    n.sp = lerp(n.sp ?? 1, st ? 0 : 1, 1 - exp(-dt * 6));
-    n.s += n.v * n.sp * dt;
+        (dP < 1.5 && f > -0.2 && G.st !== 'drv') ||
+        n.lk > 0 ||
+        (!c && WT.ped.some((o) => o !== n && o.on && !o.nw && (o.x - x) * ux + (o.y - y) * uy > 0.1 && hypot(o.x - x, o.y - y) < 0.8));
+    if (n.lk > 0) n.lk -= dt;
+    if (st) want = 0;
+    n.sp = lerp(n.sp ?? 1, want, 1 - exp(-dt * 6));
+    if (!c) n.s += n.v * n.sp * dt;
     const ed = 5.6;
-    if (n.s > l - ed) {
+    if (!c && n.s > l - ed) {
       const N_ = B_[2].filter((k) => k !== n.a);
       if (!N_.length) {
         n.on = 0;
         continue;
       }
-      const c = N_[(Math.random() * N_.length) | 0],
-        C_ = WN[c],
+      const e = N_[(Math.random() * N_.length) | 0],
+        C_ = WN[e],
         cr = ux * (C_[1] - B_[1]) - uy * (C_[0] - B_[0]);
       n.a = n.b;
-      n.b = c;
+      n.b = e;
       n.s = ed;
       if (abs(cr) > 0.1 && cr > 0 === n.sd > 0) n.sd = -n.sd;
+      // kde pokračuje chodník: ak je to ďaleko, treba prejsť cez cestu
+      const A2 = WN[n.a],
+        l2 = edL(n.a, n.b),
+        vx = (C_[0] - A2[0]) / l2,
+        vy = (C_[1] - A2[1]) / l2,
+        o2 = (abs(A2[1]) < 9 && abs(C_[1]) < 9 ? 5.85 : 4.8) * n.sd,
+        x1 = A2[0] + vx * n.s + vy * o2,
+        y1 = A2[1] + vy * n.s - vx * o2;
+      if (hypot(x1 - x, y1 - y) > 3.2) n.cx = { x0: x, y0: y, x1, y1, mx: (x + x1) / 2, my: (y + y1) / 2, t: 0, d: 0, go: 0 };
     }
-    n.x = n.nw ? x : lerp(n.x, x, 1 - exp(-dt * 4));
-    n.y = n.nw ? y : lerp(n.y, y, 1 - exp(-dt * 4));
-    const w = st && dP < 1.5 ? Math.atan2(P[0] - n.x, -(P[1] - n.y)) : Math.atan2(ux, -uy);
+    // uskočenie pred kolobežkou alebo autom
+    if (n.av) {
+      n.av.t += dt;
+      const k = Math.sin(min(1, n.av.t / 1.6) * PI) * 1.5;
+      x += -sin(n.av.h) * n.av.sd * k;
+      y += cos(n.av.h) * n.av.sd * k;
+      if (n.av.t > 1.6) n.av = null;
+    }
+    const kf = n.bk > 0 ? 1.4 : n.av ? 9 : 5;
+    if (n.bk > 0) n.bk -= dt;
+    n.x = n.nw ? x : lerp(n.x, x, 1 - exp(-dt * kf));
+    n.y = n.nw ? y : lerp(n.y, y, 1 - exp(-dt * kf));
+    if ((st && dP < 1.5) || n.lk > 0) w = Math.atan2(P[0] - n.x, -(P[1] - n.y));
     n.yaw = n.nw ? w : n.yaw + angD(n.yaw, w) * (1 - exp(-dt * 5));
     n.nw = 0;
     const d = hypot(n.x - P[0], n.y - P[1]);
@@ -33139,7 +33401,7 @@ function wtWalk(dt, P) {
       continue;
     }
     n.C.g.visible = n.bl.visible = d < 80;
-    n.ph += (dt * n.v * n.sp) / 1.25;
+    n.ph += (dt * v * n.sp) / 1.25;
     sample(n.id, (WT.t + n.v * 7) % clips[n.id].end, n.C.P, LOC);
     if (n.sp > 0.03) {
       sample(n.wk, (n.ph % 1) * clips[n.wk].end, P3, LOC);
@@ -33525,25 +33787,6 @@ function wtTick(dt) {
         if (d < 0.36 && d > 0.01) {
           TR.x += (dx / d) * (0.36 - d);
           TR.y += (dy / d) * (0.36 - d);
-        }
-      }
-    for (const c of WT.car)
-      if (c.on && c.g.visible) {
-        const dx = P[0] - c.x,
-          dy = P[1] - c.y,
-          l = dx * cos(c.yaw) + dy * sin(c.yaw),
-          s = -dx * sin(c.yaw) + dy * cos(c.yaw);
-        if (abs(l) < 2.25 && abs(s) < 1.08) {
-          const e = (1.08 - abs(s)) * Math.sign(s || 1);
-          TR.x += -sin(c.yaw) * e;
-          TR.y += cos(c.yaw) * e;
-          if (c.v > 2.5 && (c.ht || 0) < WT.t) {
-            c.ht = WT.t + 2;
-            c.v = 0;
-            snd.thud(1);
-            G.jolt = 1;
-            kid("Hey! I'm walking here!");
-          }
         }
       }
     twCol(TR);
@@ -35141,7 +35384,7 @@ const CLX = -4500,
     tn: 26,
   },
   G0Z = 1.6;
-Object.assign(WHO, { grey: 'Walter Grey' });
+Object.assign(WHO, { grey: 'Walter Grey', drm: 'Angry driver', drf: 'Angry driver' });
 const ceRm = (x, y) => {
   x -= CLX;
   if (CE.J) for (const r of CE.J.rm) if (x >= r[1] - 0.2 && x < r[3] + 0.2 && y >= r[2] - 0.2 && y < r[4] + 0.2) return r[0];
@@ -42761,96 +43004,366 @@ function ldTick(dt) {
   };
   $('pfs').after(b);
 }
-// ---- autá v meste: križovatku má vždy len jedno auto, ostatné čakajú pred ňou a držia odstup
+// ---- premávka v meste: každé auto vidí svoju budúcu dráhu, drží odstup podľa rýchlosti (model IDM),
+// na križovatke si rezervuje prejazd (autá, ktoré sa nekrížia, idú naraz) a púšťa chodcov
+const DV = { R: 8, L: 4.4, cv: {}, cf: {} };
+const dvLane = (a, b, s) => {
+  const A = WN[a],
+    B = WN[b],
+    l = edL(a, b),
+    ux = (B[0] - A[0]) / l,
+    uy = (B[1] - A[1]) / l,
+    of = offR(a, b);
+  return [A[0] + ux * s + uy * of, A[1] + uy * s - ux * of, ux, uy];
+};
+// oblúk z a->b do b->c: body po dĺžke
+function dvCurve(a, b, c) {
+  const k = a + '_' + b + '_' + c;
+  if (DV.cv[k]) return DV.cv[k];
+  const p = dvLane(a, b, edL(a, b) - DV.R),
+    q = dvLane(b, c, DV.R),
+    cr = p[2] * q[3] - p[3] * q[2],
+    dt = p[2] * q[2] + p[3] * q[3];
+  let m;
+  if (abs(cr) > 0.2) {
+    const t = ((q[0] - p[0]) * q[3] - (q[1] - p[1]) * q[2]) / cr;
+    m = [p[0] + p[2] * t, p[1] + p[3] * t];
+  } else m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  const P = [],
+    N = 14;
+  let L = 0;
+  for (let i = 0; i <= N; i++) {
+    const u = i / N,
+      x = (1 - u) ** 2 * p[0] + 2 * u * (1 - u) * m[0] + u * u * q[0],
+      y = (1 - u) ** 2 * p[1] + 2 * u * (1 - u) * m[1] + u * u * q[1];
+    if (i) L += hypot(x - P[i - 1][0], y - P[i - 1][1]);
+    P.push([x, y, L]);
+  }
+  // t: -1 doprava, 0 rovno, 1 doľava, 2 otočka
+  return (DV.cv[k] = { P, L, t: dt > 0.75 ? 0 : dt < -0.75 ? 2 : cr > 0 ? 1 : -1 });
+}
+function dvAt(C, d) {
+  const P = C.P;
+  let i = 1;
+  while (i < P.length - 1 && P[i][2] < d) i++;
+  const a = P[i - 1],
+    b = P[i],
+    k = clamp((d - a[2]) / (b[2] - a[2] || 1));
+  return [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+}
+// krížia sa dva prejazdy tou istou križovatkou?
+function dvConf(n, a1, c1, a2, c2) {
+  if (a1 === a2 || c1 === undefined || c2 === undefined) return false;
+  const k = [n, a1, c1, a2, c2].join('_');
+  if (k in DV.cf) return DV.cf[k];
+  const A = dvCurve(a1, n, c1).P,
+    B = dvCurve(a2, n, c2).P;
+  let r = false;
+  for (const p of A) {
+    for (const q of B)
+      if (hypot(p[0] - q[0], p[1] - q[1]) < 2.35) {
+        r = true;
+        break;
+      }
+    if (r) break;
+  }
+  return (DV.cf[k] = r);
+}
+const dvPos = (c, d) => {
+  // poloha o d metrov ďalej po dráhe auta
+  if (c.k) {
+    if (c.d + d <= c.k.L) return dvAt(c.k, c.d + d);
+    return dvLane(c.b, c.nx, DV.R + c.d + d - c.k.L);
+  }
+  const l = edL(c.a, c.b) - DV.R;
+  if (c.s + d <= l || c.nx === undefined) return dvLane(c.a, c.b, min(c.s + d, l + DV.R));
+  const C = dvCurve(c.a, c.b, c.nx),
+    e = c.s + d - l;
+  return e <= C.L ? dvAt(C, e) : dvLane(c.b, c.nx, DV.R + e - C.L);
+};
+// najbližšie miesto na ceste k bodu a najkratšia cesta k nemu (policajné auto)
+function dvNear(P) {
+  let r = null;
+  for (let a = 0; a < WN.length; a++)
+    for (const b of WN[a][2]) {
+      const l = edL(a, b);
+      if (l < 2 * DV.R + 2) continue;
+      const ux = (WN[b][0] - WN[a][0]) / l,
+        uy = (WN[b][1] - WN[a][1]) / l,
+        s = clamp((P[0] - WN[a][0]) * ux + (P[1] - WN[a][1]) * uy, DV.R, l - DV.R),
+        q = dvLane(a, b, s),
+        d = hypot(q[0] - P[0], q[1] - P[1]);
+      if (!r || d < r.d) r = { a, b, s, d, x: q[0], y: q[1] };
+    }
+  return r;
+}
+function dvRoute(from, prev, t) {
+  // vráti ďalší uzol z "from" smerom na hranu t.a -> t.b
+  if (from === t.a && prev !== t.b) return t.b;
+  const D = { [t.a]: 0 },
+    Q = [t.a];
+  while (Q.length) {
+    let i = 0;
+    for (let k = 1; k < Q.length; k++) if (D[Q[k]] < D[Q[i]]) i = k;
+    const n = Q.splice(i, 1)[0];
+    for (const m of WN[n][2]) {
+      const d = D[n] + edL(n, m);
+      if (!(d >= (D[m] ?? 1e9))) {
+        D[m] = d;
+        Q.push(m);
+      }
+    }
+  }
+  let b = null,
+    bd = 1e9;
+  for (const m of WN[from][2]) {
+    const d = (D[m] ?? 1e8) + edL(from, m) + (m === prev ? 60 : 0);
+    if (d < bd) {
+      bd = d;
+      b = m;
+    }
+  }
+  return b;
+}
+function dvNext(c, P) {
+  const N = WN[c.b][2].filter((k) => k !== c.a && (WN[k][2].length > 1 || c.pol));
+  if (!N.length) return c.a;
+  if (c.pol) return dvRoute(c.b, c.a, c.to || dvNear(P));
+  return N[(Math.random() * N.length) | 0];
+}
+function dvSpawn(c, P) {
+  for (let k = 0; k < 10; k++) {
+    const a = (Math.random() * WN.length) | 0,
+      N = WN[a][2].filter((n) => WN[n][2].length > 1);
+    if (!N.length) continue;
+    const b = N[(Math.random() * N.length) | 0],
+      l = edL(a, b);
+    if (l < 34) continue;
+    const s = DV.R + 2 + Math.random() * (l - 2 * DV.R - 12),
+      [x, y, ux, uy] = dvLane(a, b, s),
+      d = hypot(x - P[0], y - P[1]);
+    if (d < (WT.dv0 ? 62 : 22) || d > 175 || WT.car.some((o) => o.on && hypot(o.x - x, o.y - y) < 13)) continue;
+    const v0 = 7.4 + Math.random() * 3.4;
+    Object.assign(c, {
+      on: 1,
+      a,
+      b,
+      s,
+      v: v0 * 0.8,
+      v0,
+      T: 0.9 + Math.random() * 0.7,
+      k: null,
+      d: 0,
+      nx: undefined,
+      x,
+      y,
+      yaw: Math.atan2(uy, ux),
+    });
+    Object.assign(c, { cr: Math.random() < 0.75, hold: 0, stk: 0, gh: 0, wa: 0, st: 0, br: 0, hk: 0, out: 0, ht: 0 });
+    return true;
+  }
+  return false;
+}
 function wtDrive(dt, P) {
   const C = WT.car,
-    K = (WT.lk ||= {});
-  for (const n in K) {
-    const c = K[n];
-    if (!c.on || (c.a !== +n && c.b !== +n)) delete K[n];
-  }
-  const ok = (n) => WN[n][2].length > 1;
+    K = (WT.lk ||= {}),
+    nw = WT.t;
+  dt = min(dt, 0.1);
+  for (const n in K)
+    K[n] = K[n].filter(
+      (h) => h.c.on && ((!h.c.k && h.c.b === +n && h.c.a === h.a) || (h.c.k && h.c.b === +n) || (h.c.a === +n && h.c.s < DV.R + 2.8)),
+    );
+  for (const c of C) if (!c.on && !c.pol) dvSpawn(c, P);
+  WT.dv0 = 1;
+  // prekážky: autá (dva body), chodci, hrdina, šoféri vonku, policajt
+  const O = [];
+  for (const c of C) if (c.on) for (const q of [1.25, -1.25]) O.push([c.x + cos(c.yaw) * q, c.y + sin(c.yaw) * q, 1.75, c.v * 1, c, c.yaw]);
+  for (const n of WT.ped) if (n.on) O.push([n.x, n.y, 1.25, 0, n, null]);
+  const ride = G.st === 'drv';
+  if (ride) for (const q of [1.25, -1.25]) O.push([CR.x + cos(CR.yaw) * q, CR.y + sin(CR.yaw) * q, 1.75, max(0, CR.v), CR, CR.yaw]);
+  else if (CR.g && CR.g.visible)
+    for (const q of [1.25, -1.25]) O.push([CR.x + cos(CR.yaw) * q, CR.y + sin(CR.yaw) * q, 1.6, 0, CR, CR.yaw]);
+  if (!ride && !wtInr()) O.push([P[0], P[1], RD.on ? 1.35 : 1.15, 0, TR, null]);
+  for (const a of [DR2, PLC]) if (a.on && a.vis) O.push([a.x, a.y, 1.25, 0, a, null]);
   for (const c of C) {
-    if (!c.on) {
-      c.g.visible = false;
-      for (let k = 0; k < 8 && !c.on; k++) {
-        const a = (Math.random() * WN.length) | 0,
-          N = WN[a][2].filter(ok);
-        if (!N.length) continue;
-        const b = N[(Math.random() * N.length) | 0],
-          l = edL(a, b);
-        if (l < 46) continue;
-        const s = 13 + Math.random() * (l - 42),
-          x = lerp(WN[a][0], WN[b][0], s / l),
-          y = lerp(WN[a][1], WN[b][1], s / l),
-          d = hypot(x - P[0], y - P[1]);
-        if (d < 75 || d > 180 || C.some((o) => o.on && hypot(o.x - x, o.y - y) < 18)) continue;
-        Object.assign(c, { a, b, s, v: 6, nx: undefined, x, y, yaw: null, on: 1 });
+    if (!c.on) continue;
+    const l = c.k ? 0 : edL(c.a, c.b);
+    if (!c.k && c.nx === undefined && l - c.s < 46) c.nx = dvNext(c, P);
+    let v0 = c.pol ? 14.5 : c.v0,
+      gap = 1e9,
+      dv = 0,
+      who = null;
+    const see = (g, v, w) => {
+      if (g < gap) {
+        gap = g;
+        dv = c.v - v;
+        who = w;
       }
-      if (!c.on) continue;
-    }
-    const A = WN[c.a],
-      B_ = WN[c.b],
-      l = edL(c.a, c.b),
-      ux = (B_[0] - A[0]) / l,
-      uy = (B_[1] - A[1]) / l,
-      of = offR(c.a, c.b),
-      x = A[0] + ux * c.s + uy * of,
-      y = A[1] + uy * c.s - ux * of;
-    let tv = l - c.s < 18 || c.s < 9 ? 4.2 : 8.5;
-    for (const o of C) if (o !== c && o.on && o.a === c.a && o.b === c.b && o.s > c.s) tv = min(tv, max(0, (o.s - c.s - 6.4) * 0.9));
-    if (l - c.s < 28) {
-      if (c.nx === undefined) {
-        let N = B_[2].filter((k) => k !== c.a && ok(k));
-        if (!N.length) N = B_[2].filter((k) => k !== c.a);
-        if (!N.length) {
-          c.on = 0;
-          continue;
-        }
-        c.nx = N[(Math.random() * N.length) | 0];
+    };
+    // spomalenie pred odbočením
+    const turn = c.k ? c.k.t : c.nx === undefined ? 0 : dvCurve(c.a, c.b, c.nx).t,
+      vt = turn === 0 ? v0 : turn === 2 ? 2.2 : turn < 0 ? 4 : 5;
+    if (c.k) v0 = min(v0, vt * (c.pol ? 1.5 : 1));
+    else if (turn) v0 = min(v0, Math.sqrt(vt * vt + 2 * 2.2 * max(0, l - DV.R - c.s)));
+    // pohľad dopredu po vlastnej dráhe
+    const D = 5 + c.v * 2.4,
+      c0 = c.x,
+      s0 = c.y;
+    for (const o of O) {
+      if (o[4] === c || (c.gh > 0 && o[5] !== null && o[4] !== CR)) continue;
+      const ex = o[0] - c0,
+        ey = o[1] - s0;
+      if (ex * ex + ey * ey > (D + 6) * (D + 6)) continue;
+      const fw = ex * cos(c.yaw) + ey * sin(c.yaw);
+      if (fw < 0.6 && !(c.pol && fw > -5)) continue;
+      if (c.pol && o[5] !== null) {
+        if (fw < 17 && abs(ex * -sin(c.yaw) + ey * cos(c.yaw)) < 4.2 && cos(angD(c.yaw, o[5])) > 0.3) c.ov = 1;
+        continue;
       }
-      const h = K[c.b];
-      if (h !== c) {
-        if (!h && !C.some((o) => o !== c && o.on && o.a === c.b && o.b === c.nx && o.s < 16)) K[c.b] = c;
-        else tv = min(tv, max(0, (l - 11 - c.s) * 0.9));
-      }
-    }
-    if (K[c.a] === c && c.s > 12) delete K[c.a];
-    for (const [qx, qy, r] of [[P[0], P[1], 1], ...WT.ped.filter((o) => o.on).map((o) => [o.x, o.y, 0])]) {
-      const a = qx - x,
-        b = qy - y,
-        f = a * ux + b * uy,
-        s = abs(a * uy - b * ux);
-      if (f > 0.5 && f < 11 && s < 1.35) {
-        tv = min(tv, max(0, (f - 4.2) * 1.3));
-        if (r && f < 6 && (c.hk = (c.hk || 0) - dt) < 0) {
-          c.hk = 2.4;
-          snd.tone(392, 0, 0.28, 0.07, 'square');
-          snd.tone(494, 0, 0.28, 0.06, 'square');
+      for (let d = 1.6; d < D + 2.2; d += 1.5) {
+        const p = dvPos(c, d);
+        if (hypot(p[0] - o[0], p[1] - o[1]) < o[2]) {
+          // protiidúce auto vo vlastnom pruhu nie je prekážka, kým sa nestretnú v oblúku
+          const same = o[5] === null ? 0 : max(0, cos(angD(c.yaw, o[5]))) * o[3];
+          see(d - 2.2 - (o[5] === null ? 1.2 : 0.9), same, o[4]);
+          break;
         }
       }
     }
-    c.v += clamp(tv - c.v, -9 * dt, 2.6 * dt);
-    c.s += c.v * dt;
-    if (c.s > l - 3.2) {
-      c.a = c.b;
-      c.b = c.nx;
-      c.nx = undefined;
-      c.s = 3.2;
+    // chodec čaká na obrubníku: slušný šofér zastaví
+    if (c.cr && !c.pol)
+      for (const n of WT.ped) {
+        const w = n.on && n.cx;
+        if (!w || w.go) continue;
+        for (let d = 7; d < 24; d += 1.8) {
+          const p = dvPos(c, d);
+          if (hypot(p[0] - w.mx, p[1] - w.my) < 2.4) {
+            if (d - 5.5 > c.v * 0.7) see(d - 5.2, 0, n);
+            break;
+          }
+        }
+      }
+    // križovatka
+    if (!c.k && c.nx !== undefined && l - c.s < DV.R + 24) {
+      const L = (K[c.b] ||= []),
+        me = L.find((h) => h.c === c),
+        stop = l - DV.R - 0.8 - c.s;
+      if (!me) {
+        c.wa ||= nw;
+        const full = C.some((o) => o !== c && o.on && !o.k && o.a === c.b && o.b === c.nx && o.s < DV.R + 6.5 && o.v < 1.2),
+          busy = L.some((h) => dvConf(c.b, c.a, c.nx, h.a, h.nx)),
+          // prednosť má ten, kto čaká dlhšie
+          older = C.some(
+            (o) =>
+              o !== c &&
+              o.on &&
+              !o.k &&
+              o.b === c.b &&
+              o.nx !== undefined &&
+              o.wa &&
+              o.wa < c.wa - 0.4 &&
+              !o.hold &&
+              !L.some((h) => h.c === o) &&
+              o.stk < 5 &&
+              dvConf(c.b, c.a, c.nx, o.a, o.nx),
+          );
+        if (c.pol || (!full && !busy && !older)) {
+          if (stop < 4 + c.v * 1.7 || c.pol) L.push({ c, a: c.a, nx: c.nx });
+          else c.wa = min(c.wa, nw);
+        } else see(max(0.05, stop), 0, 'x');
+      }
     }
-    const e_ = c.yaw === null ? 1 : 1 - exp(-dt * max(3, c.v * 0.8)),
-      X = lerp(c.x ?? x, x, e_),
-      Y = lerp(c.y ?? y, y, e_);
-    c.x = X;
-    c.y = Y;
-    const w = Math.atan2(uy, ux);
-    c.yaw = c.yaw === null ? w : c.yaw + angD(c.yaw, w) * (1 - exp(-dt * 4));
-    c.g.position.set(X, Y, twZ(X, Y));
-    c.g.rotation.z = c.yaw;
-    for (const k of c.wh) k.spin.rotation.y += ((c.v * dt) / 0.335) * (k.sg || 1);
-    const d = hypot(X - P[0], Y - P[1]);
-    c.g.visible = d < 130;
-    if (d > 230) c.on = 0;
+    if (c.hold > nw || c.out) see(0.05, 0, 'h');
+    if (c.stop) see(max(0.05, c.stop), 0, 'h');
+    // IDM: plynulé zrýchlenie, odstup rastie s rýchlosťou
+    const A = c.pol ? 3.6 : 2.3,
+      B = 3.2,
+      g = max(0.08, gap),
+      ss_ = 1.5 + max(0, c.v * (c.pol ? 0.7 : c.T) + (c.v * dv) / (2 * Math.sqrt(A * B)));
+    let a = A * (1 - (c.v / max(0.5, v0)) ** 4 - (gap < 1e8 ? (ss_ / g) ** 2 : 0));
+    if (gap < 0.5) a = min(a, -7);
+    a = clamp(a, -9.5, A);
+    c.v = max(0, c.v + a * dt);
+    if (gap < 1.4 && c.v < 0.35) c.v = 0;
+    c.br = a < -0.9 || c.v < 0.25 ? 1 : 0;
+    // kto ho zdržiava; ak kolóna stojí kvôli hráčovi, čaká sa. Ak sa autá zablokovali navzájom, jedno sa pretiahne
+    c.who = c.v < 0.2 ? who : null;
+    c.stk = c.v < 0.2 && who !== 'h' ? c.stk + dt : 0;
+    if (c.stk > 9 && !c.pol) {
+      let q = c,
+        n = 0;
+      while (q && q.who && q.who.g && WT.car.includes(q.who) && n++ < 12) q = q.who;
+      const d = hypot(c.x - P[0], c.y - P[1]);
+      if (d > 45 && c.stk > 12) {
+        c.on = 0;
+        c.g.visible = false;
+        continue;
+      }
+      if (n > 11 || (q && q.who === 'x' && c === q && c.stk > 14)) {
+        c.gh = 1.5;
+        c.stk = 0;
+        if (!c.k && c.nx !== undefined) (K[c.b] ||= []).push({ c, a: c.a, nx: c.nx });
+      }
+    }
+    c.gh = c.gh > dt || !C.some((o) => o !== c && o.on && hypot(o.x - c.x, o.y - c.y) < 4.8) ? max(0, c.gh - dt) : c.gh;
+    // trúbenie a hromženie na hrdinu alebo chodca v ceste
+    if (who && (who === TR || (who.C && who.bl && !who.cx)) && gap < 6 && !c.pol && (c.hk = (c.hk || 0) - dt) < 0) {
+      const d = hypot(c.x - P[0], c.y - P[1]);
+      c.hk = 2.6 + Math.random() * 2.5;
+      if (d < 45) {
+        const k = clamp(1.2 - d / 40) * 0.075;
+        snd.tone(392, 0, 0.32, k, 'square');
+        snd.tone(494, 0, 0.32, k * 0.85, 'square');
+      }
+      if (who === TR && c.stk > 5 && (DR2.sh || 0) < nw && d < 14) {
+        DR2.sh = nw + 22;
+        uV(c.fem ? 'drf' : 'drm', 'Hey! Move it, kid! The road is for cars!', c);
+      }
+    }
+    // pohyb
+    const st = c.v * dt;
+    if (c.k) {
+      c.d += st;
+      if (c.d >= c.k.L) {
+        const e = c.d - c.k.L;
+        c.a = c.b;
+        c.b = c.nx;
+        c.nx = undefined;
+        c.k = null;
+        c.s = DV.R + e;
+        c.wa = 0;
+      }
+    } else {
+      c.s += st;
+      if (c.s >= l - DV.R) {
+        if (c.nx === undefined) c.nx = dvNext(c, P);
+        c.k = dvCurve(c.a, c.b, c.nx);
+        c.d = c.s - (l - DV.R);
+      }
+    }
+    const p = dvPos(c, 0),
+      q = dvPos(c, 1.3),
+      ox = c.x,
+      oy = c.y;
+    c.x = p[0];
+    c.y = p[1];
+    if (hypot(c.x - ox, c.y - oy) > 6) c.yaw = Math.atan2(q[1] - p[1], q[0] - p[0]);
+    const w = Math.atan2(q[1] - p[1], q[0] - p[0]),
+      tr = angD(c.yaw, w);
+    c.yaw += tr * (1 - exp(-dt * 9));
+    c.st = lerp(c.st, clamp(tr * 2.2, -0.5, 0.5), 1 - exp(-dt * 8));
+    c.bl = turn && (c.k || l - c.s < 34) ? turn : 0;
+    c.sp = (c.sp || 0) + st / 0.335;
+    const d = hypot(c.x - P[0], c.y - P[1]);
+    c.g.visible = d < 135;
+    if (c.pol) {
+      // pomalšie autá obchádza stredom cesty
+      c.lo = lerp(c.lo || 0, c.ov ? 2.7 : 0, 1 - exp(-dt * 2.6));
+      c.x -= sin(c.yaw) * c.lo;
+      c.y += cos(c.yaw) * c.lo;
+      c.ov = 0;
+    }
+    if (d > 235 && !c.pol) c.on = 0;
     if ((c.en = (c.en || 0) - dt) < 0) {
       c.en = 0.15;
       const k = clamp(1 - d / 24) ** 2;
@@ -42860,6 +43373,1141 @@ function wtDrive(dt, P) {
       }
     }
   }
+  tvDraw();
+}
+// kreslenie všetkých jazdiacich áut naraz (inštancie): počet áut takmer nemení počet kreslení
+const TV = { P: [], n: 0, L: null };
+function tvBuild(cols, n, g) {
+  TV.n = n;
+  const add = (ge, m, per, o) => {
+    const I = new THREE.InstancedMesh(ge, m, n * per);
+    I.count = 0;
+    I.frustumCulled = false;
+    I.castShadow = true;
+    g.add(I);
+    if (!WT.dm.includes(m)) WT.dm.push(m);
+    TV.P.push({ I, c: 0, ...o });
+  };
+  cols.forEach((col, k) => {
+    const c = mkCar(col, envs[30], WT.ce, WT.cs);
+    for (const o of c.children) {
+      if (o.isWh) {
+        if (k) continue;
+        const by = new Map();
+        for (const q of o.spin.children) {
+          q.updateMatrix();
+          (by.get(q.geometry.uuid) || by.set(q.geometry.uuid, { q, L: [] }).get(q.geometry.uuid)).L.push(q.matrix.clone());
+        }
+        TV.w ||= [];
+        TV.w.push({ x: o.position.x, y: o.position.y, z: o.position.z, r: o.rotation.z, f: o.position.x > 0 });
+        if (!TV.wp) {
+          TV.wp = 1;
+          for (const { q, L } of by.values()) add(q.geometry, q.material, L.length * 4, { w: L });
+        }
+        continue;
+      }
+      o.updateMatrix();
+      add(o.geometry, o.material, 1, { m: o.matrix.clone(), k });
+    }
+  });
+  const S = new THREE.InstancedMesh(new THREE.PlaneGeometry(5.0, 2.35), (TV.sm = carSh().clone()), n);
+  S.material.opacity = 0.85;
+  S.renderOrder = 1;
+  S.count = 0;
+  S.frustumCulled = false;
+  g.add(S);
+  TV.P.push({ I: S, c: 0, sh: 1 });
+  const L = (TV.L = new THREE.InstancedMesh(
+    new THREE.PlaneGeometry(0.3, 0.1),
+    new THREE.MeshBasicMaterial({ side: 2, transparent: true, depthWrite: false }),
+    n * 8,
+  ));
+  L.count = 0;
+  L.frustumCulled = false;
+  L.setColorAt(0, new THREE.Color(1, 1, 1));
+  g.add(L);
+}
+const tvM = new THREE.Matrix4(),
+  tvN = new THREE.Matrix4(),
+  tvW = new THREE.Matrix4(),
+  tvQ = new THREE.Quaternion(),
+  tvE = new THREE.Euler(),
+  tvV = new THREE.Vector3(),
+  tvO = new THREE.Vector3(1, 1, 1),
+  tvC = new THREE.Color();
+function tvDraw() {
+  if (!TV.L) return;
+  for (const p of TV.P) p.c = 0;
+  let nl = 0;
+  const o_ = uOff(),
+    cx_ = cam.position.x,
+    cy_ = -cam.position.z,
+    d_ = cam.getWorldDirection(tvV),
+    fx_ = d_.x,
+    fy_ = -d_.z;
+  const light = (x, y, z, r, g, b) => {
+    tvN.compose(tvV.set(x, y, z), tvQ.setFromEuler(tvE.set(PI / 2, (PI / 2) * Math.sign(x), 0, 'XYZ')), tvO).premultiply(tvM);
+    TV.L.setMatrixAt(nl, tvN);
+    TV.L.setColorAt(nl++, tvC.setRGB(r, g, b));
+  };
+  for (const c of WT.car) {
+    if (!c.on || c.pol || !c.g.visible) continue;
+    // autá za chrbtom kamery sa nekreslia
+    if ((c.x - o_[0] - cx_) * fx_ + (c.y - o_[1] - cy_) * fy_ < -7) continue;
+    const far_ = hypot(c.x - o_[0] - cx_, c.y - o_[1] - cy_) > 80,
+      z = twZ(c.x, c.y),
+      zf = twZ(c.x + cos(c.yaw) * 1.3, c.y + sin(c.yaw) * 1.3),
+      zr = twZ(c.x - cos(c.yaw) * 1.3, c.y - sin(c.yaw) * 1.3);
+    c.pt = lerp(c.pt || 0, clamp(Math.atan2(zr - zf, 2.6), -0.3, 0.3), 0.2);
+    c.nd = lerp(c.nd || 0, c.br && c.v > 0.4 ? 0.022 : 0, 0.12);
+    tvM.compose(tvV.set(c.x, c.y, (zf + zr) / 2 || z), tvQ.setFromEuler(tvE.set(0, c.pt + c.nd, c.yaw, 'ZYX')), tvO);
+    for (const p of TV.P) {
+      if (p.w) {
+        if (far_) continue;
+        for (const w of TV.w) {
+          tvW
+            .makeRotationFromEuler(tvE.set(0, 0, w.r + (w.f ? c.st : 0), 'XYZ'))
+            .setPosition(w.x, w.y, w.z)
+            .premultiply(tvM);
+          tvN.makeRotationY((w.y > 0 ? 1 : -1) * c.sp).premultiply(tvW);
+          for (const m of p.w) {
+            tvW.multiplyMatrices(tvN, m);
+            p.I.setMatrixAt(p.c++, tvW);
+          }
+        }
+      } else if (p.sh) {
+        tvN.makeTranslation(0, 0, 0.02).premultiply(tvM);
+        p.I.setMatrixAt(p.c++, tvN);
+      } else if (p.k === c.ci) {
+        tvN.multiplyMatrices(tvM, p.m);
+        p.I.setMatrixAt(p.c++, tvN);
+      }
+    }
+    const N = WT.n;
+    for (const s of [1, -1]) {
+      if (c.br || N) light(-2.13, s * 0.56, 0.7, c.br ? 2.6 : 0.8, 0.08, 0.05);
+      if (N) light(2.13, s * 0.58, 0.625, 3, 2.7, 2.1);
+      if ((c.bl === s || c.hz) && (WT.t * 1.5) % 1 < 0.5)
+        (light(2.1, s * 0.52, 0.47, 2.8, 1.2, 0.1), light(-2.13, s * 0.56, 0.58, 2.8, 1.2, 0.1));
+    }
+  }
+  for (const p of TV.P) {
+    p.I.count = p.c;
+    if (p.c) p.I.instanceMatrix.needsUpdate = true;
+  }
+  TV.L.count = nl;
+  if (nl) TV.L.instanceMatrix.needsUpdate = TV.L.instanceColor.needsUpdate = true;
+}
+// ================================================================ v0.33: ulica reaguje. Zrážky a pády, kopnutie do auta, rozčúlený šofér, polícia
+// Polohy sú vo svetových súradniciach mesta (v príbehu bez mesta sú to súradnice domácej ulice).
+const DR2 = { on: 0, vis: 0, x: 0, y: 0, yaw: 0, sp: 0, s: '', t: 0 },
+  PLC = { on: 0, vis: 0, x: 0, y: 0, yaw: 0, sp: 0, s: '', t: 0, ct: 0 },
+  KD = { t: 0, vx: 0, vy: 0, on: 0, cd: 0 };
+const uOff = () => (WT.on ? WOF[WT.fr] : [0, 0, 0]),
+  uP = () => {
+    const o = uOff();
+    return G.st === 'drv' ? [CR.x, CR.y] : [TR.x + o[0], TR.y + o[1]];
+  },
+  uOut = () => !SH.in && !FW.on && outz(zoneOf(TR.x, TR.y)),
+  uT = () => G.time || 0;
+// autá v okolí hrdinu v jednotnom tvare
+function uCars(r = 9, at) {
+  const [px, py] = at || uP(),
+    L = [];
+  if (WT.on)
+    for (const c of WT.car) {
+      if (c.on && c.g.visible && abs(c.x - px) < r && abs(c.y - py) < r) L.push({ x: c.x, y: c.y, h: c.yaw, v: c.v, c });
+    }
+  if (LF.strt && LF.strt.visible && (!WT.on || WT.fr === 'home')) {
+    const o = uOff();
+    for (const c of TRF.L) {
+      if (!c.g.visible) continue;
+      const x = c.g.position.x + o[0],
+        y = c.g.position.y + o[1];
+      if (abs(x - px) < r && abs(y - py) < r)
+        L.push({ x, y, h: c.st ? PI / 2 : c.g.rotation.z - PI / 2, v: c.st ? 0 : c.v, c, park: c.st });
+    }
+  }
+  return L;
+}
+function uPark(r = 3.6) {
+  if (!WT.on || WT.fr !== 'twn') return [];
+  const [px, py] = uP();
+  return WT.J.cars.filter((q) => abs(q[0] - px) < r && abs(q[1] - py) < r).map((q) => ({ x: q[0], y: q[1], h: q[2], v: 0, park: 1, q }));
+}
+const uLoc = (c, x, y) => {
+  const a = x - c.x,
+    b = y - c.y;
+  return [a * cos(c.h) + b * sin(c.h), -a * sin(c.h) + b * cos(c.h)];
+};
+// hrdina spadne: vx, vy = kam ho to odhodí
+const uV = (w, t, a) => {
+  const o = uOff();
+  return V(w, t, { x: a.x - o[0], y: a.y - o[1] });
+};
+function heroFall(vx, vy, say_) {
+  if (KD.cd > uT() || !/^(walk|inv|act)$/.test(G.st) || !clips.f_fall) return false;
+  KD.cd = uT() + 4.2;
+  if (RD.on) rdOff(1);
+  const v = hypot(vx, vy);
+  if (v > 5.5) {
+    vx *= 5.5 / v;
+    vy *= 5.5 / v;
+  }
+  if (v > 0.3) TR.yaw = Math.atan2(vx, -vy) + PI;
+  Object.assign(KD, { on: 1, vx, vy });
+  G.go = null;
+  snd.thud(1);
+  snd.noise(0.25, 900, 0.3, 1);
+  G.jolt = 1;
+  G.bl = max(G.bl || 0, 0);
+  doAct({
+    clip: 'f_fall',
+    dur: 0.7,
+    fol: 1,
+    fade: 0.08,
+    on: [[0.5, () => snd.thud(0.8)]],
+    end: () =>
+      doAct({
+        clip: 'f_down',
+        dur: 1.5,
+        fol: 1,
+        fade: 0.1,
+        on: [[0.5, () => say_ && kid(say_)]],
+        end: () => {
+          KD.on = 0;
+          doAct({ clip: 'f_up', dur: 1.05, fol: 1, fade: 0.12 });
+        },
+      }),
+  });
+  return true;
+}
+const HFL = [
+  "Ow. I think I'm a part of the car now.",
+  'I saw my whole life. It was short and mostly lunch.',
+  "I'm fine. My pants are not.",
+];
+function uHit(dt) {
+  if (KD.on && G.st === 'act') {
+    TR.x += KD.vx * dt;
+    TR.y += KD.vy * dt;
+    const k = exp(-dt * 3.6);
+    KD.vx *= k;
+    KD.vy *= k;
+    collide(TR);
+  }
+  if (G.st !== 'walk' && !(G.st === 'act' && G.ac.fol)) return;
+  if (!uOut() || TR.x < -7000) return;
+  const [px, py] = uP();
+  for (const c of uCars()) {
+    const [l, s] = uLoc(c, px, py),
+      ex = 2.14 + 0.2 - abs(l),
+      ey = 0.92 + 0.2 - abs(s);
+    if (ex <= 0 || ey <= 0) continue;
+    const fast = c.v > 2.1 && l > 0.3,
+      ride = RD.on ? RD.v : 0,
+      rs = ride > 3;
+    if (ex < ey) {
+      TR.x += cos(c.h) * ex * Math.sign(l);
+      TR.y += sin(c.h) * ex * Math.sign(l);
+    } else {
+      TR.x -= sin(c.h) * ey * Math.sign(s || 1);
+      TR.y += cos(c.h) * ey * Math.sign(s || 1);
+    }
+    if (KD.on) continue;
+    if (fast) {
+      if (heroFall(cos(c.h) * c.v * 0.8 - sin(c.h) * Math.sign(s) * 0.8, sin(c.h) * c.v * 0.8 + cos(c.h) * Math.sign(s) * 0.8, rnd1(HFL))) {
+        c.c.v = 0;
+        if (WT.on && !c.c.st) c.c.hold = WT.t + 6;
+        else c.c.hd = uT() + 6;
+        if (!DR2.on && Math.random() < (TEST ? 2 : 0.75)) drvOut(c, 'hit');
+      }
+    } else if (rs) {
+      const v = RD.v;
+      if (heroFall(-sin(TR.yaw) * v * 0.35, cos(TR.yaw) * v * 0.35, 'Cars are harder than they look.') && !DR2.on && !c.park)
+        drvOut(c, 'kick');
+    } else if (RD.on) RD.v = min(RD.v, 0.8);
+  }
+}
+// ---- chodec spadne, vstane a vynadá
+function pedFall(n, vx, vy, mine) {
+  if (n.kd) return;
+  n.kd = { t: 0, vx: clamp(vx, -4, 4), vy: clamp(vy, -4, 4), mine };
+  n.cx = null;
+  n.yaw = Math.atan2(vx, -vy) + PI;
+  snd.thud(0.9);
+  snd.noise(0.2, 800, 0.25, 1);
+}
+const PDL = {
+  drm: ['Are you out of your mind? I have a bad back!', 'Watch where you ride, you little menace!'],
+  drf: ['My knees! Do you know what knees cost?', 'I will find out whose child you are!'],
+  vk1: ["Hey! That's not funny!"],
+  vg1: ["Are you blind? I'm telling!"],
+  vg2: ["Are you blind? I'm telling!"],
+};
+function pedDown(n, dt) {
+  const k = n.kd;
+  k.t += dt;
+  n.x += k.vx * dt;
+  n.y += k.vy * dt;
+  const e = exp(-dt * 4);
+  k.vx *= e;
+  k.vy *= e;
+  const t = k.t,
+    P = uP();
+  let c = 'f_fall',
+    u = t;
+  if (t > 0.7) {
+    c = 'f_down';
+    u = (t - 0.7) % clips.f_down.end;
+  }
+  if (t > 2.4) {
+    c = 'f_up';
+    u = min(t - 2.4, clips.f_up.end - 0.02);
+  }
+  if (t > 3.45) {
+    c = { m: 'm_yell', d: 'd_yell', k1: 'k1_yell', g1: 'g1_yell', dr: 'dr_talk', g2: 'g2_yell' }[n.id.split('_')[0]];
+    if (!clips[c]) c = n.id;
+    u = (t - 3.45) % clips[c].end;
+    n.yaw += angD(n.yaw, Math.atan2(P[0] - n.x, -(P[1] - n.y))) * (1 - exp(-dt * 7));
+    if (!k.y) {
+      k.y = 1;
+      if (hypot(P[0] - n.x, P[1] - n.y) < 26) {
+        uV(n.vo, rnd1(PDL[n.vo]), n);
+        if (k.mine && /^dr/.test(n.vo) && Math.random() < 0.5) setTimeout(() => plcCall(n), TEST ? 5 : 2600);
+      }
+    }
+  }
+  sample(c, u, n.C.P, LOC);
+  if (k.pc !== c) {
+    k.pc = c;
+    copyP((k.o ||= pose()), (k.l ||= pose()));
+    k.x = k.f ? 0.22 : 0;
+    k.f = 1;
+  }
+  if (k.x > 0) {
+    k.x -= dt;
+    mix(n.C.P, k.o, ss(0, 1, max(0, k.x) / 0.22));
+  }
+  copyP(k.l, n.C.P);
+  applyPose(n.C.P, n.C);
+  const z = twZ(n.x, n.y);
+  n.C.g.position.set(n.x, n.y, z);
+  n.C.g.rotation.set(0, 0, n.yaw);
+  n.C.g.visible = n.bl.visible = true;
+  n.bl.position.set(n.x, n.y, z + 0.012);
+  if (t > 6.2) {
+    n.kd = null;
+    n.bk = 1.6;
+  }
+}
+// hrdina na kolobežke, bicykli alebo v aute vráža do ľudí; ľudia uskakujú
+function uPeds(dt) {
+  if (!WT.on || !WT.ready) return;
+  const car = G.st === 'drv',
+    v = car ? CR.v : RD.on ? RD.v : 0;
+  if (abs(v) < 2 || (!car && G.st !== 'walk')) return;
+  const [px, py] = uP(),
+    h = car ? CR.yaw : TR.yaw - PI / 2,
+    q = { x: px, y: py, h };
+  for (const n of WT.ped) {
+    if (!n.on || n.kd) continue;
+    const [l, s] = uLoc(q, n.x, n.y),
+      sg = Math.sign(v),
+      f = l * sg;
+    if (f > 0 && f < 2 + abs(v) * 1.1 && abs(s) < (car ? 1.6 : 0.9) && !n.av && Math.random() < dt * (car ? 5 : 2.2))
+      n.av = { t: 0, sd: Math.sign(s || 1), h };
+    if (abs(l) < (car ? 2.5 : 0.65) && abs(s) < (car ? 1.12 : 0.48)) {
+      pedFall(n, cos(h) * v * 0.7 - sin(h) * Math.sign(s) * 1.2, sin(h) * v * 0.7 + cos(h) * Math.sign(s) * 1.2, 1);
+      if (car) CR.v *= 0.25;
+      else {
+        if (v > 4.2) heroFall(cos(h) * v * 0.45, sin(h) * v * 0.45, 'That was a person. I was riding a person.');
+        else RD.v *= 0.2;
+      }
+    }
+  }
+}
+// ---- kopnutie do auta
+const KCK = { c: null, el: null };
+function kickFind() {
+  KCK.c = null;
+  if (G.st !== 'walk' || RD.on || DR2.on || PLC.on || !uOut() || !clips.f_kick) return null;
+  const [px, py] = uP();
+  let bd = 1.0;
+  for (const c of [...uCars(5), ...uPark()]) {
+    if (c.v > 1.2) continue;
+    const [l, s] = uLoc(c, px, py),
+      cl_ = clamp(l, -2.1, 2.1),
+      cs_ = clamp(s, -0.9, 0.9),
+      d = hypot(l - cl_, s - cs_);
+    if (d < bd) {
+      bd = d;
+      KCK.c = c;
+      KCK.p = [c.x + cos(c.h) * cl_ - sin(c.h) * cs_, c.y + sin(c.h) * cl_ + cos(c.h) * cs_];
+    }
+  }
+  return KCK.c;
+}
+function kickCar() {
+  const c = KCK.c;
+  if (!c) return;
+  const [px, py] = uP();
+  TR.yaw = Math.atan2(KCK.p[0] - px, -(KCK.p[1] - py));
+  if (c.c) {
+    if (WT.on && !c.c.st) c.c.hold = WT.t + 30;
+    else c.c.hd = uT() + 30;
+  }
+  doAct({
+    clip: 'f_kick',
+    dur: 0.7,
+    fol: 1,
+    fade: 0.12,
+    on: [
+      [
+        0.3,
+        () => {
+          snd.thud(1);
+          snd.noise(0.3, 1300, 0.45, 1.1);
+          snd.tone(170, 0, 0.25, 0.12, 'triangle', 90);
+          G.jolt = 0.6;
+          for (const n of WT.on ? WT.ped : []) if (n.on && !n.kd && hypot(n.x - px, n.y - py) < 13) n.lk = 3.5;
+        },
+      ],
+    ],
+    end: () => {
+      if (c.park) {
+        uAlarm(c);
+        if (!(Math.random() < (TEST ? 2 : 0.6)))
+          return kid(rnd1(['That felt good. My toe disagrees.', 'Sorry, car. It was you or my sister.']));
+      }
+      drvOut(c, 'kick');
+    },
+  });
+}
+function uAlarm(c) {
+  if (KCK.al > uT()) return;
+  KCK.al = uT() + 7;
+  for (let i = 0; i < 12; i++) snd.tone(i % 2 ? 620 : 880, i * 0.42, 0.36, 0.05, 'square');
+}
+// ---- šofér vystúpi, príde, nadáva a chce volať políciu
+function drvGuys() {
+  if (DR2.A || !C1.cl) return;
+  const L = (DR2.A = []);
+  for (const [src, t, sc, w] of [
+    [C1.dd, { shirt: 0x6a4a3a, pants: 0x2c3038, hair: 0x4a4038, socks: 0x2a2420 }, 1.36, 'd'],
+    [C1.mm, { shirt: 0x9fdce4, pants: 0x6a7088, hair: 0xa06a38 }, 1.24, 'm'],
+    [C1.dd, { shirt: 0x8a8f96, pants: 0x4a4034, hair: 0xa8a49c, socks: 0x3a2a20 }, 1.33, 'd'],
+  ]) {
+    const C = C1.cl(src, t, sc, 11);
+    C.w = w;
+    L.push(C);
+  }
+}
+const DRL = {
+  kick: {
+    drm: ['Hey! Did you just kick my car? I will kick you back to kindergarten!', 'I washed this car yesterday! Yesterday!'],
+    drf: ['Excuse me? That is my car, you little monster!', 'I still pay for this door! Eleven more months!'],
+  },
+  hit: {
+    drm: ['Are you alive? Good. Then why are you lying on my road?', 'You jumped out like a rabbit! A stupid rabbit!'],
+    drf: ['Oh my God, are you hurt? And who pays for my bumper?', 'Look left, look right! Does nobody teach you anything?'],
+  },
+  call: {
+    drm: 'Hello, police? A small criminal with big hair. Yes, I can see him.',
+    drf: 'Police? A boy is destroying cars. No, he does not look sorry.',
+  },
+  ok: { drm: 'Get lost before I change my mind.', drf: 'Fine. But I will remember that face.' },
+  pay: { drm: 'Ten. For the paint and for my nerves.', drf: 'Ten will do. I hope it was your last ten.' },
+  run: { drm: 'Yeah, run! The police run faster!', drf: 'Run, run! They have cars, you know!' },
+};
+function drvOut(c, why) {
+  drvGuys();
+  if (DR2.on || !DR2.A) return;
+  const fem = c.c && c.c.fem !== undefined ? c.c.fem : Math.random() < 0.4,
+    C = fem ? DR2.A[1] : DR2.A[Math.random() < 0.5 ? 0 : 2],
+    sx = c.x - sin(c.h) * 1.35 + cos(c.h) * 0.2,
+    sy = c.y + cos(c.h) * 1.35 + sin(c.h) * 0.2;
+  // zaparkované auto: majiteľ pribehne zboku
+  const a = Math.random() * 6.28,
+    far = c.park ? 11 : 0;
+  Object.assign(DR2, {
+    on: 1,
+    vis: 0,
+    C,
+    c,
+    why,
+    w: C.w,
+    vo: fem ? 'drf' : 'drm',
+    s: 'out',
+    t: 0,
+    sp: 0,
+    T: 0,
+    tk: 0,
+    sd: 0,
+    p: 0,
+    P: null,
+    pt: 0,
+    dx: sx,
+    dy: sy,
+  });
+  DR2.x = far ? c.x + cos(a) * far : sx;
+  DR2.y = far ? c.y + sin(a) * far : sy;
+  DR2.yaw = c.h + PI / 2;
+  if (c.c) c.c.out = 1;
+}
+function drvEnd() {
+  if (!DR2.on) return;
+  DR2.on = DR2.vis = 0;
+  DR2.C.g.visible = false;
+  const c = DR2.c.c;
+  if (c) {
+    c.out = 0;
+    c.hold = WT.t + 0.8;
+    c.hd = 0;
+  }
+  if (DR2.q) {
+    DR2.q = 0;
+    hideAsk();
+  }
+}
+const drvS = (s) => {
+  DR2.s = s;
+  DR2.t = 0;
+};
+function drvAsk() {
+  DR2.q = 1;
+  const L = [];
+  const no = (k, f) => () => {
+    DR2.q = 0;
+    if (!DR2.on) return;
+    f();
+  };
+  if (DR2.why === 'hit') {
+    L.push(["I'm fine. Really.", no(0, () => (uV(DR2.vo, DRL.ok[DR2.vo], DR2), drvS('back')))]);
+    L.push([
+      'My leg! I need a doctor and ten euros!',
+      no(0, () => {
+        if ((G.lgd || 0) !== G.day) {
+          G.lgd = G.day;
+          G.euro = (G.euro || 0) + 10;
+          snd.tone(900, 0, 0.1, 0.05);
+          uV(DR2.vo, 'Here. Ten. You never saw me, I never saw you.', DR2);
+          drvS('back');
+        } else {
+          uV(DR2.vo, 'Your other leg this time? Nice try.', DR2);
+          drvS('back');
+        }
+        ui();
+      }),
+    ]);
+  } else {
+    L.push([
+      'Sorry. It was an accident.',
+      no(0, () => {
+        if (Math.random() < 0.55) {
+          uV(DR2.vo, DRL.ok[DR2.vo], DR2);
+          drvS('back');
+        } else drvS('call');
+      }),
+    ]);
+    if ((G.euro || 0) >= 10)
+      L.push([
+        'Pay 10 €',
+        no(0, () => {
+          G.euro -= 10;
+          snd.tone(600, 0, 0.1, 0.05);
+          uV(DR2.vo, DRL.pay[DR2.vo], DR2);
+          drvS('back');
+          ui();
+        }),
+      ]);
+    L.push(['It looked like that before.', no(0, () => drvS('call'))]);
+  }
+  ask(DR2.why === 'hit' ? 'What do you say?' : 'The driver is furious', L);
+}
+function drvTick(dt) {
+  if (!DR2.on) return;
+  const P = uP(),
+    o = uOff(),
+    D = DR2,
+    C = D.C,
+    d = hypot(P[0] - D.x, P[1] - D.y);
+  D.t += dt;
+  D.T += dt;
+  const out = uOut() && !/^(menu|intro|title|film)$/.test(G.st);
+  if (!out || d > 70 || D.T > 90) return drvEnd();
+  let cl_ = D.w + '_idle',
+    u = D.T,
+    goal = null,
+    sp = 1.5;
+  const c = D.c;
+  if (c.c && !c.park) {
+    // dvere idú s autom
+    c.x = WT.on && !('st' in c.c && c.c.g.position) ? c.c.x : c.x;
+  }
+  if (D.s === 'out') {
+    if (D.t > (c.park ? 1.2 : 0.7)) {
+      D.vis = 1;
+      if (!c.park) {
+        snd.latch();
+        snd.thud(0.5);
+      }
+      drvS('go');
+    }
+  } else if (D.s === 'go') {
+    goal = P;
+    sp = c.park || d > 5 ? 2.6 : 1.6;
+    if (d < 1.55 && !KD.on) drvS('yell');
+    else if (d > 15 && D.t > 3) {
+      if (D.why === 'hit') return drvS('back');
+      uV(D.vo, DRL.run[D.vo], D);
+      drvS('call');
+    }
+  } else if (D.s === 'yell') {
+    cl_ = D.w + '_yell';
+    u = D.t;
+    if (!D.sd) {
+      D.sd = 1;
+      D.tk = uV(D.vo, rnd1(DRL[D.why][D.vo]), D);
+    }
+    if (D.t > D.tk + 0.3) {
+      D.sd = 0;
+      if (d < 4 && G.st === 'walk') {
+        drvAsk();
+        drvS('ask');
+      } else if (d >= 4) {
+        if (D.why === 'hit') return drvS('back');
+        uV(D.vo, DRL.run[D.vo], D);
+        drvS('call');
+      }
+    }
+  } else if (D.s === 'ask') {
+    cl_ = D.w === 'm' ? 'm_scold' : 'd_yell';
+    if (!clips[cl_]) cl_ = D.w + '_yell';
+    if (d > 4.5 && D.q) {
+      D.q = 0;
+      hideAsk();
+      lockM();
+      uV(D.vo, DRL.run[D.vo], D);
+      drvS(D.why === 'hit' ? 'back' : 'call');
+    }
+  } else if (D.s === 'call') {
+    cl_ = 'm_phone';
+    u = min(D.t, clips.m_phone.end - 0.05);
+    if (D.t > 1.4 && !D.p) {
+      D.p = 1;
+      uV(D.vo, DRL.call[D.vo], D);
+    }
+    if (D.t > 7.5) {
+      D.p = 0;
+      plcCall(D);
+      drvS('wait');
+    }
+  } else if (D.s === 'wait') {
+    if (D.t > 5) drvS('back');
+  } else if (D.s === 'back') {
+    goal = [D.dx, D.dy];
+    if (hypot(D.dx - D.x, D.dy - D.y) < 0.35 || D.t > 14) {
+      snd.latch();
+      snd.thud(0.5);
+      return drvEnd();
+    }
+  }
+  if (!D.vis) return;
+  const gg = goal && uGoal(D, goal, dt);
+  uWalk(D, gg, sp, dt, D.s === 'go' && gg === goal ? 1.35 : 0);
+  if (!goal) D.yaw += angD(D.yaw, Math.atan2(P[0] - D.x, -(P[1] - D.y))) * (1 - exp(-dt * 6));
+  if (D.sp > 0.1) {
+    cl_ = D.w + (sp > 2 && clips[D.w + '_run'] ? '_run' : '_walk');
+    D.ph = ((D.ph || 0) + (dt * sp * D.sp) / (sp > 2 ? 1.9 : 1.25)) % 1;
+    u = D.ph * clips[cl_].end;
+  }
+  uDraw(D, C, cl_, u, dt, VO.on[D.vo] ? D.vo : null);
+}
+// cesta okolo domov a plotov: ak nie je priamy výhľad, prehľadá okolie po metri
+function uFree(x, y) {
+  const o = uOff(),
+    p = { x: x - o[0], y: y - o[1] },
+    q = [p.x, p.y],
+    lp = WT.lp;
+  WT.lp = null;
+  collide(p, 0.3);
+  WT.lp = lp;
+  return hypot(p.x - q[0], p.y - q[1]) < 0.02;
+}
+function uLos(ax, ay, bx, by) {
+  const l = hypot(bx - ax, by - ay),
+    n = Math.ceil(l / 0.45);
+  for (let i = 1; i < n; i++) if (!uFree(lerp(ax, bx, i / n), lerp(ay, by, i / n))) return false;
+  return true;
+}
+function uPath(ax, ay, bx, by) {
+  const N = 96,
+    x0 = Math.round((ax + bx) / 2) - N / 2,
+    y0 = Math.round((ay + by) / 2) - N / 2,
+    id = (x, y) => clamp(Math.round(y) - y0, 0, N - 1) * N + clamp(Math.round(x) - x0, 0, N - 1),
+    pv = new Int32Array(N * N).fill(-1),
+    S = id(ax, ay),
+    E = id(bx, by),
+    Q = [E];
+  pv[E] = E;
+  for (let h = 0; h < Q.length && pv[S] < 0; h++) {
+    const c = Q[h],
+      x = c % N,
+      y = (c / N) | 0;
+    for (const [i, j] of [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ]) {
+      const X = x + i,
+        Y = y + j,
+        k = Y * N + X;
+      if (X < 0 || Y < 0 || X >= N || Y >= N || pv[k] >= 0) continue;
+      if (k !== S && !uFree(X + x0, Y + y0)) {
+        pv[k] = k;
+        continue;
+      }
+      pv[k] = c;
+      Q.push(k);
+    }
+  }
+  if (pv[S] < 0) return null;
+  const R = [];
+  for (let c = pv[S], n = 0; c !== E && n < 900; c = pv[c], n++) R.push([(c % N) + x0, ((c / N) | 0) + y0]);
+  R.push([bx, by]);
+  return R;
+}
+// kam má postava práve ísť, aby sa dostala k cieľu
+function uGoal(D, g, dt) {
+  if ((D.pt = (D.pt || 0) - dt) < 0) {
+    D.pt = 0.7;
+    if (uLos(D.x, D.y, g[0], g[1])) D.P = null;
+    else if (!D.P || hypot(D.P.at(-1)[0] - g[0], D.P.at(-1)[1] - g[1]) > 3) D.P = uPath(D.x, D.y, g[0], g[1]);
+  }
+  if (!D.P) return g;
+  // preskočí body, na ktoré už vidí
+  while (D.P.length > 1 && (hypot(D.P[0][0] - D.x, D.P[0][1] - D.y) < 0.6 || (D.pt > 0.6 && uLos(D.x, D.y, ...D.P[1])))) D.P.shift();
+  return D.P[0];
+}
+// spoločný pohyb a kreslenie postavy na ulici
+function uWalk(D, goal, v, dt, stop) {
+  let w = 0;
+  if (goal) {
+    const dx = goal[0] - D.x,
+      dy = goal[1] - D.y,
+      l = hypot(dx, dy);
+    if (l > (stop || 0.12)) {
+      w = min(1, l / 0.5);
+      let a = Math.atan2(dy, dx);
+      // obchádza autá
+      for (const c of uCars(6, [D.x, D.y])) {
+        const [p, q] = uLoc({ x: c.x, y: c.y, h: c.h }, D.x, D.y);
+        if (abs(p) < 2.7 && abs(q) < 1.45) {
+          const [gp, gq] = uLoc({ x: c.x, y: c.y, h: c.h }, goal[0], goal[1]);
+          if (Math.sign(gq) !== Math.sign(q) && abs(gp) < 3.4 && abs(gq) > 0.8) a = c.h + (gp + p > 0 ? 0 : PI);
+        }
+      }
+      D.yaw += angD(D.yaw, a + PI / 2) * (1 - exp(-dt * 8));
+    }
+  }
+  D.sp = lerp(D.sp || 0, w, 1 - exp(-dt * 8));
+  D.x += sin(D.yaw) * v * D.sp * dt;
+  D.y -= cos(D.yaw) * v * D.sp * dt;
+  for (const c of uCars(6, [D.x, D.y])) {
+    const [p, q] = uLoc(c, D.x, D.y),
+      ex = 2.3 - abs(p),
+      ey = 1.1 - abs(q);
+    if (ex > 0 && ey > 0) {
+      D.x -= sin(c.h) * ey * Math.sign(q || 1);
+      D.y += cos(c.h) * ey * Math.sign(q || 1);
+    }
+  }
+  const o = uOff(),
+    p = { x: D.x - o[0], y: D.y - o[1] };
+  const lp = WT.lp;
+  WT.lp = null;
+  collide(p, 0.22);
+  WT.lp = lp;
+  D.x = p.x + o[0];
+  D.y = p.y + o[1];
+}
+function uDraw(D, C, cl_, u, dt, talk) {
+  if (!clips[cl_]) cl_ = 'd_idle';
+  const o = uOff(),
+    x = D.x - o[0],
+    y = D.y - o[1],
+    P = C.P;
+  if (C.g.parent !== W) W.add(C.g);
+  const z = zoneOf(x, y);
+  if (z === 'twn') {
+    if (C.ei !== 'tw' + WT.n) {
+      C.ei = 'tw' + WT.n;
+      for (const m of C.ms) Object.assign(m, { envMap: envs[WT.n ? 31 : 30], envRef: WT.e, sunRef: WT.sun });
+    }
+  } else c1Env(C, z);
+  sample(cl_, u % clips[cl_].end, P, LOC);
+  if (D.pc !== cl_) {
+    D.pc = cl_;
+    copyP((D.o ||= pose()), (D.l ||= pose()));
+    D.fx = D.f ? 0.25 : 0;
+    D.f = 1;
+  }
+  if (D.fx > 0) {
+    D.fx -= dt;
+    mix(P, D.o, ss(0, 1, max(0, D.fx) / 0.25));
+  }
+  copyP(D.l, P);
+  if (talk) P.x[2] = max(min(P.x[2], 0.25), mouth(talk) * 0.8);
+  applyPose(P, C);
+  C.g.position.set(x, y, floorZ(x, y));
+  C.g.rotation.set(0, 0, D.yaw);
+  C.g.visible = true;
+  if (cl_ === 'm_phone') {
+    if (!C.tel) {
+      C.tel = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.012, 0.1), new THREE.MeshStandardMaterial({ color: 0x15171c, roughness: 0.3 }));
+      C.bones[BI['hand.R']].add(C.tel);
+      C.tel.position.set(0, 0.07, 0.02);
+    }
+    C.tel.visible = u > 0.5;
+  } else if (C.tel) C.tel.visible = false;
+  C.g.updateMatrixWorld(true);
+}
+// ---- polícia: po zavolaní príde auto, policajt vystúpi a naháňa hrdinu; dá sa mu ujsť alebo schovať
+function plcCall(n) {
+  if (PLC.on || SH.in || FW.on) return;
+  Object.assign(PLC, { on: 1, vis: 0, s: 'way', t: 0, T: 0, lost: 0, sp: 0, si: 0, car: null });
+  subt(subL === 'cs' ? 'Policie už jede. Schovej se, nebo uteč!' : 'The police are coming. Hide or run!', 4);
+}
+function plcCar() {
+  if (PLC.g || !C1.ready) return;
+  const g = (PLC.g = new THREE.Group()),
+    m = mkCar(0x1d3f78, envs[11], EVN[11], TRF.S || { value: 1 });
+  g.add(m);
+  PLC.m = [];
+  m.traverse((o) => o.isMesh && PLC.m.push(o.material));
+  PLC.wh = m.children.filter((o) => o.isWh);
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.1, 0.06), new THREE.MeshStandardMaterial({ color: 0x15171a, roughness: 0.4 }));
+  bar.position.set(-0.05, 0, 1.45);
+  g.add(bar);
+  PLC.li = [1, -1].map((s) => {
+    const q = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.46, 0.12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    q.position.set(-0.05, s * 0.3, 1.53);
+    g.add(q);
+    return q;
+  });
+  W.add(g);
+  g.visible = false;
+}
+function plcEnd(t) {
+  const p = PLC;
+  p.on = p.vis = 0;
+  if (p.g) p.g.visible = false;
+  if (p.C) p.C.g.visible = false;
+  if (p.car) {
+    p.car.on = 0;
+    WT.car.splice(WT.car.indexOf(p.car), 1);
+    p.car = null;
+  }
+  $('plc').hidden = true;
+  if (p.q) {
+    p.q = 0;
+    hideAsk();
+  }
+  if (t) kid(t);
+}
+function plcTick(dt) {
+  const p = PLC;
+  if (!p.on) return;
+  plcCar();
+  if (!p.g) return;
+  p.t += dt;
+  p.T += dt;
+  const P = uP(),
+    o = uOff(),
+    bad = /^(menu|intro|title|film|over)$/.test(G.st) || SH.in;
+  if (bad) return plcEnd();
+  const e = $('plc');
+  e.hidden = false;
+  const hid = !uOut() || wtInr();
+  p.C ||= C1.cl(C1.dd, { shirt: 0x24407a, pants: 0x1a2236, hair: 0x2a2420, socks: 0x15161a, flat: 1 }, 1.34, 19);
+  const cs = subL === 'cs';
+  // 1. čaká sa na príchod
+  if (p.s === 'way') {
+    const l = max(0, 9 - p.t);
+    e.textContent = (cs ? 'Policie dorazí za ' : 'Police arrive in ') + Math.ceil(l) + ' s';
+    if (p.t < 9) return;
+    if (WT.on) {
+      // auto vyjde na sieť ulíc mimo dohľadu
+      let b = null;
+      for (let i = 0; i < 260; i++) {
+        const a = (Math.random() * WN.length) | 0,
+          n = WN[a][2][(Math.random() * WN[a][2].length) | 0];
+        if (n === undefined) continue;
+        const L = edL(a, n);
+        if (L < 24) continue;
+        const s = DV.R + 1 + Math.random() * (L - 2 * DV.R - 2),
+          q = dvLane(a, n, s),
+          d = hypot(q[0] - P[0], q[1] - P[1]),
+          to = hypot(WN[n][0] - P[0], WN[n][1] - P[1]) < hypot(WN[a][0] - P[0], WN[a][1] - P[1]);
+        if (d < 55 || d > 130 || WT.car.some((k) => k.on && hypot(k.x - q[0], k.y - q[1]) < 9)) continue;
+        if (!b || d < b.d) b = { a, n, s, q, d };
+      }
+      if (!b) {
+        p.t = 7;
+        return;
+      }
+      p.car = {
+        on: 1,
+        pol: 1,
+        g: new THREE.Group(),
+        a: b.a,
+        b: b.n,
+        s: b.s,
+        v: 10,
+        v0: 14,
+        T: 0.7,
+        k: null,
+        d: 0,
+        nx: undefined,
+        x: b.q[0],
+        y: b.q[1],
+        yaw: Math.atan2(b.q[3], b.q[2]),
+        hold: 0,
+        stk: 0,
+        gh: 0,
+        wa: 0,
+        st: 0,
+        br: 0,
+        sp: 0,
+        out: 0,
+      };
+      WT.car.push(p.car);
+    } else ((p.car = null), (p.ps = 1), (p.pv = 9));
+    p.s = 'come';
+    p.t = 0;
+  }
+  // poloha auta
+  let cx, cy, ch, cv;
+  if (WT.on && p.car) {
+    [cx, cy, ch, cv] = [p.car.x, p.car.y, p.car.yaw, p.car.v];
+  } else if (!WT.on) {
+    const near = tpAt(p.ps);
+    const go_ = p.s === 'come' && !(hypot(near[0] - P[0], near[1] - P[1]) < 9 || p.ps > TLEN - 3);
+    p.pv = lerp(p.pv, go_ ? 12 : 0, 1 - exp(-dt * (go_ ? 1.4 : 3)));
+    p.ps += p.pv * dt;
+    const a = tpAt(max(0.01, p.ps - 1.3)),
+      b = tpAt(p.ps + 1.3);
+    [cx, cy, ch, cv] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.atan2(b[1] - a[1], b[0] - a[0]), p.pv];
+  } else return plcEnd();
+  p.cx = cx;
+  p.cy = cy;
+  const X = cx - o[0],
+    Y = cy - o[1],
+    gz = floorZ(X, Y);
+  if (p.g.parent !== W) W.add(p.g);
+  p.g.visible = !hid;
+  p.g.position.set(X, Y, Number.isFinite(gz) ? gz : 0);
+  p.g.rotation.z = ch;
+  const en = envs[WT.on ? (WT.n ? 31 : 30) : 11];
+  if (p.e !== en) {
+    p.e = en;
+    for (const m of p.m) m.envMap = en;
+  }
+  for (const w of p.wh) {
+    w.spin.rotation.y += ((cv * dt) / 0.335) * (w.sg || 1);
+    if (w.position.x > 0) w.rotation.z = (w.sg > 0 ? 0 : PI) + (p.car ? p.car.st : 0);
+  }
+  const f = (uT() * 2.6) % 1 < 0.5;
+  p.li[0].material.color.setRGB(f ? 6 : 0.25, 0.03, 0.03);
+  p.li[1].material.color.setRGB(0.03, 0.1, f ? 0.3 : 6);
+  const dc = hypot(cx - P[0], cy - P[1]);
+  if ((p.si -= dt) < 0 && (p.s === 'come' || p.s === 'run')) {
+    p.si = 0.62;
+    const k = clamp(1.15 - dc / 110) * 0.05;
+    p.sq = !p.sq;
+    snd.tone(p.sq ? 960 : 720, 0, 0.6, k, 'triangle', p.sq ? 720 : 960);
+  }
+  // hrdina sa schoval
+  const pd = p.vis ? hypot(p.x - P[0], p.y - P[1]) : dc,
+    far = hid || pd > (p.vis ? 28 : 190),
+    beh = p.vis && p.P && pd > 9;
+  // za domom ho nevidia: stráca sa im pomalšie, vnútri budovy alebo ďaleko rýchlo
+  p.lost = far ? p.lost + dt : beh ? p.lost + dt * 0.5 : max(0, p.lost - dt * 2);
+  if (p.s !== 'way') e.textContent = p.lost > 0.6 ? (cs ? 'Hledají tě…' : 'They are looking for you…') : cs ? 'POLICIE TĚ HLEDÁ' : 'WANTED';
+  if (p.lost > 9 || p.T > 150) return plcEnd('They lost me. Being small finally pays off.');
+  if (p.car && (p.nt = (p.nt || 0) - dt) < 0) {
+    p.nt = 0.5;
+    p.car.to = dvNear(P);
+  }
+  if (p.s === 'come') {
+    const nr = p.car && p.car.to;
+    if (!hid && (dc < 14 || (nr && nr.d > 11 && hypot(nr.x - cx, nr.y - cy) < 7) || (!p.car && cv < 0.6 && p.t > 3))) {
+      if (p.car) p.car.hold = WT.t + 600;
+      if (cv < 0.6) {
+        Object.assign(p, { s: 'run', t: 0, vis: 1, x: cx - sin(ch) * 1.35, y: cy + cos(ch) * 1.35, yaw: ch, sp: 0, y1: 0, P: null, pt: 0 });
+        snd.latch();
+        snd.thud(0.5);
+      }
+    }
+    return;
+  }
+  const d = hypot(p.x - P[0], p.y - P[1]);
+  if (p.s === 'run') {
+    if (!p.y1 && p.t > 0.4) {
+      p.y1 = 1;
+      V('cop', rnd1(['Stop right there, son!', 'Hey! You with the hair! Stop!']), null);
+    }
+    {
+      const g = hid ? null : uGoal(p, P, dt);
+      uWalk(p, g, d > 3.2 ? 2.5 : 2.1, dt, g === P ? 0.95 : 0.1);
+    }
+    // na kolesách mu hrdina ujde: policajt sa vráti do auta
+    if (d > 20 && p.car && p.t > 5 && p.car.to && hypot(p.car.to.x - cx, p.car.to.y - cy) > 22 && hypot(p.x - cx, p.y - cy) < 30) {
+      p.s = 'come';
+      p.vis = 0;
+      p.C.g.visible = false;
+      p.car.hold = 0;
+      return;
+    }
+    if (d < 1.15 && !hid && /^(walk|act|drv)$/.test(G.st) && !(G.st === 'drv' && abs(CR.v) > 1.5) && !KD.on) {
+      p.s = 'got';
+      p.t = 0;
+      if (RD.on) rdOff(1);
+      const ta = V('cop', 'Kicking cars, scaring people. Busy day for someone your size.', null);
+      p.tk = ta;
+    }
+  }
+  if (p.s === 'got') {
+    p.yaw += angD(p.yaw, Math.atan2(P[0] - p.x, -(P[1] - p.y))) * (1 - exp(-dt * 7));
+    p.sp = lerp(p.sp, 0, 1 - exp(-dt * 9));
+    if (!p.q && !p.dn && p.t > p.tk + 0.2 && /^(walk|drv)$/.test(G.st)) {
+      if (G.st === 'drv') {
+        CR.v = 0;
+        crOut();
+      }
+      p.q = 1;
+      const L = [];
+      if ((G.euro || 0) >= 20)
+        L.push([
+          'Pay the fine: 20 €',
+          () => {
+            p.q = 0;
+            G.euro -= 20;
+            ui();
+            V('cop', 'Smart boy. Next time I call your parents.', null);
+            plcEnd();
+          },
+        ]);
+      L.push([
+        'Go with him',
+        () => {
+          p.q = 0;
+          p.dn = 1;
+          plcTake();
+        },
+      ]);
+      ask('Officer: a fine, or a ride?', L);
+    }
+  }
+  if (!p.vis || hid) {
+    p.C.g.visible = false;
+    return;
+  }
+  let c_ = 'd_idle',
+    u = p.T;
+  if (p.sp > 0.1) {
+    c_ = 'd_run';
+    p.ph = ((p.ph || 0) + (dt * 2.5 * p.sp) / 1.9) % 1;
+    u = p.ph * clips.d_run.end;
+  } else if (p.s === 'got') c_ = 'dr_talk';
+  uDraw(p, p.C, c_, u, dt, VO.on.cop ? 'cop' : null);
+}
+function plcTake() {
+  const f = async () => {
+    plcEnd();
+    drvEnd();
+    if (WT.on) {
+      if (WT.fr !== 'twn') wtFrame('twn', -56, 6.6);
+      else wtFrame('twn', -56, 6.6);
+      TR.yaw = PI;
+      WT.lp = [-56, 6.6];
+      if (!inC1()) G.clk = min(1380, (G.clk || 0) + 60);
+      await wtNear(1);
+    } else {
+      Object.assign(TR, { x: 9.3, y: -12.4, yaw: PI / 2, sp: 0 });
+    }
+    cutK = null;
+    G.snap = true;
+    setTimeout(
+      () => {
+        title_(WT.on ? 'Blackwood Police' : 'Home', WT.on ? 'One hour later' : 'Free ride, no thank you');
+        kid(
+          WT.on
+            ? 'One hour on a wooden bench. The bench was nicer than my bed.'
+            : 'The police brought me home. Now the whole street knows my name.',
+        );
+      },
+      TEST ? 5 : 500,
+    );
+  };
+  go('dett', 0.1);
+  $('fade').classList.add('on');
+  setTimeout(
+    async () => {
+      await f();
+      go('walk', 0);
+      $('fade').classList.remove('on');
+    },
+    TEST ? 5 : 1100,
+  );
+}
+function uiKick() {
+  if (KCK.el) return;
+  const b = document.createElement('button'),
+    a = {
+      id: 'u_kick',
+      z: 'twn str gar',
+      text: () => 'Kick the car',
+      ok: () => !!kickFind(),
+      pos: () => {
+        const o = uOff(),
+          p = KCK.p || [0, 0];
+        return [p[0] - o[0], p[1] - o[1], floorZ(TR.x, TR.y) + 0.75];
+      },
+      run: kickCar,
+      toy: 1,
+    };
+  b.className = 'tag';
+  b.id = 'tag-u_kick';
+  b.hidden = true;
+  b.onclick = () => {
+    if (G.st !== 'walk') return;
+    snd.init();
+    a.run();
+  };
+  hud.append(b);
+  a.el = KCK.el = b;
+  acts.push(a);
+  const e = document.createElement('div');
+  e.id = 'plc';
+  e.hidden = true;
+  hud.append(e);
+}
+function uTick(dt) {
+  if (!C1.ready || !LF.ready) return;
+  uiKick();
+  if (/^(menu|intro|title|wake|bedsit|film)$/.test(G.st)) {
+    if (DR2.on) drvEnd();
+    if (PLC.on) plcEnd();
+    return;
+  }
+  if (PCM.pau) return;
+  uHit(dt);
+  uPeds(dt);
+  drvTick(dt);
+  plcTick(dt);
 }
 // ---- veľký Freshway na konci domácej ulice namiesto malého obchodíka
 LG.strtM = 'strt';
@@ -49878,6 +51526,31 @@ if (TEST) {
   window.hear = hear;
   window.setHair = setHair;
   window.zoneOf = zoneOf;
+  Object.assign(window, {
+    wtNight,
+    rdLoad,
+    wtFrame,
+    wtNear,
+    DR2,
+    PLC,
+    KD,
+    KCK,
+    TV,
+    DV,
+    TRF,
+    RD,
+    CR,
+    uP,
+    kickFind,
+    kickCar,
+    heroFall,
+    plcCall,
+    drvOut,
+    C1,
+    rdOn: typeof rdOn === 'function' ? rdOn : null,
+    WN,
+    KLP,
+  });
   window.FI = FI;
   window.loadFire = loadFire;
   window.camOK = camOK;

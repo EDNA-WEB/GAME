@@ -9,7 +9,7 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 ## Vhodné pre Codex
 - [ ] **Hlavná postava Edward: vzhľad, pohyb, mimika, hlas** (na rade ako prvá, všetko naraz). Celé zadanie: `docs/uloha-hrdina.md`.
 - [ ] Ovládač (gamepad) a zmena kláves v nastaveniach.
-- [ ] Reakcie mesta na zbrane: ľudia utekajú, svedok volá políciu, polícia príde a hrdinu odvedie. Bez krvi a zabíjania.
+- [ ] Reakcie mesta na zbrane: ľudia utekajú, svedok volá políciu (použiť hotové `plcCall()`), polícia príde a hrdinu odvedie. Bez krvi a zabíjania.
 - [ ] Automatický test, ktorý prejde kapitoly 1 až 3 od začiatku do konca.
 - [ ] Výkon: zmerať, čo najviac brzdí na Medium v meste, a zrýchliť to.
 - [ ] Steam: úspechy (achievements), ukladanie do cloudu, texty na stránku obchodu.
@@ -30,6 +30,7 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 
 ## Hotovo
 - [Codex] Ukladanie hry do troch pozícií, Continue a podpora starých uložených hier.
+- [Claude] 0.33: nová premávka v meste (`wtDrive`, `DV`, `TV`), pády po náraze (`heroFall`, `pedFall`), kopnutie do auta, šofér (`drvTick`), policajná naháňačka (`plcTick`), chodci prechádzajú cez cestu, Kelko a Maya striedajú činnosti (`KLP`). Test: `python3 tests/street.py`.
 - [Claude] 0.32: oprava New game (vlastné okno namiesto confirm), prehliadka domu s vysvetlivkami v kapitole 1 (`tourTick`, `TORZ`), nové vety v `game/a/voice_x.json`.
 - [Claude] 0.31: nová obývačka, tlačidlá pozícií v menu.
 - 0.30: nemocnica, kino, knižnica, garáž.
