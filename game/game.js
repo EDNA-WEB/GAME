@@ -2584,6 +2584,103 @@ const CSD = {
     "Let's get out of here!": 'Padáme odsud!',
     'My blueprint! Nobody takes my rocket.': 'Můj výkres! Raketu mi nikdo nevezme.',
     "And don't come back!": 'A už se nevracejte!',
+    //CZ45
+    "No school today. Let's see what lives out there.": "Dnes není škola. Podíváme se, co tam venku žije.",
+    "A stork. A deer. And three monkeys.": "Čáp. Srnka. A tři opice.",
+    "Hey, bookworm! Where are you going?": "Hej, knihomolko! Kam jdeš?",
+    "Please. I just want to go home.": "Prosím. Chci jen jít domů.",
+    "She said please. How cute.": "Řekla prosím. To je roztomilé.",
+    "Oops. She fell.": "Ups. Spadla.",
+    "Every day it's somebody else. And always the same three.": "Každý den je to někdo jiný. A vždycky ti samí tři.",
+    "It's time to take care of one of them.": "Je čas postarat se o jednoho z nich.",
+    "You. The smallest one. Let's see where you live.": "Ty. Ten nejmenší. Podíváme se, kde bydlíš.",
+    "I'm bored. Coffee house. Move!": "Nudím se. Jdeme do kavárny. Pohyb!",
+    "The coffee house. I need a hood. Nobody looks at a kid in a hood.": "Kavárna. Potřebuju kapuci. Na kluka v kapuci se nikdo nedívá.",
+    "Hood up. Now I'm nobody. As usual.": "Kapuce nahoru. Teď jsem nikdo. Jako obvykle.",
+    "There they are. By the window. A table behind them would be nice.": "Tamhle jsou. U okna. Sednu si o pár stolů dál.",
+    "Who has the loudest burp? Me. Next question.": "Kdo krkne nejhlasitěji? Já. Další otázka.",
+    "My mom works until ten. I have the blue house for myself.": "Máma dělá do deseti. Mám ten modrý dům jen pro sebe.",
+    "The blue one next to the park? It looks like a dollhouse.": "Ten modrý vedle parku? Vypadá jako domeček pro panenky.",
+    "And he still sleeps with the light on! Window at the back, like a lighthouse!": "A pořád spí při světle! Okno vzadu svítí jako maják!",
+    "Do we have to push girls, Kevin? She was crying.": "Musíme strkat do holek, Kevine? Brečela.",
+    "Do you want to be the next one, Micky?": "Chceš být další na řadě, Micky?",
+    "No. No, it was funny.": "Ne. Ne, byla to sranda.",
+    "What are you staring at, hoodie?": "Na co čumíš, kapuco?",
+    "A blue house by the park. Window at the back. The light stays on.": "Modrý dům u parku. Okno vzadu. Světlo svítí celou noc.",
+    "Boys, that's fourteen euros. And please take your feet off my table.": "Kluci, je to čtrnáct eur. A dejte prosím nohy z mého stolu.",
+    "Fourteen euros? For brown water?": "Čtrnáct eur? Za hnědou vodu?",
+    "There you go. Now it's paid.": "Tak prosím. Teď máš zaplaceno.",
+    "My window! I'm calling the police!": "Moje výloha! Volám policii!",
+    "Call them. Kevin's father plays golf with them.": "Jen volej. Kevinův táta s nimi hraje golf.",
+    "She works all night for that window. Go on, Micky. Lead the way.": "Na tu výlohu maká celé noci. Jen běž, Micky. Veď mě.",
+    "We're going downtown. See you tomorrow, baby.": "My jdeme do města. Zítra ahoj, mimino.",
+    "See you. And don't call me that.": "Ahoj. A neříkej mi tak.",
+    "Did you hear that? Somebody is behind us.": "Slyšels to? Někdo je za námi.",
+    "Too close. Again, and this time like a shadow.": "Moc blízko. Znovu, a tentokrát jako stín.",
+    "I lost them. Great detective work, Edward.": "Ztratil jsem je. Skvělá detektivní práce, Edwarde.",
+    "He's home. Now around the house, to the fence at the back.": "Je doma. Teď kolem domu, k plotu vzadu.",
+    "There he is. All alone, with his little lamp.": "Tady je. Úplně sám, se svou lampičkou.",
+    "Good night, lamp. Good night, dinosaur.": "Dobrou noc, lampičko. Dobrou noc, dinosaure.",
+    "He talks to a dinosaur. Don't make me like you now.": "Mluví s dinosaurem. Teď tě nesmím mít rád.",
+    "Now I know exactly where you live. And which room is yours.": "Už přesně vím, kde bydlíš. A který pokoj je tvůj.",
+    "I need something that makes people sleep. And I know who has it. The hospital.": "Potřebuju něco, po čem lidi usnou. A vím, kdo to má. Nemocnice.",
+    "There's a guard. They only let patients in. So I'll be a patient.": "Je tam hlídač. Pustí jen pacienty. Takže budu pacient.",
+    "Stop right there. Patients only.": "Stůj. Dál smějí jen pacienti.",
+    "Striped, too big, and it smells of soup. Perfect.": "Pruhované, velké a smrdí po polévce. Dokonalé.",
+    "A drip. It's only taped on. But it looks like I have a week left.": "Infuze. Je jen přilepená. Ale vypadám, že mi zbývá týden.",
+    "Hey. Where are you going, kid?": "Hej. Kam jdeš, prcku?",
+    "To the toilet. The soup. You know.": "Na záchod. Ta polévka. Však víte.",
+    "Poor thing. Go, go. Slowly.": "Chudáček. Jen běž. Pomalu.",
+    "You're not sick at all! Out! Now!": "Ty vůbec nejsi nemocný! Ven! Hned!",
+    "Okay. Limp more. Smile less.": "Dobře. Víc kulhat. Míň se usmívat.",
+    "The fridge. Behave like you belong here.": "Lednice. Tvař se, že sem patříš.",
+    "Somnofol. One little shot and an elephant snores.": "Somnofol. Jedna malá injekce a chrápe i slon.",
+    "Not this one. I don't want him to grow a beard.": "Tohle ne. Nechci, aby mu narostly vousy.",
+    "Got it. Now out, before somebody measures my temperature.": "Mám to. Teď ven, než mi někdo změří teplotu.",
+    "Midnight. Now home. Quietly.": "Půlnoc. Teď domů. Potichu.",
+    "Well, well, well. Look who decided to come home.": "Ale, ale, ale. Kdopak se to rozhodl přijít domů.",
+    "Kelko. It's midnight. Shouldn't you be eating in bed?": "Kelko. Je půlnoc. Neměl bys jíst v posteli?",
+    "I know everything, rat. I know what you did.": "Vím všechno, kryso. Vím, co jsi udělal.",
+    "I saw you from my window. You crawled out from under the babysitter's car.": "Viděl jsem tě z okna. Lezl jsi zpod auta té chůvy.",
+    "With a piece of the car in your hands!": "S kusem auta v rukách!",
+    "So? What will you give me, so I don't tell?": "No? Co mi dáš, abych to neřekl?",
+    "What are you talking about? I was asleep the whole time.": "O čem to mluvíš? Celou dobu jsem spal.",
+    "Mom! Dad! He was out all night! He came home just now!": "Mami! Tati! Byl celou noc venku! Vrátil se až teď!",
+    "What is this circus? It's midnight!": "Co je to za cirkus? Je půlnoc!",
+    "Out at night? In that hood? To the closet. And no breakfast!": "V noci venku? V té kapuci? Do komory. A bez snídaně!",
+    "Sleep well, rat.": "Hezky se vyspi, kryso.",
+    "I should have offered him a sandwich.": "Měl jsem mu nabídnout chleba.",
+    "And I saw you too. In front of the mirror. Singing. With Maya's hairbrush.": "A já viděl tebe. Před zrcadlem. Jak zpíváš. S Mayiným hřebenem.",
+    "You... You didn't film it.": "Ty... Tys to nenatočil.",
+    "One word to them, and the whole school will sing with you.": "Jedno slovo a bude s tebou zpívat celá škola.",
+    "Fine. But this is not over, rat.": "Fajn. Ale tohle není konec, kryso.",
+    "It never is. Good night, superstar.": "To nikdy není. Dobrou noc, superstar.",
+    "School. Kevin, Rusty and Micky. All in one building.": "Škola. Kevin, Rusty a Micky. Všichni v jedné budově.",
+    "Hold on, kids! Flat tire!": "Držte se, děti! Praskla pneumatika!",
+    "Great. Thirty two years and I still hate Mondays.": "Paráda. Dvaatřicet let a pondělky pořád nesnáším.",
+    "Do you need help? I'm good with tools.": "Potřebujete pomoct? S nářadím to umím.",
+    "Really, boss? Then go to the luggage compartment. Bring the big jack, five tonnes, and the air wrench.": "Vážně, šéfe? Tak běž do zavazadlového prostoru. Přines velký hever, do pěti tun, a pneumatický utahovák.",
+    "The jack and the wrench. Together they weigh more than me.": "Hever a utahovák. Dohromady váží víc než já.",
+    "Good. Wrench on the wheel nut, boss. Hold it tight.": "Dobře. Utahovák na matici, šéfe. A pevně drž.",
+    "It's smoking. Is it supposed to smoke?": "Kouří se z něj. Má se z něj kouřit?",
+    "Hot! Hot! Hot!": "Pálí! Pálí! Pálí!",
+    "Throw it away! Forget the nut. Let's try the jack.": "Zahoď to! Kašli na matici. Zkusíme hever.",
+    "It's going up! Two centimetres. Three.": "Jde nahoru! Dva centimetry. Tři.",
+    "Get back, boss!": "Zpátky, šéfe!",
+    "That's it. I'll call another bus. And a very expensive mechanic.": "Tak to je všechno. Zavolám jiný autobus. A moc drahého mechanika.",
+    "Five more minutes. In my dream nobody hits me.": "Ještě pět minut. V tom snu mě nikdo nebije.",
+    "Everybody out! The new bus is here!": "Všichni ven! Je tu nový autobus!",
+    "You're late, all of you. Sit down. English, past simple.": "Jdete pozdě, všichni. Sedněte si. Angličtina, minulý čas prostý.",
+    "Edward. Give me a sentence in the past.": "Edwarde. Řekni mi větu v minulém čase.",
+    "Yesterday was better.": "Včera bylo líp.",
+    "Correct. And very sad.": "Správně. A moc smutné.",
+    "Hey, zero. Is anybody home?": "Hej, nulo. Je někdo doma?",
+    "Don't turn around. Don't turn around.": "Neotáčej se. Neotáčej se.",
+    "It sounds empty. Listen!": "Zní to prázdně. Poslouchejte!",
+    "Kevin, is there a problem?": "Kevine, děje se něco?",
+    "No, Ms. Harper. I'm helping him think.": "Ne, paní učitelko. Pomáhám mu přemýšlet.",
+    "I have to hold out. Just hold out.": "Musím to vydržet. Jen to vydržet.",
+    "Not today, Kevin. First the little one.": "Dnes ne, Kevine. Nejdřív ten malý.",
     "Micky stole my rocket blueprint! He's down the street. I'm getting it back.":
       'Micky mi ukradl výkres rakety! Je dole na ulici. Vezmu si ho zpátky.',
     'Give me back my blueprint, Micky!': 'Vrať mi můj výkres, Micky!',
@@ -7497,7 +7594,7 @@ function clockTick(dt) {
       if (z !== 'room') V('mom', "It's late! Bed, right now!", MT);
     }
     if (G.clk >= 1439) {
-      if (inC1()) G.clk = 1438;
+      if (inC1() || (c4On() && G.c4 < 15)) G.clk = 1438;
       else sleepNow(true);
     }
   }
@@ -7626,6 +7723,8 @@ const SK = [
   'offd',
   'sus',
   'let',
+  'c4',
+  'kk',
 ];
 const once = (k, d, w) => {
   G.rday ||= {};
@@ -9352,8 +9451,8 @@ function gangFlee(why) {
   gsay(2, 'Run! A grown-up is coming!');
 }
 function gangTick(dt) {
-  if (PY.sg) return;
-  if (WT.on || BS.on) {
+  if (PY.sg || C4.sg) return;
+  if (WT.on || BS.on || (c4On() && !SH.in && !/^(menu|intro)$/.test(G.st))) {
     for (const g of GN.m || []) g.C.g.visible = false;
     return;
   }
@@ -10190,7 +10289,7 @@ const IB = { x: -6.2, y: -1.7 },
   BXx = 11.95,
   STOPY = -10.0;
 const DNI = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-  school = () => ((G.day || 1) - 1) % 7 < 5 && !(G.sus >= (G.day || 1) && G.offd);
+  school = () => !(G.c4 > 0 && G.c4 < 15) && ((G.day || 1) - 1) % 7 < 5 && !(G.sus >= (G.day || 1) && G.offd);
 const BU = {
   ready: false,
   p: null,
@@ -10726,7 +10825,7 @@ function busVis() {
   if (!BU.vis) return;
   const z = zoneOf(TR.x, TR.y),
     cz = !!G.cz,
-    ex = /^(come|wait|leave|back|drop)$/.test(BU.st) && !cz && LF.strt && LF.strt.visible,
+    ex = /^(come|wait|leave|back|drop|flat)$/.test(BU.st) && !cz && LF.strt && LF.strt.visible,
     i = !cz && z === 'bus';
   BU.out.visible = ex;
   BU.in.visible = i;
@@ -11285,6 +11384,8 @@ for (const a of acts) {
 Object.assign(G, { resp: 0, fr: {} });
 
 function goalT() {
+  const g4 = c4Goal();
+  if (g4) return g4;
   if (BS.on) return bsGoal();
   if (FW.on) return FW.goal || '';
   if (CE.on) return CE.goal || '';
@@ -12036,7 +12137,7 @@ function camera(dt) {
   } else if (s === 'drv' && CR.g) crCam(dt);
   else if (s === 'scr' && SCR.Y) scCam();
   else if (s === 'bsv') bvCam();
-  else if ((CE.on || FW.on || VN.st === 4) && ceCamera(dt)) {
+  else if ((CE.on || FW.on || C4.mn || VN.st === 4) && ceCamera(dt)) {
   } else if (PO.on && poCamera(dt)) {
   } else if (c1Camera(dt)) {
   } else if (SH.in && schCamera(dt)) {
@@ -12510,7 +12611,7 @@ function tick(dt) {
   else if (s === 'scr') scPose(t);
   else if (s === 'bsv') sample('idle', t % 5, P1, TR);
   else if (s === 'drv') sample('idle', t % 5, P1, TR);
-  else if ((CE.on || FW.on || VN.st === 4) && ceState(s, dt, t)) {
+  else if ((CE.on || FW.on || C4.mn || VN.st === 4) && ceState(s, dt, t)) {
   } else if (PO.on && poState(s, dt, t)) {
   } else if (SH.in && schState(s, dt, t)) {
   } else if (!SH.in && c1State(s, dt, t)) {
@@ -12579,6 +12680,7 @@ function tick(dt) {
       mix(P1, P2, ss(0.02, 0.45, blend));
     }
     c1Walk(dt);
+    c4Pose();
     c2Walk(dt);
     hPose(dt);
     jPose(dt);
@@ -12669,6 +12771,7 @@ function tick(dt) {
   backTick();
   c1Tick(dt);
   tick40(dt);
+  c4Tick(dt);
 
   trfTick(dt);
   rigTick2(dt);
@@ -13813,6 +13916,8 @@ const fresh = () => {
     offd: 0,
     sus: 0,
     let: 0,
+    c4: 0,
+    kk: 0,
     rel: null,
     tray: 0,
     lq: 0,
@@ -19649,11 +19754,11 @@ function schVis() {
     for (const o of d.o) o.visible = v;
   }
   SH.lk.visible = dn && !out;
-  SH.brd.visible = s === 'c102';
+  SH.brd.visible = s === 'c102' || (!!C4.r3 && s === 'c103');
   fxVis();
   const E = out ? EVN[11].value : EVN[14].value;
   SH.er.value.set(E.x, E.y, E.z).multiplyScalar(out ? 1 : 1.3);
-  SH.sun.value = out ? 1 : s === 'c102' ? 0.42 : 0;
+  SH.sun.value = out ? 1 : s === 'c102' || C4.r3 ? 0.42 : 0;
 }
 const vis_ = (n) => {
   const d = hypot(n.T.x - TR.x, n.T.y - TR.y);
@@ -22490,7 +22595,7 @@ function plDrop(p) {
 }
 function fxVis() {
   {
-    const c = SH.in && SH.sec === 'c102';
+    const c = SH.in && (SH.sec === 'c102' || !!C4.r3);
     if (c) {
       key(0xffe9cc, SAFE ? 0 : 5.2, 0.3, -1, 0.85);
       keyLight();
@@ -26376,7 +26481,7 @@ function c1Tick(dt) {
   C1.mp = p;
   tourTick(dt);
 }
-const c1Spd = () => (!C1.ready ? 1 : C1.push ? 0.92 : C1.snk ? 0.52 : (C1.bag && 0) || 1);
+const c1Spd = () => (!C1.ready ? 1 : C4.sick ? 0.5 : C1.push ? 0.92 : C1.snk ? 0.52 : (C1.bag && 0) || 1);
 function c1Walk(dt) {
   if (!C1.ready || G.st !== 'walk') return;
   const w = ss(0.02, 0.45, G.sp);
@@ -36637,7 +36742,7 @@ const CKY = { KeyE: 'a', Space: 'a', KeyA: 'l', ArrowLeft: 'l', KeyD: 'r', Arrow
 addEventListener(
   'keydown',
   (e) => {
-    if (!(CE.on || FW.on) || G.st !== 'cem' || PCM.pau) return;
+    if (!(CE.on || FW.on || C4.mn) || G.st !== 'cem' || PCM.pau) return;
     const k = CKY[e.code];
     if (!k) return;
     e.preventDefault();
@@ -36778,7 +36883,7 @@ const gw = (P, o = {}) => {
       ...o,
     });
 $('skip2').addEventListener('click', () => {
-  if ((CE.on || FW.on) && CE.wt) {
+  if ((CE.on || FW.on || C4.mn) && CE.wt) {
     const w = CE.wt;
     CE.wt = null;
     for (const a of Object.values(VO.on))
@@ -39431,7 +39536,7 @@ function vnPath() {
 }
 const vnOut = () =>
   WT.on
-    ? WT.n && WT.fr === 'twn' && !wtInr()
+    ? WT.n && WT.fr === 'twn' && !wtInr() && !c4On()
     : !CE.on &&
       !CP.on &&
       !PO.on &&
@@ -43086,6 +43191,7 @@ async function cfGo() {
   cfQ0();
   c1Move(1);
   Object.assign(TR, { x: CFX, y: 0.75, yaw: PI, sp: 0 });
+  c4CafIn();
   G.sp = 0;
   cutK = null;
   G.camY = 0;
@@ -45407,7 +45513,7 @@ function stHome() {
   );
 }
 function stTick(dt) {
-  if (G.st !== 'walk' || WT.bk) return;
+  if (G.st !== 'walk' || WT.bk || G.c4 === 16) return;
   if (WT.on) {
     if (WT.story && WT.fr === 'home' && TR.x > -40 && TR.x < 8.25 && TR.y > -27.9) stHome();
     return;
@@ -49655,7 +49761,7 @@ const XD = [100.2, -120, -2.65], // dom → ulica
   XYL = 32.6,
   XYE = -141.8,
   XG = 0.2, // bránka
-  xtUse = () => inC1() && G.c1 >= 6 && G.c1 <= 9 && !WT.on,
+  xtUse = () => (inC1() && G.c1 >= 6 && G.c1 <= 9 && !WT.on) || (G.c4 === 16 && !SH.in),
   xtHome = (x, y) => xtUse() && x > -40 && x < 40 && y < -30;
 // vyreže trojuholníky, ktorých stred spĺňa podmienku
 function triF(o, f) {
@@ -60187,6 +60293,3316 @@ TWPL.push(
   ),
 );
 TWAC.push(...TWPL.slice(-4));
+//CH4A
+// ================================================================ v0.45: KAPITOLA 4 „Hood up“ – ďalekohľad, kaviareň, sledovanie, nemocnica, Kelko, autobus, angličtina
+// kroky G.c4: 1 ďalekohľad · 2 mikina · 3 do kaviarne · 4 počúvanie · 5 sledovanie · 6 plot · 7 do nemocnice · 8 pyžamo · 9 infúzia · 10 liek · 11 von
+// 12 domov · 13 Kelko · 14 spánok · 15 školský autobus · 16 defekt · 17 angličtina · 20 koniec
+var C4 = { sg: 0, wear: '', R: {}, h: 0, sus: 0, t: 0, fa: 0 };
+var c4On = () => G.c4 > 0 && G.c4 < 20;
+Object.assign(WHO, { emi: 'Emily', grd2: 'Guard' });
+IT.somn = ['Somnofol', 'One little shot and an elephant snores.'];
+IT.jack5 = ['Bottle jack, 5 t', 'Good for a car. A small one.'];
+IT.airw = ['Air wrench', 'It makes a lot of noise. Mostly noise.'];
+const TX4 = {
+    1: "Look at the animals through Kelko's telescope",
+    2: 'Put on your hoodie: the wardrobe in your closet',
+    3: 'Go to H&M Coffee House',
+    4: 'Sit down where you can watch them',
+    5: 'Follow Micky. Keep your distance!',
+    6: "Go around Micky's house, to the fence at the back",
+    7: 'Go to the hospital',
+    8: 'Find hospital pajamas in the lobby',
+    9: 'Get a drip stand in the ward',
+    10: 'Medicine room: the last door in the corridor',
+    11: 'Leave the hospital. Look sick!',
+    12: 'Go home',
+    13: 'Go home',
+    14: 'Go to bed',
+    15: 'School day: get dressed and take the bus',
+    16: 'Help the driver',
+  },
+  T4 = (x, y) => [x - 3000, y, twZ(x, y)],
+  // hrdinova poloha v meste
+  P4 = () => [TR.x + 3000, TR.y],
+  inT = () => WT.on && WT.fr === 'twn' && !FW.on;
+function c4Goal() {
+  if (!c4On() || SH.in) return null;
+  const s = G.c4;
+  if (s === 15) return null;
+  if (s === 1 && G.st === 'scope') return 'Find the stork and the deer';
+  if (s === 3 && !WT.on) return 'Go to town: the end of the street';
+  if (s === 4 && !FW.on) return 'Go into H&M Coffee House';
+  if (s >= 8 && s <= 11 && !plIn('hos')) return TX4[7];
+  if (s === 16) return !C4.hat ? 'Open the luggage compartment of the bus' : !C4.got ? 'Take the jack and the air wrench' : 'Bring the tools to the driver';
+  return TX4[s];
+}
+function c4Step(n, l) {
+  G.c4 = n;
+  if (AC) {
+    snd.tone(660, 0, 0.09, 0.05);
+    snd.tone(990, 0.09, 0.16, 0.05);
+  }
+  WT.on ? roam(G.euro) : 0;
+  save();
+  autosave();
+  ui();
+  if (l) setTimeout(() => G.st === 'walk' && G.c4 === n && kid(l), TEST ? 5 : 700);
+}
+function c4Clk(t) {
+  G.clk = t;
+  if (WT.story) WT.story.clk = t;
+}
+const ln4 = async (w, t, ex = 0.25) => {
+  const d = V(w, t, null);
+  await slp((TSL ? 0.05 : d || 2) + ex);
+};
+// ---- oblečenie: mikina s kapucňou a nemocničné pyžamo
+const HR4 = 1.02;
+function c4Hood() {
+  const P_ = (u, v) => {
+      // u okolo osi hľadiacej dopredu (-y), v od tváre dozadu
+      const x = sin(v) * cos(u),
+        z = sin(v) * sin(u),
+        y = -cos(v),
+        k = z < 0 ? 1 - 0.24 * z * z : 1;
+      return [x * 0.15 * k, y * (y > 0 ? 0.156 : 0.15) + 0.018, z * (z > 0 ? 0.165 : 0.195) + (y > 0 && z > 0 ? 0.03 * y * z : 0)];
+    },
+    P = [],
+    U = [],
+    I = [],
+    nu = 40,
+    nv = 18;
+  for (let j = 0; j <= nv; j++)
+    for (let i = 0; i <= nu; i++) {
+      P.push(...P_((i / nu) * 2 * PI, lerp(HR4, PI, j / nv)));
+      U.push(i / nu, j / nv);
+      if (i && j) {
+        const a = j * (nu + 1) + i,
+          b = a - nu - 1;
+        I.push(a, a - 1, b, b, a - 1, b - 1);
+      }
+    }
+  const g = grGeo(P, U, I);
+  const m = (C4.hm = new THREE.MeshStandardMaterial({ color: 0x20252e, roughness: 0.95, side: 2, normalMap: T.t_shirt_n || null }));
+  m.onBeforeCompile = M_ENV(EB, SUNB);
+  m.envMap = G.envB || envs[11];
+  BOYM.add(m);
+  const o = (C4.hood = new THREE.Mesh(g, m)),
+    // lem otvoru
+    r = new THREE.TubeGeometry(
+      new THREE.CatmullRomCurve3(
+        Array.from({ length: 28 }, (_, i) => new THREE.Vector3(...P_((i / 28) * 2 * PI, HR4))),
+        true,
+      ),
+      60,
+      0.0095,
+      8,
+      true,
+    );
+  o.add(new THREE.Mesh(r, m));
+  const n = new THREE.TorusGeometry(0.082, 0.034, 10, 28);
+  n.scale(1.2, 1, 0.85);
+  n.translate(0, 0.012, -0.175);
+  o.add(new THREE.Mesh(n, m));
+  o.traverse((q) => {
+    q.castShadow = true;
+    q.frustumCulled = false;
+  });
+  BOY.g.add(o);
+  o.matrixAutoUpdate = false;
+}
+const h4M = new THREE.Matrix4(),
+  h4L = new THREE.Matrix4();
+function c4Tee() {
+  // detail trička sa kreslí len na nezafarbenej látke
+  if (dress.n) for (const m of dress.n[0]) if (m.userData.ed) m.userData.ed.value = m.map === T.t_tee && m.color.getHex() === (m.userData.c0 ?? 0xffffff);
+}
+function c4Wear(dt) {
+  const s = G.c4 || 0,
+    w = !c4On() || SH.in ? '' : (s >= 3 && s <= 8) || (s >= 12 && s <= 14) ? 'hood' : s >= 9 && s <= 11 ? 'pyj' : '',
+    k = C4.fw ?? w;
+  if (!dress.n) return;
+  if (k !== C4.wear || (k && !G.dressed)) {
+    if (k && !G.dressed) dress(true);
+    C4.wear = k;
+    for (const [i, L] of dress.n.entries())
+      for (const m of L) {
+        m.userData.c0 ??= m.color.getHex();
+        m.userData.m0 ??= m.map;
+        if (!k) {
+          m.map = m.userData.m0;
+          m.color.setHex(m.userData.c0);
+        } else if (k === 'hood') {
+          m.map = i ? m.userData.m0 : WHT();
+          i ? m.color.setHex(m.userData.c0) : m.color.set(0x2a303a);
+        } else {
+          m.map = c4Str();
+          m.color.set(0xffffff);
+        }
+      }
+    if (C1.blk) c1Black(1);
+  }
+  const v = C4.wear === 'hood' && BOY.g.visible && G.st !== 'menu';
+  if (v && !C4.hood) c4Hood();
+  if (!C4.hood) return;
+  C4.hood.visible = v;
+  if (!v) return;
+  const b = BOY.bones[BI.head];
+  BOY.g.updateMatrixWorld(true);
+  h4L.makeTranslation(0, 0.012, C4.hz ?? 1.232);
+  C4.hood.matrix.copy(BOY.g.matrixWorld).invert().multiply(b.matrixWorld).multiply(BOY.skel.boneInverses[BI.head]).multiply(h4L);
+  C4.hood.matrixWorldNeedsUpdate = true;
+}
+function c4Str() {
+  return (C4.str ||= (() => {
+    const t = cTx(128, 128, (x) => {
+      x.fillStyle = '#a9ccd2';
+      x.fillRect(0, 0, 128, 128);
+      x.fillStyle = '#7fb0ba';
+      for (let i = 0; i < 128; i += 16) x.fillRect(i, 0, 5, 128);
+    });
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(9, 3);
+    t.flipY = false;
+    return t;
+  })());
+}
+// ---- členovia partie ako samostatné postavy pre kaviareň, mesto a izbu
+function c4Rig(k, g, env, eref, sun, L) {
+  const i = 'abc'.indexOf(k),
+    C = OUTR(k),
+    b = blob(0.7, 0.7, 0.5),
+    M_ = [];
+  for (const o of C.g.children)
+    if (o.isSkinnedMesh)
+      for (const m of new Set([].concat(o.material))) {
+        m.envMap = envs[env];
+        m.envRef = eref;
+        m.sunRef = sun;
+        M_.push(m);
+      }
+  b.removeFromParent();
+  C.g.removeFromParent();
+  g.add(b, C.g);
+  C.g.scale.setScalar([1.13, 1.03, 0.99][i]);
+  C.P = pose();
+  C.Q = pose();
+  C.g.visible = b.visible = false;
+  const w = 'b' + (i + 1),
+    n = {
+      C,
+      bl: b,
+      on: 0,
+      x: 0,
+      y: 0,
+      z: 0,
+      yaw: 0,
+      t: i * 0.8,
+      sp: 0,
+      ph: i * 0.3,
+      sv: 1.2,
+      o: pose(),
+      l: pose(),
+      xf: 0,
+      P: null,
+      acc: 0,
+      w,
+      id: w + '_idle',
+      wk: w + '_walk',
+      clip: w + '_idle',
+      vo: w,
+      ms: M_,
+      i: L ? L.length : i,
+      c4: 1,
+    };
+  if (L) L.push(n);
+  return n;
+}
+// dievča Emily
+function c4Kid(w, c, h, sc) {
+  const n1 = BU.km.length,
+    C = BU.mkP(w, c, h);
+  C.ms = BU.km.splice(n1);
+  for (const m of C.ms) {
+    m.envMap = envs[11];
+    m.envRef = EVN[11];
+    m.sunRef = SUN1;
+  }
+  for (const o of C.g.children) o.castShadow = !!o.isSkinnedMesh;
+  C.g.scale.setScalar(sc);
+  C.g.visible = false;
+  C.g.removeFromParent();
+  (C1.in ? HWG : W).add(C.g);
+  return C;
+}
+const gA = (i, c, t, x, y, yaw, talk) => {
+    // partia na ulici pred domom
+    const C = GN.m[i].C;
+    C.P ||= pose();
+    Object.assign(GN.m[i].T, { x, y, yaw });
+    pose1(C, c, t, x, y, yaw, undefined, talk || 'b' + (i + 1));
+    C.g.scale.setScalar(GN.m[i].K);
+  },
+  gOff = () => {
+    C4.sg = 0;
+    for (const g of GN.m || []) {
+      g.C.g.visible = false;
+      [g.T.x, g.T.y, g.T.yaw] = GH[g.i];
+    }
+    if (C4.em) C4.em.g.visible = false;
+    if (C4.mk) C4.mk.visible = false;
+  };
+// ---- 1. scéna cez ďalekohľad
+const S4X = 16.7,
+  S4Y = -31.5,
+  c4Dot = (x, y, z) => {
+    const o = c4Mrk();
+    o.visible = true;
+    o.position.set(x, y, z + 0.04 * sin((G.time || 0) * 4));
+    o.scale.setScalar(0.24);
+    C4.dt = 2;
+  };
+function c4Mrk() {
+  if (!C4.mk) {
+    C4.mk = new THREE.Sprite(C1.mk.material.clone());
+    C4.mk.visible = false;
+    W.add(C4.mk);
+  }
+  return C4.mk;
+}
+const tel = (a, b, f0, f1, s = 0.9) => {
+    return (t, u) => {
+      // zorný uhol má v hre najmenej 20°, bližší pohľad preto spraví poloha kamery
+      const k = min(1, lerp(f0, f1, ss(0, 1, u)) / 27);
+      xyW(
+        a.map((v, i) => lerp(b[i], v, k)),
+        b,
+        20,
+        s * 0.5,
+      );
+      return null;
+    };
+  },
+  TEYE = [12.6, -8.6, 2.1],
+  hS4 = (t) => {
+    hidB();
+    him1(9.2, -8.6, 0, t);
+  },
+  FC4A = [
+    {
+      d: 4.6,
+      say: [[0.7, 'kid', 'A stork. A deer. And three monkeys.']],
+      on() {
+        C4.sg = 1;
+        lens_(1);
+        music(null);
+        C4.em ||= c4Kid('g1', 0x6a8ac0, 0x7a3f1c, 0.98);
+      },
+      run(t) {
+        hS4(t);
+        const k = min(1, t / 4.4);
+        pose1(C4.em, 'g1_walk', t * 0.95, S4X, S4Y - 4.4 + 4.0 * k, PI, undefined, 'emi');
+        gA(0, 'b1_idle', t, S4X - 0.1, S4Y + 0.75, 0);
+        gA(1, 'b2_laugh', t, S4X - 0.95, S4Y + 1.05, 0.2);
+        gA(2, 'b3_idle', t, S4X + 0.75, S4Y + 1.1, -0.25);
+      },
+      cam: tel(TEYE, [S4X - 0.2, S4Y - 0.6, -1.75], 24, 17),
+    },
+    {
+      d: 4.2,
+      say: [
+        [0.3, 'b1', 'Hey, bookworm! Where are you going?'],
+        [2.5, 'emi', 'Please. I just want to go home.'],
+      ],
+      run(t) {
+        hS4(t);
+        pose1(C4.em, t > 2.3 ? 'g1_chat' : 'g1_cow', t, S4X, S4Y - 0.35, PI, undefined, 'emi');
+        gA(0, 'b1_menace', t, S4X - 0.72, S4Y - 0.1, 1.2);
+        gA(1, 'b2_idle', t, S4X - 0.6, S4Y - 1.05, 2.4);
+        gA(2, 'b3_idle', t, S4X + 0.78, S4Y - 0.2, -1.35);
+      },
+      cam: tel(TEYE, [S4X + 0.05, S4Y - 0.4, -1.85], 9.5, 8.5, 0.5),
+    },
+    {
+      d: 3.4,
+      say: [[0.3, 'b2', 'She said please. How cute.']],
+      run(t) {
+        hS4(t);
+        pose1(C4.em, 'g1_cow', t, S4X, S4Y - 0.35, PI, undefined, 'emi');
+        gA(0, 'b1_laugh', t, S4X - 0.72, S4Y - 0.1, 1.2);
+        gA(1, 'b2_chat', t, S4X - 0.6, S4Y - 1.05, 2.4);
+        gA(2, 'b3_idle', t, S4X + 0.78, S4Y - 0.2, -1.35);
+      },
+      cam: tel(TEYE, [S4X, S4Y - 0.45, -1.75], 8, 7, 0.4),
+    },
+    {
+      d: 4.6,
+      say: [
+        [1.5, 'b3', 'Oops. She fell.'],
+        [3.0, 'emi', 'Leave me alone!'],
+      ],
+      on() {
+        C4.k = 0;
+      },
+      run(t) {
+        hS4(t);
+        const k = t < 0.45 ? 0 : t - 0.45,
+          dx = -0.42 * ss(0, 0.5, k);
+        k <= 0
+          ? pose1(C4.em, 'g1_cow', 0.3, S4X, S4Y - 0.35, -PI / 2 - 0.3, undefined, 'emi')
+          : pose1(C4.em, k < 0.66 ? 'g1_fal' : 'g1_dwn', k < 0.66 ? k : k - 0.66, S4X + dx, S4Y - 0.35 - 0.1 * ss(0, 0.5, k), PI / 2, undefined, 'emi');
+        gA(0, t > 0.7 ? 'b1_laugh' : 'b1_idle', t, S4X - 1.45, S4Y + 0.1, 1.2);
+        gA(1, t > 0.9 ? 'b2_laugh' : 'b2_idle', t, S4X - 0.55, S4Y - 1.35, 2.6);
+        gA(2, t < 0.6 ? 'b3_shove' : t < 1.4 ? 'b3_idle' : 'b3_laugh', t < 0.6 ? min(t, 0.52) : t, S4X + 0.6, S4Y - 0.2, -PI / 2);
+        if (k > 0.4 && !C4.k) {
+          C4.k = 1;
+          snd.thud(0.35);
+          snd.cloth(0.4, 0.2);
+        }
+      },
+      cam: tel(TEYE, [S4X - 0.2, S4Y - 0.4, -1.9], 10.5, 9.5, 0.5),
+    },
+    {
+      d: 6.0,
+      say: [[0.5, 'kid', "Every day it's somebody else. And always the same three."]],
+      on() {
+        lens_(0);
+        gOff();
+        C4.sg = 1;
+        C1.N.kel.film = 1;
+        C1.N.kel.C.g.visible = false;
+      },
+      run(t) {
+        BOY.g.visible = true;
+        him1(SC.stand[0], SC.stand[1], SC.yaw, t, 'peek');
+        sample('peek', max(0.02, 1.6 - 1.4 * ss(0.4, 1.6, t)), P1, TR);
+      },
+      cam(t, u) {
+        const a = SC.yaw;
+        xyW(
+          [SC.stand[0] + sin(a) * 1.15 + 0.35, SC.stand[1] - cos(a) * 1.15 + 0.1 * u, 1.34],
+          [SC.stand[0], SC.stand[1], 1.14],
+          40 - 5 * u,
+          0.5,
+        );
+        return ['b', 1.6];
+      },
+    },
+    {
+      d: 4.4,
+      say: [[0.4, 'kid', "It's time to take care of one of them."]],
+      on() {
+        snd.heart(4);
+      },
+      run(t) {
+        him1(SC.stand[0], SC.stand[1], SC.yaw, t);
+      },
+      cam(t, u) {
+        const a = SC.yaw;
+        xyW([SC.stand[0] + sin(a) * 0.72 + 0.16, SC.stand[1] - cos(a) * 0.72, 1.27], [SC.stand[0], SC.stand[1], 1.2], 34 - 5 * u, 0.35);
+        return ['b', 2];
+      },
+    },
+    {
+      d: 5.2,
+      say: [[0.6, 'kid', "You. The smallest one. Let's see where you live."]],
+      on() {
+        lens_(1);
+      },
+      run(t) {
+        hS4(t);
+        gA(0, 'b1_idle', t, S4X - 0.15, S4Y + 0.75, 0.6);
+        gA(1, 'b2_idle', t, S4X - 1.05, S4Y + 0.55, 0.9);
+        gA(2, 'b3_laugh', t, S4X + 0.6, S4Y + 0.1, -0.5);
+        pose1(C4.em, 'g1_run', t * 0.9, S4X + 0.3, S4Y - 2.2 - 2.6 * t, 0, undefined, 'emi');
+        const h = floorZ(S4X + 0.6, S4Y);
+        t > 0.9 && c4Dot(S4X + 0.6, S4Y + 0.1, h + 1.62);
+        if (t > 0.9 && !C4.k2) {
+          C4.k2 = 1;
+          snd.tone(880, 0, 0.12, 0.06);
+          snd.tone(1175, 0.12, 0.22, 0.06);
+        }
+      },
+      cam: tel(TEYE, [S4X + 0.6, S4Y + 0.1, -1.5], 10, 5.4, 0.4),
+    },
+    {
+      d: 4.4,
+      say: [[0.3, 'b1', "I'm bored. Coffee house. Move!"]],
+      on() {
+        C4.k2 = 0;
+      },
+      run(t) {
+        hS4(t);
+        const k = max(0, t - 1.1) * 1.2;
+        C4.em.g.visible = false;
+        gA(0, k ? 'b1_walk' : 'b1_talk2', k ? t : t, S4X - 0.3, S4Y - k, k ? 0 : 0.6);
+        gA(1, k ? 'b2_walk' : 'b2_idle', t + 0.3, S4X - 1.0, S4Y + 0.5 - k, 0);
+        gA(2, k ? 'b3_walk' : 'b3_idle', t + 0.6, S4X + 0.4, S4Y + 0.7 - k, 0);
+        c4Dot(S4X + 0.4, S4Y + 0.7 - k, floorZ(S4X, S4Y) + 1.62);
+      },
+      cam: tel(TEYE, [S4X - 0.2, S4Y - 1.2, -1.6], 15, 19),
+    },
+  ];
+function c4Scope() {
+  $('fade').classList.add('on');
+  go('dett', 0);
+  C1.stay = 1;
+  setTimeout(
+    async () => {
+      G.gang = 0;
+      G.looked = true;
+      if (!GN.m) await loadGang();
+      await loadC2().catch(() => {});
+      film(FC4A, () => {
+        lens_(0);
+        gOff();
+        C4.dt = 0;
+        C1.N.kel.film = 0;
+        c4Mrk().visible = false;
+        Object.assign(TR, { x: SC.stand[0], y: SC.stand[1], yaw: 0 });
+        go('walk', 0.2);
+        cutK = null;
+        c4Step(2, 'The coffee house. I need a hood. Nobody looks at a kid in a hood.');
+      });
+    },
+    TEST ? 5 : 500,
+  );
+}
+{
+  const a = acts.find((q) => q.id === 'scope'),
+    r = a.run;
+  a.run = () => {
+    if (G.c4 === 1 && OUT) for (const q of OUT.targets) q.found = q.k = 0;
+    C4.sc = 0;
+    r();
+  };
+}
+// ---- žltý bod
+function c4Mark() {
+  const s = G.c4,
+    z = zoneOf(TR.x, TR.y),
+    h = (x, y, dz = 1.2) => [x, y, floorZ(x, y) + dz],
+    as = (k) => {
+      // tie isté cesty domom ako v kapitole 1
+      const a = G.c1;
+      G.c1 = k;
+      try {
+        return c1Mk();
+      } finally {
+        G.c1 = a;
+      }
+    };
+  if (FW.on) {
+    if (s === 4 && FW.cf) return [CFX - 4.3, 5.75, 1.35];
+    if (plIn('hos')) {
+      const X = LPX.P.X;
+      if (s === 8) return [X + S4H.cart[0], S4H.cart[1], 1.25];
+      if (s === 9) return TR.y < 7.6 ? [X + 0.6, 7.7, 1.7] : TR.y < 10.6 && abs(TR.x - X - 1.15) > 0.9 ? [X + 1.15, 10.2, 1.6] : [X + S4H.iv[0], S4H.iv[1], 1.75];
+      if (s === 10) return C4.rm ? [X + 9.25, 13.2, 1.75] : TR.y > 10.5 ? [X + 1.15, 10.4, 1.6] : [X + 8.25, 10.35, 1.65];
+      if (s === 11) return C4.rm ? [X + 8.25, 10.8, 1.65] : TR.y > 7.7 ? [X, 7.7, 1.7] : [X, 0.4, 1.7];
+    }
+    return null;
+  }
+  if (inT()) {
+    const q =
+      s === 3 || s === 4
+        ? [-160, 9.8, 1.6]
+        : s === 5
+          ? c4Mic()
+          : s === 6
+            ? P4()[1] > -20
+              ? P4()[0] < -235.5
+                ? [-234.2, -8, 1.6]
+                : [-234.2, -27.8, 1.6]
+              : [F4[0], F4[1], 1.6]
+            : s >= 7 && s <= 11
+              ? [207, 25.6, 1.8]
+              : null;
+    return q && [q[0] - 3000, q[1], twZ(q[0], q[1]) + q[2]];
+  }
+  if (WT.on || SH.in || CE.on || PO.on || CP.on) return null;
+  if (s === 1) return as(3);
+  if (s === 2) return as(5);
+  if (s === 3) return z === 'str' ? (TR.y > -20 && TR.x < 8.3 ? h(9.7, -14.5, 1.4) : h(12.6, -30.2, 1.4)) : z === 'cup' ? [KX - 0.8, -0.95, 1.2] : h(5.9, -12.4, 1.3);
+  if (s === 12 || s === 13) return z === 'str' ? h(4.5, -12.8, 1.4) : null;
+  if (s === 14) return as(11);
+  if (s === 16) return C4.rs ? c4RsM() : null;
+  return null;
+}
+// ---- dlhá cesta mestom sa dá preskočiť
+function c4Way() {
+  const s = G.c4,
+    q = { 3: [-160, 6.2, 'H&M Coffee House', PI], 4: 0, 7: [207, 22.4, 'Blackwood Hospital', PI], 12: [-283, -133, 'Home', 0] }[s];
+  if (!q || !WT.on || FW.on || G.st !== 'walk' || CP.mv || WT.bk) return;
+  if (!WT.wp && WT.fr === 'twn' && hypot(P4()[0] - q[0], P4()[1] - q[1]) > 14) {
+    WT.wp = [q[0], q[1], q[2]];
+    WT.rt = null;
+  }
+  if (C4.fa === s || (C4.fw_ = (C4.fw_ || 0) + 1) < 50 || VO.on.kid || !$('ask').hidden) return;
+  C4.fa = s;
+  C4.fw_ = 0;
+  if (hypot(wtP()[0] - q[0], wtP()[1] - q[1]) < 30) return;
+  ask('It is a long walk: ' + q[2] + '.', [
+    [
+      'Skip the walk',
+      () =>
+        cpFade(async () => {
+          rdOff(1);
+          WT.wp = WT.rt = null;
+          if (s === 12) {
+            wtFrame('home', q[0], q[1]);
+          } else {
+            wtFrame('twn', q[0], q[1]);
+            WT.lp = [q[0], q[1]];
+            TR.yaw = q[3];
+            G.camY = q[3] + PI;
+          }
+          G.snap = true;
+          cutK = null;
+          await wtNear(1);
+        }, 900),
+    ],
+    ['Walk', () => {}],
+  ]);
+}
+
+// ---- 2. kaviareň: počúvanie od vedľajšieho stola a rozbitá výloha
+const ONSC = (id) => CE.id === id;
+function c4Glass(g, x, y, z, w, h, M_) {
+  // rozbité sklo: diera s hviezdicou prasklín a črepy
+  const t = cTx(512, 440, (c) => {
+      c.clearRect(0, 0, 512, 440);
+      const R_ = (i, k) => {
+          const q = sin(i * 91.7 + k * 17.3) * 43758.5;
+          return q - Math.floor(q);
+        },
+        P = [],
+        n = 17;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * 2 * PI + 0.2 * R_(i, 1),
+          r = (i % 2 ? 0.62 : 1) * (70 + 55 * R_(i, 2));
+        P.push([256 + cos(a) * r * 1.2, 210 + sin(a) * r]);
+      }
+      c.strokeStyle = 'rgba(236,246,250,.85)';
+      for (let i = 0; i < n; i++) {
+        const a = Math.atan2(P[i][1] - 210, P[i][0] - 256);
+        let [X, Y] = P[i];
+        c.lineWidth = 2.4;
+        c.beginPath();
+        c.moveTo(X, Y);
+        for (let k = 0; k < 7; k++) {
+          const b = a + (R_(i, k + 5) - 0.5) * 0.7,
+            l = 24 + 30 * R_(i, k + 12);
+          X += cos(b) * l;
+          Y += sin(b) * l;
+          c.lineTo(X, Y);
+        }
+        c.stroke();
+      }
+      for (const r of [150, 205]) {
+        c.lineWidth = 1.4;
+        c.beginPath();
+        for (let i = 0; i <= n; i++) {
+          const a = (i / n) * 2 * PI,
+            q = r * (0.85 + 0.3 * R_(i % n, r));
+          c[i ? 'lineTo' : 'moveTo'](256 + cos(a) * q * 1.15, 210 + sin(a) * q);
+        }
+        c.stroke();
+      }
+      c.beginPath();
+      P.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](...p));
+      c.closePath();
+      c.fillStyle = 'rgba(28,36,44,.42)';
+      c.fill();
+      c.lineWidth = 6;
+      c.strokeStyle = 'rgba(245,252,255,.95)';
+      c.stroke();
+    }),
+    o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, side: 2, depthWrite: false }));
+  o.rotation.x = PI / 2;
+  o.position.set(x, y, z);
+  o.renderOrder = 6;
+  o.visible = false;
+  g.add(o);
+  const ge = new THREE.BufferGeometry();
+  ge.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.05, 0.045, 0, -0.03, -0.03, 0.01, -0.035], 3));
+  ge.computeVertexNormals();
+  const m = new THREE.MeshStandardMaterial({ color: 0xcfe6ee, roughness: 0.05, metalness: 0.1, side: 2, transparent: true, opacity: 0.75, envMap: envs[28] }),
+    S = Array.from({ length: 46 }, (_, i) => {
+      const q = new THREE.Mesh(ge, m);
+      q.visible = false;
+      q.scale.setScalar(0.5 + ((i * 37) % 17) / 11);
+      g.add(q);
+      return { q, v: [0, 0, 0], on: 0 };
+    });
+  return {
+    o,
+    S,
+    go(X, Z) {
+      o.visible = true;
+      for (const [i, s] of S.entries()) {
+        const a = i * 2.4;
+        s.on = 1;
+        s.q.visible = true;
+        s.q.position.set(X + cos(a) * 0.05 * (i % 9), y + 0.05, Z + sin(a) * 0.05 * (i % 7));
+        s.v = [cos(a) * 1.1 * ((i % 5) / 4), 0.5 + 1.9 * ((i % 6) / 5), sin(a) * 1.0 + 0.6];
+      }
+      snd.noise(0.5, 6200, 0.7, 0.9);
+      snd.noise(1.1, 3800, 0.4, 1.4, 0.06, 0.4);
+      for (let i = 0; i < 9; i++) snd.tone(2200 + ((i * 911) % 2600), 0.08 + i * 0.07, 0.18, 0.05, 'sine');
+      G.jolt = 0.7;
+    },
+    tick(dt) {
+      for (const s of S)
+        if (s.on) {
+          s.v[2] -= 9.8 * dt;
+          const p = s.q.position;
+          p.x += s.v[0] * dt;
+          p.y += s.v[1] * dt;
+          p.z += s.v[2] * dt;
+          s.q.rotation.x += 9 * dt;
+          s.q.rotation.y += 6 * dt;
+          if (p.z < 0.012) {
+            p.z = 0.012;
+            s.on = 0;
+            s.q.rotation.set(PI / 2, 0, s.v[0] * 9);
+          }
+        }
+    },
+    off() {
+      o.visible = false;
+      for (const s of S) s.q.visible = s.on = false;
+    },
+  };
+}
+// kde pri stole sedia
+const G4S = [
+  [2.4, 1.35, PI / 2, 'b1_lgs'],
+  [3.6, 1.35, -PI / 2, 'b2_bor'],
+  [5.0, 1.38, PI + 0.55, 'b3_bor'],
+];
+function c4CafIn() {
+  const on = G.c4 === 3 || G.c4 === 4,
+    H_ = [18, 19, 20, 21];
+  for (const n of CF.n) if (n.st && H_.includes(n.si) && !n.c4) n.on = on ? 0 : 1;
+  if (C4.gl) C4.gl.off();
+  if (on && !C4.R.caf) C4.R.caf = ['a', 'b', 'c'].map((k) => c4Rig(k, CF.g, 28, CF.ei, CF.sun, CF.n));
+  if (C4.R.caf) for (const n of C4.R.caf) n.on = 0;
+  if (!on) {
+    if (C4.gl && G.c4 > 4 && G.c4 < 16) C4.gl.o.visible = true;
+    return;
+  }
+  C4.gl ||= c4Glass(CF.g, CFX + 2.75, -0.02, 1.75, 2.8, 2.4);
+  C4.R.caf.forEach((n, i) => {
+    const s = G4S[i];
+    cP(n, s[0], s[1], s[2], s[3], { st: 1, z: 0 });
+    n.si = 90 + i;
+  });
+  if (G.c4 === 3) c4Step(4);
+  C4.cl = 0;
+}
+{
+  // žltý bod nad cieľom, črepy
+  const t = cfTick;
+  C4.cafT = (dt) => {
+    if (!cfIn() || !CF.ready) return;
+    C4.gl && C4.gl.tick(dt);
+  };
+  const a = CFAC.find((q) => q.id === 'cf_s'),
+    r = a.run,
+    x = a.text;
+  a.text = () => (G.c4 === 4 ? 'Sit down and watch them' : x());
+  a.run = () => (G.c4 === 4 ? c4Listen() : r());
+}
+const HC4 = () => shot([-5.45, 6.75, 1.5], [1.2, 2.2, 0.85], 46, [-5.35, 6.65, 1.47], [1.6, 2.0, 0.85], 9),
+  G4C = () => shot([1.2, 3.0, 1.45], [3.4, 1.3, 0.98], 50, [1.35, 2.9, 1.42], [3.4, 1.3, 0.98], 9),
+  EAR = [
+    [0.05, 'b1', 'Who has the loudest burp? Me. Next question.', 0],
+    [0.19, 'b3', 'My mom works until ten. I have the blue house for myself.', 2, 1],
+    [0.34, 'b2', 'The blue one next to the park? It looks like a dollhouse.', 1],
+    [0.48, 'b1', 'And he still sleeps with the light on! Window at the back, like a lighthouse!', 0, 2],
+    [0.64, 'b3', 'Do we have to push girls, Kevin? She was crying.', 2],
+    [0.78, 'b1', 'Do you want to be the next one, Micky?', 0],
+    [0.9, 'b3', 'No. No, it was funny.', 2, 3],
+  ],
+  INF = ['', 'A blue house next to the park', 'His window is at the back. The light stays on', 'He is afraid of Kevin too'];
+function c4Ear() {
+  const w = { p: 0, s: 0, t: 3, c: 0, n: 0, z: 0, i: 0 },
+    A = C4.R.caf;
+  return mini({
+    title: ' ',
+    btn: [['Listen (hold E)', 'a']],
+    h: [...CFH, 'ch_lis'],
+    cam: () => {
+      const z = ss(0, 1, w.z),
+        L = (a, b) => a.map((v, i) => lerp(v, b[i], z));
+      FL_(L([-5.5, 6.85, 1.52], [-1.2, 4.0, 1.42]), L([1.0, 2.3, 0.85], [3.3, 1.35, 1.0]), lerp(48, 26, z), 0.5);
+      return null;
+    },
+    tick(dt) {
+      const on = CE.k.a,
+        tk = A.some((n) => VO.on[n.w]);
+      w.z = lerp(w.z, on ? 1 : 0, 1 - exp(-dt * 3));
+      w.t -= dt;
+      if (w.t < 0 && !(w.s === 0 && tk && w.t > -2.5)) {
+        w.s = (w.s + 1) % 3;
+        w.t = [2.6 + Math.random() * 2.6, 0.75, 1.3 + Math.random() * 0.7][w.s];
+        const k = A[w.n % 2];
+        if (w.s === 1) snd.tone(330, 0, 0.16, 0.05, 'triangle');
+        k.yt = w.s === 2 ? Math.atan2(CFX + CFH[0] - k.x, -(CFH[1] - k.y)) : G4S[w.n % 2][2];
+        if (w.s === 0) w.n++;
+      }
+      if (on) {
+        w.p = min(1, w.p + dt * (tk ? 0.022 : 0.05));
+        const e = EAR[w.i];
+        if (e && w.p >= e[0] && !tk) {
+          w.i++;
+          V(e[1], e[2], null);
+          A.forEach((n, i) => (n.clip = i === e[3] ? n.w + '_chat' : G4S[i][3]));
+          A[e[3]].clip = n4T(A[e[3]]);
+          if (e[4]) {
+            snd.tone(784, 0.2, 0.1, 0.05);
+            snd.tone(1175, 0.3, 0.2, 0.05);
+            C4.nf = [e[4], 5];
+          }
+        }
+      }
+      if (on && w.s === 2) {
+        w.c += dt;
+        if (w.c > 0.3) {
+          w.c = -2.2;
+          w.p = max(0, w.p - 0.06);
+          G.jolt = 0.4;
+          V('b1', 'What are you staring at, hoodie?', null);
+        }
+      } else w.c = max(0, w.c - dt);
+      if (C4.nf && (C4.nf[1] -= dt) < 0) C4.nf = null;
+      $('cet').textContent = C4.nf
+        ? 'Learned: ' + INF[C4.nf[0]]
+        : ['Hold E and listen', 'Somebody is turning around...', 'THEY ARE LOOKING! LET GO!'][w.s];
+      $('cep').className = w.s === 2 ? '' : 'hot';
+      $('cep').style.width = w.p * 100 + '%';
+      if (w.i >= EAR.length && !tk && w.p > 0.97) mEnd('ok');
+      if (TSL) mEnd('ok');
+    },
+  });
+}
+// sediaci, ktorý práve rozpráva
+const n4T = (n) => (clips[n.w + '_pns'] ? n.w + '_pns' : n.clip);
+function c4Listen() {
+  ceS(async () => {
+    CE.bx = CFX;
+    const A = C4.R.caf,
+      an = CF.ann,
+      P0 = [an.x, an.y, an.yaw];
+    CF.at = 1;
+    await blk(1, 350);
+    cin([...CFH, 'ch_lis'], HC4());
+    await blk(0, 300);
+    await ln4('kid', 'There they are. By the window. A table behind them would be nice.');
+    await c4Ear();
+    $('cep').className = '';
+    C4.nf = null;
+    A.forEach((n, i) => ((n.yt = G4S[i][2]), (n.clip = G4S[i][3])));
+    cin([...CFH, 'ch_lis'], shot([-3.35, 5.05, 1.22], [-4.3, 5.75, 1.02], 36, [-3.45, 5.1, 1.2], [-4.3, 5.75, 1.03], 6));
+    await ln4('kid', 'A blue house by the park. Window at the back. The light stays on.', 0.4);
+    // čašníčka chce zaplatiť
+    cP(an, 1.0, 4.1, 0, 'ma_hi');
+    cGo(an, [[1.7, 2.75], [2.95, 2.28]], 1.0);
+    CE.cam = shot([0.4, 3.5, 1.65], [3.2, 1.6, 0.95], 52, [0.8, 3.3, 1.6], [3.2, 1.6, 1.0], 6);
+    CE.ct = 0;
+    await slp(1.9);
+    an.yt = -0.1;
+    CE.cam = shot([3.02, 0.95, 1.34], [2.95, 2.28, 1.42], 46);
+    CE.ct = 0;
+    await ln4('ann', "Boys, that's fourteen euros. And please take your feet off my table.");
+    A[0].clip = 'b1_pns';
+    CE.cam = shot([3.35, 2.1, 1.35], [2.4, 1.35, 1.02], 38);
+    CE.ct = 0;
+    await ln4('b1', 'Fourteen euros? For brown water?');
+    // Kevin vstane, vezme hrnček a hodí ho do výlohy
+    A[0].clip = 'b1_idle';
+    A[0].st = 0;
+    Object.assign(A[0], { x: CFX + 2.0, y: 2.15, yaw: 0.25, yt: 0.25, z: 0 });
+    const m = CF.cup[CF.cup.length - 2];
+    C4.cup = { m, t: -1 };
+    CE.cam = shot([0.7, 3.6, 1.5], [2.6, 0.6, 1.25], 56, [0.8, 3.45, 1.5], [2.7, 0.5, 1.3], 4);
+    CE.ct = 0;
+    await slp(0.7);
+    A[0].clip = 'b1_thr2';
+    A[0].t = 0;
+    await slp(0.42);
+    C4.cup.t = 0;
+    snd.noise(0.2, 900, 0.2, 0.8);
+    await slp(0.34);
+    C4.cup.t = -1;
+    m.visible = false;
+    C4.gl.go(CFX + 2.75, 1.72);
+    A[0].clip = 'b1_idle';
+    for (const n of CF.n) if (!n.c4 && n.st && hypot(n.x - CFX - 2.7, n.y - 1) < 6) n.clip = n.w === 'm' ? 'ma_lis' : n.w === 'd' ? 'da_lis' : n.clip;
+    await slp(1.5);
+    CE.cam = shot([2.9, 0.75, 1.42], [2.0, 2.15, 1.36], 40, [2.85, 0.8, 1.42], [2.0, 2.15, 1.36], 5);
+    CE.ct = 0;
+    A[0].yt = PI - 0.9;
+    A[0].clip = 'b1_taunt';
+    await ln4('b1', "There you go. Now it's paid.");
+    an.clip = clips.m_yell ? 'm_yell' : 'ma_hi';
+    CE.cam = shot([2.2, 0.9, 1.4], [2.95, 2.3, 1.38], 42);
+    CE.ct = 0;
+    await ln4('ann', "My window! I'm calling the police!");
+    an.clip = 'ma_hi';
+    Object.assign(A[1], { st: 0, x: CFX + 3.9, y: 2.2, yaw: -PI / 2, yt: -PI / 2, clip: 'b2_chat' });
+    Object.assign(A[2], { st: 0, x: CFX + 4.9, y: 2.3, yaw: -PI / 2, yt: -PI / 2, clip: 'b3_idle' });
+    CE.cam = shot([2.4, 3.3, 1.5], [4.1, 2.1, 1.25], 46);
+    CE.ct = 0;
+    await ln4('b2', "Call them. Kevin's father plays golf with them.");
+    A.forEach((n, i) => {
+      n.clip = n.id;
+      cGo(n, [[1.5 - i * 0.1, 2.5 + i * 0.12], [0.1, 1.7], [0, -1.6]], 1.35);
+    });
+    CE.cam = shot([-2.6, 4.4, 1.7], [1.0, 1.4, 1.0], 54, [-2.2, 4.2, 1.65], [0.2, 0.9, 1.0], 4);
+    CE.ct = 0;
+    await slp(3.4);
+    for (const n of A) n.on = 0;
+    cin([...CFH, 'idle'], shot([-3.3, 5.0, 1.25], [-4.3, 5.75, 1.04], 36));
+    await ln4('kid', 'She works all night for that window. Go on, Micky. Lead the way.');
+    Object.assign(an, { x: P0[0], y: P0[1], yaw: P0[2], P: null, clip: 'ma_hi' });
+    CF.at = 0;
+    C4.tl = null;
+    cfree(-2.65, 6.35, PI / 2);
+    c4Step(5);
+  }).finally(() => (CF.at = 0));
+}
+// ---- 3. sledovanie: partia ide jeden blok, potom sa rozdelí
+const F4 = [-247.4, -26.15],
+  TLP = [
+    [
+      [-221.6, 6.5],
+      [-221.6, -6.4],
+    ],
+    [
+      [-242.85, -6.3],
+      [-242.85, -11.6],
+      [-242.85, -13.15],
+    ],
+    [
+      [-206, -6.4],
+      [-186, -6.4],
+    ],
+  ];
+function c4Mic() {
+  const T_ = C4.tl;
+  if (!T_) return [-166, 6.5, 1.75];
+  const n = T_.A[2];
+  return n.on ? [n.x, n.y, 1.72] : [-242.85, -12.5, 1.9];
+}
+const c4Bar = (t, p, hot) => {
+  let e = $('c4h');
+  if (!e) {
+    e = document.createElement('div');
+    e.id = 'c4h';
+    e.innerHTML = '<b></b><div><i></i></div>';
+    const s = document.createElement('style');
+    s.textContent =
+      '#c4h{position:absolute;left:50%;top:74px;transform:translateX(-50%);width:min(380px,76vw);text-align:center;pointer-events:none;color:#fff;font:600 19px/1.25 "Barlow Condensed",sans-serif;text-shadow:0 2px 0 #000a}#c4h[hidden]{display:none}#c4h div{height:9px;margin-top:6px;background:#0009;border-radius:5px;overflow:hidden}#c4h i{display:block;height:100%;width:0;background:#ffc428}#c4h.hot b{color:#ff6a4a}#c4h.hot i{background:#ff4a2a}#c4s{position:absolute;right:26px;bottom:210px;height:64px;padding:0 24px;border:0;border-radius:32px;background:#ffc428;color:#14130f;font:700 20px/1 "Barlow Condensed",sans-serif;pointer-events:auto;touch-action:none}#c4s[hidden]{display:none}.v4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}.v4 button{height:auto;padding:12px 6px 10px;border:0;border-radius:8px;background:#dfeaf0;color:#1b2a33;font:600 17px/1.2 "Barlow Condensed",sans-serif;cursor:pointer}.v4 button:hover,.v4 button:focus-visible{outline:3px solid #ffc428}.v4 i{display:block;width:26px;height:58px;margin:0 auto 8px;border-radius:5px 5px 7px 7px;border-top:11px solid #8b979e;box-shadow:inset 0 0 0 2px #fff8}.v4c{background:#eef4f7;color:#17242c;padding:22px 24px;border-radius:12px;width:min(620px,92vw);font:500 18px/1.35 "Barlow Condensed",sans-serif;text-align:left}.v4c h2{margin:0 0 4px;font:400 28px/1.1 Anton,Impact,sans-serif;color:#17242c}.v4c p{margin:6px 0}.v4c ul{margin:10px 0 16px;padding-left:22px}.v4c li{margin:5px 0}.v4c .ok{height:48px;padding:0 26px;border:0;border-radius:6px;background:#ffc428;color:#14130f;font:700 20px/1 "Barlow Condensed",sans-serif;cursor:pointer}';
+    document.head.append(s);
+    hud.append(e);
+  }
+  e.hidden = !t;
+  if (!t) return;
+  e.className = hot ? 'hot' : '';
+  e.firstChild.textContent = t;
+  e.querySelector('i').style.width = clamp(p) * 100 + '%';
+};
+function c4Town() {
+  // tri postavy v mestskom rámci
+  return (C4.R.twn ||= ['a', 'b', 'c'].map((k) => {
+    const n = c4Rig(k, WT.g, WT.n ? 31 : 30, WT.e, WT.sun);
+    for (const m of n.ms) WT.dm.push(m);
+    return n;
+  }));
+}
+function tl4Start() {
+  const A = c4Town();
+  C4.tl = { A, ph: 0, al: 0, lo: 0, lb: 12, lk: 0, t: 0 };
+  A.forEach((n, i) => {
+    Object.assign(n, {
+      on: 1,
+      x: -172 - [0, 0.95, 0.4][i],
+      y: 6.5 + [0.1, 0.6, -0.55][i],
+      yaw: -PI / 2,
+      sp: 0,
+      sv: 1.32,
+      clip: n.id,
+      yt: undefined,
+      P: TLP[0].map((p) => [p[0] + [0, 0.7, 0.35][i], p[1] + [0, -0.35, -0.7][i]]),
+      res: null,
+    });
+  });
+}
+function tl4Fail(l) {
+  C4.tl.end = 1;
+  c4Bar(null);
+  cpFade(async () => {
+    wtFrame('twn', -158.5, 7.2);
+    TR.yaw = -PI / 2;
+    G.camY = PI / 2;
+    G.snap = true;
+    cutK = null;
+    tl4Start();
+    await wtNear(1);
+    setTimeout(() => kid(l), TEST ? 5 : 700);
+  }, 900);
+}
+function tl4Tick(dt) {
+  if (!C4.tl) tl4Start();
+  const T_ = C4.tl,
+    A = T_.A,
+    P = P4();
+  for (const n of A) {
+    n.z = twZ(n.x, n.y);
+    mkMan(n, dt);
+  }
+  if (T_.end || G.st !== 'walk') return;
+  T_.t += dt;
+  const m = A[2],
+    d = min(...A.filter((n) => n.on).map((n) => hypot(n.x - P[0], n.y - P[1]) + (T_.ph === 2 && n !== A[2] ? 4 : 0))),
+    dm = hypot(m.x - P[0], m.y - P[1]);
+  // obzrú sa
+  T_.lb -= dt;
+  if (T_.lb < 0 && !T_.lk && T_.ph !== 1) {
+    T_.lk = 2.9;
+    T_.lb = 15 + Math.random() * 6;
+    snd.tone(330, 0, 0.16, 0.06, 'triangle');
+    if (!T_.sd) {
+      T_.sd = 1;
+      V('b2', 'Did you hear that? Somebody is behind us.', { x: A[1].x - 3000, y: A[1].y });
+    }
+  }
+  if (T_.lk > 0) {
+    T_.lk = max(0, T_.lk - dt);
+    const n = T_.ph === 0 ? A[1] : m;
+    if (!T_.sv) {
+      T_.sv = [n, n.P];
+      n.P = null;
+    }
+    n.yt = T_.lk > 0.7 && T_.lk < 2.3 ? Math.atan2(P[0] - n.x, -(P[1] - n.y)) : n.yaw;
+    if (T_.lk > 0.7 && T_.lk < 2.2 && G.sp > 0.12 && dm < 24) T_.al += dt * 0.6;
+    if (!T_.lk) {
+      n.P = T_.sv[1];
+      n.yt = undefined;
+      T_.sv = null;
+    }
+  }
+  if (d < 6) T_.al += dt * (0.25 + (6 - d) * 0.16);
+  else if (G.rk > 0.5 && G.sp > 0.4 && d < 13) T_.al += dt * 0.2;
+  else T_.al = max(0, T_.al - dt * 0.12);
+  T_.lo = dm > 46 ? T_.lo + dt : max(0, T_.lo - dt);
+  if (T_.al >= 1) return tl4Fail('Too close. Again, and this time like a shadow.');
+  if (T_.lo > 9) return tl4Fail('I lost them. Great detective work, Edward.');
+  c4Bar(
+    T_.lk > 0.7 && T_.lk < 2.6 ? 'They are looking back. Stand still!' : T_.lo > 1 ? 'You are losing them!' : d < 6.5 ? 'Too close!' : 'Follow them. They must not notice you',
+    T_.lo > 1 ? T_.lo / 9 : T_.al,
+    (T_.lk > 0.7 && T_.lk < 2.6) || d < 6.5 || T_.lo > 1,
+  );
+  if (T_.ph === 0 && A.every((n) => !n.P) && !T_.sv) {
+    T_.ph = 1;
+    T_.pt = 0;
+    A[0].yt = Math.atan2(m.x - A[0].x, -(m.y - A[0].y));
+    m.yt = A[0].yt + PI;
+    A[0].clip = 'b1_chat';
+    const q = (n) => ({ x: n.x - 3000, y: n.y }),
+      a = V('b1', "We're going downtown. See you tomorrow, baby.", q(A[0])) || 3;
+    setTimeout(() => C4.tl === T_ && V('b3', "See you. And don't call me that.", q(m)), TEST ? 5 : a * 1000 + 200);
+    T_.pd = a + 3;
+  } else if (T_.ph === 1 && (T_.pt += dt) > (TEST ? 0.3 : T_.pd)) {
+    T_.ph = 2;
+    A[0].clip = A[0].id;
+    A[0].P = TLP[2].map((p) => [...p]);
+    A[1].P = TLP[2].map((p) => [p[0] + 0.5, p[1] - 0.7]);
+    m.P = TLP[1].map((p) => [...p]);
+    for (const n of A) n.yt = undefined;
+    T_.lb = 9;
+  } else if (T_.ph === 2) {
+    for (const n of [A[0], A[1]]) if (!n.P) n.on = 0;
+    if (!m.P && !T_.sv && hypot(m.x + 242.85, m.y + 13.15) < 0.3) {
+      m.on = 0;
+      snd.latch();
+      setTimeout(() => snd.thud(0.6), TEST ? 5 : 500);
+      A[0].on = A[1].on = 0;
+      for (const n of A) mkMan(n, dt);
+      c4Bar(null);
+      c4Step(6, "He's home. Now around the house, to the fence at the back.");
+    }
+  }
+}
+
+// ---- 4. pohľad cez plot do Mickyho izby
+const RM4 = [-247, -900, 0]; // izba stojí ďaleko za mestom, kamera sa do nej pozerá cez okno
+function c4Room() {
+  if (C4.room) return C4.room;
+  const g = (C4.room = new THREE.Group()),
+    mt = (o) => {
+      const m = new THREE.MeshStandardMaterial({ roughness: 0.85, envMap: envs[28] || envs[31], envMapIntensity: 0.55, ...o });
+      return m;
+    },
+    bx = (x0, x1, y0, y1, z0, z1, m) => {
+      const o = new THREE.Mesh(bxG(x0, x1, y0, y1, z0, z1), m);
+      o.castShadow = o.receiveShadow = true;
+      g.add(o);
+      return o;
+    },
+    wp = cTx(512, 512, (x) => {
+      x.fillStyle = '#6d87a6';
+      x.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 26; i++) {
+        const a = (i * 197) % 512,
+          b = (i * 311) % 512,
+          r = 7 + (i % 4) * 3;
+        x.fillStyle = i % 3 ? 'rgba(255,240,190,.75)' : 'rgba(255,255,255,.55)';
+        x.beginPath();
+        for (let k = 0; k < 10; k++) {
+          const q = (k * PI) / 5 - PI / 2,
+            s = k % 2 ? r * 0.42 : r;
+          x[k ? 'lineTo' : 'moveTo'](a + cos(q) * s, b + sin(q) * s);
+        }
+        x.fill();
+      }
+    });
+  wp.wrapS = wp.wrapT = THREE.RepeatWrapping;
+  wp.repeat.set(1.6, 1.2);
+  const wl = mt({ map: wp }),
+    wh = mt({ color: 0xe8e4da }),
+    wd = mt({ color: 0x9a6a3c, map: T.plank || null }),
+    dk = mt({ color: 0x4a3322 });
+  // steny 3.6 × 3.2 × 2.5; okno je v stene y = 0, izba ide do -y... hľadíme z +y? nie: kamera stojí na y < 0
+  bx(-1.9, -1.8, 0, 3.2, 0, 2.5, wl);
+  bx(1.8, 1.9, 0, 3.2, 0, 2.5, wl);
+  bx(-1.9, 1.9, 3.2, 3.3, 0, 2.5, wl);
+  bx(-1.9, 1.9, 0, 3.2, 2.5, 2.6, wh);
+  bx(-1.9, 1.9, 0, 3.2, -0.08, 0, wd);
+  bx(-1.8, 1.8, 3.17, 3.2, 0, 0.12, wh);
+  // vonkajšia stena s oknom
+  const ou = mt({ color: 0x6f8ea2 }),
+    fr = mt({ color: 0xd8dde0, roughness: 0.5 });
+  bx(-3, -0.75, -0.12, 0, -1, 3.4, ou);
+  bx(0.75, 3, -0.12, 0, -1, 3.4, ou);
+  bx(-0.75, 0.75, -0.12, 0, -1, 0.75, ou);
+  bx(-0.75, 0.75, -0.12, 0, 2.05, 3.4, ou);
+  for (const [a, b, c, d] of [
+    [-0.86, -0.75, 0.7, 2.1],
+    [0.75, 0.86, 0.7, 2.1],
+    [-0.86, 0.86, 2.05, 2.17],
+    [-0.9, 0.9, 0.62, 0.75],
+    [-0.022, 0.022, 0.75, 2.05],
+  ])
+    bx(a, b, -0.17, -0.02, c, d, fr);
+  // závesy
+  const cu = mt({ color: 0x9a3a30, side: 2 });
+  for (const s of [-1, 1])
+    for (let i = 0; i < 4; i++) {
+      const o = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 1.5, 9), cu);
+      o.rotation.x = PI / 2;
+      o.position.set(s * (0.86 - i * 0.065), 0.09 + (i % 2) * 0.03, 1.45);
+      g.add(o);
+    }
+  // posteľ vpravo
+  bx(0.75, 1.78, 1.05, 3.1, 0.12, 0.34, wd);
+  bx(0.72, 1.8, 3.08, 3.15, 0, 0.95, wd);
+  bx(0.78, 1.76, 1.08, 3.05, 0.34, 0.5, mt({ color: 0xe6e2d6 }));
+  bx(0.74, 1.79, 1.06, 2.42, 0.46, 0.56, mt({ color: 0x3f7a58 }));
+  bx(0.92, 1.64, 2.6, 3.0, 0.5, 0.64, mt({ color: 0xf2efe6 }));
+  // skrinka s lampou a dinosaurom
+  bx(-0.05, 0.55, 2.7, 3.15, 0, 0.6, wd);
+  bx(-0.02, 0.52, 2.69, 2.7, 0.32, 0.55, dk);
+  bx(-0.02, 0.52, 2.69, 2.7, 0.05, 0.28, dk);
+  {
+    const a = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.05, 0.2, 12), dk);
+    a.rotation.x = PI / 2;
+    a.position.set(0.12, 2.95, 0.7);
+    const b = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.075, 0.125, 0.17, 20, 1, true),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 2.2, 1.05), side: 2 }),
+    );
+    b.rotation.x = PI / 2;
+    b.position.set(0.12, 2.95, 0.88);
+    const s = new THREE.Sprite(GLOW.clone());
+    s.material.color.set(0xffb868);
+    s.material.opacity = 0.6;
+    s.scale.setScalar(1.5);
+    s.position.set(0.12, 2.8, 0.9);
+    g.add(a, b, s);
+  }
+  // stôl, knihy, plagát
+  bx(-1.78, -0.75, 2.45, 3.15, 0.7, 0.74, wd);
+  for (const [a, b] of [
+    [-1.75, 2.5],
+    [-0.82, 2.5],
+    [-0.82, 3.08],
+    [-1.75, 3.08],
+  ])
+    bx(a, a + 0.05, b, b + 0.05, 0, 0.7, dk);
+  [0xb04a3a, 0x3a6a9a, 0xe0b040, 0x4a8a5a, 0x7a4a8a].forEach((c, i) => bx(-1.7 + i * 0.055, -1.655 + i * 0.055, 2.9, 3.08, 0.74, 0.95 + (i % 3) * 0.02, mt({ color: c })));
+  const di = (x) => {
+    x.beginPath();
+    x.ellipse(250, 300, 105, 62, 0, 0, 7);
+    x.fill();
+    x.lineWidth = 46;
+    x.lineCap = 'round';
+    x.beginPath();
+    x.moveTo(330, 270);
+    x.quadraticCurveTo(400, 200, 390, 120);
+    x.stroke();
+    x.beginPath();
+    x.ellipse(415, 105, 44, 26, 0.1, 0, 7);
+    x.fill();
+    x.lineWidth = 32;
+    x.beginPath();
+    x.moveTo(160, 300);
+    x.quadraticCurveTo(80, 330, 50, 260);
+    x.stroke();
+    x.lineWidth = 36;
+    for (const a of [190, 300]) {
+      x.beginPath();
+      x.moveTo(a, 330);
+      x.lineTo(a, 420);
+      x.stroke();
+    }
+  };
+  {
+    const t = cTx(512, 680, (x) => {
+        x.fillStyle = '#f0d9a0';
+        x.fillRect(0, 0, 512, 680);
+        x.fillStyle = '#d0672c';
+        x.beginPath();
+        x.arc(256, 280, 190, 0, 7);
+        x.fill();
+        x.fillStyle = x.strokeStyle = '#2f5a48';
+        di(x);
+        x.fillStyle = '#2a2420';
+        x.font = '700 74px Impact,sans-serif';
+        x.textAlign = 'center';
+        x.fillText('DINO DAYS', 256, 590);
+      }),
+      o = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.82), mt({ map: t }));
+    o.rotation.x = PI / 2;
+    o.position.set(-0.75, 3.19, 1.62);
+    g.add(o);
+  }
+  // hračka dinosaurus
+  {
+    const d = (C4.dino = new THREE.Group()),
+      m = mt({ color: 0x4f9a5c, roughness: 0.6 }),
+      s = (x, y, z, a, b, c) => {
+        const o = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), m);
+        o.position.set(x, y, z);
+        o.scale.set(a, b, c);
+        o.castShadow = true;
+        d.add(o);
+      };
+    s(0, 0, 0.075, 0.075, 0.042, 0.045);
+    for (let i = 0; i < 6; i++) s(0.06 + i * 0.011, 0, 0.1 + i * 0.022, 0.026 - i * 0.002, 0.024 - i * 0.002, 0.026);
+    s(0.135, 0, 0.225, 0.036, 0.021, 0.021);
+    for (let i = 0; i < 6; i++) s(-0.07 - i * 0.02, 0, 0.066 - i * 0.004, 0.024 - i * 0.003, 0.022 - i * 0.003, 0.022 - i * 0.003);
+    for (const a of [-0.04, 0.04]) for (const b of [-0.024, 0.024]) s(a, b, 0.03, 0.016, 0.016, 0.034);
+    d.scale.setScalar(1.35);
+    g.add(d);
+  }
+  // koberec
+  const ru = new THREE.Mesh(new THREE.CircleGeometry(0.75, 36), mt({ color: 0xc9873a }));
+  ru.position.set(-0.5, 1.5, 0.006);
+  g.add(ru);
+  g.position.set(...RM4);
+  g.visible = false;
+  WT.g.add(g);
+  const n = (C4.R.room = c4Rig('c', WT.g, envs[28] ? 28 : 31, { value: new THREE.Vector3(1.5, 1.25, 1.0) }, { value: 0.8 }));
+  n.on = 1;
+  return g;
+}
+function c4Win() {
+  // svetlo v okne domu a debnička pri plote
+  if (C4.win) return;
+  const g = (C4.win = new THREE.Group()),
+    t = cTx(256, 256, (x) => {
+      const q = x.createRadialGradient(150, 150, 8, 128, 128, 190);
+      q.addColorStop(0, '#ffe2a4');
+      q.addColorStop(0.5, '#e8a24e');
+      q.addColorStop(1, '#8a4f24');
+      x.fillStyle = q;
+      x.fillRect(0, 0, 256, 256);
+      x.fillStyle = '#7a2c22';
+      x.fillRect(0, 0, 34, 256);
+      x.fillRect(222, 0, 34, 256);
+      x.fillStyle = 'rgba(60,34,20,.75)';
+      x.fillRect(58, 176, 74, 80);
+      x.fillRect(150, 196, 66, 60);
+      x.fillStyle = '#d8dde0';
+      x.fillRect(124, 0, 8, 256);
+      x.fillRect(0, 122, 256, 8);
+    }),
+    o = new THREE.Mesh(new THREE.PlaneGeometry(F4W[2], F4W[3]), new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(1.5, 1.4, 1.25) }));
+  o.rotation.x = PI / 2;
+  o.position.set(F4W[0], -22.13, F4W[1]);
+  const s = new THREE.Sprite(GLOW.clone());
+  s.material.opacity = 0.32;
+  s.scale.setScalar(4);
+  s.position.set(F4W[0], -22.3, F4W[1]);
+  g.add(o, s);
+  const c = new THREE.Mesh(bxG(-0.32, 0.32, -0.24, 0.24, 0, 0.62), new THREE.MeshStandardMaterial({ map: T.plank || null, color: 0xa88862, roughness: 0.9, envMap: envs[31] }));
+  c.position.set(F4[0], F4[1] + 0.52, twZ(F4[0], F4[1]));
+  C4.crt = c;
+  g.add(c);
+  WT.g.add(g);
+}
+const F4W = [-247.44, 2.07, 1.04, 1.38], // okno: x, výška, šírka, výška
+  wT = (a) => [a[0] - 3000, a[1], a[2]],
+  rR = (x, y, z) => [RM4[0] + x - 3000, RM4[1] + y, RM4[2] + z],
+  c4Up = (t, c = 'idle') => {
+    BOY.g.visible = true;
+    him1(F4[0] - 3000, F4[1] + 0.5, PI, t, c);
+    P1.h.z += 0.62;
+  },
+  c4In = (x, y, yaw, c, t, z = 0) => {
+    const n = C4.R.room;
+    pose1(n.C, c, t, RM4[0] + x, RM4[1] + y, yaw, RM4[2] + z, 'b3');
+  },
+  c4Lt = () => {
+    key(0xffc07c, 3.0, 0.12, 0.75, 0.75);
+    keyLight();
+  },
+  FC4B = [
+    {
+      d: 5.2,
+      say: [[1.6, 'kid', 'There he is. All alone, with his little lamp.']],
+      on() {
+        music(null);
+        C4.room.visible = true;
+        title_(hhmm(1290), "Behind Micky's house");
+      },
+      run(t) {
+        c4Up(t);
+      },
+      cam(t, u) {
+        const z = twZ(F4[0], F4[1]);
+        xyW(wT([F4[0] + 1.15 - 0.3 * u, F4[1] - 1.7, z + 2.35]), wT([F4[0] - 0.05, -22, z + 1.75]), 48 - 6 * u, 0.7);
+        return null;
+      },
+    },
+    {
+      d: 5.6,
+      say: [[1.3, 'b3', 'Good night, lamp. Good night, dinosaur.']],
+      run(t) {
+        hidB();
+        him1(F4[0] - 3000, F4[1] + 0.5, PI, t);
+        c4In(-0.1, 2.25, PI - 0.35, 'b3_idle', t);
+        C4.dino.position.set(0.38, 2.92, 0.6);
+        C4.dino.rotation.z = -2.2;
+        c4Lt();
+      },
+      cam(t, u) {
+        xyW(rR(-0.5 + 0.15 * u, -2.5 + 0.35 * u, 1.72), rR(0.12, 2.2, 1.0), 38, 0.6);
+        return null;
+      },
+    },
+    {
+      d: 4.6,
+      say: [[0.4, 'kid', "He talks to a dinosaur. Don't make me like you now."]],
+      run(t) {
+        c4Up(t);
+      },
+      cam(t, u) {
+        const z = twZ(F4[0], F4[1]);
+        xyW(wT([F4[0] + 0.5, -24.45, z + 1.88]), wT([F4[0], F4[1] + 0.5, z + 1.7]), 38 - 4 * u, 0.4);
+        return ['b', 1.6];
+      },
+    },
+    {
+      d: 4.2,
+      run(t) {
+        hidB();
+        him1(F4[0] - 3000, F4[1] + 0.5, PI, t);
+        c4In(1.0, 1.75, -PI / 2 + 0.4, 'b3_sit', t, 0.06);
+        c4Lt();
+        t > 0.4 && c4Dt4(rR(1.0, 1.75, 1.42), 0.2);
+      },
+      cam(t, u) {
+        xyW(rR(-0.42, -1.7 + 0.3 * u, 1.6), rR(0.62, 2.2, 0.78), 38 - 4 * u, 0.5);
+        return null;
+      },
+    },
+    {
+      d: 5.4,
+      say: [[0.6, 'kid', 'Now I know exactly where you live. And which room is yours.']],
+      on() {
+        C4.dt = 0;
+      },
+      run(t) {
+        c4Up(t);
+        c4Mrk().visible = false;
+      },
+      cam(t, u) {
+        const z = twZ(F4[0], F4[1]);
+        xyW(wT([F4[0] - 0.42, -24.6, z + 1.8]), wT([F4[0], F4[1] + 0.5, z + 1.7]), 34 - 5 * u, 0.35);
+        return ['b', 1.9];
+      },
+    },
+    {
+      d: 6.0,
+      say: [[0.6, 'kid', 'I need something that makes people sleep. And I know who has it. The hospital.']],
+      run(t, u, dt) {
+        BOY.g.visible = true;
+        FM_.ph = ((FM_.ph || 0) + (dt * 1.1) / 0.9) % 0.98;
+        Object.assign(TR, { x: F4[0] - 3000 + 1.2 + 1.1 * t, y: -28.1, yaw: PI / 2 });
+        sample('walk', FM_.ph, P1, TR);
+      },
+      cam(t, u) {
+        const z = twZ(F4[0], F4[1]);
+        xyW(wT([F4[0] + 9.6, -29.2, z + 1.3]), [TR.x, TR.y, z + 1.0], 40, 0.8);
+        return ['b', 0.9];
+      },
+    },
+  ];
+const c4Dt4 = (p, s) => {
+  const o = c4Mrk();
+  o.visible = true;
+  o.position.set(p[0], p[1], p[2] + 0.02 * sin((G.time || 0) * 4));
+  o.scale.setScalar(s);
+  C4.dt = 2;
+};
+TWAC.push(
+  mkAct(
+    TWA_(
+      't_c4f',
+      'Look over the fence',
+      F4[0],
+      F4[1] + 0.2,
+      () => {
+        if (CP.mv) return;
+        go('dett', 0.1);
+        C1.stay = 1;
+        $('fade').classList.add('on');
+        setTimeout(
+          async () => {
+            CP.mv = 1;
+            c4Win();
+            if (!WT.n) await wtNight(1);
+            c4Clk(1300);
+            c4Room();
+            c4Town().forEach((n) => (n.on = 0));
+            CP.mv = 0;
+            film(FC4B, () => {
+              C4.room.visible = false;
+              C4.R.room.C.g.visible = C4.R.room.bl.visible = false;
+              C4.dt = 0;
+              c4Mrk().visible = false;
+              Object.assign(TR, { x: -234.6 - 3000, y: -28, yaw: PI / 2 });
+              G.camY = -PI / 2;
+              go('walk', 0.2);
+              cutK = null;
+              C4.fw_ = 0;
+              c4Step(7);
+            });
+          },
+          TEST ? 5 : 800,
+        );
+      },
+      () => G.c4 === 6,
+      1.5,
+      2.2,
+    ),
+  ),
+);
+// ---- 5. nemocnica
+const S4H = { cart: [-9.2, 3.55], iv: [0.35, 14.55], gp: [0.95, 8.35] };
+function c4Iv() {
+  const g = new THREE.Group(),
+    m = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.3, metalness: 0.4, envMap: envs[28], ...o }),
+    st = m(0xc4ccd0),
+    cy = (r, l, x, y, z, rx = 0, ry = 0, mt = st) => {
+      const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, 10), mt);
+      o.rotation.set(rx, ry, 0);
+      o.position.set(x, y, z);
+      o.castShadow = true;
+      g.add(o);
+    };
+  cy(0.011, 1.62, 0, 0, 0.87, PI / 2);
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * 2 * PI,
+      o = new THREE.Mesh(bxG(0, 0.23, -0.014, 0.014, 0.045, 0.07), st);
+    o.rotation.z = a;
+    g.add(o);
+    const w = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), m(0x22282c, { metalness: 0 }));
+    w.position.set(cos(a) * 0.22, sin(a) * 0.22, 0.026);
+    g.add(w);
+  }
+  cy(0.007, 0.24, 0, 0, 1.68, 0, 0);
+  g.children[g.children.length - 1].rotation.z = PI / 2;
+  const b = new THREE.Mesh(bxG(0.06, 0.15, -0.022, 0.022, 1.36, 1.6), m(0xdcebf2, { metalness: 0, transparent: true, opacity: 0.82, roughness: 0.12 })),
+    l = new THREE.Mesh(bxG(0.075, 0.135, -0.024, 0.024, 1.43, 1.51), m(0x3f7fb0, { metalness: 0 }));
+  g.add(b, l);
+  return g;
+}
+function c4HosIn(P) {
+  C4.rm = 0;
+  C4.sus = 0;
+  if (G.c4 === 7) c4Step(8);
+  const on = G.c4 >= 8 && G.c4 <= 11;
+  if (!C4.hg && on) c4HosMk(P);
+  if (!C4.hg) return;
+  C4.hg.visible = on;
+  C4.gd.on = on ? 1 : 0;
+  if (!on) return;
+  c4GdSet(P);
+  FW.goal = TX4[G.c4];
+  if (G.c4 === 8) setTimeout(() => plIn('hos') && V('kid', "There's a guard. They only let patients in. So I'll be a patient.", null), TEST ? 5 : 1600);
+}
+function c4GdSet(P) {
+  const g = C4.gd;
+  lP(P, g, ...S4H.gp, 0, 'd_idle', { on: 1 });
+  C4.gi = 0;
+  C4.gw = 3;
+}
+function c4HosMk(P) {
+  const g = (C4.hg = new THREE.Group()),
+    mt = (c, r = 0.6, o = {}) => {
+      const m = new THREE.MeshStandardMaterial({ color: c, roughness: r, ...o });
+      return P.M_(m);
+    },
+    bx = (x0, x1, y0, y1, z0, z1, m) => {
+      const o = new THREE.Mesh(bxG(x0, x1, y0, y1, z0, z1), m);
+      o.castShadow = o.receiveShadow = true;
+      g.add(o);
+      return o;
+    },
+    st = mt(0xb8c0c4, 0.3),
+    wh = mt(0xeef1f0, 0.5),
+    pj = mt(0xffffff, 0.95, { map: c4Str() });
+  g.position.set(P.X, 0, 0);
+  P.g.add(g);
+  // vozík s čistým oblečením
+  {
+    const [x, y] = S4H.cart;
+    for (const z of [0.16, 0.5, 0.86]) bx(x - 0.28, x + 0.28, y - 0.5, y + 0.5, z, z + 0.025, st);
+    for (const a of [-0.27, 0.27]) for (const b of [-0.48, 0.48]) bx(x + a - 0.012, x + a + 0.012, y + b - 0.012, y + b + 0.012, 0.08, 1.0, st);
+    for (const [a, b, z, n, m] of [
+      [0, -0.24, 0.885, 4, pj],
+      [0, 0.24, 0.885, 3, wh],
+      [0, -0.22, 0.525, 3, wh],
+      [0, 0.24, 0.525, 4, pj],
+      [0, 0, 0.185, 4, wh],
+    ])
+      for (let i = 0; i < n; i++) bx(x + a - 0.2 + 0.006 * (i % 2), x + a + 0.2, y + b - 0.17, y + b + 0.17 + 0.006 * (i % 3), z + i * 0.05, z + i * 0.05 + 0.044, m);
+    const q = [P.X + x - 0.3, y - 0.52, P.X + x + 0.3, y + 0.52, 1];
+    c4Sol(P, q);
+  }
+  C4.iv = c4Iv();
+  g.add(C4.iv);
+  // sklad liekov za poslednými dverami
+  const X0 = 6.62,
+    X1 = 9.92,
+    Y0 = 10.62,
+    Y1 = 14.7,
+    H_ = 2.7,
+    wa = mt(0xdfe8e8, 0.9),
+    fl = P.M_(new THREE.MeshStandardMaterial({ map: T.lino, roughness: 0.4 }));
+  {
+    const f = new THREE.PlaneGeometry(X1 - X0, Y1 - Y0),
+      u = f.attributes.uv;
+    for (let i = 0; i < 4; i++) u.setXY(i, u.getX(i) * 1.6, u.getY(i) * 2);
+    const o = new THREE.Mesh(f, fl);
+    o.position.set((X0 + X1) / 2, (Y0 + Y1) / 2, 0.004);
+    o.receiveShadow = true;
+    g.add(o);
+  }
+  bx(X0 - 0.03, X0, Y0, Y1, 0, H_, wa);
+  bx(X1, X1 + 0.05, Y0, Y1, 0, H_, wa);
+  bx(X0, X1, Y1, Y1 + 0.05, 0, H_, wa);
+  bx(X0, X1, Y0 - 0.02, Y0, 0, H_, wa);
+  bx(X0, X1, Y0, Y1, H_, H_ + 0.05, wh);
+  bx(7.7, 8.8, Y0, Y0 + 0.02, 0, 2.2, mt(0xeef1f0, 0.5));
+  bx(7.78, 8.72, Y0 + 0.02, Y0 + 0.03, 0.1, 2.1, mt(0xa8c4c8, 0.5));
+  bx(7.86, 7.92, Y0 + 0.03, Y0 + 0.08, 0.98, 1.04, mt(0xd8b04a, 0.3));
+  bx(7.4, 9.2, 12.3, 12.6, H_ - 0.03, H_, P.M_(new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.8 })));
+  // regály s krabičkami
+  const col = [0xd8e4ea, 0xe8d8b0, 0xc8dcc8, 0xe0b8b0, 0xb8c8e0, 0xf0f0ec];
+  for (const [a, b, c, d, dir] of [
+    [X0, X0 + 0.42, 11.6, 14.6, 'y'],
+    [7.2, 8.9, 14.28, 14.7, 'x'],
+  ]) {
+    for (const z of [0.12, 0.62, 1.12, 1.62]) {
+      bx(a, b, c, d, z, z + 0.03, st);
+      const L = dir === 'y' ? d - c : b - a;
+      for (let i = 0, p = 0.06; p < L - 0.24; i++) {
+        const w = 0.13 + ((i * 7 + z * 10) % 5) * 0.03,
+          h = 0.13 + ((i * 11 + z * 20) % 4) * 0.055,
+          m = mt(col[(i * 5 + ((z * 4) | 0)) % 6], 0.8);
+        dir === 'y' ? bx(a + 0.05, b - 0.05, c + p, c + p + w, z + 0.03, z + 0.03 + h, m) : bx(a + p, a + p + w, c + 0.05, d - 0.05, z + 0.03, z + 0.03 + h, m);
+        p += w + 0.02;
+      }
+    }
+    c4Sol(P, [P.X + a, c, P.X + b, d, 2]);
+  }
+  // chladnička so sklenenými dverami
+  {
+    const x0 = 9.2,
+      y0 = 12.7,
+      y1 = 13.7;
+    bx(x0 + 0.06, X1, y0, y1, 0, 0.12, wh);
+    bx(x0 + 0.06, X1, y0, y1, 1.86, 1.98, wh);
+    bx(x0 + 0.06, X1, y0, y0 + 0.05, 0.1, 1.9, wh);
+    bx(x0 + 0.06, X1, y1 - 0.05, y1, 0.1, 1.9, wh);
+    bx(X1 - 0.06, X1, y0, y1, 0.1, 1.9, P.M_(new THREE.MeshStandardMaterial({ color: 0xdff2ff, emissive: 0xbfe4ff, emissiveIntensity: 1.1 })));
+    for (const z of [0.5, 0.92, 1.34]) {
+      bx(x0 + 0.1, X1 - 0.06, y0 + 0.05, y1 - 0.05, z, z + 0.015, st);
+      for (let i = 0; i < 9; i++) {
+        const o = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.085, 12), mt([0xe8c070, 0x9ac8e8, 0xf0f4f6, 0xd88a7a][(i + ((z * 5) | 0)) % 4], 0.2));
+        o.rotation.x = PI / 2;
+        o.position.set(x0 + 0.25 + (i % 2) * 0.16, y0 + 0.13 + i * 0.092, z + 0.06);
+        g.add(o);
+      }
+    }
+    const d = (C4.fd = new THREE.Group());
+    d.position.set(x0 + 0.05, y1, 0);
+    const fr = [bxG(-0.03, 0.01, -1.0, -0.94, 0.12, 1.86), bxG(-0.03, 0.01, -0.06, 0, 0.12, 1.86), bxG(-0.03, 0.01, -1, 0, 0.12, 0.2), bxG(-0.03, 0.01, -1, 0, 1.78, 1.86)];
+    for (const f of fr) d.add(new THREE.Mesh(f, wh));
+    const gl = new THREE.Mesh(bxG(-0.015, -0.005, -0.94, -0.06, 0.2, 1.78), new THREE.MeshStandardMaterial({ color: 0xcfe8f4, transparent: true, opacity: 0.16, roughness: 0.05, envMap: envs[28], depthWrite: false }));
+    d.add(gl, new THREE.Mesh(bxG(-0.07, -0.03, -0.93, -0.9, 0.8, 1.2), st));
+    g.add(d);
+    const t = cTx(256, 64, (x) => {
+        x.fillStyle = '#b3201a';
+        x.fillRect(0, 0, 256, 64);
+        x.fillStyle = '#fff';
+        x.font = '700 34px sans-serif';
+        x.textAlign = 'center';
+        x.fillText('STAFF ONLY', 128, 45);
+      }),
+      s = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.15), mt(0xffffff, 0.6, { map: t }));
+    s.rotation.set(PI / 2, -PI / 2, 0);
+    s.position.set(x0 + 0.055, 13.2, 1.92);
+    g.add(s);
+    c4Sol(P, [P.X + x0, y0, P.X + X1, y1, 2]);
+  }
+  for (const q of [
+    [X0 - 0.1, Y0, X0, Y1],
+    [X1, Y0, X1 + 0.2, Y1],
+    [X0, Y1, X1, Y1 + 0.2],
+    [X0, 10.4, X1, Y0],
+  ])
+    c4Sol(P, [P.X + q[0], q[1], P.X + q[2], q[3], 3]);
+  // ochranka
+  const { ad } = cfMaker(P.g, P.N, P.M_, 28, P.ei, P.sun);
+  C4.gd = ad('d', i4G(0x24324a, 0x1c222c, 0x3a2a20, { beard: 1 }), 1.38, { vo: 'grd2', sv: 0.95 });
+  c4Cap(C4.gd.C, P.M_);
+}
+function c4Sol(P, q) {
+  for (let i = ((q[0] - 0.5) | 0) - 1; i <= ((q[2] + 0.5) | 0) + 1; i++) for (let j = ((q[1] - 0.5) | 0) - 1; j <= ((q[3] + 0.5) | 0) + 1; j++) (P.gr[i + '_' + j] ||= []).push(q);
+}
+function c4Cap(C, M_) {
+  // služobná čiapka pevne na kosti hlavy
+  const g = new THREE.Group(),
+    a = M_(new THREE.MeshStandardMaterial({ color: 0x1b2740, roughness: 0.8 })),
+    b = M_(new THREE.MeshStandardMaterial({ color: 0x0c0f14, roughness: 0.25 })),
+    t = new THREE.Mesh(new THREE.CylinderGeometry(0.122, 0.106, 0.042, 28), a),
+    r = new THREE.Mesh(new THREE.CylinderGeometry(0.108, 0.108, 0.034, 28), b),
+    v = new THREE.Mesh(new THREE.CylinderGeometry(0.112, 0.112, 0.01, 28, 1, false, -PI / 2, PI), b);
+  t.rotation.x = r.rotation.x = v.rotation.x = PI / 2;
+  t.position.z = 0.036;
+  v.position.set(0, -0.045, -0.012);
+  v.rotation.x = PI / 2 + 0.25;
+  g.add(t, r, v);
+  C.g.add(g);
+  C.cap4 = g;
+  g.matrixAutoUpdate = false;
+}
+function c4CapT(C, z, k = 1) {
+  if (!C || !C.cap4) return;
+  C.g.updateMatrixWorld(true);
+  h4L.compose(new THREE.Vector3(0, -0.012, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.08, 0, 0)), new THREE.Vector3(k, k, k));
+  C.cap4.matrix.copy(C.g.matrixWorld).invert().multiply(C.bones[BI.head].matrixWorld).multiply(C.skel.boneInverses[BI.head]).multiply(h4L);
+  C.cap4.matrixWorldNeedsUpdate = true;
+}
+const GDP = [
+  [[0.95, 8.7], [6.4, 9.15]],
+  [[-0.6, 9.0]],
+  [[-7.6, 9.2]],
+  [[0.95, 8.7]],
+];
+function c4HosT(P, dt, s, x, y) {
+  const g = C4.gd;
+  if (!C4.hg || !C4.hg.visible || !g) return;
+  c4CapT(g.C, 1.312, 0.95);
+  // infúzia
+  const iv = C4.iv;
+  if (G.c4 >= 10) {
+    const a = TR.yaw;
+    iv.position.set(x + cos(a) * -0.34 + sin(a) * 0.16, y + sin(a) * -0.34 - cos(a) * 0.16, 0);
+    iv.rotation.z = a;
+    if (G.sp > 0.15 && s === 'walk' && (C4.sq_ = (C4.sq_ || 0) - dt) < 0) {
+      C4.sq_ = 0.5;
+      snd.tone(1900 + Math.random() * 300, 0, 0.05, 0.006, 'sine');
+    }
+  } else iv.position.set(S4H.iv[0], S4H.iv[1], 0);
+  C4.fdk = lerp(C4.fdk || 0, C4.fdo ? 1 : 0, 1 - exp(-dt * 5));
+  C4.fd.rotation.z = -1.7 * C4.fdk;
+  if (s !== 'walk' || CE.busy) return c4Bar(null);
+  const pj = G.c4 >= 9,
+    d = hypot(g.x - TR.x, g.y - y),
+    cor = y > 7.75 && y < 10.55,
+    gy = g.y;
+  if (!pj) {
+    // bez pyžama nepustí nikoho
+    c4Bar(null);
+    if (y > 6.7 && abs(x) < 1.7) {
+      TR.y = min(TR.y, 6.75);
+      if ((C4.gs = (C4.gs || 0) - dt) < 0) {
+        C4.gs = 6;
+        g.clip = 'd_stalk';
+        V('grd2', 'Stop right there. Patients only.', { x: g.x, y: g.y });
+        setTimeout(() => (g.clip = 'd_idle'), 2600);
+      }
+    }
+    return;
+  }
+  // hliadka po chodbe
+  if (!g.P && (C4.gw -= dt) < 0) {
+    C4.gi = (C4.gi + 1) % GDP.length;
+    lGo(P, g, GDP[C4.gi], 0.95);
+    C4.gw = 2.5 + Math.random() * 2.5;
+  }
+  const an = abs(angD(g.yaw, Math.atan2(TR.x - g.x, -(y - gy)))),
+    sees = !C4.rm && ((cor && d < 6.5 && an < 1.1) || (cor && d < 1.5) || (y <= 7.75 && abs(x) < 2.2 && d < 4 && an < 1)),
+    sk = C4.sick;
+  if (sees) {
+    C4.sus += dt * (sk ? -0.12 : G.rk > 0.5 && G.sp > 0.4 ? 0.75 : G.c4 >= 10 ? 0.3 : 0.42);
+    if (g.P && d < 2.4) {
+      g.P = null;
+      C4.gw = 2.6;
+    }
+    if (!g.P && d < 3.5) g.yt = Math.atan2(TR.x - g.x, -(y - gy));
+    if (d < 3 && sk && !C4.gd1) {
+      C4.gd1 = 1;
+      const q = { x: g.x, y: g.y },
+        a = V('grd2', 'Hey. Where are you going, kid?', q) || 2;
+      setTimeout(() => plIn('hos') && V('kid', 'To the toilet. The soup. You know.', null), TEST ? 5 : a * 1000 + 200);
+      setTimeout(() => plIn('hos') && V('grd2', 'Poor thing. Go, go. Slowly.', q), TEST ? 6 : a * 1000 + 3300);
+    }
+  } else {
+    C4.sus -= dt * 0.08;
+    g.yt = undefined;
+  }
+  C4.sus = clamp(C4.sus, 0, 1.01);
+  c4Bar(
+    sees ? (sk ? 'He believes you' : PCM.on ? 'The guard is watching! Hold F: act sick' : 'The guard is watching! Act sick') : 'Walk past the guard. Hold F to act sick'.replace('Hold F', PCM.on ? 'Hold F' : 'Hold the button'),
+    C4.sus,
+    sees && !sk,
+  );
+  if (C4.sus >= 1) {
+    C4.sus = 0;
+    c4Bar(null);
+    ceS(async () => {
+      CE.bx = P.X;
+      g.P = null;
+      const a = Math.atan2(g.x - TR.x, -(g.y - y));
+      cin([x, y, a, 'f_cower'], shot([x + sin(a) * -1.4 + 0.5, clamp(y + cos(a) * 1.4, 1, 10.1), 1.6], [g.x - P.X, g.y, 1.35], 48));
+      g.yaw = a + PI;
+      g.clip = 'd_yell';
+      await ln4('grd2', "You're not sick at all! Out! Now!");
+      g.clip = 'd_idle';
+      await blk(1, 500);
+      resp(-2, 'thrown out of the ward');
+      G.c4 = 8;
+      C4.gd1 = 0;
+      c4GdSet(P);
+      lfree(0, 3.2, 0);
+      await blk(0, 300);
+      c4Step(8, 'Okay. Limp more. Smile less.');
+    });
+  }
+}
+{
+  const F = PLF.hos,
+    e = F.enter,
+    t = F.tick;
+  F.enter = (P) => {
+    e(P);
+    c4HosIn(P);
+  };
+  F.tick = (P, dt, s, x, y) => {
+    t(P, dt, s, x, y);
+    c4HosT(P, dt, s, x, y);
+  };
+  const A_ = (...a) => PLA_('hos', ...a);
+  A_(
+    'i_c4a',
+    'Take hospital pajamas',
+    S4H.cart[0] + 0.3,
+    S4H.cart[1],
+    1.05,
+    () =>
+      ceS(async () => {
+        const P = LPX.P,
+          [x, y] = S4H.cart;
+        cin([x + 0.62, y, -PI / 2, 'c_reach'], shot([x + 2.1, y - 1.3, 1.55], [x + 0.2, y, 0.95], 46));
+        await slp(1.1);
+        snd.cloth(0.8, 0.2);
+        await blk(1, 450);
+        snd.cloth(0.9, 0.2);
+        await slp(0.9);
+        G.c4 = 9;
+        c4Wear(0);
+        cin([x + 1.0, y - 0.3, PI / 2 - 0.5, 'f_shrug'], shot([x + 2.55, y - 1.5, 1.3], [x + 1.0, y - 0.3, 0.86], 40, [x + 2.35, y - 1.35, 1.28], [x + 1.0, y - 0.3, 0.88], 5));
+        await blk(0, 350);
+        await ln4('kid', 'Striped, too big, and it smells of soup. Perfect.');
+        lfree(x + 1.1, y - 0.3, PI / 2);
+        c4Step(9);
+      }),
+    () => G.c4 === 8,
+    1.7,
+  );
+  A_(
+    'i_c4b',
+    'Take the drip',
+    S4H.iv[0],
+    S4H.iv[1],
+    1.35,
+    () =>
+      ceS(async () => {
+        const [x, y] = S4H.iv;
+        cin([x + 0.45, y - 0.25, -PI / 2 - 0.4, 'c_reach'], shot([x + 1.75, y - 1.5, 1.55], [x + 0.1, y, 1.05], 46));
+        await slp(1.2);
+        snd.rattle();
+        snd.noise(0.3, 2600, 0.15, 1.2);
+        G.c4 = 10;
+        CE.h[3] = 'idle';
+        CE.cam = shot([x + 1.3, y - 1.45, 1.25], [x + 0.35, y - 0.25, 1.0], 38);
+        CE.ct = 0;
+        await ln4('kid', "A drip. It's only taped on. But it looks like I have a week left.");
+        lfree(x + 0.6, y - 0.5, 0.4);
+        c4Step(10);
+      }),
+    () => G.c4 === 9 && TR.y > 11,
+    1.6,
+  );
+  const mv = (x, y, yaw, r) =>
+    ceS(async () => {
+      go('dett', 0.1);
+      C1.stay = 1;
+      await blk(1, 350);
+      snd.latch();
+      C4.rm = r;
+      C4.sus = 0;
+      lfree(x, y, yaw);
+      await blk(0, 250);
+      if (r && G.c4 === 10) V('kid', 'The fridge. Behave like you belong here.', null);
+    });
+  A_(
+    'i_c4c',
+    () => {
+      const g = C4.gd;
+      return g && hypot(g.x - TR.x, g.y - TR.y) < 4 ? 'The guard is too close' : 'Sneak into the medicine room';
+    },
+    8.25,
+    10.35,
+    1.3,
+    () => {
+      const g = C4.gd;
+      if (g && hypot(g.x - TR.x, g.y - TR.y) < 4) return kid('Not while he is looking.');
+      mv(8.25, 11.15, PI, 1);
+    },
+    () => G.c4 === 10 && !C4.rm,
+    1.6,
+  );
+  A_(
+    'i_c4d',
+    'Back to the corridor',
+    8.25,
+    10.75,
+    1.3,
+    () => mv(8.25, 9.85, 0, 0),
+    () => !!C4.rm,
+    1.4,
+  );
+  A_(
+    'i_c4e',
+    'Open the fridge',
+    9.25,
+    13.2,
+    1.2,
+    () =>
+      ceS(async () => {
+        C4.fdo = 1;
+        snd.latch();
+        cin([8.62, 13.2, PI / 2, 'c_reach'], shot([7.4, 12.1, 1.6], [9.4, 13.2, 1.05], 48, [7.7, 12.4, 1.5], [9.4, 13.2, 1.08], 4));
+        await slp(1.1);
+        CE.h[3] = 'idle';
+        const N = [
+          ['Vitamin C', '#e8a83a'],
+          ['Insulin', '#9ac8e8'],
+          ['Hormone cream', '#d8b0c8'],
+          ['Eye drops', '#cfe0e6'],
+          ['Somnofol', '#f4f6f4'],
+          ['Cough syrup', '#8a3a2a'],
+          ['Tetanus', '#a8d0a0'],
+          ['Saline', '#dff0f6'],
+        ].sort(() => Math.random() - 0.5);
+        await ceWin(
+          `<div class="v4c"><h2>Medicine fridge</h2><p>Find the one that makes people sleep.</p><div class="v4">${N.map((n, i) => `<button data-i="${i}"><i style="background:${n[1]}"></i>${n[0]}</button>`).join('')}</div></div>`,
+          (e, ok) => {
+            if (TEST && TSL) setTimeout(() => ok(1), 5);
+            e.onclick = (v) => {
+              const b = v.target.closest('button');
+              if (!b) return;
+              snd.tone(2400, 0, 0.07, 0.04);
+              if (N[+b.dataset.i][0] === 'Somnofol') {
+                e.onclick = null;
+                return ok(1);
+              }
+              b.disabled = true;
+              b.style.opacity = 0.35;
+              N[+b.dataset.i][0] === 'Hormone cream' ? V('kid', "Not this one. I don't want him to grow a beard.", null) : snd.tone(220, 0, 0.12, 0.05);
+            };
+          },
+        );
+        give('somn');
+        CE.cam = shot([8.0, 12.35, 1.3], [8.62, 13.2, 1.04], 38);
+        CE.ct = 0;
+        await ln4('kid', 'Somnofol. One little shot and an elephant snores.');
+        C4.fdo = 0;
+        snd.thud(0.3);
+        await ln4('kid', 'Got it. Now out, before somebody measures my temperature.');
+        lfree(8.6, 13.0, 0);
+        c4Step(11);
+      }),
+    () => G.c4 === 10 && !!C4.rm,
+    1.5,
+  );
+}
+// tlačidlo a kláves: hraj chorého
+{
+  const b = document.createElement('button');
+  b.id = 'c4s';
+  b.hidden = true;
+  b.textContent = 'Act sick';
+  hud.append(b);
+  b.onpointerdown = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    C4.sk = 1;
+  };
+  b.onpointerup = b.onpointercancel = b.onpointerleave = () => (C4.sk = 0);
+  addEventListener('keydown', (e) => {
+    if (e.code === 'KeyF' && c4On() && plIn('hos')) C4.kf = 1;
+  });
+  addEventListener('keyup', (e) => {
+    if (e.code === 'KeyF') C4.kf = 0;
+  });
+  addEventListener('blur', () => (C4.kf = C4.sk = 0));
+}
+
+// ---- 6. doma v tme čaká Kelko
+const K4 = { h: [1.05, -12.75, -0.75], k: [-0.35, -14.35, 2.35] },
+  k4N = () => C1.N.kel,
+  k4 = (c, t, p = K4.k, z = 0) => {
+    const n = k4N();
+    n.film = 1;
+    n.bed = null;
+    kelBed(n, false);
+    c1Env(n.C, zoneOf(p[0], p[1]));
+    pose1(n.C, c, t, p[0], p[1], p[2], floorZ(p[0], p[1]) + z, 'kelk');
+  },
+  k4L = (i = 1.5, c = 0xffc48a) => {
+    key(c, i, -0.55, -0.25, 0.75);
+    keyLight();
+  },
+  k4D = () => {
+    // tma: len slabé modré svetlo z okna
+    key(0x7f9cff, 0.9, 0.5, -0.7, 0.45);
+    keyLight();
+  },
+  h4 = (t, c = 'idle', p = K4.h) => {
+    BOY.g.visible = true;
+    him1(p[0], p[1], p[2], t, c);
+  },
+  k4Fl = (on) => {
+    // spomienka: auto na ulici
+    BS.on = BS.car = on ? 1 : 0;
+    bsEnv(on ? 1 : 0);
+    BS.up = 0;
+    G.bsf ||= {};
+    if (on) {
+      C4.cv ||= (() => {
+        const o = BS.o.gpE.clone();
+        o.geometry = o.geometry.clone();
+        o.geometry.center();
+        o.material = [].concat(o.material).map((m) => cloneM(m));
+        o.visible = false;
+        W.add(o);
+        return o;
+      })();
+    }
+    if (C4.cv) C4.cv.visible = !!on;
+  };
+const FC4C = [
+    {
+      d: 4.4,
+      on() {
+        music(null);
+        refreshWalls(true);
+        snd.latch();
+        title_(hhmm(G.clk), 'Everybody is asleep. Almost everybody');
+      },
+      run(t, u, dt) {
+        const k = min(1, t / 3.2);
+        k4N().C.g.visible = false;
+        k4N().film = 1;
+        BOY.g.visible = true;
+        FM_.ph = ((FM_.ph || 0) + (dt * 0.75) / 0.9) % 0.98;
+        Object.assign(TR, { x: lerp(2.6, K4.h[0], k), y: lerp(-12.35, K4.h[1], k), yaw: -PI / 2 + 0.3 * k });
+        sample(k < 1 ? 'c_sneak' : 'idle', k < 1 ? FM_.ph : t, P1, TR);
+        k4D();
+      },
+      cam(t, u) {
+        xyW([-1.9, -14.9, FZ + 1.5], [TR.x, TR.y, FZ + 0.95], 46 - 6 * u, 0.6);
+        return null;
+      },
+    },
+    {
+      d: 5.4,
+      say: [[1.1, 'kelk', 'Well, well, well. Look who decided to come home.']],
+      on() {
+        snd.tone(1800, 0.55, 0.03, 0.1, 'square');
+        snd.noise(0.05, 2400, 0.3, 1, 0.55);
+      },
+      run(t) {
+        h4(t, 'f_cower');
+        BOY.g.visible = false;
+        k4('kk_lean', t);
+        t < 0.6 ? k4D() : k4L(2.6);
+      },
+      cam(t, u) {
+        const [x, y] = K4.k;
+        xyW([x + 0.95 - 0.15 * u, y + 1.05, FZ + 1.22], [x, y, FZ + 1.12], 36 - 5 * u, 0.4);
+        return [1.35, 1.5];
+      },
+    },
+    {
+      d: 4.8,
+      say: [[0.4, 'kid', "Kelko. It's midnight. Shouldn't you be eating in bed?"]],
+      run(t) {
+        h4(t);
+        k4('kk_idle', t);
+        k4L(2.4);
+      },
+      cam(t, u) {
+        const [x, y] = K4.h;
+        xyW([x - 0.62, y - 0.72, FZ + 1.14], [x, y, FZ + 1.06], 36 - 3 * u, 0.4);
+        return ['b', 1.8];
+      },
+    },
+    {
+      d: 4.0,
+      say: [[0.4, 'kelk', 'I know everything, rat. I know what you did.']],
+      run(t) {
+        h4(t);
+        k4('kk_pnt', t);
+        k4L(2.4);
+      },
+      cam(t, u) {
+        const [x, y] = K4.h;
+        xyW([x + 0.55, y + 0.62, FZ + 1.36], [K4.k[0], K4.k[1], FZ + 1.02], 44 - 3 * u, 0.5);
+        return [2.1, 1.1];
+      },
+    },
+    {
+      // spomienka: Kelko pri okne
+      d: 3.4,
+      say: [[0.4, 'kelk', "I saw you from my window. You crawled out from under the babysitter's car."]],
+      on() {
+        snd.noise(0.7, 1500, 0.25, 0.8);
+        $('chap').className = '';
+      },
+      run(t) {
+        hidB();
+        him1(SC.stand[0], SC.stand[1] - 0.6, 0, t);
+        k4('kk_idle', t, [SC.stand[0] - 0.15, SC.stand[1] + 0.15, SC.yaw]);
+        key(0x9db8ff, 2.2, 0.3, 0.9, 0.4);
+        keyLight();
+      },
+      cam(t, u) {
+        const [x, y] = [SC.stand[0] - 0.15, SC.stand[1] + 0.15];
+        xyW([x - 0.95, y - 0.35 - 0.1 * u, 1.35], [x + 0.15, y + 0.1, 1.12], 42, 0.5);
+        return [1.1, 1.3];
+      },
+    },
+    {
+      d: 5.0,
+      say: [[1.2, 'kelk', 'With a piece of the car in your hands!']],
+      on() {
+        k4Fl(1);
+        k4N().C.g.visible = false;
+      },
+      run(t) {
+        // vylezie spod auta, vstane a v rukách má katalyzátor
+        k4N().C.g.visible = false;
+        BOY.g.visible = true;
+        const x = lerp(10.55, 9.75, ss(0, 1.5, t)),
+          y = -16.4,
+          o = C4.cv;
+        if (t < 1.5) him1(x, y, -PI / 2, 0.4, 'c_lie');
+        else if (t < 2.5) him1(x, y, -PI / 2, min(1.04, t - 1.5), 'f_up');
+        else him1(x, y, -PI / 2 - 0.4 * ss(2.6, 3.4, t), t, 'c_hold');
+        BOY.g.updateMatrixWorld(true);
+        at('hand.R');
+        v1.copy(vB);
+        at('hand.L');
+        v1.lerp(vB, 0.5);
+        o.position.set(v1.x, -v1.z, v1.y + 0.03);
+        o.rotation.z = TR.yaw;
+        key(0x9db8ff, 2.8, 0.45, -0.66, 0.6);
+        keyLight();
+      },
+      cam(t, u) {
+        xyW([6.4, -13.6, 1.5 - 0.1 * u], [10.0, -16.4, -1.75], 34 - 8 * u, 0.7);
+        return null;
+      },
+    },
+    {
+      d: 4.6,
+      say: [[0.5, 'kelk', "So? What will you give me, so I don't tell?"]],
+      on() {
+        k4Fl(0);
+        snd.noise(0.4, 1500, 0.2, 0.8);
+      },
+      run(t) {
+        h4(t);
+        k4('kk_chat', t);
+        k4L(2.4);
+      },
+      cam(t, u) {
+        const [x, y] = K4.k;
+        xyW([x + 0.75, y + 0.8, FZ + 1.2], [x, y, FZ + 1.12], 34 - 4 * u, 0.4);
+        return [1.1, 1.6];
+      },
+    },
+  ],
+  FC4Q = [
+    {
+      d: 9999,
+      on() {
+        C4.an = 0;
+        ask('Kelko wants to tell on you. What will you say?', [
+          ['What are you talking about? I was asleep the whole time.', () => c4Ans(1)],
+          ['Threaten him', () => c4Ans(2)],
+        ]);
+      },
+      run(t) {
+        h4(t);
+        k4('kk_idle', t);
+        k4L(2.4);
+      },
+      cam(t) {
+        xyW([1.75, -14.65, FZ + 1.35], [0.3, -13.5, FZ + 0.95], 50, 0.5);
+        return null;
+      },
+    },
+  ],
+  FC4L = [
+    {
+      d: 4.6,
+      say: [[0.4, 'kid', 'What are you talking about? I was asleep the whole time.']],
+      run(t) {
+        h4(t, 'f_shrug');
+        k4('kk_idle', t);
+        k4L(2.4);
+      },
+      cam(t, u) {
+        const [x, y] = K4.h;
+        xyW([x - 0.62, y - 0.72, FZ + 1.14], [x, y, FZ + 1.06], 36, 0.4);
+        return ['b', 1.8];
+      },
+    },
+    {
+      d: 5.0,
+      say: [[0.5, 'kelk', 'Mom! Dad! He was out all night! He came home just now!']],
+      run(t) {
+        h4(t, 'f_cower');
+        k4('kk_yell', t);
+        k4L(2.4);
+        if (t > 0.5 && t < 0.6) G.jolt = 0.3;
+      },
+      cam(t, u) {
+        const [x, y] = K4.k;
+        xyW([x + 0.8, y + 0.9, FZ + 1.0], [x, y, FZ + 1.14], 42 - 5 * u, 0.9);
+        return [1.2, 1.3];
+      },
+    },
+    {
+      d: 4.4,
+      say: [[1.0, 'dad', "What is this circus? It's midnight!"]],
+      on() {
+        snd.thud(0.6);
+        snd.latch();
+      },
+      run(t) {
+        h4(t, 'f_cower');
+        k4('kk_laugh', t, [-0.9, -14.6, 2.1]);
+        C1.fd = { x: 1.35, y: -14.75, yaw: PI - 0.2, c: 'd_yell', t };
+        C1.fm = { x: 0.55, y: -15.1, yaw: PI - 0.4, c: 'm_idle', t };
+        k4L(4);
+      },
+      cam(t, u) {
+        xyW([1.35, -11.95, FZ + 1.55], [0.95, -14.6, FZ + 1.15], 50 - 3 * u, 0.7);
+        return [2.8, 0.7];
+      },
+    },
+    {
+      d: 5.2,
+      say: [[0.5, 'mom', 'Out at night? In that hood? To the closet. And no breakfast!']],
+      run(t) {
+        h4(t, 'f_cower');
+        k4('kk_laugh', t, [-0.9, -14.6, 2.1]);
+        C1.fd = { x: 1.35, y: -14.75, yaw: PI - 0.2, c: 'd_idle', t };
+        C1.fm = { x: 0.55, y: -14.75, yaw: PI - 0.4, c: 'm_yell', t };
+        k4L(4);
+      },
+      cam(t, u) {
+        xyW([1.0, -13.35, FZ + 1.3], [0.55, -14.75, FZ + 1.42], 44 - 4 * u, 0.6);
+        return [1.5, 1.2];
+      },
+    },
+    {
+      d: 3.2,
+      say: [[0.5, 'kelk', 'Sleep well, rat.']],
+      run(t) {
+        h4(t);
+        k4('kk_wave', t, [-0.9, -14.6, 2.1]);
+        C1.fd = C1.fm = null;
+        k4L(4);
+      },
+      cam(t, u) {
+        xyW([-0.05, -13.55, FZ + 1.2], [-0.9, -14.6, FZ + 1.14], 34, 0.4);
+        return [1.35, 1.6];
+      },
+    },
+  ],
+  FC4T = [
+    {
+      d: 6.4,
+      say: [[0.5, 'kid', "And I saw you too. In front of the mirror. Singing. With Maya's hairbrush."]],
+      run(t, u, dt) {
+        const k = ss(0.2, 2.6, t);
+        h4(t, 'idle', [lerp(K4.h[0], 0.32, k), lerp(K4.h[1], -13.6, k), K4.h[2] - 0.05]);
+        if (k > 0.02 && k < 0.98) sample('walk', (t * 0.8) % 0.97, P1, TR);
+        k4('kk_idle', t);
+        k4L(2.4);
+      },
+      cam(t, u) {
+        xyW([-1.05, -13.75, FZ + 1.25], [TR.x, TR.y, FZ + 1.05], 40 - 4 * u, 0.5);
+        return ['b', 1.4];
+      },
+    },
+    {
+      d: 4.0,
+      say: [[0.6, 'kelk', "You... You didn't film it."]],
+      run(t) {
+        h4(t, 'idle', [0.32, -13.6, -0.8]);
+        k4('kk_cow', t);
+        k4L(2.4);
+      },
+      cam(t, u) {
+        const [x, y] = K4.k;
+        xyW([0.72, -13.28, FZ + 1.26], [x, y, FZ + 1.1], 38 - 4 * u, 0.4);
+        return [1.35, 1.5];
+      },
+    },
+    {
+      d: 5.0,
+      say: [[0.4, 'kid', 'One word to them, and the whole school will sing with you.']],
+      on() {
+        snd.heart(4);
+      },
+      run(t) {
+        h4(t, 'b_talk', [0.22, -13.7, -0.8]);
+        k4('kk_cow', t, [K4.k[0] - 0.15, K4.k[1] - 0.12, K4.k[2]]);
+        k4L(2.4);
+      },
+      cam(t, u) {
+        xyW([-0.42, -14.02, FZ + 1.2], [0.22, -13.7, FZ + 1.07], 38 - 5 * u, 0.35);
+        return ['b', 1.9];
+      },
+    },
+    {
+      d: 5.0,
+      say: [[0.6, 'kelk', 'Fine. But this is not over, rat.']],
+      run(t) {
+        const k = max(0, t - 2.9);
+        h4(t, 'idle', [0.22, -13.7, -0.8]);
+        k > 0
+          ? k4('kk_walk', t, [K4.k[0] - 0.15 + 0.2 * k, K4.k[1] - 0.12 - 1.0 * k, 0.1])
+          : k4('kk_pnt', t, [K4.k[0] - 0.15, K4.k[1] - 0.12, K4.k[2]]);
+        k4L(2.4);
+      },
+      cam(t, u) {
+        xyW([0.95, -12.95, FZ + 1.4], [K4.k[0], K4.k[1] - 0.3, FZ + 1.0], 46 - 4 * u, 0.5);
+        return [2.0, 1.0];
+      },
+    },
+    {
+      d: 3.6,
+      say: [[0.4, 'kid', 'It never is. Good night, superstar.']],
+      run(t) {
+        h4(t, 'idle', [0.22, -13.7, -0.8]);
+        k4N().C.g.visible = false;
+        k4L(2.0);
+      },
+      cam(t, u) {
+        xyW([-0.42, -14.1, FZ + 1.16], [0.22, -13.7, FZ + 1.07], 36, 0.35);
+        return ['b', 1.8];
+      },
+    },
+  ];
+function c4KelOff() {
+  C1.fd = C1.fm = null;
+  k4Fl(0);
+  const n = k4N();
+  n.film = 0;
+  n.at = null;
+  KEY.on = false;
+  refreshWalls();
+}
+async function c4Kel() {
+  C4.bz = 1;
+  G.c4 = 13;
+  go('dett', 0);
+  C1.stay = 1;
+  $('fade').classList.add('on');
+  try {
+    await bsLoad();
+  } catch (e) {
+    console.warn('c4 auto', e);
+  }
+  C4.bz = 0;
+  if (!clips.d_yell || !clips.m_yell) await loadC2().catch(() => {});
+  film(BS.ready ? FC4C : FC4C.filter((_, i) => i !== 5), c4Ask);
+}
+function c4Ask() {
+  k4Fl(0);
+  C4.an = 0;
+  film(FC4Q, () => !C4.an && c4Ask());
+}
+function c4Ans(n) {
+  C4.an = n;
+  G.kk = n;
+  film(n === 1 ? FC4L : FC4T, () => {
+    c4KelOff();
+    if (n === 1) {
+      resp(-6, 'Kelko told on you');
+      c1Put(KX - 0.95, 0.3, PI);
+      snd.thud(0.8);
+    } else {
+      resp(5, 'Kelko is afraid of you');
+      c1Put(0.32, -13.6, PI);
+    }
+    go('walk', 0.2);
+    cutK = null;
+    c4Step(14, n === 1 ? 'I should have offered him a sandwich.' : undefined);
+  });
+}
+// ---- 7. školský autobus: defekt
+const Y4 = -96, // stred autobusu
+  R4 = { w: [10.87, Y4 + 2.45], h: [10.2, Y4 + 2.6], d: [9.75, Y4 + 3.75], j: [10.62, Y4 + 1.35] };
+function c4Sm(k, x, y, z, s = 1) {
+  // dym a plamene
+  const L = (C4.sm ||= Array.from({ length: 44 }, () => {
+      const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW.map, transparent: true, depthWrite: false, opacity: 0 }));
+      o.visible = false;
+      W.add(o);
+      return { o, t: 9, d: 1 };
+    })),
+    p = L.find((q) => q.t >= q.d);
+  if (!p) return;
+  p.t = 0;
+  p.k = k;
+  p.s = s;
+  p.d = k ? 0.45 + Math.random() * 0.3 : 1.3 + Math.random() * 0.8;
+  p.v = [(Math.random() - 0.5) * 0.25, (Math.random() - 0.5) * 0.25, k ? 0.7 : 0.55];
+  p.o.position.set(x + (Math.random() - 0.5) * 0.08, y + (Math.random() - 0.5) * 0.08, z);
+  p.o.material.blending = k ? THREE.AdditiveBlending : THREE.NormalBlending;
+  p.o.material.color.set(k ? (Math.random() < 0.5 ? 0xff7a1c : 0xffc040) : 0x55585c);
+  p.o.material.needsUpdate = true;
+  p.o.visible = true;
+}
+function c4SmT(dt) {
+  for (const p of C4.sm || []) {
+    if (p.t >= p.d) {
+      p.o.visible = false;
+      continue;
+    }
+    p.t += dt;
+    const u = p.t / p.d;
+    p.o.position.x += p.v[0] * dt;
+    p.o.position.y += p.v[1] * dt;
+    p.o.position.z += p.v[2] * dt;
+    p.o.scale.setScalar(p.s * (p.k ? 0.2 + 0.16 * u : 0.2 + 0.75 * u));
+    p.o.material.opacity = p.k ? 0.9 * (1 - u) : 0.5 * sin(PI * min(1, u + 0.12));
+  }
+}
+function c4BusMk() {
+  if (C4.bx) return;
+  const mt = (c, r = 0.5, o = {}) => {
+      const m = new THREE.MeshStandardMaterial({ color: c, roughness: r, envMap: envs[11], ...o });
+      m.onBeforeCompile = M_ENV(EVN[11], SUN1);
+      return m;
+    },
+    ad = (g, geo, m, p, r) => {
+      const o = new THREE.Mesh(geo, m);
+      p && o.position.set(...p);
+      r && o.rotation.set(...r);
+      o.castShadow = true;
+      g.add(o);
+      return o;
+    },
+    st = mt(0xaab0b4, 0.3, { metalness: 0.5 }),
+    bk = mt(0x15171a, 0.7),
+    rd = mt(0xb0281e, 0.4);
+  // odkladací priestor na boku autobusu
+  const b = (C4.bx = new THREE.Group());
+  ad(b, bxG(-0.02, 0.0, -0.75, 0.75, 0.42, 0.98), bk);
+  const l = (C4.lid = new THREE.Group());
+  l.position.set(-0.025, 0, 0.99);
+  ad(l, bxG(-0.025, 0, -0.75, 0.75, -0.57, 0), mt(0xdcd8cc, 0.35));
+  ad(l, bxG(-0.045, -0.025, -0.12, 0.12, -0.52, -0.48), st);
+  b.add(l);
+  b.position.set(-1.225, 0.1, 0);
+  // uťahovák (pištoľ s hadicou)
+  const w = (C4.wr = new THREE.Group()),
+    cy = (r0, r1, l_) => new THREE.CylinderGeometry(r0, r1, l_, 18);
+  ad(w, cy(0.05, 0.056, 0.2), rd, [0, 0, 0], [0, 0, PI / 2]);
+  ad(w, cy(0.032, 0.05, 0.06), st, [0.13, 0, 0], [0, 0, -PI / 2]);
+  ad(w, cy(0.022, 0.022, 0.09), bk, [0.19, 0, 0], [0, 0, PI / 2]);
+  ad(w, bxG(-0.075, -0.025, -0.022, 0.022, -0.2, -0.03), bk);
+  ad(w, bxG(-0.022, -0.012, -0.01, 0.01, -0.1, -0.05), st);
+  const hs = new THREE.CatmullRomCurve3([
+    [-0.05, 0, -0.2],
+    [-0.1, 0.02, -0.4],
+    [-0.3, 0.2, -0.52],
+    [-0.35, 0.8, -0.53],
+    [0.1, 1.4, -0.4],
+  ].map((p) => new THREE.Vector3(...p)));
+  C4.hose = ad(w, new THREE.TubeGeometry(hs, 40, 0.012, 8), mt(0xd0a020, 0.5));
+  w.visible = false;
+  // fľašový hever do 5 ton
+  const j = (C4.jk = new THREE.Group()),
+    vz = [PI / 2, 0, 0];
+  ad(j, bxG(-0.09, 0.09, -0.09, 0.09, 0, 0.025), rd);
+  ad(j, cy(0.055, 0.06, 0.2), rd, [0, 0, 0.125], vz);
+  C4.jp = ad(j, cy(0.028, 0.028, 0.16), st, [0, 0, 0.27], vz);
+  C4.jt = ad(j, cy(0.04, 0.034, 0.025), st, [0, 0, 0.36], vz);
+  const hd = (C4.jh = new THREE.Group());
+  hd.position.set(-0.07, 0, 0.09);
+  ad(hd, cy(0.011, 0.011, 0.5), st, [-0.24, 0, 0.05], [0, 0, PI / 2]);
+  j.add(hd);
+  j.visible = false;
+  W.add(w, j);
+  // druhý autobus
+  const q = (C4.b2 = new THREE.Group());
+  for (const o of BU.out.children) if (o !== BU.kg && o !== b) q.add(o.clone());
+  q.visible = false;
+  W.add(q);
+  C4.dv = c4Kid('drv', null, 0xb9b6b0, 1.27);
+  C4.k4 = [c4Kid('k1', 0x4a78b0, 0x2a211d, 0.98), c4Kid('g1', 0xc05a7a, 0x3a2418, 0.98), c4Kid('g2', 0x5a9a6a, 0x8a5a2a, 0.98)];
+}
+const dv4 = (c, t, x = R4.d[0], y = R4.d[1], yaw = 0.62) => pose1(C4.dv, c, t, x, y, yaw, undefined, 'drv');
+function c4BusPos() {
+  // autobus s defektom stojí na kraji cesty a je naklonený
+  const o = BU.out,
+    k = C4.lift || 0;
+  if (C4.bx.parent !== o) o.add(C4.bx);
+  C4.bx.visible = true;
+  o.visible = true;
+  o.position.set(BXx, Y4, -2.765);
+  o.rotation.set(0.006, 0.012 - k * 0.35, 0);
+  BU.wh[2].scale.z = 0.9;
+  BU.wh[2].position.z = 0.445 + k * 0.1;
+  C4.lk = lerp(C4.lk || 0, C4.hat ? 1 : 0, 0.12);
+  C4.lid.rotation.y = 2.5 * C4.lk;
+}
+function c4BusOff() {
+  if (!C4.bx) return;
+  C4.bx.visible = C4.wr.visible = C4.jk.visible = C4.b2.visible = false;
+  C4.dv.g.visible = false;
+  for (const k of C4.k4) k.g.visible = false;
+  BU.out.rotation.set(0, 0, 0);
+  BU.wh[2].scale.z = 1;
+  BU.wh[2].position.z = 0.5;
+  C4.lift = 0;
+  C4.rs = 0;
+  C4.mn = 0;
+}
+const iB = (x, y) => [IB.x + x, IB.y + y],
+  bS4 = (t, c = 'b_sit') => {
+    // hrdina na prednom sedadle
+    Object.assign(TR, { x: IB.x - 0.84, y: IB.y - 1.93, yaw: PI / 2 - 0.32 });
+    BOY.g.visible = true;
+    sample(c, t % clips[c].end, P1, TR);
+    P1.h.z -= 0.03;
+  },
+  FC4D = [
+    {
+      d: 5.4,
+      say: [[1.5, 'drv', 'Hold on, kids! Flat tire!']],
+      on() {
+        music(null);
+        BU.stopg = 1;
+        BU.look = 0;
+        C4.k = 0;
+      },
+      run(t) {
+        bS4(t);
+        if (t > 0.9 && !C4.k) {
+          C4.k = 1;
+          snd.thud(1.4);
+          snd.noise(0.5, 260, 1, 0.8);
+          snd.noise(1.8, 1900, 0.3, 0.8, 0.2, 0.2);
+          G.jolt = 1;
+        }
+        if (t > 0.9 && t < 3.6) {
+          G.jolt = max(G.jolt || 0, 0.16);
+          P1.h.x += 0.012 * sin(t * 31);
+        }
+      },
+      cam(t, u) {
+        const k = t > 0.9 && t < 3.6 ? 0.02 * sin(t * 37) : 0;
+        xyW([...iB(0.25, 0.4), 1.62 + k], [...iB(-0.35, -2.3), 1.05], 56, 1.2);
+        return null;
+      },
+    },
+    {
+      d: 5.2,
+      say: [[0.8, 'drv', 'Great. Thirty two years and I still hate Mondays.']],
+      on() {
+        c4Side();
+      },
+      run(t) {
+        him1(9.55, Y4 - 1.0, 0.2, t);
+        dv4('dr_shrg', t);
+      },
+      cam(t, u) {
+        xyW([8.6, Y4 + 5.6 - 0.4 * u, -1.45], [10.4, Y4 + 2.6, -1.85], 48, 0.8);
+        return null;
+      },
+    },
+    {
+      d: 4.4,
+      say: [[0.5, 'kid', "Do you need help? I'm good with tools."]],
+      run(t) {
+        him1(9.7, Y4 + 1.95, PI - 0.15, t);
+        dv4('dr_idle', t, ...R4.d, 0.1);
+      },
+      cam(t, u) {
+        const z = floorZ(9.7, Y4 + 1.95);
+        xyW([9.35, Y4 + 3.15, z + 1.3], [9.7, Y4 + 1.95, z + 1.05], 40 - 4 * u, 0.5);
+        return ['b', 1.6];
+      },
+    },
+    {
+      d: 7.4,
+      say: [[0.4, 'drv', 'Really, boss? Then go to the luggage compartment. Bring the big jack, five tonnes, and the air wrench.']],
+      run(t) {
+        him1(9.7, Y4 + 1.95, PI - 0.15, t);
+        dv4(t < 3 ? 'dr_talk' : 'dr_point', t, ...R4.d, 0.1);
+      },
+      cam(t, u) {
+        const z = floorZ(9.7, Y4);
+        xyW([9.25, Y4 + 1.55, z + 1.35], [9.75, Y4 + 3.75, z + 1.4], 42 - 3 * u, 0.5);
+        return [2.2, 1.1];
+      },
+    },
+  ];
+function c4Side() {
+  // postaví scénu pri ceste
+  c4BusMk();
+  C4.rs = 1;
+  C4.hat = C4.got = 0;
+  busSet('flat');
+  BU.v = 0;
+  BU.sit = null;
+  BU.stopg = BU.arr = 0;
+  roomHide(false);
+  c1Move(0);
+  xtBuild();
+}
+function c4RsM() {
+  const h = (x, y, z) => [x, y, floorZ(x, y) + z];
+  return !C4.got ? h(10.35, Y4 + 0.1, 1.15) : h(...R4.d, 1.95);
+}
+async function c4Flat() {
+  C4.bz = 1;
+  G.c4 = 16;
+  c4Step(16);
+  try {
+    await loadC1();
+  } catch {}
+  film(FC4D, () => {
+    C4.bz = 0;
+    c4Side();
+    Object.assign(TR, { x: 9.55, y: Y4 + 1.6, yaw: 0 });
+    G.camY = PI;
+    G.fz = floorZ(TR.x, TR.y);
+    go('walk', 0.2);
+    cutK = null;
+    ui();
+  });
+}
+acts.push(
+  ...[
+    {
+      id: 'c4h1',
+      z: 'str',
+      text: () => (C4.hat ? 'Take the jack and the air wrench' : 'Open the luggage compartment'),
+      ok: () => G.c4 === 16 && !!C4.rs && !C4.got && !C4.bz,
+      pos: () => [10.55, Y4 + 0.1, floorZ(9.8, Y4) + 0.85],
+      run: () =>
+        walkTo(
+          10.0,
+          Y4 + 0.1,
+          PI / 2,
+          () =>
+            doAct({
+              clip: 'c_reach',
+              dur: 1.3,
+              fol: 1,
+              on: [
+                [
+                  0.6,
+                  () => {
+                    if (!C4.hat) {
+                      C4.hat = 1;
+                      snd.latch();
+                      snd.tone(180, 0, 0.4, 0.05, 'sawtooth', 240);
+                    } else {
+                      snd.rattle();
+                      give('jack5');
+                      give('airw');
+                      C4.got = 1;
+                    }
+                  },
+                ],
+              ],
+              end: () => {
+                C4.got ? kid('The jack and the wrench. Together they weigh more than me.') : 0;
+                ui();
+              },
+            }),
+          1,
+        ),
+      toy: 1,
+    },
+    {
+      id: 'c4h2',
+      z: 'str',
+      text: () => 'Help the driver',
+      ok: () => G.c4 === 16 && !!C4.got && !C4.bz,
+      pos: () => [R4.d[0], R4.d[1], floorZ(...R4.d) + 1.35],
+      run: () => c4Work(),
+      toy: 1,
+    },
+    {
+      id: 'c4hd',
+      z: 'cup',
+      text: () => 'Put on the hoodie',
+      ok: () => G.c4 === 2 && !WT.on && !SH.in,
+      pos: () => [...WLKR, 1.1],
+      run: () => {
+        wrdOpen(() => {
+          snd.cloth(0.9, 0.2);
+          setTimeout(
+            () => {
+              c4Step(3);
+              c4Wear(0);
+              kid("Hood up. Now I'm nobody. As usual.");
+            },
+            TEST ? 5 : 1300,
+          );
+        }, 2200);
+      },
+      toy: 1,
+    },
+  ].map(mkAct),
+);
+// minihra: uťahovák a hever
+function c4Work() {
+  C4.bz = 1;
+  C4.mn = 1;
+  CE.van = 1;
+  CE.bx = 0;
+  ceDom();
+  const z = floorZ(10.2, Y4),
+    H = (c) => [R4.h[0] - 0.05, R4.h[1] + 0.02, PI / 2, c],
+    wr = C4.wr,
+    jk = C4.jk,
+    [wx, wy] = R4.w,
+    dr = (c, y = 0.62, p = R4.d) => (C4.dc = [c, ...p, y]);
+  if (G.inv) ((G.inv.jack5 = 0), (G.inv.airw = 0));
+  ceS(async () => {
+    dr('dr_point');
+    wr.visible = true;
+    C4.hose.visible = true;
+    wr.position.set(wx - 0.36, wy, z + 0.42);
+    wr.rotation.set(0, 0, 0);
+    cin(H('c_hold'), shot([8.7, Y4 + 1.2, z + 1.35], [10.6, Y4 + 2.6, z + 0.62], 46));
+    await ln4('drv', 'Good. Wrench on the wheel nut, boss. Hold it tight.');
+    const w = { h: 0, a: 0, s: 0 };
+    await mini({
+      title: ' ',
+      btn: [['Air wrench (hold E)', 'a']],
+      h: H('c_hold'),
+      cam: () => {
+        CAM([9.55, Y4 + 1.75, z + 0.98], [10.75, wy + 0.02, z + 0.48], 42, 0.4 + w.h);
+        return null;
+      },
+      tick(dt) {
+        const on = CE.k.a;
+        if (on) {
+          w.h += dt * 0.125;
+          wr.position.y = wy + 0.004 * sin(G.time * 190);
+          wr.rotation.x = 0.03 * sin(G.time * 160);
+          G.jolt = max(G.jolt || 0, 0.05);
+          if ((w.s -= dt) < 0) {
+            w.s = 0.055;
+            snd.tone(128 + 40 * w.h, 0, 0.05, 0.11, 'sawtooth');
+            snd.noise(0.05, 2600, 0.2, 1.1);
+          }
+          if (w.h > 0.35 && Math.random() < dt * (6 + 26 * w.h)) c4Sm(0, wx - 0.36, wy, z + 0.5, 0.7 + w.h);
+          if (w.h > 0.4 && !w.l) {
+            w.l = 1;
+            V('kid', "It's smoking. Is it supposed to smoke?", null);
+          }
+        } else w.h = max(0, w.h - dt * 0.04);
+        $('cet').textContent = w.h < 0.12 ? 'Loosen the wheel nut' : w.h < 0.4 ? 'The nut does not move. Too weak!' : w.h < 0.75 ? 'It is getting hot...' : 'IT IS BURNING!';
+        $('cep').className = w.h > 0.6 ? '' : 'hot';
+        $('cep').style.width = clamp(w.h) * 100 + '%';
+        if (w.h >= 1 || TSL) mEnd('ok');
+      },
+    });
+    $('cep').className = '';
+    // hrdina ho odhodí a začne horieť
+    C4.hose.visible = false;
+    C4.fly = { t: 0, a: [wr.position.x, wr.position.y, wr.position.z], b: [9.0, Y4 + 0.5, floorZ(9, Y4) + 0.06] };
+    CE.h = H('f_hurl');
+    CE.t = 0;
+    CE.cam = shot([8.0, Y4 + 3.6, z + 1.35], [9.7, Y4 + 1.6, z + 0.6], 54);
+    CE.ct = 0;
+    await ln4('kid', 'Hot! Hot! Hot!');
+    CE.h = [R4.h[0] - 0.15, R4.h[1], -PI / 2 - 0.5, 'f_cower'];
+    dr('dr_point', -2.6);
+    await ln4('drv', "Throw it away! Forget the nut. Let's try the jack.");
+    await blk(1, 450);
+    C4.fly.f = 1;
+    jk.visible = true;
+    C4.lift = 0;
+    jk.position.set(R4.j[0], R4.j[1], -2.75);
+    const J = [R4.j[0] - 0.62, R4.j[1] + 0.05, PI / 2, 'c_flsit'],
+      j = { n: 0, l: '', a: 0 };
+    dr('dr_idle', 0.9, [9.55, Y4 + 3.1]);
+    cin(J, shot([8.9, Y4 - 0.1, z + 0.85], [10.5, Y4 + 1.4, z + 0.3], 46));
+    await blk(0, 300);
+    await mini({
+      title: ' ',
+      btn: [
+        ['Pump up (A)', 'l'],
+        ['Pump down (D)', 'r'],
+      ],
+      h: J,
+      cam: () => {
+        CAM([9.0, Y4 + 0.1, z + 0.72], [10.6, Y4 + 1.42, z + 0.22], 40 - j.n * 0.5, 0.4);
+        return null;
+      },
+      tick(dt) {
+        for (const k of ['l', 'r'])
+          if (CE.kp[k] && j.l !== k) {
+            j.l = k;
+            j.a = k === 'l' ? 1 : 0;
+            if (k === 'r') {
+              j.n++;
+              snd.tone(90 + j.n * 4, 0, 0.22, 0.12, 'sawtooth', 70);
+              snd.noise(0.2, 420, 0.25, 1);
+              if (j.n > 9) snd.tone(620 + 40 * j.n, 0.05, 0.3, 0.03, 'sawtooth', 500);
+            } else snd.noise(0.12, 900, 0.12, 1.2);
+          }
+        C4.lift = lerp(C4.lift, j.n * 0.0032, 1 - exp(-dt * 8));
+        C4.jh.rotation.y = lerp(C4.jh.rotation.y, j.a ? 0.55 : -0.12, 1 - exp(-dt * 12));
+        C4.jp.position.z = 0.27 + C4.lift * 0.9;
+        C4.jt.position.z = 0.36 + C4.lift * 0.9;
+        if (j.n === 6 && !j.s) {
+          j.s = 1;
+          V('kid', "It's going up! Two centimetres. Three.", null);
+        }
+        $('cet').textContent = 'Lifted: ' + (C4.lift * 100).toFixed(1) + ' cm' + (j.n > 9 ? ' · The jack is bending!' : ' · press A and D in turns');
+        $('cep').className = j.n > 9 ? '' : 'hot';
+        $('cep').style.width = (j.n / 15) * 100 + '%';
+        if (j.n >= 15 || TSL) mEnd('ok');
+      },
+    });
+    $('cep').className = '';
+    // praskne
+    snd.tone(1700, 0, 0.12, 0.3, 'square', 300);
+    snd.noise(0.5, 3400, 0.9, 0.9);
+    snd.thud(1.6);
+    G.jolt = 1;
+    C4.lift = -0.012;
+    C4.jt.position.z = 0.3;
+    C4.jp.position.z = 0.2;
+    C4.jp.rotation.set(PI / 2 + 0.5, 0.3, 0);
+    for (let i = 0; i < 9; i++) c4Sm(0, R4.j[0], R4.j[1], z + 0.15, 1.1);
+    cin([R4.j[0] - 1.15, R4.j[1], PI / 2, 'c_flsit'], shot([8.5, Y4 + 3.4, z + 1.15], [10.0, Y4 + 1.5, z + 0.35], 50));
+    dr('dr_point', 0.9, [9.55, Y4 + 3.1]);
+    await ln4('drv', 'Get back, boss!');
+    await slp(0.6);
+    CE.cam = shot([9.6, Y4 + 0.75, z + 0.4], [10.6, Y4 + 1.4, z + 0.12], 34);
+    CE.ct = 0;
+    await slp(1.6);
+    unlockM();
+    await ceWin(
+      `<div class="v4c"><h2>Why it could not work</h2><p>A bus is not a car. Ordinary tools are not enough:</p><ul><li>The jack must be rated for <b>at least 12 tonnes</b>. This one was made for 5.</li><li>One bus wheel with the rim can weigh <b>up to 120 kg</b>.</li><li>The wheel nuts need a <b>big pneumatic wrench</b> for trucks.</li></ul><p>Never crawl under a vehicle that stands only on a jack.</p><button class="ok">Got it</button></div>`,
+      (e, ok) => {
+        const b = e.querySelector('.ok');
+        b.onclick = () => ok(1);
+        b.focus({ preventScroll: true });
+        if (TSL) setTimeout(() => ok(1), 5);
+      },
+    );
+    cin([9.7, Y4 + 1.9, PI - 0.1, 'idle'], shot([8.9, Y4 + 1.4, z + 1.4], [9.7, Y4 + 3.2, z + 1.35], 46));
+    dr('dr_shrg', 0.1, [9.65, Y4 + 3.3]);
+    await ln4('drv', "That's it. I'll call another bus. And a very expensive mechanic.");
+    await blk(1, 700);
+    C4.mn = 0;
+    CE.van = 0;
+    CE.h = CE.cam = null;
+    C4.dc = null;
+    jk.visible = wr.visible = false;
+    C4.fly = null;
+    film(FC4E, c4ToSch);
+  });
+}
+const b2At = (y) => {
+    C4.b2.visible = true;
+    C4.b2.position.set(BXx, y, -2.765);
+    C4.b2.rotation.set(0, 0, 0);
+  },
+  FC4E = [
+    {
+      d: 5.6,
+      say: [[2.0, 'kid', 'Five more minutes. In my dream nobody hits me.']],
+      on() {
+        c4BusOff();
+        BU.look = 0;
+        busSet('ride');
+        BU.rk = 1;
+        BU.v = 0;
+        BU.stopg = 1;
+        title_('40 minutes later', 'Still waiting');
+      },
+      run(t) {
+        BU.v = 0;
+        bS4(t * 0.5, 'b_sad');
+        sample('b_sad', 2.6 + 0.12 * sin(t * 1.1), P1, TR);
+        P1.h.z -= 0.05;
+        if (t > 1 && t < 1.05) snd.noise(1.2, 300, 0.12, 1.2, 0, 0.5);
+      },
+      cam(t, u) {
+        xyW([...iB(0.05, -2.75), 1.18], [...iB(-0.82, -1.92), 0.92], 40 - 4 * u, 0.3);
+        return ['b', 1.6];
+      },
+    },
+    {
+      d: 5.0,
+      on() {
+        c4Side();
+        C4.hat = 0;
+        horn();
+      },
+      run(t, u, dt) {
+        const k = 1 - (1 - min(1, t / 3.8)) ** 2;
+        him1(9.6, Y4 + 1.6, PI, t);
+        dv4('dr_idle', t, 9.4, Y4 + 4.4, PI);
+        b2At(lerp(Y4 + 44, Y4 + 12.5, k));
+        if ((C4.en = (C4.en || 0) - dt) < 0) {
+          C4.en = 0.2;
+          snd.noise(0.3, 150, 0.3 * (1.1 - k), 0.8, 0, 0.2);
+        }
+        for (const w of C4.b2.children) if (abs(w.position.z - 0.5) < 0.01 && abs(abs(w.position.x) - 1.08) < 0.02) w.rotation.x += dt * 10 * (1 - k);
+      },
+      cam(t, u) {
+        xyW([7.9, Y4 + 1.0, -1.0], [11.2, Y4 + 13 - 2 * u, -1.5], 52, 0.8);
+        return null;
+      },
+    },
+    {
+      d: 5.6,
+      say: [[0.4, 'drv', 'Everybody out! The new bus is here!']],
+      run(t, u) {
+        b2At(Y4 + 12.5);
+        const s = t * 1.15;
+        FM_.ph = (t / 0.95) % 0.98;
+        Object.assign(TR, { x: 9.45, y: Y4 + 0.6 + s, yaw: PI });
+        BOY.g.visible = true;
+        sample('walk', FM_.ph, P1, TR);
+        dv4('dr_point', t, 8.75, Y4 + 3.2, 2.2);
+        C4.k4.forEach((C, i) => {
+          const w = ['k1', 'g1', 'g2'][i];
+          pose1(C, w + '_walk', t * 0.98 + i * 0.3, 9.55 + (i % 2) * 0.55, Y4 + 2.0 + i * 1.1 + s, PI, undefined);
+        });
+      },
+      cam(t, u) {
+        xyW([8.0 - 0.3 * u, Y4 + 9.8, -0.9], [9.8, Y4 + 4.2 + 1.5 * u, -1.8], 52, 0.8);
+        return null;
+      },
+    },
+    {
+      d: 4.2,
+      on() {
+        for (const C of C4.k4) C.g.visible = false;
+        snd.noise(0.8, 1900, 0.14, 0.6, 0, 0.1);
+      },
+      run(t, u, dt) {
+        hidB();
+        him1(9.45, Y4 + 1.6, PI, t);
+        C4.dv.g.visible = false;
+        b2At(Y4 + 12.5 - 1.5 * t * t);
+        if ((C4.en = (C4.en || 0) - dt) < 0) {
+          C4.en = 0.2;
+          snd.noise(0.3, 130 + 40 * t, 0.3, 0.8, 0, 0.2);
+        }
+        BU.out.position.x = BXx;
+      },
+      cam(t, u) {
+        xyW([8.3, Y4 - 9.5, -1.2], [12.0 + 1.2, Y4 + 2 - 4 * u, -1.5], 56, 0.8);
+        return null;
+      },
+    },
+  ];
+async function c4ToSch() {
+  C4.bz = 1;
+  $('fade').classList.add('on');
+  go('dett', 0);
+  C1.stay = 1;
+  c4BusOff();
+  busSet('sch');
+  G.c4 = 17;
+  save();
+  await c4Eng();
+}
+// ---- 8. angličtina v 103
+const R3 = 21,
+  him3 = (c, t) => bi(HS[0] + R3, HS[1], HS[2], t, c),
+  gS3 = (fx) =>
+    gp(
+      GSEAT.map((s) => {
+        const q = SEATS(s);
+        return [q[0] + R3, q[1], q[2]];
+      }),
+      fx,
+    ),
+  FJ3 = (a, b, f, s) => FJ([a[0] + R3, a[1], a[2]], [b[0] + R3, b[1], b[2]], f, s),
+  // cvrnkutie do hlavy: hlava sa trhne
+  flk = (t, T_) => {
+    him3('s_bored', t);
+    for (const [i, a] of T_.entries()) {
+      const k = t - a;
+      if (k > 0 && k < 0.7) {
+        sample('s_hitn', 0.05 + k * 1.15, P2, TR);
+        mix(P1, P2, 0.85 * (1 - ss(0.35, 0.7, k)));
+        if (C4.fk !== i + a) {
+          C4.fk = i + a;
+          snd.tone(1250, 0, 0.03, 0.12, 'square', 500);
+          snd.thud(0.2);
+          G.jolt = 0.14;
+        }
+      }
+    }
+  },
+  KV3 = () => GN.m[0].T,
+  FC4S = [
+    {
+      d: 6.2,
+      say: [[1.5, 'harp', "You're late, all of you. Sit down. English, past simple."]],
+      on() {
+        mkFx();
+        music(null);
+        chalk(['ENGLISH', 'Past simple']);
+        title_('First period', 'Room 103');
+        for (const q of PL.les()) {
+          const p = q.slice(1);
+          p[0] += R3;
+          put_(nd(q[0]), p);
+        }
+        act_(['wrt', 'bor', 'wrt', 'wrt']);
+        gS3(['bor', 'bor', 'wrt']);
+        put_(nd('harp'), [-13.7 + R3, -4.9, PI / 2, 0, 'talk']);
+        nd('harp').tk = 6;
+        C4.fk = 0;
+      },
+      run(t) {
+        him3('s_write', t);
+      },
+      cam(t, u) {
+        FJ3([-6.6 - 0.5 * u, -3.0, 1.95], [-12.6, -6.0, 0.95], 56, 0.8);
+        return [5.5, 0.3];
+      },
+    },
+    {
+      d: 4.4,
+      say: [[0.4, 'harp', 'Edward. Give me a sentence in the past.']],
+      run(t) {
+        him3('s_bored', t);
+        nd('harp').act = 'pnt';
+      },
+      cam(t, u) {
+        FJ3([-12.35, -5.4, 1.42], [-13.7, -4.9, 1.42], 40 - 3 * u, 0.5);
+        return [1.4, 1.4];
+      },
+    },
+    {
+      d: 3.6,
+      say: [[0.6, 'kid', 'Yesterday was better.']],
+      run(t) {
+        him3('b_sit', t);
+      },
+      cam(t, u) {
+        FJ3([HS[0] - 1.0, HS[1] + 0.5, 1.18], [HS[0] + 0.05, HS[1], 1.03], 36 - 2 * u, 0.4);
+        return ['b', 1.7];
+      },
+    },
+    {
+      d: 3.2,
+      say: [[0.4, 'harp', 'Correct. And very sad.']],
+      on() {
+        nd('harp').act = 'talk';
+        nd('harp').tk = 2.5;
+      },
+      run(t) {
+        him3('s_write', t);
+      },
+      cam(t, u) {
+        FJ3([-12.1, -4.2, 1.4], [-13.7, -4.9, 1.42], 38, 0.5);
+        return [1.7, 1.3];
+      },
+    },
+    {
+      d: 5.2,
+      say: [[1.5, 'b1', 'Hey, zero. Is anybody home?']],
+      on() {
+        put_(nd('harp'), [-14.45 + R3, -5.6, -PI / 2, 0, 'chalk']);
+        gS3(['pns', 'bor', 'lgs']);
+        C4.fk = 0;
+      },
+      run(t) {
+        flk(t, [0.9, 3.9]);
+      },
+      cam(t, u) {
+        FJ3([HS[0] - 0.55, HS[1] - 1.05, 1.28], [HS[0] + 0.62, HS[1] + 0.05, 1.04], 44 - 3 * u, 0.5);
+        return ['b', 1.0];
+      },
+    },
+    {
+      d: 5.0,
+      say: [[1.0, 'kid', "Don't turn around. Don't turn around."]],
+      on() {
+        snd.heart(5);
+        C4.fk = 0;
+      },
+      run(t) {
+        flk(t, [0.5, 2.0, 3.4]);
+      },
+      cam(t, u) {
+        FJ3([HS[0] - 0.85, HS[1] + 0.12, 1.1], [HS[0] + 0.1, HS[1], 1.04], 32 - 4 * u, 0.35);
+        return ['b', 2.1];
+      },
+    },
+    {
+      d: 4.8,
+      say: [[0.5, 'b1', 'It sounds empty. Listen!']],
+      on() {
+        gS3(['pns', 'lgs', 'lgs']);
+        act_(['lgs', 'wrt', 'lgs']);
+        C2.lgh = 1;
+        lghS();
+        C4.fk = 0;
+      },
+      run(t) {
+        flk(t, [2.4, 2.9, 3.4]);
+      },
+      cam(t, u) {
+        const g = KV3();
+        FJ([g.x - SX - 1.0, g.y + 0.78, 1.26], [g.x - SX, g.y, 1.08], 42 - 3 * u, 0.5);
+        return [1.25, 1.3];
+      },
+    },
+    {
+      d: 5.8,
+      say: [
+        [0.4, 'harp', 'Kevin, is there a problem?'],
+        [2.7, 'b1', "No, Ms. Harper. I'm helping him think."],
+      ],
+      on() {
+        C2.lgh = 0;
+        put_(nd('harp'), [-13.9 + R3, -5.3, PI / 2, 0, 'pnt']);
+        gS3(['wrt', 'bor', 'wrt']);
+        act_(['wrt', 'bor', 'wrt']);
+      },
+      run(t) {
+        him3('s_bored', t);
+      },
+      cam(t, u) {
+        t < 2.5 ? FJ3([-12.4, -4.5, 1.42], [-13.9, -5.3, 1.42], 40, 0.5) : FJ3([HS[0] - 0.9, HS[1] + 0.95, 1.35], [HS[0] + 0.9, HS[1], 1.06], 44, 0.5);
+        return t < 2.5 ? [1.6, 1.3] : [2.0, 0.9];
+      },
+    },
+    {
+      d: 5.4,
+      say: [[1.3, 'kid', 'I have to hold out. Just hold out.']],
+      on() {
+        put_(nd('harp'), [-14.45 + R3, -5.6, -PI / 2, 0, 'chalk']);
+        gS3(['pns', 'lgs', 'bor']);
+        C4.fk = 0;
+        snd.heart(5);
+      },
+      run(t) {
+        flk(t, [0.6, 4.2]);
+      },
+      cam(t, u) {
+        FJ3([HS[0] - 0.72, HS[1] - 0.2, 1.08], [HS[0] + 0.08, HS[1], 1.05], 31 - 5 * u, 0.3);
+        return ['b', 2.3];
+      },
+    },
+    {
+      d: 5.6,
+      say: [[0.8, 'kid', 'Not today, Kevin. First the little one.']],
+      on() {
+        gS3(['lgs', 'lgs', 'bor']);
+      },
+      run(t) {
+        him3('s_bored', t);
+        const m = GN.m[2].T;
+        t > 2.2 && c4Dt4([m.x, m.y, 1.55], 0.2);
+      },
+      cam(t, u) {
+        const m = GN.m[2].T;
+        t < 2.4 ? FJ3([HS[0] - 0.7, HS[1] - 0.3, 1.1], [HS[0] + 0.08, HS[1], 1.05], 32, 0.3) : FJ([m.x - SX - 1.15, m.y - 0.7, 1.3], [m.x - SX, m.y, 1.06], 42 - 5 * u, 0.4);
+        return t < 2.4 ? ['b', 2.1] : [1.35, 1.4];
+      },
+    },
+  ];
+async function c4Eng() {
+  C4.bz = 1;
+  $('fade').classList.add('on');
+  say('Loading the school...', 12);
+  try {
+    if (!SH.ready) await loadSchool();
+    await loadC2();
+    if (!GN.m) await loadGang();
+  } catch (e) {
+    console.warn('c4 skola', e);
+  }
+  G.sq = max(10, G.sq || 0);
+  await schoolArrive(1);
+  say('', 0.1);
+  SH.day.les = 1;
+  SH.nof = 0;
+  G.clk = 500;
+  SH.ph = 'les';
+  SH.g = 'off';
+  C4.r3 = 1;
+  Object.assign(TR, { x: SX + HS[0] + R3, y: HS[1], yaw: HS[2] });
+  if (SH.brd) SH.brd.position.x += R3;
+  // schoolArrive ešte dobieha odchod zo zatmenia
+  film(FC4S, () => {
+    C4.r3 = 0;
+    if (SH.brd) SH.brd.position.x -= R3;
+    C4.dt = 0;
+    c4Mrk().visible = false;
+    c4End();
+  });
+  C4.bz = 0;
+}
+function c4End() {
+  bell();
+  Object.assign(TR, { x: SX + 7.2, y: -1.2, yaw: PI });
+  SH.ph = '';
+  G.clk = 545;
+  gangHide();
+  phase();
+  G.c4 = 20;
+  go('walk', 0.2);
+  cutK = null;
+  title_('Chapter 4', 'To be continued');
+  resp(8, 'you held out');
+  save();
+  ui();
+}
+// ---- každý snímok
+function c4Tick(dt) {
+  c4Tee();
+  const s = G.st,
+    z4 = /^(menu|intro|title)$/.test(s);
+  if (z4) {
+    c4Bar(null);
+    $('c4s').hidden = true;
+    if (C4.on_) {
+      C4.on_ = 0;
+      gOff();
+      lens_(0);
+      c4BusOff();
+      if (C4.room) C4.room.visible = false;
+      if (C4.hg) C4.hg.visible = false;
+      for (const k in C4.R) for (const n of [].concat(C4.R[k])) n.C.g.visible = n.bl.visible = false;
+      if (C4.r3) {
+        C4.r3 = 0;
+        SH.brd.position.x -= R3;
+      }
+      if (C1.ready && C1.N.kel) C1.N.kel.film = 0;
+      k4Fl(0);
+      Object.assign(C4, { tl: null, bz: 0, mn: 0, fa: 0, rm: 0, sus: 0, dt: 0, fw_: 0, dc: null, fly: null, cup: null, gd1: 0 });
+      BU.wh && (BU.wh[2].scale.z = 1);
+      for (const p of C4.sm || []) p.t = 9;
+      c4Wear(dt);
+    }
+    return;
+  }
+  // začiatok kapitoly: voľný deň po stráženej noci
+  if (!G.c4 && G.bs === 20 && s === 'walk' && !WT.on && !CE.on && !FW.on && !CP.on && !PO.on && !SH.in && G.clk > 425 && G.clk < 1150 && !CP.mv) {
+    G.day = Math.ceil((G.day || 1) / 7) * 7;
+    G.clk = 840;
+    lifeReset();
+    title_('Chapter 4', 'Hood up');
+    c4Step(1, "No school today. Let's see what lives out there.");
+  }
+  C4.sick = 0;
+  if (!c4On() && !C4.on_) return;
+  C4.on_ = 1;
+  c4Wear(dt);
+  c4SmT(dt);
+  if (C4.dt > 0) C4.dt--;
+  if (!c4On()) return;
+  if (C4.cafT) C4.cafT(dt);
+  const n = G.c4,
+    wk = s === 'walk' && !C4.bz && !CP.mv && !WT.bk && !FW.ld;
+  // ďalekohľad: bocian a srnka, potom partia
+  if (n === 1 && s === 'scope' && OUT) {
+    const T_ = OUT.targets,
+      f = T_[1].found && T_[2].found;
+    C4.sc = (C4.sc || 0) + (f ? dt : 0);
+    if (T_[3].found || C4.sc > 2.4) {
+      G.gang = 0;
+      c4Scope();
+    }
+  }
+  if (n === 5 && !FW.on && WT.on && WT.fr === 'twn' && WT.ready) tl4Tick(dt);
+  else if (n !== 5 && C4.R.twn && !(s === 'film' && FM_.S === FC4B)) for (const q of C4.R.twn) if (q.C.g.visible) q.C.g.visible = q.bl.visible = false;
+  if (n >= 8 && n <= 11 && wk && !FW.on && WT.on) {
+    c4Bar(null);
+    if (n === 11) {
+      c4Clk(1415);
+      C4.fw_ = 0;
+      c4Step(12, 'Midnight. Now home. Quietly.');
+    } else G.c4 = 7;
+  }
+  if ((n === 12 || n === 13) && wk && !WT.on && !FW.on && !SH.in && /^(ves|liv|kit|hall)$/.test(zoneOf(TR.x, TR.y))) c4Kel();
+  if (n === 14 && G.clk > 415 && G.clk < 700 && G.day % 7 === 1 && s === 'walk') c4Step(15, 'School. Kevin, Rusty and Micky. All in one building.');
+  if (n === 15 && BU.st === 'ride' && BU.rk && BU.d > 70 && /^(walk|busr)$/.test(s) && !C4.bz) c4Flat();
+  if (n === 16 && wk && !C4.rs && BU.ready && LF.strt) {
+    c4Side();
+    Object.assign(TR, { x: 9.55, y: Y4 + 1.6, yaw: 0 });
+    cutK = null;
+    ui();
+  }
+  if (n === 17 && wk && !SH.in) c4Eng();
+  c4Way();
+  // hranie chorého
+  if (plIn('hos')) {
+    const a = n >= 9 && n <= 11 && s === 'walk' && !CE.busy;
+    $('c4s').hidden = !a || PCM.on;
+    C4.sick = a && (C4.sk || C4.kf) ? 1 : 0;
+  } else {
+    $('c4s').hidden = true;
+    if (n !== 5 && $('c4h') && !$('c4h').hidden) c4Bar(null);
+  }
+  // autobus pri ceste
+  if (C4.rs) {
+    c4BusPos();
+    if (C4.dc) dv4(C4.dc[0], CE.t || 0, C4.dc[1], C4.dc[2], C4.dc[3]);
+    else if (s !== 'film' && !C4.mn) dv4('dr_idle', G.time || 0, ...R4.d, 0.62 + 2);
+    const f = C4.fly;
+    if (f) {
+      f.t += dt;
+      const k = min(1, f.t / 0.7);
+      C4.wr.position.set(lerp(f.a[0], f.b[0], k), lerp(f.a[1], f.b[1], k), lerp(f.a[2], f.b[2], k) + 0.9 * 4 * k * (1 - k) * 0.6);
+      C4.wr.rotation.set(k * 5, k * 1.57 + (k === 1 ? 0 : 0), k * 7);
+      if (k >= 1 && !f.d) {
+        f.d = 1;
+        snd.thud(0.7);
+        snd.rattle();
+      }
+      if (k >= 1 && f.t < 16 && (f.n = (f.n || 0) - dt) < 0) {
+        f.n = 0.05;
+        c4Sm(1, f.b[0], f.b[1], f.b[2] + 0.05, 1);
+        if (Math.random() < 0.3) c4Sm(0, f.b[0], f.b[1], f.b[2] + 0.3, 1.2);
+        if (Math.random() < 0.15) snd.noise(0.3, 900, 0.08, 0.6);
+      }
+    }
+  }
+  if (C4.mn) {
+    CE.t += dt;
+    CE.ct = (CE.ct || 0) + dt;
+    if (CE.wt) {
+      CE.wt[0] -= dt;
+      if (CE.wt[0] <= 0) {
+        const w = CE.wt;
+        CE.wt = null;
+        w[1]();
+      }
+    }
+    if (s === 'cem' && CE.mg && !PCM.pau) {
+      CE.mg.t += dt;
+      CE.mg.tick(dt);
+      CE.kp = {};
+    }
+  }
+  // hodený hrnček
+  if (C4.cup && C4.cup.t >= 0) {
+    C4.cup.t += dt;
+    const k = min(1, C4.cup.t / 0.34),
+      m = C4.cup.m;
+    m.visible = true;
+    m.position.set(CFX + lerp(2.05, 2.75, k), lerp(1.95, 0.05, k), lerp(1.55, 1.72, k) + 0.1 * sin(PI * k));
+    m.rotation.set(k * 6, k * 3, 0);
+  }
+  // žltý bod
+  if (C1.ready && C1.mk) {
+    const o = c4Mrk(),
+      p = s === 'walk' && !CE.busy ? c4Mark() : null;
+    if (p) {
+      o.visible = WT.on && !FW.on ? hypot(p[0] - TR.x, p[1] - TR.y) < 90 : abs(p[2] - floorZ(TR.x, TR.y)) < 2.9;
+      o.scale.setScalar(0.34 * (WT.on && !FW.on ? clamp(hypot(p[0] - cam.position.x, p[1] + cam.position.z) / 9, 1, 4) : 1));
+      o.position.set(p[0], p[1], p[2] + 0.05 * sin((G.time || 0) * 3));
+    } else if (!C4.dt) o.visible = false;
+  }
+}
+// hrdina drží stojan s infúziou, chorý sa hrbí a drží si brucho
+function c4Pose() {
+  if (G.st !== 'walk' || !plIn('hos') || !(G.c4 >= 9 && G.c4 <= 11)) return;
+  C4.sa = lerp(C4.sa || 0, C4.sick ? 1 : 0, 0.12);
+  if (C4.sa > 0.02 && clips.f_gut) {
+    sample('f_gut', 0.34 + 0.05 * sin((G.time || 0) * 2.2), P2, TR);
+    const x = P1.h.clone();
+    mix(P1, P2, 0.62 * C4.sa);
+    P1.h.copy(x);
+    P1.h.z -= 0.03 * C4.sa;
+  }
+}
+if (TEST) Object.assign(window, { C4, c4Step, c4Tick, FC4A, FC4B, FC4C, FC4D, FC4E, FC4S });
+//CH4B
 if (TEST)
   Object.assign(window, {
     ADM,
@@ -60874,6 +64290,7 @@ if (TEST) {
     cullIn,
     cullOut,
     dropTrap,
+    XE: (q) => eval(q),
     talkMicky,
     weakGPU,
     GN,

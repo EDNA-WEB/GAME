@@ -71,7 +71,8 @@ export function detailMaterial(material, part, tee) {
   material.onBeforeCompile = function (shader) {
     compile.call(this, shader);
     shader.uniforms.edHigh = highDetail;
-    shader.uniforms.edTee = { value: this.map === tee };
+    // hodnota sa dá zmeniť aj neskôr, keď sa hrdina prezlečie
+    shader.uniforms.edTee = this.userData.ed = { value: this.map === tee };
     const hair = part === 'hair';
     const curl = hair ? `
       float tip = uv.y*uv.y;
