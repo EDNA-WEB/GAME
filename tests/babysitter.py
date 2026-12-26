@@ -19,7 +19,7 @@ def boot(p, w, h):
     return b, pg
 J="""window.W8=ms=>new Promise(r=>setTimeout(r,ms));window.SK_=async(t,f)=>{const o=R.render;R.render=()=>{};for(let i=0;i<t*30;i++){tick(1/30);if(i%15==0)await W8(3);if(f&&f())break}R.render=o;return f?f():1};
 window.RUN=async(id,x,y)=>{if(x!==undefined){TR.x=x;TR.y=y;await SK_(.3)}const a=acts.find(q=>q.id===id);if(!a)return 'niet '+id;const z=zoneOf(TR.x,TR.y);if(!a.z.split(' ').includes(z)||!a.ok())return 'nedostupne '+id+' '+z+' '+a.ok();a.run();await SK_(12,()=>/^(walk|bsv)$/.test(G.st)&&!G.go&&G.t>.3);return id+' -> '+G.st+' bs'+G.bs+' '+zoneOf(TR.x,TR.y)};
-window.FILM=async()=>{await SK_(70,()=>G.st!=='film');return G.st+' '+G.bs+' '+document.getElementById('goal').textContent}
+window.FILM=async()=>{await SK_(190,()=>G.st!=='film');return G.st+' '+G.bs+' '+document.getElementById('goal').textContent}
 window.PTH=(x,y)=>{const p=path(TR.x,TR.y,x,y);return p?p.length:'NEMA CESTU'}"""
 with sync_playwright() as p:
     b,pg=boot(p,480,270);pg.evaluate(J);E=lambda q:print(q[:90],'=>',pg.evaluate(q),flush=True)

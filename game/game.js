@@ -2191,6 +2191,15 @@ const CSD = {
     'A hundred euros. Exactly like on her list.': 'Sto eur. Přesně jako na tom seznamu.',
     'What is wrong with this stupid car?!': 'Co je s tím hloupým autem?!',
     'Drive carefully, Mrs. Grimshaw.': 'Jeďte opatrně, paní Grimshawová.',
+    'Rat! Mrs. Grimshaw forgot her handbag! Take it to her! Now!': 'Kryso! Paní Grimshawová si zapomněla kabelku! Odnes jí ji! Hned!',
+    'What are you staring at, imbecile? This is for you!': 'Co čumíš, imbecile? Tohle je pro tebe!',
+    'Aaah! My ball!': 'Ááá! Můj míč!',
+    'Watch out, you snotty little idiot!': 'Pozor, ty usmrkaný idiote!',
+    'A hundred euros for one evening with that rat. I should have asked for two.':
+      'Sto eur za jeden večer s tou krysou. Měla jsem si říct o dvě stě.',
+    'What is this? Why is it so soft?': 'Co to je? Proč je to tak měkké?',
+    'Brake! Brake, you stupid thing! Brake!': 'Brzdi! Brzdi, ty krámě! Brzdi!',
+    'No. No, no, no! Nooo!': 'Ne. Ne, ne, ne! Néé!',
     'The keys stay in the door. She will think she forgot them.': 'Klíče nechám ve dveřích. Bude si myslet, že je tam zapomněla.',
     'Just like you are about to change.': 'Stejně jako se brzy změníš ty.',
     "And trust me. It won't be pretty.": 'A věř mi. Nebude to hezké.',
@@ -2944,7 +2953,7 @@ const CSD = {
     "Hm. Scratches. Dust. Here's the deal, tiny. Ten euros. And I don't tell Principal Crane where you stole it.":
       'Hm. Škrábance. Prach. Uděláme to takhle, prcku. Deset eur. A já řediteli neřeknu, kde jsi je ukradl.',
     'Gordon shook me upside down.': 'Gordon mě vytřepal hlavou dolů.',
-    'Edward put me on the floor.': 'Edward mě poslal na zem.',
+    'Rusty put me on the floor.': 'Rusty mě poslal na zem.',
     'And now you.': 'A teď ty.',
     'Aww. Is the baby going to cry?': 'Jéé. Miminko bude brečet?',
     'NOT! TODAY!': 'DNESKA! NE!',
@@ -3019,7 +3028,7 @@ const CSD = {
     "One night. I've slept in worse places. At home.": 'Jedna noc. Spal jsem i v horším. Doma.',
     'Morning. Best breakfast of my life. And nobody yelled.': 'Ráno. Nejlepší snídaně v životě. A nikdo neřval.',
     'Alright, Kevin. The machine and I have a few questions.': 'Tak jo, Kevine. Já a přístroj máme pár otázek.',
-    'Hello, Edward. Why are you sweating?': 'Ahoj, Edwarde. Proč se potíš?',
+    'Hello, Rusty. Why are you sweating?': 'Ahoj, Rusty. Proč se potíš?',
     'Micky. Sit still. It only bites liars.': 'Micky. Seď klidně. Kouše jen lháře.',
     'Next question.': 'Další otázka.',
     'Tell me something.': 'Řekni mi něco.',
@@ -3330,7 +3339,7 @@ const CSD = {
     "We have a new student. Come in, don't be shy. Tell the class your name.":
       'Máme nového žáka. Pojď dál, nestyď se. Řekni třídě, jak se jmenuješ.',
     'Great. They found a second target. Hi, Mike.': 'Skvělé. Našli si druhý terč. Čau, Miku.',
-    'My phone! And a teddy bear? Oh, Edward.': 'Můj mobil! A plyšový medvídek? Ale, Edwarde.',
+    'My phone! And a teddy bear? Oh, Rusty.': 'Můj mobil! A plyšový medvídek? Ale, Rusty.',
     'Oh no. No, no, no.': 'Ale ne. Ne, ne, ne.',
     'Room 102. A zoo with a blackboard.': 'Učebna 102. Zoo s tabulí.',
     'Spit balls. How very mature.': 'Žužlané kuličky. To je tak dospělé.',
@@ -3352,7 +3361,7 @@ const CSD = {
     'The brakes are more of a suggestion.': 'Brzdy jsou spíš jen návrh.',
     "Battery's dead. Now it's just a very expensive skateboard.": 'Baterka je vybitá. Teď je to jen strašně drahý skateboard.',
     "Eighty-nine euros for freedom. That's cheap.": 'Osmdesát devět eur za svobodu. To je levné.',
-    "I'd have to sell a kidney for that. Maybe Edward's.": 'Na to bych musel prodat ledvinu. Třeba Edwardovu.',
+    "I'd have to sell a kidney for that. Maybe Rusty's.": 'Na to bych musel prodat ledvinu. Třeba Rustyho.',
     "That won't fit under my jacket. I tried.": 'To se mi pod bundu nevejde. Zkoušel jsem to.',
     'Take this bag to the bus stop on the paper. Quick, the ice cream is melting!':
       'Odvez tuhle tašku na zastávku, co je na papírku. Rychle, taje zmrzlina!',
@@ -7987,7 +7996,7 @@ function turnStep(dt) {
   }
 }
 const spdOf = (n, d) => NSP[n] || d;
-const WHO = { mom: 'Mom', dad: 'Dad', fire: 'Firefighter', dispatch: 'Fire dept', b1: 'Kevin', b2: 'Edward', b3: 'Micky', evka: 'Eva' },
+const WHO = { mom: 'Mom', dad: 'Dad', fire: 'Firefighter', dispatch: 'Fire dept', b1: 'Kevin', b2: 'Rusty', b3: 'Micky', evka: 'Eva' },
   WH = { Mom: 'mom', 'Mom downstairs': 'mom', Dad: 'dad', Firefighter: 'fire', 'Fire dept': 'dispatch' };
 function V(w, t, T, s) {
   if (CE.sa && CE.sa === CE.id && G.st === 'film') return 0.01;
@@ -15129,7 +15138,8 @@ function keyLight() {
   sun.color.copy(KEY.c);
   sun.intensity = KEY.i * (1 + (RN.f || 0) * 2.5);
   if (SF.on) return void (SUNC.k = SUNC.v = 1);
-  sun.target.position.set(TR.x, floorZ(TR.x, TR.y) + 0.7, -TR.y);
+  if (GR.on) sun.target.position.set(GR.c[0], GR.c[2], -GR.c[1]);
+  else sun.target.position.set(TR.x, floorZ(TR.x, TR.y) + 0.7, -TR.y);
   sun.position.set((x / l) * 6, (z / l) * 6, (-y / l) * 6).add(sun.target.position);
   sun.target.updateMatrixWorld();
   sun.updateMatrixWorld();
@@ -15963,7 +15973,7 @@ function menuOff() {
   }
 }
 // ---- bitka
-const FNM = ['Kevin', 'Edward', 'Micky'],
+const FNM = ['Kevin', 'Rusty', 'Micky'],
   CMB = ['jab', 'cross', 'hook'];
 // názov: [začiatok zásahu, dosah, zranenie, reakcia, výpad, koniec reťazenia]
 const MV = {
@@ -17701,7 +17711,7 @@ const LS = {
     ['kid', "One night. I've slept in worse places. At home."],
     ['kid', 'Morning. Best breakfast of my life. And nobody yelled.'],
     ['kid', 'Alright, Kevin. The machine and I have a few questions.'],
-    ['kid', 'Hello, Edward. Why are you sweating?'],
+    ['kid', 'Hello, Rusty. Why are you sweating?'],
     ['kid', 'Micky. Sit still. It only bites liars.'],
     ['kid', 'Next question.'],
     ['kid', 'Tell me something.'],
@@ -19687,7 +19697,7 @@ const nd = (i) => SH.nd[i],
   LT_ = { x: 0, y: 0 };
 function schGoal() {
   const q = G.sq;
-  if (q === 1 && G.lq === 2) return "Open Edward's locker, number 117";
+  if (q === 1 && G.lq === 2) return "Open Rusty's locker, number 117";
   if (q < 10) return c2Goal();
   const L = [
     'Find your locker in the main corridor',
@@ -21119,7 +21129,7 @@ const SAC = [
   ),
   AC_(
     's_ed',
-    () => "Edward's locker, 117",
+    () => "Rusty's locker, 117",
     () => G.sq === 1 && G.lq === 2 && at_(-18.2, -1.2, 0, 0.5),
     P_(-18.2, -1.8, 0, 1.3),
     () => wt(-18.2, -1.12, 0, edLocker),
@@ -21970,7 +21980,7 @@ function gpuLost() {
   store('mr_auto', '1');
   setTimeout(() => location.reload(), 400);
 }
-// ================================================================ v0.10: učebňa 102 (film), Edwardova skrinka, CROWTUBE, šperhák
+// ================================================================ v0.10: učebňa 102 (film), Rustyho skrinka, CROWTUBE, šperhák
 const FJ = (a, b, f, s = 0.8) => CAM([a[0] + SX, a[1], a[2]], [b[0] + SX, b[1], b[2]], f, s),
   HS = SEATS(6),
   EDL = [-18.2, -1.78],
@@ -22078,7 +22088,7 @@ function mkFx() {
     );
     g.add(SFX.du);
   }
-  // vnútro Edwardovej skrinky + dvierka
+  // vnútro Rustyho skrinky + dvierka
   {
     const c = document.createElement('canvas');
     c.width = 384;
@@ -22758,7 +22768,7 @@ const FILM4 = [
   // úspech: otvorená skrinka
   {
     d: 5.6,
-    say: [[1.5, 'kid', 'My phone! And a teddy bear? Oh, Edward.']],
+    say: [[1.5, 'kid', 'My phone! And a teddy bear? Oh, Rusty.']],
     on() {
       snd.latch();
       SFX.in.visible = SFX.dr.visible = true;
@@ -22858,7 +22868,7 @@ function wcAsk() {
   unlockM();
   chalk(['Homework:', 'page 7']);
   $('lest').style.transform = 'scaleX(1)';
-  $('lesq').textContent = "Your phone is in Edward's locker. Get out of here.";
+  $('lesq').textContent = "Your phone is in Rusty's locker. Get out of here.";
   $('leso').innerHTML = '';
   const b = document.createElement('button');
   b.textContent = 'Ask to go to the toilet';
@@ -22891,7 +22901,7 @@ function wcGo() {
         $('fade').classList.remove('on');
         setTimeout(
           () => {
-            if (G.st === 'walk') kid("Empty corridor. Edward's locker is number 117. Let's get my phone back.");
+            if (G.st === 'walk') kid("Empty corridor. Rusty's locker is number 117. Let's get my phone back.");
           },
           TEST ? 5 : 900,
         );
@@ -22935,7 +22945,7 @@ function edLocker() {
     });
   go('stalk', 0.2);
   SH.tk = null;
-  ask("Edward's locker", [
+  ask("Rusty's locker", [
     ['Pick the lock', pickGo],
     ['Watch CROWTUBE again', ctOpen],
     ['Walk away', () => go('walk', 0.2)],
@@ -27847,7 +27857,7 @@ function c2Cry() {
       'Frank: So. Who was it?',
       [
         [
-          'Edward tripped me',
+          'Rusty tripped me',
           'He stuck out his leg. And everybody laughed.',
           'Kid with the big mouth? I scrape gum off his desk. He spells his own name wrong.',
         ],
@@ -28837,7 +28847,7 @@ const FC2buy = [
     d: 7.6,
     say: [
       [0.6, 'kid', 'Gordon shook me upside down.'],
-      [2.9, 'kid', 'Edward put me on the floor.'],
+      [2.9, 'kid', 'Rusty put me on the floor.'],
       [5.0, 'kid', 'And now you.'],
     ],
     on() {
@@ -30588,7 +30598,7 @@ const POAC = [
     () => {
       ask('Who do we put on the machine?', [
         ['Kevin', () => pyGo(2, 0)],
-        ['Edward', () => pyGo(2, 1)],
+        ['Rusty', () => pyGo(2, 1)],
         ['Micky', () => pyGo(2, 2)],
         ['Nobody', () => lockM()],
       ]);
@@ -31672,8 +31682,8 @@ const PYS = [
   },
   {
     w: 'b2',
-    nm: 'Edward',
-    in: 'Hello, Edward. Why are you sweating?',
+    nm: 'Rusty',
+    in: 'Hello, Rusty. Why are you sweating?',
     tip: 'Always nervous. Ignore his pulse. Watch the skin line.',
     L: [
       ["It wasn't me who tripped you.", 0],
@@ -41082,7 +41092,7 @@ const RDL = {
     c2: ['kid', 'The brakes are more of a suggestion.'],
     e1: ['kid', "Battery's dead. Now it's just a very expensive skateboard."],
     v1: ['kid', "Eighty-nine euros for freedom. That's cheap."],
-    v2: ['kid', "I'd have to sell a kidney for that. Maybe Edward's."],
+    v2: ['kid', "I'd have to sell a kidney for that. Maybe Rusty's."],
     v3: ['kid', "That won't fit under my jacket. I tried."],
     j1: ['evka', 'Take this bag to the bus stop on the paper. Quick, the ice cream is melting!'],
     j2: ['kid', "Delivery! Please don't ask why it's wet."],
@@ -48350,6 +48360,7 @@ const crHorn = () => {
     CR.sy = WT.t + 14;
     V(...PLL[k], null);
   };
+var GR = { on: 0 };
 //SFILM0
 // ================================================================ v0.34: film „Šrot": hrdina sa rozlúči so svojím autom a nechá ho zlisovať
 // Súradnice sú na dvore (stred = žeriav); fL(...) ich prevedie na súradnice hrdinu.
@@ -49579,6 +49590,7 @@ function bsLoad() {
     try {
       await wait(R.compileAsync(gr, cam, scene), 15000, 'gcar');
     } catch {}
+    setTimeout(grLoad, 4000);
   })().catch((e) => {
     BS.p = null;
     console.warn('babka', e);
@@ -49725,7 +49737,17 @@ function bsShow(dt) {
     BS.pud.position.set(p[0], p[1], BS.z + 0.013);
     BS.pud.scale.setScalar(BS.ps * (film ? 1.5 : 1));
   }
-  bsDrip(dt, gr && car);
+  bsDrip(dt, gr && car && !GR.on);
+  if (GR.on) {
+    if (car) {
+      BS.bl.position.set(BQP.x, BQP.y, BS.z + 0.03);
+      BS.bl.rotation.order = 'ZYX';
+      BS.bl.rotation.x = -(GR.pit || 0);
+    }
+    BS.pud.visible = false;
+    if (GR.fx) GR.fx();
+    if (GR.hide) BS.g.visible = BS.bl.visible = false;
+  } else BS.bl.rotation.x = 0;
 }
 const BSH = { saw: [5.98, -27.68, -1.6], pl: [6.18, -27.35, -1.8], hide: [6.95, -26.72] };
 function bsDrip(dt, on) {
@@ -50836,9 +50858,14 @@ function bsCaught() {
     title_('22:00', 'Locked in');
   });
 }
-function bsPeep() {
+async function bsPeep() {
   G.bs = 12;
-  film(FB_C, () => {
+  if (!GR.ready)
+    try {
+      await wait(grLoad(), 25000, 'roklina');
+    } catch {}
+  film(GR.ready ? [...FB_C, ...FB_D] : FB_C, () => {
+    grEnd();
     FA.end();
     bsEnd();
   });
@@ -51413,8 +51440,9 @@ const FB_C = [
     },
   },
   {
-    // zelená mláka, naštartuje
-    d: 4.6,
+    // zelená mláka, naštartuje; v diaľke kričí Brenda
+    d: 5.4,
+    say: [[1.1, 'mom', 'Rat! Mrs. Grimshaw forgot her handbag! Take it to her! Now!']],
     on() {
       c1Move(0);
       BS.ps = 0.62;
@@ -51460,41 +51488,2094 @@ const FB_C = [
       return [1.85, 0.8];
     },
   },
-  {
-    // odchádza a necháva zelenú stopu
-    d: 7.6,
-    say: [[3.4, 'kid', 'Drive carefully, Mrs. Grimshaw.']],
-    on() {
-      BS.lamp = 0;
-      BS.st = 0;
-      BS.tn = 0;
-      bsN().C.g.visible = false;
-      for (const o of BS.tr) o.visible = false;
-    },
-    run(t, u, dt) {
-      him1(9.4, -9.6, PI, t);
-      BOY.g.visible = false;
-      const v = 4.2 * ss(0.4, 3.4, t);
-      if (t > 6.7) $('fade').classList.add('on');
-      bsCar(11.75, BQP.y + v * dt, PI / 2);
-      FA.wh(v, dt);
-      FA.eng(dt, max(0.15, 1 - t / 8), 1);
-      const y = BQP.y;
-      if (BS.tn < BS.tr.length && (y - (BS.ty ?? -99) > 0.7 || BS.tn === 0)) {
-        const o = BS.tr[BS.tn % BS.tr.length];
-        BS.tn++;
-        BS.ty = y;
-        o.visible = true;
-        o.position.set(11.95 + 0.12 * sin(BS.tn * 2.1), y - 0.1, BS.z + 0.014);
-        o.scale.setScalar(0.2 + 0.16 * abs(sin(BS.tn * 1.7)));
-      }
-    },
-    cam(t, u) {
-      xyW(SZ(11.2, -18.6, 0.34 + 0.1 * u), SZ(11.95, -8, 0.4), 38, 0.5);
-      return [2.2, 0.55];
-    },
-  },
 ];
+//GOR0
+// ================================================================ v0.38: „Roklina" – odchod pani Grimshawovej, dieťa s loptou, horská cesta, brzdy, zvodidlá
+// Cesta leží ďaleko za mestom (y od 2000). s = metre po ceste, v = do boku (+ vľavo, k rokline).
+Object.assign(GR, { ready: 0, s: 0, v: 0, kmh: 0, pf: [], fx: null, c: [0, 0, 0] });
+const GRY = 2000,
+  GRL = 980,
+  GRX = 816.5, // tu prerazí zvodidlá
+  grU = {
+    uEnv: { value: new THREE.Vector3(0.03, 0.045, 0.085) },
+    uSun: { value: 1 },
+    uHp: { value: new THREE.Vector3() },
+    uHd: { value: new THREE.Vector3(1, 0, 0) },
+    uHi: { value: 0 },
+    uFp: { value: new THREE.Vector3() },
+    uFc: { value: new THREE.Vector3() },
+  };
+// tvar cesty: mierne zákruty, dlhá rovinka a ostrá pravá
+const grK = (s) => (s < 560 ? 0.0085 * sin(s / 33) * ss(0, 40, s) * (1 - ss(520, 560, s)) : s > 800 && s < 875 ? -1 / 24 : 0);
+const grT = (() => {
+  const A = [];
+  let x = 0,
+    y = 0,
+    h = PI / 2;
+  for (let i = 0; i <= GRL + 40; i++) {
+    A.push([x, y, h]);
+    h += grK(i + 0.5);
+    x += cos(h);
+    y += sin(h);
+  }
+  return A;
+})();
+const grZ = (s) => -0.045 * s,
+  grV = (x, y) => {
+    // hladký šum
+    const X = Math.floor(x),
+      Y = Math.floor(y),
+      f = x - X,
+      g = y - Y,
+      H_ = (a, b) => {
+        const q = sin(a * 127.1 + b * 311.7) * 43758.5453;
+        return q - Math.floor(q);
+      },
+      u = f * f * (3 - 2 * f),
+      w = g * g * (3 - 2 * g);
+    return lerp(lerp(H_(X, Y), H_(X + 1, Y), u), lerp(H_(X, Y + 1), H_(X + 1, Y + 1), u), w) * 2 - 1;
+  };
+function rP(s, v = 0, z = 0) {
+  s = clamp(s, 0, GRL + 38);
+  const i = Math.floor(s),
+    f = s - i,
+    A = grT[i],
+    B = grT[i + 1],
+    h = lerp(A[2], B[2], f);
+  return [lerp(A[0], B[0], f) - sin(h) * v, GRY + lerp(A[1], B[1], f) + cos(h) * v, grZ(s) + z, h];
+}
+// výška terénu mimo cesty
+function grH(s, v) {
+  const n = grV(s * 0.09, v * 0.13) * 0.6 + grV(s * 0.31, v * 0.37) * 0.28 + grV(s * 0.9, v * 0.9) * 0.12;
+  if (v < 0) {
+    const d = -v - 3.7;
+    return -0.22 * ss(0, 0.7, d) + (d < 1.2 ? 0 : 6.5 * ss(1.1, 4.4, d) + max(0, d - 3) * 0.62) + n * min(3.4, max(0, d - 1.1) * 1.1);
+  }
+  const d = v - 3.7;
+  const e = min(d, 50) - 1.5;
+  return -0.06 * min(d, 50) - (d < 1.5 ? 0 : e * 0.95 + 9 * ss(1.5, 11, d)) + max(0, d - 58) * 0.62 + n * min(5, max(0, d - 1.4) * 0.8);
+}
+function grM(o) {
+  const m = new THREE.MeshStandardMaterial({ envMap: envs[11], ...o }),
+    re = o.userData?.re;
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, grU);
+    s.vertexShader =
+      'varying vec3 vGw;\n' +
+      s.vertexShader.replace(
+        '#include <project_vertex>',
+        `#include <project_vertex>
+        { vec4 q = vec4(transformed, 1.);
+        #ifdef USE_INSTANCING
+          q = instanceMatrix * q;
+        #endif
+          vGw = (modelMatrix * q).xyz; }`,
+      );
+    s.fragmentShader =
+      'varying vec3 vGw; uniform float uSun, uHi; uniform vec3 uEnv, uHp, uHd, uFp, uFc;\n' +
+      s.fragmentShader.replace(
+        '#include <lights_fragment_end>',
+        `#include <lights_fragment_end>
+        reflectedLight.directDiffuse *= uSun; reflectedLight.directSpecular *= uSun;
+        reflectedLight.indirectDiffuse *= uEnv; reflectedLight.indirectSpecular *= uEnv;
+        { vec3 L = uHp - vGw; float d = length(L); L /= d;
+          vec3 N = inverseTransformDirection(normal, viewMatrix);
+          float c = dot(-L, uHd), b = smoothstep(.72, .985, c) * .55 + smoothstep(.955, .998, c) * .9;
+          float a = uHi * b / (1. + d * d * .0011) * smoothstep(.4, 3., d);
+          ${
+            re
+              ? 'reflectedLight.directDiffuse += diffuseColor.rgb * a * 2.6;'
+              : 'reflectedLight.directDiffuse += diffuseColor.rgb * a * vec3(1., .88, .66) * (.16 + .84 * max(0., dot(N, L)));'
+          }
+          vec3 F = uFp - vGw; float e = length(F); F /= e;
+          reflectedLight.directDiffuse += diffuseColor.rgb * uFc * (.25 + .75 * max(0., dot(N, F))) / (1. + e * e * .002); }`,
+      );
+  };
+  m.customProgramCacheKey = () => 'gor' + (re ? 1 : 0);
+  return m;
+}
+function grGeo(P, U, I, nrm = 1) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2));
+  g.setIndex(I);
+  if (nrm) g.computeVertexNormals();
+  return g;
+}
+// pás pozdĺž cesty: V = zoznam bočných polôh, z(s, v) = výška nad cestou
+function grStrip(s0, s1, ds, V, z, uv = 3.2, vMap) {
+  const P = [],
+    U = [],
+    I = [],
+    n = Math.round((s1 - s0) / ds),
+    m = V.length;
+  for (let i = 0; i <= n; i++) {
+    const s = s0 + ((s1 - s0) * i) / n;
+    let w = 0,
+      p0 = null;
+    for (let j = 0; j < m; j++) {
+      const v = vMap ? vMap(s, V[j]) : V[j],
+        q = rP(s, v, z(s, v));
+      if (p0) w += hypot(hypot(q[0] - p0[0], q[1] - p0[1]), q[2] - p0[2]);
+      p0 = q;
+      P.push(q[0], q[1], q[2]);
+      U.push(w / uv, s / uv);
+      if (i && j) {
+        const a = i * m + j,
+          b = a - m;
+        I.push(a, a - 1, b, b, a - 1, b - 1);
+      }
+    }
+  }
+  return grGeo(P, U, I);
+}
+const GRP = [
+  [0, 0.4],
+  [0.07, 0.44],
+  [0.07, 0.52],
+  [0.0, 0.57],
+  [0.07, 0.62],
+  [0.07, 0.7],
+  [0, 0.74],
+];
+// zvodidlo: vlnitý plech; bend(k) = vyhnutie konca [do boku, dole, natočenie]
+function grRail(s0, s1, ds, bend) {
+  const P = [],
+    U = [],
+    I = [],
+    n = max(1, Math.round((s1 - s0) / ds)),
+    m = GRP.length;
+  for (let i = 0; i <= n; i++) {
+    const k = i / n,
+      s = lerp(s0, s1, k),
+      [bv, bz, tw] = bend ? bend(k) : [0, 0, 0];
+    GRP.forEach(([d, z], j) => {
+      const c = cos(tw),
+        q = sin(tw),
+        zz = z - 0.57,
+        v = 4.35 - (d * c - zz * q) + bv,
+        p = rP(s, v, -0.04 + 0.57 + (zz * c + d * q) + bz);
+      P.push(p[0], p[1], p[2]);
+      U.push(j / m, s / 2);
+      if (i && j) {
+        const a = i * m + j,
+          b = a - m;
+        I.push(a, a - 1, b, b, a - 1, b - 1);
+      }
+    });
+  }
+  return grGeo(P, U, I);
+}
+// cín: prierezy (x, stred z, šírka, výška, tvar) → hladké teleso
+function grLoft(S, n = 28, cap = 1) {
+  const P = [],
+    U = [],
+    I = [],
+    m = S.length;
+  S.forEach((r, i) => {
+    for (let k = 0; k <= n; k++) {
+      const p = r((k / n) * 2 * PI);
+      P.push(...p);
+      U.push(k / n, i / m);
+      if (i && k) {
+        const a = i * (n + 1) + k,
+          b = a - n - 1;
+        I.push(a, b, a - 1, b, b - 1, a - 1);
+      }
+    }
+  });
+  if (cap)
+    for (const [i, f] of [
+      [0, 1],
+      [m - 1, 0],
+    ]) {
+      const c = [0, 0, 0],
+        o = P.length / 3;
+      for (let k = 0; k < n; k++) for (let j = 0; j < 3; j++) c[j] += P[(i * (n + 1) + k) * 3 + j] / n;
+      P.push(...c);
+      U.push(0.5, 0.5);
+      for (let k = 0; k < n; k++) {
+        const a = i * (n + 1) + k;
+        I.push(...(f ? [o, a, a + 1] : [o, a + 1, a]));
+      }
+    }
+  return grGeo(P, U, I);
+}
+function grSign(w, h, draw) {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = Math.round((256 * h) / w);
+  draw(c.getContext('2d'), c.width, c.height);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return new THREE.Mesh(
+    new THREE.PlaneGeometry(w, h),
+    grM({ map: t, side: 2, roughness: 0.5, transparent: true, alphaTest: 0.5, userData: { re: 1 } }),
+  );
+}
+async function grLoad() {
+  return (GR.p ||= (async () => {
+    const g = (GR.g = new THREE.Group()),
+      need = ['ston', 'ston_n', 'dirt', 'dirt_n'].filter((n) => !T[n]);
+    await Promise.all(
+      need.map(async (n) => {
+        T[n] = await tex(n + '.jpg', !/_n$/.test(n));
+      }),
+    );
+    T.pineb ||= await tex('pineb.png', true);
+    for (const n of ['ston', 'ston_n', 'dirt', 'dirt_n']) T[n].wrapS = T[n].wrapT = THREE.RepeatWrapping;
+    g.visible = false;
+    W.add(g);
+    const add = (ge, m, o = {}) => {
+      const q = new THREE.Mesh(ge, m);
+      q.frustumCulled = false;
+      q.receiveShadow = true;
+      Object.assign(q, o);
+      g.add(q);
+      return q;
+    };
+    const as = grM({ map: T.asph, normalMap: T.asph_n, roughness: 0.82, color: new THREE.Color(1.5, 1.5, 1.56) }),
+      rk = grM({ map: T.ston, normalMap: T.ston_n, roughness: 0.95, side: 2, color: 0xb8b2a8 }),
+      dt = grM({ map: T.dirt, roughness: 1, side: 2, color: 0x8a8676 }),
+      ln = grM({ color: 0xd8d8d0, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -3 }),
+      zn = (GR.zn = grM({ color: 0xaab0b4, roughness: 0.38, metalness: 0.55, side: 2 }));
+    add(
+      grStrip(0, GRL, 2, [-3.75, -1.9, 0, 1.9, 3.75], (s, v) => -0.012 * abs(v), 3),
+      as,
+    );
+    await breath();
+    // vnútro ostrej zákruty: skala nesmie prejsť cez stred oblúka
+    const vm = (s, v) => (v < 0 ? max(v, -lerp(62, 21, ss(770, 800, s) * (1 - ss(875, 905, s)))) : v);
+    add(
+      grStrip(0, GRL, 1.6, [-3.7, -4.2, -4.8, -5.3, -5.8, -6.4, -7, -7.8, -8.8, -10, -12, -14.5, -18, -23, -30, -42, -62], grH, 3.4, vm),
+      rk,
+    );
+    await breath();
+    add(
+      grStrip(0, GRL, 1.6, [3.7, 4.5, 5.2, 5.8, 6.6, 7.6, 9, 11, 13.5, 17, 22, 28, 35, 43, 51, 58, 66, 76, 90, 108, 130, 160], grH, 13),
+      dt,
+    );
+    await breath();
+    // čiary
+    add(
+      grStrip(0, GRL, 2, [-3.42, -3.3], () => 0.006, 1),
+      ln,
+    );
+    add(
+      grStrip(0, GRL, 2, [3.3, 3.42], () => 0.006, 1),
+      ln,
+    );
+    {
+      const P = [],
+        U = [],
+        I = [];
+      for (let s = 2; s < GRL; s += 9)
+        for (let k = 0; k < 4; k++) {
+          const o = P.length / 3;
+          for (const [a, v] of [
+            [0, -0.07],
+            [0, 0.07],
+            [1, -0.07],
+            [1, 0.07],
+          ])
+            (P.push(...rP(s + (k + a) * 0.8, v, 0.008).slice(0, 3)), U.push(0, 0));
+          I.push(o, o + 2, o + 1, o + 1, o + 2, o + 3);
+        }
+      add(grGeo(P, U, I), Object.assign(ln, { side: 2 }));
+    }
+    // zvodidlá: celé, chýbajúci kus a natrhnuté konce
+    const A_ = 811.5,
+      B_ = 821.5;
+    add(grRail(0, 780, 4), zn);
+    add(grRail(780, A_, 1), zn);
+    add(grRail(B_, GRL, 1.5), zn);
+    GR.r0 = add(grRail(A_, B_, 0.5), zn);
+    GR.r1 = [
+      add(
+        grRail(A_, A_ + 3.6, 0.15, (k) => [1.9 * k ** 2.2, -0.55 * k ** 1.6 + 0.1 * sin(k * 9) * k, 0.9 * k * k]),
+        zn,
+      ),
+      add(
+        grRail(B_, B_ - 3.1, 0.15, (k) => [2.6 * k ** 1.7, 0.35 * k * k + 0.08 * sin(k * 11) * k, -1.3 * k * k]),
+        zn,
+      ),
+    ];
+    // stĺpiky a odrazky
+    const pg = new THREE.BoxGeometry(0.09, 0.13, 0.95),
+      N = [];
+    for (let s = 4; s < GRL; s += 4) if (s < A_ || s > B_) N.push(s);
+    const mI = (ge, m, n, f) => {
+      const o = new THREE.InstancedMesh(ge, m, n),
+        d = new THREE.Object3D();
+      d.rotation.order = 'ZYX';
+      for (let i = 0; i < n; i++) {
+        d.scale.setScalar(1);
+        d.rotation.set(0, 0, 0);
+        f(d, i);
+        d.updateMatrix();
+        o.setMatrixAt(i, d.matrix);
+      }
+      o.frustumCulled = false;
+      g.add(o);
+      return o;
+    };
+    const at = (d, s, v, z) => {
+      const p = rP(s, v, z);
+      d.position.set(p[0], p[1], p[2]);
+      d.rotation.z = p[3];
+    };
+    mI(pg, zn, N.length, (d, i) => at(d, N[i], 4.47, 0.28));
+    mI(new THREE.BoxGeometry(0.02, 0.05, 0.09), grM({ color: 0xffa030, roughness: 0.3, userData: { re: 1 } }), N.length, (d, i) =>
+      at(d, N[i] - 0.06, 4.3, 0.8),
+    );
+    mI(new THREE.BoxGeometry(0.035, 0.12, 1.0), grM({ color: 0xe8e8e2, roughness: 0.6 }), 46, (d, i) => at(d, 10 + i * 21, -4.05, 0.42));
+    mI(new THREE.BoxGeometry(0.045, 0.08, 0.16), grM({ color: 0xff3a20, roughness: 0.3, userData: { re: 1 } }), 46, (d, i) =>
+      at(d, 10 + i * 21, -4.05, 0.76),
+    );
+    GR.p0 = mI(pg, zn, 2, (d, i) => at(d, 814 + 4 * i, 4.47, 0.28));
+    GR.p1 = mI(pg, zn, 2, (d, i) => {
+      at(d, 814 + 4 * i, 4.8 + 0.2 * i, 0.12);
+      d.rotation.x = -1.05 + 0.35 * i;
+    });
+    // smerové tabule v zákrute a výstražné značky
+    const chev = (x, w, h) => {
+      x.fillStyle = '#c8141c';
+      x.fillRect(0, 0, w, h);
+      x.fillStyle = '#fff';
+      x.lineWidth = 0;
+      for (const o of [0.12, 0.55]) {
+        x.beginPath();
+        x.moveTo(w * o, h * 0.1);
+        x.lineTo(w * (o + 0.16), h * 0.1);
+        x.lineTo(w * (o + 0.34), h * 0.5);
+        x.lineTo(w * (o + 0.16), h * 0.9);
+        x.lineTo(w * o, h * 0.9);
+        x.lineTo(w * (o + 0.18), h * 0.5);
+        x.fill();
+      }
+    };
+    GR.ch = [806, 811, 816.5, 822, 828, 835].map((s, i) => {
+      const o = grSign(1.5, 0.62, chev),
+        p = rP(s, 5.0, 1.15);
+      o.position.set(p[0], p[1], p[2]);
+      o.rotation.order = 'ZYX';
+      // čelom k prichádzajúcemu autu
+      o.rotation.set(PI / 2, 0, lerp(PI / 2, p[3], 0.45) - PI / 2);
+      g.add(o);
+      return o;
+    });
+    const tri = (s, f) => {
+      const o = grSign(1.05, 0.95, (x, w, h) => {
+          x.lineJoin = 'round';
+          x.beginPath();
+          x.moveTo(w * 0.5, h * 0.07);
+          x.lineTo(w * 0.95, h * 0.93);
+          x.lineTo(w * 0.05, h * 0.93);
+          x.closePath();
+          x.fillStyle = x.strokeStyle = '#c8141c';
+          x.lineWidth = 16;
+          x.fill();
+          x.stroke();
+          x.beginPath();
+          x.moveTo(w * 0.5, h * 0.25);
+          x.lineTo(w * 0.8, h * 0.83);
+          x.lineTo(w * 0.2, h * 0.83);
+          x.closePath();
+          x.fillStyle = '#fff';
+          x.fill();
+          f(x, w, h);
+        }),
+        p = rP(s, -4.5, 2.1);
+      o.position.set(p[0], p[1], p[2]);
+      o.rotation.order = 'ZYX';
+      o.rotation.set(PI / 2, 0, p[3] - PI / 2);
+      g.add(o);
+      const q = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.8, 12), zn);
+      q.rotation.x = PI / 2;
+      const r = rP(s + 0.05, -4.5, 0.85);
+      q.position.set(r[0], r[1], r[2]);
+      g.add(q);
+    };
+    const bend = (x, w, h) => {
+      x.strokeStyle = x.fillStyle = '#111';
+      x.lineWidth = 17;
+      x.lineCap = 'butt';
+      x.beginPath();
+      x.moveTo(w * 0.42, h * 0.8);
+      x.lineTo(w * 0.42, h * 0.62);
+      x.quadraticCurveTo(w * 0.42, h * 0.5, w * 0.54, h * 0.5);
+      x.stroke();
+      x.beginPath();
+      x.moveTo(w * 0.52, h * 0.39);
+      x.lineTo(w * 0.65, h * 0.5);
+      x.lineTo(w * 0.52, h * 0.61);
+      x.fill();
+    };
+    tri(585, bend);
+    tri(690, bend);
+    {
+      const o = grSign(0.9, 0.9, (x, w, h) => {
+          x.beginPath();
+          x.arc(w / 2, h / 2, w * 0.48, 0, 7);
+          x.fillStyle = '#c8141c';
+          x.fill();
+          x.beginPath();
+          x.arc(w / 2, h / 2, w * 0.36, 0, 7);
+          x.fillStyle = '#fff';
+          x.fill();
+          x.fillStyle = '#111';
+          x.font = `800 ${w * 0.42}px "Barlow Condensed",sans-serif`;
+          x.textAlign = 'center';
+          x.textBaseline = 'middle';
+          x.fillText('40', w / 2, h * 0.53);
+        }),
+        p = rP(690, -4.52, 1.12);
+      o.position.set(p[0], p[1], p[2]);
+      o.rotation.order = 'ZYX';
+      o.rotation.set(PI / 2, 0, p[3] - PI / 2);
+      g.add(o);
+    }
+    await breath();
+    // smreky
+    {
+      const P = [],
+        U = [],
+        I = [];
+      for (let l = 0; l < 11; l++) {
+        const z = 1.7 + l * 0.78,
+          r = 2.5 * (1 - l / 12) ** 0.85 + 0.25,
+          n = l > 8 ? 4 : 6;
+        for (let k = 0; k < n; k++) {
+          const a = (k / n) * 2 * PI + l * 0.7 + 0.3 * sin(k * 7 + l),
+            c = cos(a),
+            s = sin(a),
+            w = r * 0.46,
+            o = P.length / 3,
+            dz = -r * 0.34;
+          P.push(-s * w, c * w, z, s * w, -c * w, z, c * r - s * w, s * r + c * w, z + dz, c * r + s * w, s * r - c * w, z + dz);
+          U.push(0, 0, 1, 0, 0, 1, 1, 1);
+          I.push(o, o + 1, o + 2, o + 1, o + 3, o + 2);
+        }
+      }
+      for (let k = 0; k < 3; k++) {
+        const a = (k * PI) / 3,
+          o = P.length / 3;
+        P.push(
+          -cos(a) * 0.5,
+          -sin(a) * 0.5,
+          9.2,
+          cos(a) * 0.5,
+          sin(a) * 0.5,
+          9.2,
+          -cos(a) * 0.5,
+          -sin(a) * 0.5,
+          10.7,
+          cos(a) * 0.5,
+          sin(a) * 0.5,
+          10.7,
+        );
+        U.push(0, 0, 1, 0, 0, 1, 1, 1);
+        I.push(o, o + 1, o + 2, o + 1, o + 3, o + 2);
+      }
+      const L = [];
+      let q = 1;
+      const rn = () => (q = (q * 16807) % 2147483647) / 2147483647;
+      while (L.length < 420) {
+        const s = rn() * GRL,
+          v = rn() < 0.55 ? -7.5 - rn() * 24 : 7.5 + rn() * 34;
+        if (s > 765 && v < 0 && v < -19) continue;
+        if (s > 796 && s < 842 && v > 0) continue;
+        L.push([s, v, 0.75 + rn() * 0.75, rn() * 6.3]);
+      }
+      // les v rokline pod zákrutou; miesto pádu ostane voľné
+      while (L.length < (LITE ? 700 : 1250)) {
+        const s = 700 + rn() * 200,
+          v = 9 + rn() * 130,
+          p = rP(s, v),
+          c = rP(816, 46),
+          q = rP(806, 4);
+        if (hypot(p[0] - c[0], p[1] - c[1]) < 8 || (v < 52 && abs(s - 815) < 9) || hypot(p[0] - q[0], p[1] - q[1]) < 12) continue;
+        L.push([s, v, 0.8 + rn() * 0.8, rn() * 6.3]);
+      }
+      const pl = (d, i) => {
+        const [s, v, k, a] = L[i];
+        at(d, s, v, grH(s, v) - 0.4);
+        d.rotation.z = a;
+        d.scale.setScalar(k);
+      };
+      mI(grGeo(P, U, I), grM({ map: T.pineb, alphaTest: 0.38, side: 2, roughness: 0.95, color: 0x8e8a72 }), L.length, pl);
+      const t = new THREE.CylinderGeometry(0.03, 0.2, 10, 7);
+      t.rotateX(PI / 2);
+      t.translate(0, 0, 5);
+      mI(t, grM({ map: T.bark, roughness: 1 }), L.length, pl);
+    }
+    // obloha s mesiacom, oblakmi a hrebeňmi
+    GR.sk = new THREE.Mesh(
+      new THREE.SphereGeometry(780, 48, 32),
+      new THREE.ShaderMaterial({
+        side: 1,
+        depthWrite: false,
+        fog: false,
+        uniforms: { uFl: { value: 0 } },
+        vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+        fragmentShader: `varying vec3 d; uniform float uFl;
+          float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+          float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+          float f(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++) { s += a * n(p); p = p * 2.03 + 7.; a *= .5; } return s; }
+          void main(){
+            vec3 v = normalize(d); float a = atan(v.y, v.x), e = v.z;
+            vec3 c = mix(vec3(.034, .052, .095), vec3(.004, .008, .026), smoothstep(-.02, .55, e));
+            vec3 m = normalize(vec3(.42, .83, .36)); float k = dot(v, m);
+            vec2 q = v.xy / max(.06, e + .12) * 1.3;
+            float cl = smoothstep(.46, .8, f(q + 3.)) * smoothstep(.02, .2, e);
+            vec2 g = vec2(a * 90., e * 90.); float st = h(floor(g));
+            c += vec3(.8, .88, 1.) * step(.993, st) * smoothstep(.35, .0, length(fract(g) - .5)) * (1. - cl) * smoothstep(.05, .2, e) * .8 * h(floor(g) + 3.);
+            c = mix(c, vec3(.03, .042, .07) + vec3(.2, .23, .28) * pow(max(0., k), 14.), cl * .8);
+            c += vec3(.55, .62, .75) * (pow(max(0., k), 260.) * .35 + pow(max(0., k), 20.) * .05);
+            c = mix(c, vec3(1.5, 1.55, 1.5) * (.82 + .25 * n(v.xz * 90.)), smoothstep(.99955, .99968, k) * (1. - .55 * cl));
+            float r1 = .045 + .13 * f(vec2(a * 2.2, 1.)) + .012 * f(vec2(a * 40., 2.)), r2 = -.02 + .13 * f(vec2(a * 3.1, 9.)) + .02 * f(vec2(a * 70., 4.));
+            c = mix(c, vec3(.014, .022, .042), smoothstep(r1 + .003, r1 - .003, e));
+            c = mix(c, vec3(.006, .010, .020), smoothstep(r2 + .003, r2 - .003, e));
+            c = mix(c, vec3(.012, .018, .034), smoothstep(.0, -.35, e));
+            gl_FragColor = vec4(c + vec3(1., .42, .12) * uFl * smoothstep(.5, -.4, e) * .12, 1.);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }`,
+      }),
+    );
+    GR.sk.renderOrder = -30;
+    GR.sk.frustumCulled = false;
+    g.add(GR.sk);
+    // dym
+    {
+      const c = document.createElement('canvas');
+      c.width = c.height = 128;
+      const x = c.getContext('2d'),
+        d = x.createImageData(128, 128);
+      for (let j = 0; j < 128; j++)
+        for (let i = 0; i < 128; i++) {
+          const r = hypot(i - 64, j - 64) / 64,
+            n = 0.55 + 0.45 * (grV(i / 22, j / 22) * 0.6 + grV(i / 9 + 9, j / 9) * 0.3 + grV(i / 4, j / 4 + 5) * 0.12),
+            o = (j * 128 + i) * 4,
+            sh = 150 + 90 * clamp(0.5 + grV(i / 17 + 3, j / 17) * 0.5 - (j - 64) / 150);
+          d.data[o] = d.data[o + 1] = d.data[o + 2] = sh;
+          d.data[o + 3] = 255 * clamp(n * 1.25) * (1 - ss(0.35, 0.98, r + 0.2 * (0.6 - n)));
+        }
+      x.putImageData(d, 0, 0);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      GR.pf = Array.from({ length: LITE ? 70 : 150 }, () => {
+        const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, fog: false }));
+        o.visible = false;
+        o.frustumCulled = false;
+        o.renderOrder = 6;
+        W.add(o);
+        return o;
+      });
+    }
+    GR.gl = GLOW.clone();
+    GR.fl = new THREE.Sprite(GR.gl);
+    GR.fl.visible = false;
+    W.add(GR.fl);
+    // budíky s ručičkami
+    {
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      c.height = 350;
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 8;
+      const o = (GR.ds = new THREE.Mesh(new THREE.PlaneGeometry(0.43, 0.147), new THREE.MeshBasicMaterial({ map: t })));
+      o.quaternion.setFromRotationMatrix(
+        new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0)),
+      );
+      o.position.set(0.4165, 0.37, 0.888);
+      o.visible = false;
+      BS.g.add(o);
+      GR.dc = c;
+      GR.dt = t;
+    }
+    // lopta a kužeľ svetla od lampy
+    {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 128;
+      const x = c.getContext('2d');
+      for (let i = 0; i < 6; i++) {
+        x.fillStyle = ['#e23a2e', '#f4f0e6', '#2f6fd0', '#f4f0e6', '#f2b82e', '#f4f0e6'][i];
+        x.fillRect((i * 256) / 6, 0, 43, 128);
+      }
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      GR.bm_ = grM({ map: t, roughness: 0.35 });
+      GR.ba = new THREE.Mesh(new THREE.SphereGeometry(0.13, 32, 20), GR.bm_);
+      GR.ba.castShadow = true;
+      GR.ba.visible = false;
+      W.add(GR.ba);
+      const m = GLOW.clone();
+      GR.po = new THREE.Mesh(
+        new THREE.PlaneGeometry(9, 9),
+        new THREE.MeshBasicMaterial({
+          map: m.map,
+          color: 0xffc070,
+          transparent: true,
+          opacity: 0.32,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          polygonOffset: true,
+          polygonOffsetFactor: -5,
+        }),
+      );
+      GR.po.visible = false;
+      W.add(GR.po);
+    }
+    // dieťa z ulice
+    if (BU.mkP) {
+      const n1 = BU.km.length,
+        C = (GR.kid = BU.mkP('k1', 0xe0a030, 0x6a3a22));
+      C.ms = BU.km.splice(n1);
+      for (const m of C.ms) {
+        m.envMap = envs[11];
+        m.envRef = EVN[11];
+        m.sunRef = SUN1;
+      }
+      for (const o of C.g.children) o.castShadow = !!o.isSkinnedMesh;
+      C.g.removeFromParent();
+      C.g.scale.setScalar(0.86);
+      C.g.visible = false;
+      W.add(C.g);
+    }
+    grFoot(g);
+    // poklica a úlomky
+    {
+      const o = (GR.hc = new THREE.Group()),
+        a = new THREE.Mesh(
+          new THREE.LatheGeometry(
+            [
+              [0, 0.035],
+              [0.05, 0.034],
+              [0.07, 0.02],
+              [0.12, 0.024],
+              [0.165, 0.012],
+              [0.178, 0],
+            ].map((p) => new THREE.Vector2(...p)),
+            36,
+          ),
+          new THREE.MeshStandardMaterial({
+            color: 0xc8ccd0,
+            metalness: 1,
+            roughness: 0.22,
+            side: 2,
+            envMap: envs[11],
+            envMapIntensity: 0.35,
+          }),
+        );
+      a.material.onBeforeCompile = M_ENV({ value: new THREE.Vector3(0.5, 0.6, 0.9) }, { value: 1 });
+      o.add(a);
+      a.castShadow = true;
+      o.visible = false;
+      W.add(o);
+      GR.db = mI(new THREE.TetrahedronGeometry(0.05), zn, 46, (d, i) => {
+        const p = rP(GRX - 3 + 5.5 * abs(grV(i * 3.3, 1)), 1.2 + 4 * abs(grV(i * 5.1, 7)), 0.02);
+        d.position.set(p[0], p[1], p[2]);
+        d.rotation.set(i, i * 2, i * 3);
+        d.scale.set(1 + (i % 3), 0.6, 0.35);
+      });
+    }
+    GR.ready = 1;
+    g.visible = true;
+    try {
+      await wait(R.compileAsync(g, cam, scene), 15000, 'gor');
+    } catch {}
+    g.visible = false;
+  })().catch((e) => {
+    GR.p = null;
+    console.warn('roklina', e);
+  }));
+}
+// ---- nohy a pedále: malá kulisa pre detailný záber
+function grFoot(par) {
+  const g = (GR.ft = new THREE.Group()),
+    M_ = (c, r, o = {}) => {
+      const m = new THREE.MeshStandardMaterial({ color: c, roughness: r, envMap: envs[11], ...o });
+      m.onBeforeCompile = M_ENV(GR.fe, { value: 1 });
+      return m;
+    };
+  g.position.set(-300, GRY, 0);
+  par.add(g);
+  const rub = M_(0x17171a, 0.75),
+    irn = M_(0x8a8f94, 0.35, { metalness: 0.9 }),
+    lea = M_(0x1c1210, 0.3),
+    stk = M_(0xa87f62, 0.75, { normalMap: T.linen_n }),
+    car = M_(0x3a2418, 1, { map: T.velr ? T.dirt : null }),
+    pla = M_(0x1a1512, 0.85),
+    B = (w, d, h, m, x, y, z, ry = 0, p = g) => {
+      const o = new THREE.Mesh(new THREE.BoxGeometry(w, d, h), m);
+      o.position.set(x, y, z);
+      o.rotation.y = ry;
+      o.receiveShadow = true;
+      p.add(o);
+      return o;
+    };
+  // x dopredu, y vľavo; podlaha, šikmá stena, tunel
+  B(1.4, 1.1, 0.02, car, 0, 0, -0.01);
+  B(0.7, 1.1, 0.02, car, 0.42, 0, 0.17, -0.95);
+  B(0.02, 1.1, 0.7, pla, 0.6, 0, 0.55);
+  B(1.4, 0.12, 0.5, car, 0, -0.36, 0.1);
+  B(0.6, 1.2, 0.04, pla, 0.35, 0, 0.62);
+  B(1.6, 0.03, 0.9, pla, 0, 0.42, 0.35);
+  B(0.03, 1.2, 0.9, pla, -0.72, 0, 0.4);
+  const ped = (y, w) => {
+    const o = new THREE.Group();
+    o.position.set(0.34, y, 0.52);
+    const P_ = new THREE.Shape(),
+      h = 0.032,
+      r = 0.012;
+    P_.moveTo(-w + r, -h);
+    P_.lineTo(w - r, -h);
+    P_.quadraticCurveTo(w, -h, w, -h + r);
+    P_.lineTo(w, h - r);
+    P_.quadraticCurveTo(w, h, w - r, h);
+    P_.lineTo(-w + r, h);
+    P_.quadraticCurveTo(-w, h, -w, h - r);
+    P_.lineTo(-w, -h + r);
+    P_.quadraticCurveTo(-w, -h, -w + r, -h);
+    const q = new THREE.Group();
+    q.position.set(-0.07, 0, -0.36);
+    // čelo pedála pozerá dozadu a hore
+    q.quaternion.setFromRotationMatrix(
+      new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0.6, 0, 0.8), new THREE.Vector3(-0.8, 0, 0.6)),
+    );
+    const f = new THREE.Mesh(
+      new THREE.ExtrudeGeometry(P_, { depth: 0.008, bevelEnabled: true, bevelSize: 0.003, bevelThickness: 0.003, bevelSegments: 3 }),
+      rub,
+    );
+    f.castShadow = true;
+    q.add(f);
+    for (let i = -2; i < 3; i++) {
+      const r_ = new THREE.Mesh(new THREE.BoxGeometry(w * 1.7, 0.005, 0.005), rub);
+      r_.position.set(0, i * 0.0115, 0.0125);
+      q.add(r_);
+    }
+    const e = new THREE.Mesh(new THREE.BoxGeometry(w * 2.12, h * 2.25, 0.004), irn);
+    e.position.z = -0.004;
+    q.add(e);
+    o.add(q);
+    const a = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.009, 0.36, 12), irn);
+    a.position.set(-0.03, 0, -0.18);
+    a.rotation.set(PI / 2, 0, 0);
+    a.rotation.order = 'YXZ';
+    a.rotation.y = 0.2;
+    o.add(a);
+    g.add(o);
+    return o;
+  };
+  GR.pd = [ped(-0.13, 0.034), ped(0.0, 0.05), ped(0.13, 0.04)];
+  // topánka starej panej: nízky podpätok, pracka; päta v počiatku, špička +x
+  const sh = (GR.sh = new THREE.Group()),
+    w = (x) => 0.026 + 0.017 * ss(0.02, 0.17, x) - 0.03 * ss(0.19, 0.262, x),
+    tp = (x) => (x < 0.09 ? 0.066 : lerp(0.066, 0.03, ss(0.09, 0.262, x))),
+    bt = (x) => 0.035 * (1 - ss(0.05, 0.15, x)) + 0.005 + 0.012 * ss(0.2, 0.262, x),
+    sq = (c, p) => Math.sign(c) * abs(c) ** p;
+  const X = [-0.012, -0.008, 0, 0.012, 0.03, 0.055, 0.085, 0.115, 0.145, 0.17, 0.195, 0.215, 0.235, 0.25, 0.258, 0.262];
+  const S = X.map((x) => (a) => {
+    const e = x < 0 ? Math.sqrt(max(0.02, 1 - (x / -0.0125) ** 2)) : x > 0.24 ? Math.sqrt(max(0.02, 1 - ((x - 0.24) / 0.0225) ** 2)) : 1,
+      z0 = bt(x),
+      z1 = tp(x),
+      m = (z0 + z1) / 2,
+      hh = ((z1 - z0) / 2) * (0.35 + 0.65 * e);
+    return [x, w(x) * e * sq(cos(a), 0.75) - 0.004 * ss(0.1, 0.26, x), m + hh * sq(sin(a), sin(a) < 0 ? 0.35 : 0.9)];
+  });
+  const ad = (ge, m, p = sh) => {
+    const o = new THREE.Mesh(ge, m);
+    o.castShadow = o.receiveShadow = true;
+    p.add(o);
+    return o;
+  };
+  ad(grLoft(S, 36), lea);
+  // podrážka a podpätok
+  ad(
+    grLoft(
+      X.map((x) => (a) => {
+        const e =
+          x < 0 ? Math.sqrt(max(0.02, 1 - (x / -0.0125) ** 2)) : x > 0.24 ? Math.sqrt(max(0.02, 1 - ((x - 0.24) / 0.0225) ** 2)) : 1;
+        return [x * 1.012, (w(x) + 0.003) * e * cos(a) - 0.004 * ss(0.1, 0.26, x), bt(x) - 0.001 + 0.0035 * sin(a)];
+      }),
+      28,
+    ),
+    rub,
+  );
+  ad(
+    grLoft(
+      [0, 0.012, 0.024, 0.037].map((z) => (a) => [
+        0.018 + (0.021 + z * 0.16) * cos(a) - 0.05 * (0.037 - z) * 0,
+        (0.02 + z * 0.17) * sin(a),
+        z,
+      ]),
+      24,
+    ),
+    rub,
+  );
+  // členok v pančuche
+  ad(
+    grLoft(
+      [
+        [0.045, 0.03, 0.018, 0.038],
+        [0.06, 0.04, 0.0245, 0.037],
+        [0.07, 0.0455, 0.031, 0.036],
+        [0.1, 0.037, 0.0295, 0.028],
+        [0.14, 0.0315, 0.026, 0.02],
+        [0.2, 0.036, 0.031, 0.006],
+        [0.28, 0.046, 0.04, -0.012],
+        [0.38, 0.054, 0.048, -0.03],
+        [0.52, 0.056, 0.052, -0.055],
+      ].map(([z, a_, b_, x]) => (a) => [x + a_ * cos(a), b_ * sin(a), z]),
+      30,
+    ),
+    stk,
+  );
+  // lem, remienok, pracka
+  {
+    const t = (pts, r, m, cl = false) =>
+      ad(
+        new THREE.TubeGeometry(
+          new THREE.CatmullRomCurve3(
+            pts.map((p) => new THREE.Vector3(...p)),
+            cl,
+          ),
+          48,
+          r,
+          8,
+          cl,
+        ),
+        m,
+      );
+    t(
+      [
+        [0.075, 0.035, 0.045],
+        [0.084, 0.033, 0.066],
+        [0.092, 0.014, 0.08],
+        [0.092, -0.014, 0.08],
+        [0.084, -0.033, 0.066],
+        [0.075, -0.035, 0.045],
+      ],
+      0.0052,
+      lea,
+    );
+    const b = ad(new THREE.TorusGeometry(0.0085, 0.0017, 8, 24), irn);
+    b.position.set(0.088, 0.028, 0.073);
+    b.rotation.set(1.0, 0.1, 0);
+  }
+  g.add(sh);
+  g.visible = false;
+}
+GR.fe = { value: new THREE.Vector3(0.85, 0.72, 0.6) };
+// pedál: k = 0 hore, 1 až na podlahe
+function grPed(k, up = 0) {
+  const o = GR.pd[1];
+  o.rotation.y = 0.42 * -k;
+  // špička sleduje pedál
+  const a = 0.8 - 0.1 * k + 0.1 * up;
+  GR.sh.position.set(0.118 + 0.135 * k - 0.045 * up, 0.004, 0.02 + 0.03 * up);
+  GR.sh.rotation.set(0, -a, 0.03);
+}
+// ---- dym: vystrelí obláčik
+function grPuff(p, v, s0, s1, life, col, op, up = 0.4) {
+  const o = GR.pf.find((q) => !q.visible);
+  if (!o) return;
+  o.visible = true;
+  o.position.set(...p);
+  o.u = { v, s0, s1, l: life, t: 0, op, up };
+  o.material.rotation = Math.random() * 6.3;
+  o.u.w = (Math.random() - 0.5) * 0.7;
+  o.material.color.set(col);
+  o.u.c = o.material.color.clone();
+  o.material.opacity = 0;
+  o.scale.setScalar(s0);
+}
+function grFx(dt) {
+  for (const o of GR.pf) {
+    if (!o.visible) continue;
+    const u = o.u;
+    u.t += dt;
+    const k = u.t / u.l;
+    if (k >= 1) {
+      o.visible = false;
+      continue;
+    }
+    const f = exp(-u.t * 1.1);
+    o.position.x += u.v[0] * f * dt;
+    o.position.y += u.v[1] * f * dt;
+    o.position.z += (u.v[2] * f + u.up) * dt;
+    if (u.up > 4) o.position.x += min(3.2, u.t * 0.5) * dt;
+    o.scale.setScalar(lerp(u.s0, u.s1, 1 - (1 - k) ** 2.2));
+    o.material.rotation += u.w * dt;
+    o.material.opacity = u.op * ss(0, 0.08, k) * (1 - ss(0.35, 1, k));
+    if (GR.hot) {
+      const q = GR.hot * exp(-u.t * 0.8);
+      o.material.color.copy(u.c).lerp(FIRE_, clamp(q));
+    }
+  }
+}
+const FIRE_ = new THREE.Color(3.2, 1.05, 0.22);
+const grTy = (dt, k = 1) => {
+  // dym spod zadných kolies
+  GR.te = (GR.te || 0) - dt;
+  while (GR.te < 0) {
+    GR.te += 0.028 / k;
+    for (const s of [1, -1]) {
+      const p = cL(-1.5, 0.72 * s, 0.1),
+        a = BQP.yaw + PI + (Math.random() - 0.5) * 1.2,
+        v = 1.2 + 2.2 * Math.random();
+      grPuff(p, [cos(a) * v, sin(a) * v, 0.5 + Math.random()], 0.3, 2.1 + Math.random(), 1.5 + Math.random(), 0x8d8a86, 0.34, 0.35);
+    }
+  }
+};
+// ---- súradnice auta (dopredu, doľava, hore) → svet
+const gHd = () => {
+  bsN().C.bones[BI.head].getWorldPosition(v1);
+  v2.copy(cl).sub(cam.position).normalize();
+  return max(0.25, v1.sub(cam.position).dot(v2) - 0.07);
+};
+const GFA = { 3: 0.7, 2: 0.08 },
+  GFG = { 7: 0.9, 1: 0.35 },
+  GFB = { 3: 0.5, 2: 0.2 },
+  GFC = { 3: 0.6, 8: 0.7 };
+const cV = new THREE.Vector3(),
+  cL = (x, y, z) => {
+    cV.set(x, y, z).applyEuler(BS.g.rotation).add(BS.g.position);
+    return [cV.x, cV.y, cV.z];
+  };
+function grAt(x, y, z, yaw, pit = 0, rol = 0) {
+  Object.assign(BQP, { x, y, yaw });
+  BS.z = z;
+  const g = BS.g;
+  g.rotation.order = 'ZYX';
+  g.position.set(x, y, z + BS.up);
+  g.rotation.set(rol, pit, yaw);
+  GR.pit = pit;
+  GR.hide = 0;
+}
+// auto na ceste v mieste s
+function grCar(s, v = -1.7, kmh = 140, t = 0, sh = 1) {
+  const p = rP(s, v),
+    q = rP(s + 1.5, v);
+  GR.s = s;
+  GR.kmh = kmh;
+  grAt(
+    p[0],
+    p[1],
+    p[2] + 0.012 * sh * sin(t * 31) * sin(t * 7),
+    Math.atan2(q[1] - p[1], q[0] - p[0]),
+    0.045 + 0.004 * sh * sin(t * 23),
+    0.006 * sh * sin(t * 17) + clamp(grK(s) * 3, -0.05, 0.05),
+  );
+  GR.c = [p[0], p[1], p[2] + 0.7];
+  grLi(1);
+}
+function grLi(k) {
+  // svetlomety pre terén (súradnice scény: x, z, −y)
+  const a = cL(2.25, 0, 0.72),
+    b = cL(12, 0, 0.35);
+  toW(...a, grU.uHp.value);
+  toW(...b, grU.uHd.value)
+    .sub(grU.uHp.value)
+    .normalize();
+  grU.uHi.value = 2.4 * k;
+}
+// stará pani za volantom
+function grG(t, o = {}) {
+  const n = bsN(),
+    p = cL(-0.16, 0.37, 0.06);
+  n.film = 1;
+  if (n.C.g.parent !== W) W.add(n.C.g);
+  c1Env(n.C, 'str');
+  pose1(n.C, o.c || 'dr_drive', t, p[0], p[1], BQP.yaw + PI / 2, p[2], 'gran');
+  n.C.g.rotation.order = 'ZYX';
+  n.C.g.rotation.x = GR.pit || 0;
+  for (const [b, k] of [
+    ['neck02', 0.35],
+    ['head', 0.65],
+  ]) {
+    const q = n.C.bones[BI[b]].quaternion;
+    nq.setFromAxisAngle(Z, (o.yaw || 0) * k);
+    q.premultiply(nq);
+    nq.setFromAxisAngle(Xh, (o.pit || 0) * k);
+    q.multiply(nq);
+  }
+  if (o.lean) {
+    nq.setFromAxisAngle(Xh, o.lean);
+    n.C.bones[BI.spine03].quaternion.multiply(nq);
+  }
+  for (const f of n.C.faces) {
+    const m = f.morphTargetInfluences;
+    if (o.eye !== undefined) m[0] = o.eye;
+    for (const k in o.m || {}) m[k] = max(m[k], o.m[k]);
+  }
+  n.C.g.updateMatrixWorld(true);
+}
+// ruka na cieľ (svet), prsty smerom F, chrbát ruky smerom B; gesto = len prostredník
+function grHand(C, sd, T_, F, B, w, gest) {
+  const N = (n) => C.bones[BI[n + '.' + sd]],
+    wq = new THREE.Quaternion(),
+    pq = new THREE.Quaternion(),
+    a = new THREE.Vector3(),
+    b = new THREE.Vector3(),
+    qi = new THREE.Quaternion(),
+    A = [N('forearm'), N('upperarm')],
+    H_ = N('hand'),
+    q0 = [...A, H_].map((o) => o.quaternion.clone()),
+    t = toW(...T_, new THREE.Vector3());
+  C.g.updateMatrixWorld(true);
+  W.getWorldQuaternion(wq);
+  for (let n = 0; n < 14; n++)
+    for (const o of A) {
+      o.getWorldPosition(a);
+      H_.getWorldPosition(b).sub(a).normalize();
+      qi.setFromUnitVectors(b, a.negate().add(t).normalize());
+      o.parent.getWorldQuaternion(pq);
+      o.quaternion.premultiply(pq.clone().invert().multiply(qi).multiply(pq));
+      o.updateMatrixWorld(true);
+    }
+  A.forEach((o, i) => o.quaternion.copy(q0[i].clone().slerp(o.quaternion, w)));
+  A[1].updateMatrixWorld(true);
+  // v pokoji majú kosti osi modelu: z polôh kĺbov zistím smer prstov a chrbát ruky
+  const f0 = N('finger3-2').position.clone().normalize(),
+    ac = N('finger5-1').position.clone().sub(N('finger2-1').position).normalize(),
+    b0 = new THREE.Vector3().crossVectors(f0, ac).normalize();
+  if (b0.z < 0) b0.negate();
+  const bs = (f, u) => {
+    const x = f.clone().normalize(),
+      z = u.clone().addScaledVector(x, -u.dot(x)).normalize();
+    return new THREE.Matrix4().makeBasis(x, new THREE.Vector3().crossVectors(z, x), z);
+  };
+  const Q = new THREE.Quaternion().setFromRotationMatrix(
+    bs(new THREE.Vector3(...F), new THREE.Vector3(...B)).multiply(bs(f0, b0).transpose()),
+  );
+  H_.parent.getWorldQuaternion(pq);
+  const l = pq.invert().multiply(wq).multiply(Q);
+  H_.quaternion.copy(q0[2]).slerp(l, w);
+  if (gest) {
+    const cx = new THREE.Vector3().crossVectors(b0, f0).normalize(),
+      ks = [1.5, 1.7, 1.0];
+    for (const k of [2, 3, 4, 5])
+      for (let i = 1; i < 4; i++) {
+        const o = N('finger' + k + '-' + i);
+        qi.setFromAxisAngle(cx, k === 3 ? 0.04 : ks[i - 1]);
+        o.quaternion.slerp(qi, gest);
+      }
+    const th = [0.5, 0.6, 0.7];
+    for (let i = 1; i < 4; i++) {
+      qi.setFromAxisAngle(cx, th[i - 1]);
+      N('finger1-' + i).quaternion.slerp(qi, gest);
+    }
+  }
+  H_.updateMatrixWorld(true);
+}
+// budíky
+function grDash(kmh, warn) {
+  const x = GR.dc.getContext('2d'),
+    w = 1024,
+    h = 350;
+  x.fillStyle = '#0a0a0b';
+  x.fillRect(0, 0, w, h);
+  const di = (cx, cy, r, max_, st, val, lab, k = 1) => {
+    const an = (v) => ((225 - (270 * v) / max_) * PI) / 180,
+      P_ = (v, q) => [cx + cos(an(v)) * q, cy - sin(an(v)) * q];
+    let g = x.createRadialGradient(cx, cy, r * 0.2, cx, cy, r);
+    g.addColorStop(0, '#1d1a16');
+    g.addColorStop(1, '#0c0b0a');
+    x.fillStyle = g;
+    x.beginPath();
+    x.arc(cx, cy, r, 0, 7);
+    x.fill();
+    x.strokeStyle = '#b8b4a6';
+    x.lineWidth = 3;
+    x.stroke();
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    for (let v = 0; v <= max_ + 1e-6; v += st / 4) {
+      const m = abs(v / st - Math.round(v / st)) < 0.01,
+        a = P_(v, r * 0.95),
+        b = P_(v, r * (m ? 0.82 : 0.89));
+      x.strokeStyle = m ? '#fff2d0' : '#a89f88';
+      x.lineWidth = m ? 5 : 2;
+      x.beginPath();
+      x.moveTo(...a);
+      x.lineTo(...b);
+      x.stroke();
+      if (m && k) {
+        const q = P_(v, r * 0.66);
+        x.fillStyle = '#ffe9b8';
+        x.font = `700 ${r * 0.17}px "Barlow Condensed",sans-serif`;
+        x.fillText(Math.round(v), ...q);
+      }
+    }
+    x.fillStyle = '#d8c89c';
+    x.font = `600 ${r * 0.13}px "Barlow Condensed",sans-serif`;
+    x.fillText(lab, cx, cy + r * 0.3);
+    const a = an(val);
+    x.save();
+    x.translate(cx, cy);
+    x.rotate(-a);
+    x.fillStyle = '#ff5a1c';
+    x.shadowColor = '#ff5a1c';
+    x.shadowBlur = 10;
+    x.beginPath();
+    x.moveTo(-r * 0.16, -4);
+    x.lineTo(r * 0.86, -1.4);
+    x.lineTo(r * 0.86, 1.4);
+    x.lineTo(-r * 0.16, 4);
+    x.fill();
+    x.restore();
+    x.fillStyle = '#26241f';
+    x.beginPath();
+    x.arc(cx, cy, r * 0.11, 0, 7);
+    x.fill();
+  };
+  di(338, 175, 155, 180, 20, kmh, 'km/h');
+  di(684, 175, 155, 6, 1, 1 + kmh / 36, 'x1000');
+  di(108, 124, 82, 4, 1, 2.4, 'FUEL', 0);
+  di(918, 124, 82, 4, 1, 3.3, 'TEMP', 0);
+  x.fillStyle = '#ff8a4a';
+  x.font = '700 30px "Barlow Condensed",sans-serif';
+  x.fillText('148 219', 338, 268);
+  const la = (t, y, on, X = 108, c = '#ff2414') => {
+    x.save();
+    if (on) {
+      x.shadowColor = c;
+      x.shadowBlur = 26;
+    }
+    x.fillStyle = on ? c : '#2a0c0a';
+    x.fillRect(X - 62, y, 124, 34);
+    x.restore();
+    x.fillStyle = on ? '#fff' : '#5a2420';
+    x.font = '800 26px "Barlow Condensed",sans-serif';
+    x.fillText(t, X, y + 18);
+  };
+  la('OIL', 226, 0);
+  la('BRAKE', 266, warn);
+  la('BATT', 306, 0);
+  GR.dt.needsUpdate = true;
+}
+// svetlo v aute v noci: slabé, od budíkov
+function grIn(k = 0.32) {
+  GR.fx = () => {
+    const O = BS.o;
+    for (const n of ['I', 'Id']) for (const m of O[n].material) m.color.copy(m.userData.c0).multiplyScalar(k);
+    bsG[1].value.setScalar(k * 0.9);
+    O.gxP.visible = false;
+  };
+}
+const grWind = (dt, k = 1, bad = 0) => {
+  // motor vo vysokých otáčkach + vietor
+  if ((GR.en = (GR.en || 0) - dt) < 0) {
+    GR.en = 0.09;
+    snd.tone(118 + 9 * Math.random(), 0, 0.15, 0.085 * k, 'sawtooth', 112);
+    snd.tone(236 + 9 * Math.random(), 0, 0.13, 0.03 * k, 'square', 228);
+    snd.noise(0.22, 620, 0.16 * k, 0.5, 0, 0.1);
+    if (bad) snd.noise(0.1, 210, 0.2 * k, 1.4);
+  }
+};
+const grSq = (d, v = 0.14) => {
+  snd.tone(1250, 0, d, v * 0.35, 'sawtooth', 1050);
+  snd.tone(1410, 0.03, d, v * 0.28, 'sawtooth', 1190);
+  snd.noise(d, 2300, v * 1.6, 5, 0, d * 0.4);
+};
+function grOn(road) {
+  GR.on = road ? 2 : 1;
+  GR.g.visible = !!road;
+  GR.ft.visible = false;
+  GR.fx = null;
+  if (road) {
+    if (!GR.far) GR.far = cam.far;
+    cam.far = 900;
+  } else if (GR.far) {
+    cam.far = GR.far;
+    GR.far = 0;
+  }
+  cam.updateProjectionMatrix();
+}
+function grHole(on) {
+  GR.r0.visible = GR.p0.visible = !on;
+  GR.p1.visible = GR.db.visible = !!on;
+  for (const o of GR.r1) o.visible = !!on;
+  GR.ch[1].visible = GR.ch[2].visible = !on;
+}
+function grEnd() {
+  if (!GR.ready) return;
+  grOn(0);
+  GR.on = GR.hide = GR.gone = 0;
+  GR.hot = 0;
+  grU.uHi.value = 0;
+  grU.uFc.value.set(0, 0, 0);
+  for (const o of GR.pf) o.visible = false;
+  GR.ba.visible = GR.po.visible = GR.fl.visible = GR.ds.visible = GR.hc.visible = false;
+  if (GR.kid) GR.kid.g.visible = false;
+  BS.g.rotation.set(0, 0, BQP.yaw);
+  BS.o.gxP.visible = true;
+  bsN().C.g.rotation.set(0, 0, 0);
+  lightTick(0);
+}
+const grFog = () => {
+  scene.fog.density = 0.0058;
+  scene.fog.color.setRGB(0.013, 0.02, 0.038);
+  GR.sk.position.set(cam.position.x, -cam.position.z, cam.position.y);
+};
+// kamera na ceste: a, b sú body [s, v, z] alebo hotové súradnice
+const rC = (a, b, f, sh = 0.6) => {
+  CAM(a, b, f, sh);
+  grFog();
+};
+//GOR1
+//GFILM0
+// 4. odchod, ktorý sa skončí v rokline
+const gkP = (c, t, x, y, yaw, z = 0, pit = 0) => {
+    const C = GR.kid;
+    if (!C) return;
+    pose1(C, c, t, x, y, yaw, floorZ(x, y) + z);
+    C.g.rotation.order = 'ZYX';
+    C.g.rotation.x = pit;
+  },
+  gBall = (x, y, z, r = 0, sq = 1) => {
+    GR.ba.visible = true;
+    GR.ba.position.set(x, y, floorZ(x, y) + z);
+    GR.ba.rotation.set(r, r * 0.3, 0);
+    GR.ba.scale.set(1 + (1 - sq) * 0.9, 1 + (1 - sq) * 0.9, sq);
+  },
+  // odraz lopty: výška v čase
+  gBo = (t, h, T_) => {
+    const k = (t % T_) / T_;
+    return 0.13 + h * 4 * k * (1 - k);
+  },
+  gBoy = (x, y, yaw, t, c) => {
+    BOY.g.visible = true;
+    him1(x, y, yaw, t, c);
+  },
+  KY = -46, // kde sa hrá dieťa
+  gStr = () => {
+    // lampa nad dieťaťom
+    GR.po.visible = true;
+    GR.po.position.set(11.3, KY, floorZ(9.6, KY) + 0.025);
+    grU.uEnv.value.set(0.25, 0.22, 0.2);
+    grU.uSun.value = 1;
+    GR.c = [11.6, KY, -2];
+  },
+  gNt = (i = 2.4, c = 0x9fb8e8) => key(c, i, 0.42, 0.83, 0.6),
+  gRd = (sun_ = 0.55) => {
+    grU.uSun.value = sun_;
+    grU.uEnv.value.set(0.03, 0.045, 0.085);
+    GR.po.visible = GR.ba.visible = false;
+    if (GR.kid) GR.kid.g.visible = false;
+  },
+  gBag = () => {
+    // kabelka visí hrdinovi z ruky
+    const a = new THREE.Vector3(),
+      h = BS.o.gpH;
+    BOY.bones[BI['hand.R']].getWorldPosition(a);
+    h.visible = true;
+    h.position.set(a.x + 0.01, -a.z, a.y - 0.47);
+    h.rotation.z = TR.yaw + PI / 2;
+  },
+  FB_D = [
+    {
+      // hrdina jej nesie kabelku k oknu
+      d: 3.4,
+      on() {
+        grOn(0);
+        grHole(0);
+        BS.lamp = 1;
+        GR.c = [11, -16.4, -2];
+        GR.fx = gBag;
+      },
+      run(t, u, dt) {
+        const k = min(1, t / 2.5);
+        gBoy(lerp(9.3, 10.28, k), lerp(-14.2, -16.2, k), k < 1 ? PI - 2.67 + 0.0 : PI / 2, k < 1 ? t * 1.0 : t, k < 1 ? 'walk' : 'idle');
+        grAt(11.75, -16.4, floorZ(11.75, -16.4) + 0.004 * sin(t * 60), PI / 2);
+        grG(t, { yaw: 0 });
+        FA.eng(dt, 0.7, 1);
+      },
+      cam(t, u) {
+        bsC(SZ(9.55 - 0.1 * u, -19.4 + 0.2 * u, 1.35), SZ(10.9, -15.9, 0.92), 44, 0.6, 2.8);
+        return [3.2, 0.5];
+      },
+    },
+    {
+      // otočí sa a ukáže mu prostredník
+      d: 5.6,
+      say: [[0.7, 'gran', 'What are you staring at, imbecile? This is for you!']],
+      on() {
+        GR.fx = null;
+        GR.c = [11.3, -16.5, -1.7];
+      },
+      run(t, u, dt) {
+        gBoy(10.2, -16.3, PI / 2, t);
+        BOY.g.visible = false;
+        grAt(11.75, -16.4, floorZ(11.75, -16.4) + 0.003 * sin(t * 60), PI / 2);
+        grG(t, { m: GFG, eye: 0.12, yaw: 1.28 * ss(0.15, 0.75, t), pit: 0.03 * sin(t * 6), lean: -0.05 });
+        const k = ss(2.35, 2.85, t);
+        if (k > 0) {
+          const p = cL(0.1, 0.63 + 0.02 * sin(t * 9), 1.03 + 0.03 * k + 0.012 * sin(t * 11));
+          grHand(bsN().C, 'L', p, [0.06, 0.1, 1], [-1, 0.1, 0], k, k);
+        }
+        if (t > 2.6 && !this.q) {
+          this.q = 1;
+          snd.tone(196, 0, 0.35, 0.1, 'sawtooth', 185);
+          snd.tone(98, 0, 0.5, 0.12, 'triangle', 92);
+        }
+        if (t < 1) this.q = 0;
+        FA.eng(dt, 0.6, 1);
+      },
+      cam(t, u) {
+        const k = ss(0.42, 0.62, u);
+        bsC(SZ(10.42, -16.18 + 0.02 * u, 1.17), SZ(11.38, lerp(-16.5, -16.42, k), lerp(1.12, 1.13, k)), lerp(42, 34, k), 0.7, 3.0);
+        return [lerp(0.92, 0.72, ss(2.4, 2.9, t)), 0.35];
+      },
+    },
+    {
+      d: 3.6,
+      say: [[0.9, 'kid', 'Drive carefully, Mrs. Grimshaw.']],
+      md: ['irony', 0.95],
+      run(t, u, dt) {
+        gBoy(9.86, -16.3, PI / 2, t);
+        grAt(11.75, -16.4, floorZ(11.75, -16.4), PI / 2);
+        grG(t, { yaw: 1.2 });
+        FA.eng(dt, 0.5, 1);
+      },
+      cam(t, u) {
+        bsC(SZ(10.82 - 0.05 * u, -16.02, 1.38), SZ(9.86, -16.3, 1.33), 34, 0.4, 3.2);
+        return [0.98, 1.1];
+      },
+    },
+    {
+      // koleso sa pretáča ako zbesilé
+      d: 2.9,
+      on() {
+        BS.lamp = 0;
+        GR.hot = 0;
+        GR.c = [10.8, -17.6, -2.3];
+        grSq(2.8, 0.2);
+      },
+      run(t, u, dt) {
+        gBoy(9.4, -13.4, PI / 2, t);
+        BOY.g.visible = false;
+        const k = ss(0, 0.3, t);
+        grAt(
+          11.75 + 0.03 * sin(t * 27) * k,
+          -16.4 + 0.25 * u,
+          floorZ(11.75, -16.4) + 0.012 * sin(t * 71) * k,
+          PI / 2 + 0.018 * sin(t * 9) * k,
+          -0.018 * k,
+        );
+        grG(t, {});
+        // zadné kolesá: 0,1 vpredu, 2,3 vzadu
+        for (const w of BS.wh.slice(2)) w.children[0].rotation.y += 41 * k * dt * (w.children[0].rotation.z ? -1 : 1);
+        if (t > 0.15) grTy(dt, 1.2);
+        grFx(dt);
+        FA.eng(dt, 1, 1);
+        grWind(dt, 0.9 * k, 1);
+      },
+      cam(t, u) {
+        const a = cL(-0.35 + 0.12 * u, 1.62, 0.3),
+          b = cL(-1.36, 0.7, 0.34);
+        bsC(a, b, 42, 2.2, 3.4);
+        return [1.35, 0.9];
+      },
+    },
+    {
+      // vystrelí
+      d: 2.7,
+      on() {
+        this.v = 0;
+        this.y = -16.15;
+        GR.c = [11, -15.4, -2];
+        grSq(1.7, 0.18);
+        grTy(0.5, 1);
+      },
+      run(t, u, dt) {
+        gBoy(9.55, -13.2, lerp(PI / 2, PI - 0.5, ss(0.5, 1.2, t)), t);
+        this.v += (t < 0.25 ? 3 : 15) * dt;
+        this.y += this.v * dt;
+        const w = 0.09 * exp(-t * 1.5) * sin(t * 9);
+        grAt(11.75 + 0.35 * exp(-t * 1.2) * sin(t * 4.5) * ss(0, 0.4, t), this.y, floorZ(11.75, -16), PI / 2 + w, -0.03 * exp(-t));
+        if (this.y > 17) GR.hide = 1;
+        grG(t, {});
+        for (const q of BS.wh) q.children[0].rotation.y += 45 * dt * (q.children[0].rotation.z ? -1 : 1);
+        if (t < 1.5) grTy(dt, 1.3);
+        grFx(dt);
+        grWind(dt, max(0, 1 - t / 3), 1);
+      },
+      cam(t, u) {
+        const y = min(BQP.y, 9);
+        bsC(SZ(9.95, -9.2, 0.62), SZ(11.6, lerp(-15.2, y, ss(0.05, 0.3, u)), 0.75), lerp(38, 50, u), abs(y + 9.2) < 5 ? 4 : 0.7, 2.6);
+        return [max(1.8, abs(y + 9.2)), 0.45];
+      },
+    },
+    {
+      // dieťa s loptou pod lampou
+      d: 4.0,
+      on() {
+        for (const o of GR.pf) o.visible = false;
+        BOY.g.visible = false;
+        BS.eng = 1;
+      },
+      run(t, u, dt) {
+        him1(9.4, KY + 12, 0, t);
+        BOY.g.visible = false;
+        gStr();
+        gkP('kk_idle', t * 1.2, 11.55, KY, PI - 0.45 + 0.5 * ss(3.0, 3.4, t));
+        const T_ = 0.62,
+          z = gBo(t, 0.62, T_);
+        gBall(11.75, KY + 0.42, z, t * 3);
+        if (GR.kid) grHand(GR.kid, 'L', [11.75, KY + 0.36, floorZ(11.75, KY) + max(z + 0.17, 0.72)], [0.1, 1, -0.15], [0, 0.1, 1], 0.92, 0);
+        if (Math.floor(t / T_) !== this.n) {
+          this.n = Math.floor(t / T_);
+          snd.tone(150, 0, 0.09, 0.13, 'sine', 90);
+          snd.noise(0.04, 900, 0.08, 1);
+        }
+        grAt(11.75, KY + 78 - 9 * t, floorZ(11.75, KY), -PI / 2);
+        bsN().C.g.visible = false;
+        if (t > 1.6) grWind(dt, 0.25 + 0.6 * ss(1.6, 4, t), 1);
+      },
+      cam(t, u) {
+        CAM([10.35 + 0.15 * u, KY + 2.7 - 0.3 * u, -2.15], [11.6, KY, -1.98], 40, 0.4);
+        key(0xffd2a0, 4.2, -0.25, 0.35, 1);
+        return [2.9, 0.8];
+      },
+    },
+    {
+      // auto sa rúti na dieťa
+      d: 1.7,
+      run(t, u, dt) {
+        him1(9.4, KY + 12, 0, t);
+        BOY.g.visible = false;
+        gStr();
+        gkP('kk_idle', 0.4, 11.55, KY, PI + 0.05);
+        gBall(11.75, KY + 0.42, max(0.13, 0.5 - 2 * t * t), t * 3);
+        const y = KY + 44 - 22 * t;
+        grAt(11.75, y, floorZ(11.75, KY) + 0.01 * sin(t * 40), -PI / 2 + 0.02 * sin(t * 11), 0.005);
+        grG(t, {});
+        FA.wh(30, dt);
+        grWind(dt, 1, 1);
+        if (!this.h || t < this.h) {
+          this.h = t + 0.001;
+        }
+      },
+      on() {
+        for (const h of BS.hl.slice(0, 2)) h.scale.setScalar(2.7);
+        snd.tone(392, 0.5, 0.9, 0.16, 'square');
+        snd.tone(494, 0.5, 0.9, 0.13, 'square');
+      },
+      cam(t, u) {
+        CAM([10.35, KY - 2.1, -2.2 + 0.03 * u], [11.6, KY + 14, -2.0], 46, 1.1);
+        key(0xffd2a0, 4.6, -0.75, -0.35, 1);
+        return [lerp(13, 5, u), 0.22];
+      },
+    },
+    {
+      // uskočí v poslednej sekunde
+      d: 2.0,
+      on() {
+        for (const h of BS.hl.slice(0, 2)) h.scale.setScalar(1.1);
+        grSq(0.5, 0.1);
+        snd.noise(1.5, 420, 0.55, 0.6, 0.15, 0.35);
+      },
+      run(t, u, dt) {
+        him1(9.4, KY + 12, 0, t);
+        BOY.g.visible = false;
+        gStr();
+        // skok k chodníku (−x)
+        const j = clamp((t - 0.18) / 0.62),
+          x = 11.55 - 2.75 * ss(0, 1, j),
+          z = 0.55 * 4 * j * (1 - j) * 0.55 - 0.03 * ss(0.55, 1, j);
+        if (t < 0.18) gkP('f_dodge', 0.1, 11.55, KY, PI);
+        else
+          gkP(
+            j < 1 ? 'f_flee' : 'f_fall',
+            j < 1 ? 0.12 + 0.2 * j : clips.f_fall.end * 0.98,
+            x,
+            KY - 0.1 * j,
+            -PI / 2,
+            j < 1 ? z : 0,
+            j < 1 ? 1.15 * ss(0, 0.8, j) : 0,
+          );
+        const y = KY + 9.5 - 30 * (t - 0.28);
+        grAt(11.75, y, floorZ(11.75, KY) + 0.01 * sin(t * 40), -PI / 2, 0.005);
+        if (y > KY + 2.5) gBall(11.75, KY + 0.42, 0.13);
+        else {
+          if (!this.b) {
+            this.b = 1;
+            snd.noise(0.09, 1400, 0.9, 0.7);
+            snd.tone(320, 0, 0.12, 0.2, 'triangle', 70);
+            G.jolt = 0.7;
+          }
+          gBall(11.75, KY + 0.42 - 0.5 * ss(0, 0.6, t - 0.5), 0.03, 0.2, 0.18);
+        }
+        if (t < 0.1) this.b = 0;
+        grG(t, { yaw: 1.0 * ss(0.4, 0.6, t) });
+        FA.wh(30, dt);
+        grWind(dt, 1 - 0.5 * u, 1);
+        if (t > 0.55 && t < 0.9) grPuff([11.4, KY - 1, floorZ(11.4, KY) + 0.2], [0.4, -3, 0.3], 0.4, 1.8, 1.2, 0x77726c, 0.16);
+        grFx(dt);
+      },
+      cam(t, u) {
+        CAM([8.3, KY - 3.4, -2.3], [10.9, KY + 0.8 - 1.4 * u, -2.05], 58, t > 0.4 ? 2.6 : 0.8);
+        key(0xffd2a0, 4.4, -0.7, -0.5, 1);
+        return [4.0, 0.5];
+      },
+    },
+    {
+      // vykloní sa a zakričí
+      d: 3.0,
+      say: [[0.15, 'gran', 'Watch out, you snotty little idiot!']],
+      on() {
+        this.y = KY + 3;
+        for (const o of GR.pf) o.visible = false;
+      },
+      run(t, u, dt) {
+        him1(9.4, KY + 12, 0, t);
+        BOY.g.visible = false;
+        gStr();
+        GR.kid && (GR.kid.g.visible = false);
+        this.y -= 7.5 * dt;
+        grAt(11.75, this.y, floorZ(11.75, KY) + 0.008 * sin(t * 40), -PI / 2, 0.004 * sin(t * 23));
+        GR.c = [11.9, this.y, -1.8];
+        grG(t, { m: GFA, yaw: 1.45, pit: -0.05 + 0.05 * sin(t * 9), lean: -0.08 });
+        const p = cL(0.12, 0.66 + 0.03 * sin(t * 13), 1.12 + 0.05 * sin(t * 13));
+        grHand(bsN().C, 'L', p, [0.2, 0.5, 1], [1, -0.2, 0], 0.9, 0);
+        FA.wh(20, dt);
+        grWind(dt, 0.6, 1);
+      },
+      cam(t, u) {
+        const a = cL(0.35, 1.75, 1.2),
+          b = cL(-0.1, 0.3, 1.1);
+        bsC(a, b, 40, 1.8, 3.2);
+        return [1.4, 0.7];
+      },
+    },
+    {
+      // dieťa je celé, lopta nie
+      d: 3.2,
+      say: [[0.5, 'vk1', 'Aaah! My ball!']],
+      run(t, u, dt) {
+        him1(9.4, KY + 12, 0, t);
+        BOY.g.visible = false;
+        GR.hide = 1;
+        bsN().C.g.visible = false;
+        gStr();
+        gkP('f_up', clips.f_up.end * (0.45 + 0.13 * ss(0, 1.4, t)), 9.35, KY, -PI / 2 + 2.6);
+        gBall(10.75, KY + 0.1, 0.028, 0.2, 0.18);
+      },
+      cam(t, u) {
+        CAM([12.1, KY + 1.0, -2.42], [9.75, KY + 0.02, -2.36], 40, 0.5);
+        key(0xffd2a0, 5.2, 0.6, 0.45, 1);
+        return [2.7, 0.6];
+      },
+    },
+    // ---- horská cesta
+    {
+      // zhora: svetlá v lese
+      d: 5.0,
+      on() {
+        grOn(1);
+        GR.ba.visible = GR.po.visible = false;
+        BOY.g.visible = false;
+        BS.eng = 1;
+        gRd(1);
+        music(null);
+      },
+      run(t, u, dt) {
+        gRd(1);
+        grCar(222 + 38.9 * t, -1.7, 140, t);
+        grG(t, {});
+        FA.wh(38.9, dt);
+        grWind(dt, 0.25 + 0.45 * u);
+        GR.c = rP(GR.s, -1.7, 0.7).slice(0, 3);
+      },
+      cam(t, u) {
+        const a = rP(382 - 10 * u, 20, 0),
+          b = rP(lerp(236, 345, ss(0, 1, u)), 0, 0);
+        rC([a[0], a[1], a[2] + 24 - 3 * u], [b[0], b[1], b[2] + 1], 38, 0.8);
+        gNt(3.2);
+        return null;
+      },
+    },
+    {
+      // prefrčí okolo kamery
+      d: 2.0,
+      on() {
+        snd.noise(1.9, 520, 0.75, 0.5, 0.35, 0.5);
+        snd.noise(1.2, 160, 0.6, 0.8, 0.6, 0.3);
+      },
+      run(t, u, dt) {
+        gRd(0.8);
+        grCar(404 + 38.9 * t, -1.7, 140, t);
+        grG(t, {});
+        FA.wh(38.9, dt);
+        grWind(dt, 1, 0);
+      },
+      cam(t, u) {
+        const a = rP(449, -3.55, 0.38),
+          b = rP(clamp(GR.s, 404, 474), -1.6, 0.75);
+        rC(a.slice(0, 3), b.slice(0, 3), 50, abs(GR.s - 449) < 12 ? 6 : 0.8);
+        gNt(1.6);
+        return null;
+      },
+    },
+    {
+      // spokojná za volantom
+      d: 5.6,
+      say: [[0.5, 'gran', 'A hundred euros for one evening with that rat. I should have asked for two.']],
+      on() {
+        grIn(0.3);
+        this.s = 120;
+      },
+      run(t, u, dt) {
+        gRd(0.3);
+        this.s += 38.9 * dt;
+        if (t < dt * 1.5) this.s = 120;
+        grCar(this.s, -1.7, 140, t);
+        grG(t * 0.8, { yaw: 0.06 * sin(t * 0.9), pit: 0.02 * sin(t * 1.7) });
+        BS.st = -grK(this.s) * 9 + 0.03 * sin(t * 3);
+        FA.wh(38.9, dt);
+        grWind(dt, 0.45);
+      },
+      cam(t, u) {
+        rC(cL(0.44, -0.12, 1.16), cL(-0.12, 0.36, 1.13), 46, 0.8);
+        zgIn();
+        return [gHd(), 0.6];
+      },
+    },
+    {
+      // tachometer
+      d: 2.6,
+      on() {
+        this.s = 440;
+      },
+      run(t, u, dt) {
+        gRd(0.3);
+        this.s += 38 * dt;
+        grCar(this.s, -1.7, 140, t);
+        grG(t, {});
+        bsN().C.g.visible = false;
+        GR.ds.visible = true;
+        grDash(lerp(118, 140, ss(0, 0.75, u)) + 0.7 * sin(t * 13), 0);
+        grWind(dt, 0.7);
+      },
+      cam(t, u) {
+        rC(cL(0.24 + 0.02 * u, 0.415, 0.93), cL(0.418, 0.436, 0.886), 38, 0.25);
+        zgIn(1.2);
+        return null;
+      },
+    },
+    {
+      // výstražná značka
+      d: 2.3,
+      on() {
+        this.s = 612;
+      },
+      run(t, u, dt) {
+        gRd(0.35);
+        this.s += 33 * dt;
+        grCar(this.s, -1.7, 140, t);
+        bsN().C.g.visible = false;
+        GR.ds.visible = true;
+        grWind(dt, 0.8);
+      },
+      cam(t, u) {
+        rC(cL(0.86, 0.1, 1.16), cL(9, -1.0 - 0.9 * u, 1.05), lerp(46, 36, u), 1.0);
+        gNt(1.2);
+        return null;
+      },
+    },
+    {
+      // brzdový pedál ide do prázdna
+      d: 3.4,
+      on() {
+        grFt(1);
+      },
+      run(t, u, dt) {
+        gRd(0.3);
+        grCar(690, -1.7, 140, t);
+        bsN().C.g.visible = false;
+        const k = ss(0.75, 1.15, t) * (1 - ss(1.65, 1.9, t)) + ss(2.15, 2.4, t) * (1 - ss(2.95, 3.15, t)),
+          up = (1 - ss(0.3, 0.7, t)) * 1.0;
+        grPed(k, up);
+        GR.sh.position.y = 0.0 - 0.13 * (1 - ss(0.1, 0.6, t));
+        this.k ??= 0;
+        if (k > 0.9 && this.k <= 0.9) {
+          snd.thud(0.35);
+          snd.noise(0.25, 330, 0.3, 1.2, 0, 0.05);
+          snd.noise(0.3, 1900, 0.08, 2, 0.05);
+        }
+        this.k = k;
+        grWind(dt, 0.4);
+      },
+      cam: (t, u) => gFc(t, u),
+    },
+    {
+      d: 3.5,
+      say: [[0.35, 'gran', 'What is this? Why is it so soft?']],
+      on() {
+        grFt(0);
+        grIn(0.3);
+        this.s = 560;
+      },
+      run(t, u, dt) {
+        gRd(0.3);
+        this.s += 30 * dt;
+        grCar(this.s, -1.7, 140, t);
+        grG(t, {
+          m: GFC,
+          pit: 0.55 * ss(0.1, 0.45, t) * (1 - ss(1.7, 2.1, t)) + 0.4 * ss(2.4, 2.6, t) * (1 - ss(3, 3.3, t)),
+          yaw: 0.05 * sin(t * 7),
+        });
+        grWind(dt, 0.5);
+      },
+      cam(t, u) {
+        rC(cL(0.42, 0.1, 1.08), cL(-0.12, 0.37, 1.12), 40 - 4 * u, 1.0);
+        zgIn();
+        return [gHd(), 0.6];
+      },
+    },
+    {
+      // zúfalo pumpuje
+      d: 1.7,
+      on() {
+        grFt(1);
+      },
+      run(t, u, dt) {
+        gRd(0.3);
+        grCar(690, -1.7, 140, t);
+        bsN().C.g.visible = false;
+        const k = 0.5 - 0.5 * cos(t * 17);
+        grPed(k, 0.35 * (1 - k));
+        GR.sh.position.y = 0.006 * sin(t * 31);
+        if (k > 0.93 && !this.z) {
+          this.z = 1;
+          snd.thud(0.4);
+          snd.noise(0.12, 420, 0.3, 1);
+        } else if (k < 0.5) this.z = 0;
+        grWind(dt, 0.5);
+      },
+      cam: (t, u) => gFc(t, u, 1),
+    },
+    {
+      d: 3.0,
+      say: [[0.1, 'gran', 'Brake! Brake, you stupid thing! Brake!']],
+      on() {
+        grFt(0);
+        grIn(0.3);
+        this.s = 600;
+      },
+      run(t, u, dt) {
+        gRd(0.3);
+        this.s += 34 * dt;
+        grCar(this.s, -1.7, 140, t, 1.6);
+        grG(t * 2.2, { m: GFA, pit: 0.22 * sin(t * 15) + 0.08, yaw: 0.12 * sin(t * 11), lean: 0.1 + 0.07 * sin(t * 15) });
+        grWind(dt, 0.7, 1);
+        if (!this.h || t - this.h > 0.55 || t < this.h) {
+          this.h = t;
+          snd.heart?.(1);
+        }
+      },
+      cam(t, u) {
+        rC(cL(0.45, 0.07, 1.17), cL(-0.12, 0.36, 1.12), 44 - 6 * u, 2.4);
+        zgIn();
+        return [gHd(), 0.6];
+      },
+    },
+    {
+      // zákruta a zvodidlá sa blížia
+      d: 2.5,
+      on() {
+        this.s = 688;
+      },
+      run(t, u, dt) {
+        gRd(0.4);
+        this.s += 34 * dt;
+        grCar(this.s, -1.7, 141, t, 1.5);
+        bsN().C.g.visible = false;
+        BS.st = -0.2 * sin(t * 6);
+        grWind(dt, 0.9, 1);
+      },
+      cam(t, u) {
+        rC(cL(0.86, 0.1, 1.16), cL(30, 0.8 * u, 0.55), lerp(50, 38, u), 2.0);
+        gNt(1.6);
+        return null;
+      },
+    },
+    {
+      d: 1.1,
+      on() {
+        this.s = 700;
+      },
+      run(t, u, dt) {
+        gRd(0.3);
+        this.s += 34 * dt;
+        grCar(this.s, -1.7, 143, t, 1.5);
+        bsN().C.g.visible = false;
+        GR.ds.visible = true;
+        grDash(143 + 1.5 * sin(t * 21), Math.floor(t * 9) % 2);
+        grWind(dt, 0.9, 1);
+        if (Math.floor(t * 4.5) !== this.b) {
+          this.b = Math.floor(t * 4.5);
+          snd.tone(1900, 0, 0.09, 0.08, 'square');
+        }
+      },
+      cam(t, u) {
+        rC(cL(0.13 + 0.05 * u, 0.4, 0.95), cL(0.418, 0.4, 0.886), 42, 0.9);
+        zgIn(1.2);
+        return null;
+      },
+    },
+    {
+      d: 2.3,
+      say: [[0.05, 'gran', 'No. No, no, no! Nooo!']],
+      on() {
+        grIn(0.4);
+        this.s = 735;
+      },
+      run(t, u, dt) {
+        gRd(0.4);
+        this.s += 27 * dt;
+        grCar(this.s, -1.7, 143, t, 2);
+        grG(t * 2.5, { m: GFB, pit: -0.16 * ss(0.3, 1.6, t), yaw: 0.1 * sin(t * 13), lean: -0.14 * u, eye: 0 });
+        grWind(dt, 1, 1);
+      },
+      cam(t, u) {
+        rC(cL(0.3 - 0.06 * u, 0.36, 1.13), cL(-0.14, 0.37, 1.15), 40 - 8 * u, 2.6);
+        zgIn(1.25);
+        return [gHd(), 0.6];
+      },
+    },
+    {
+      // posledný pohľad: zvodidlá
+      d: 0.85,
+      on() {
+        this.s = 777;
+      },
+      run(t, u, dt) {
+        gRd(0.45);
+        const p = rP(777, -1.7),
+          h = p[3],
+          k = 34 * t;
+        grCar(777, -1.7, 143, t, 1.5);
+        const s = 777 + k;
+        grAt(p[0] + cos(h) * k, p[1] + sin(h) * k, grZ(s) + 0.01 * sin(t * 60), h, 0.045);
+        grLi(1);
+        bsN().C.g.visible = false;
+        grWind(dt, 1, 1);
+      },
+      cam(t, u) {
+        rC(cL(0.86, 0.1, 1.14), cL(30, 0, 0.3), 46 + 12 * u, 3);
+        gNt(1.8);
+        return null;
+      },
+    },
+    {
+      // tma a náraz
+      d: 1.5,
+      on() {
+        $('fade').style.transition = 'none';
+        $('fade').classList.add('on');
+        snd.noise(0.5, 260, 1.3, 0.5, 0, 0.02);
+        snd.noise(0.9, 1900, 0.8, 0.6, 0.02, 0.05);
+        snd.thud(1.4);
+        for (const [f, q] of [
+          [310, 0.02],
+          [523, 0.05],
+          [780, 0.09],
+        ])
+          snd.tone(f, q, 1.1, 0.14, 'triangle', f * 0.8);
+        snd.noise(1.3, 3400, 0.18, 1, 0.12, 0.2);
+        grHole(1);
+        GR.fx = null;
+        grU.uHi.value = 0;
+      },
+      run(t) {
+        gRd(1);
+        GR.hide = 1;
+        bsN().C.g.visible = false;
+        GR.gone = 1;
+      },
+      cam() {
+        rC(rP(812, -1, 1).slice(0, 3), rP(817, 4, 0.8).slice(0, 3), 50, 0);
+        return null;
+      },
+    },
+    {
+      // diera vo zvodidlách, poklica, ticho a výbuch
+      d: 7.2,
+      on() {
+        $('fade').classList.remove('on');
+        setTimeout(() => ($('fade').style.transition = ''), 80);
+        this.b = 0;
+        for (const o of GR.pf) o.visible = false;
+        for (let i = 0; i < 16; i++) {
+          const p = rP(812 + 8 * Math.random(), 2 + 3.5 * Math.random(), 0.2);
+          grPuff(p.slice(0, 3), [0.3 * (Math.random() - 0.5), 0.3, 0.15], 1.2, 3.4, 4 + 2 * Math.random(), 0x6f7480, 0.16, 0.12);
+        }
+        snd.noise(6, 240, 0.1, 0.4, 0, 2);
+      },
+      run(t, u, dt) {
+        gRd(1);
+        grU.uEnv.value.set(0.22, 0.27, 0.4);
+        GR.hide = 1;
+        bsN().C.g.visible = false;
+        BS.bl.visible = false;
+        // poklica: dokotúľa sa, zakrúti a ľahne
+        const o = GR.hc,
+          k = min(1, t / 2.1),
+          p = rP(809.2 + 4.6 * (1 - (1 - k) ** 1.7), -0.4 + 1.5 * k, 0),
+          w = ss(1.7, 3.3, t),
+          q = PI / 2 - (PI / 2 - 0.02) * w;
+        o.visible = true;
+        o.rotation.order = 'ZXY';
+        o.position.set(p[0], p[1], p[2] + 0.178 * sin(q) + 0.012);
+        o.rotation.set(PI / 2 - q, k * 26, p[3] + 0.5 * k + (t > 1.7 ? (t - 1.7) * 9 * (1 - 0.35 * w) * (1 - ss(2.8, 3.5, t)) : 0));
+        if (t < 3.4 && (this.r = (this.r || 0) - dt) < 0) {
+          this.r = t < 1.7 ? 0.16 : max(0.045, 0.2 - 0.09 * (t - 1.7));
+          snd.tone(1450 + 300 * Math.random(), 0, 0.07, 0.05 * (t < 1.7 ? 0.7 : 1), 'triangle', 1100);
+        }
+        const c = rP(816, 46, grH(816, 46) + 1.5);
+        toW(c[0], c[1], c[2], grU.uFp.value);
+        if (t > 4.35 && !this.b) {
+          this.b = 1;
+          grBoom(c);
+          for (let i = 0; i < 34; i++) {
+            const q = rP(812 + 10 * Math.random(), 17 + 14 * Math.random(), -16 - 8 * Math.random());
+            grPuff(
+              q.slice(0, 3),
+              [(Math.random() - 0.5) * 7, (Math.random() - 0.5) * 7, 12 + 9 * Math.random()],
+              4,
+              12 + 8 * Math.random(),
+              4 + 2.5 * Math.random(),
+              0x4a4e5a,
+              0.75,
+              5,
+            );
+          }
+        }
+        const e = t - 4.35,
+          f = e < 0 ? 0 : exp(-e * 1.5) * (1 + 0.25 * sin(e * 31)) + 0.13 * (0.7 + 0.3 * sin(e * 13) * sin(e * 7.3));
+        grU.uFc.value.set(9, 3.6, 0.9).multiplyScalar(f * 4);
+        GR.sk.material.uniforms.uFl.value = f;
+        GR.fl.visible = e > 0;
+        {
+          const q = rP(817, 15, -3.2);
+          GR.fl.position.set(q[0], q[1], q[2]);
+          GR.fl.scale.setScalar(17 + 9 * min(1, max(0, e) * 4));
+        }
+        GR.gl.color.set(0xff7a26);
+        GR.gl.opacity = min(1, f * 0.8);
+        if (e > 0.1) grCol(dt, c, 0.75);
+        GR.hot = e > 0 ? 1 : 0;
+        grFx(dt);
+      },
+      cam(t, u) {
+        const a = rP(809.6 + 0.5 * u, -1.6, 0.95 + 0.12 * u),
+          b = rP(817, 6.4, 0.25 - 0.1 * u);
+        rC(a.slice(0, 3), b.slice(0, 3), 46 - 4 * u, t > 4.35 ? 5 * exp(-(t - 4.35) * 1.6) + 0.5 : 0.4);
+        gNt(6.5);
+        return [7, 0.25];
+      },
+    },
+    {
+      // kamera stúpa z rokliny hore a hore: je vidieť len dym
+      d: 11.5,
+      on() {
+        GR.hc.visible = false;
+        const c = rP(816, 46, grH(816, 46) + 1.5);
+        for (let i = 0; i < 430; i++) {
+          grCol(0.03, c, 1);
+          grFx(0.03);
+        }
+      },
+      run(t, u, dt) {
+        gRd(1);
+        grU.uEnv.value.set(0.16, 0.2, 0.32);
+        GR.hide = 1;
+        BS.bl.visible = false;
+        bsN().C.g.visible = false;
+        const c = rP(816, 46, grH(816, 46) + 1.5),
+          f = 0.16 * (1 - 0.75 * u) * (0.75 + 0.25 * sin(t * 11) * sin(t * 6.1));
+        toW(c[0], c[1], c[2], grU.uFp.value);
+        grU.uFc.value.set(9, 3.6, 0.9).multiplyScalar(f * 1.4);
+        GR.sk.material.uniforms.uFl.value = 0;
+        GR.fl.visible = true;
+        GR.gl.opacity = 0.14 * (1 - u);
+        GR.fl.scale.setScalar(12);
+        GR.fl.position.set(c[0], c[1], c[2] + 3);
+        GR.hot = 0.25 * (1 - u);
+        grCol(dt, c, 1);
+        grFx(dt);
+        if (t > 10.2) $('fade').classList.add('on');
+        if ((this.w = (this.w || 0) - dt) < 0) {
+          this.w = 1.4;
+          snd.noise(2.2, 300, 0.14, 0.4, 0, 0.8);
+        }
+      },
+      cam(t, u) {
+        const c = rP(816, 46, grH(816, 46) + 1.5),
+          e = ss(0, 1, u),
+          a = rP(813, lerp(5.6, 10, e), 0),
+          k = e * e * 0.75 + 0.25 * e;
+        rC([a[0], a[1], a[2] + lerp(1.5, 58, k)], [c[0] + 3 * e, c[1], c[2] + lerp(17, 34, ss(0, 0.8, e))], lerp(46, 40, e), 0.5);
+        scene.fog.density = 0.0042;
+        gNt(5.5);
+        return null;
+      },
+    },
+  ],
+  zgIn = (i = 1) => {
+    // tvár v noci: teplé svetlo budíkov zdola, studené z okna
+    const a = cL(0, 0, 0),
+      b = cL(1, 0.35, 0.35);
+    key(0xffc890, 2.3 * i, b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    GR.c = cL(0, 0.35, 0.9);
+  },
+  grFt = (on) => {
+    GR.ft.visible = !!on;
+    if (on) GR.fx = () => (BS.g.visible = BS.bl.visible = false);
+  },
+  gFc = (t, u, b) => {
+    const g = GR.ft.position,
+      p = [g.x + (b ? -0.1 : -0.06), g.y + (b ? 0.33 : -0.4 + 0.04 * u), g.z + (b ? 0.3 : 0.27)];
+    rC(p, [g.x + 0.22, g.y - 0.01, g.z + 0.13], b ? 44 : 42, b ? 1.1 : 0.3);
+    key(0xffd9b0, 3.4, -0.5, b ? 0.55 : -0.6, 0.75);
+    GR.c = [g.x + 0.2, g.y, g.z + 0.1];
+    return [0.5, 0.9];
+  },
+  grBoom = () => {
+    snd.noise(3.4, 60, 2.2, 0.5, 0, 0.03);
+    snd.noise(2.2, 150, 1.4, 0.5, 0.02, 0.05);
+    snd.noise(1.2, 700, 0.6, 0.4, 0.02, 0.05);
+    snd.tone(52, 0, 1.6, 0.7, 'sine', 26);
+    snd.noise(4.5, 90, 0.7, 0.5, 0.9, 0.7);
+    G.jolt = 1.2;
+  },
+  // stĺp dymu z rokliny
+  grCol = (dt, c, k) => {
+    GR.ce = (GR.ce || 0) - dt;
+    while (GR.ce < 0) {
+      GR.ce += LITE ? 0.2 : 0.095;
+      GR.cn = (GR.cn || 0) + 1;
+      const w = sin(GR.cn * 0.045) * 1.4;
+      grPuff(
+        [c[0] + (Math.random() - 0.5) * 3 + w, c[1] + (Math.random() - 0.5) * 3, c[2] - 1],
+        [(Math.random() - 0.5) * 2 + 1.6, (Math.random() - 0.5) * 2 - 0.6, 3.5],
+        3 + Math.random(),
+        12 + 11 * Math.random(),
+        12 + 2.5 * Math.random(),
+        [0x6a7080, 0x2c2f37, 0x929aac, 0x3e424d][GR.cn % 4],
+        (0.42 + 0.35 * Math.random()) * k,
+        5.8 + 1.6 * Math.random(),
+      );
+    }
+  };
+//GFILM1
 //BFILM1
 addEventListener(
   'keydown',
@@ -54772,7 +56853,7 @@ TWPL.push(
   ),
 );
 TWAC.push(...TWPL.slice(-4));
-if (TEST) Object.assign(window, { FLM, crFix, crCl, PLL });
+if (TEST) Object.assign(window, { GR, BQP, grLoad, FM_, FLM, crFix, crCl, PLL });
 if (TEST) Object.assign(window, { gmTick_: gmTick, GMsum: () => [Math.round(GM.sum / 1048576), GM.cap / 1048576] });
 
 {
