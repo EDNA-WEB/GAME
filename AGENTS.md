@@ -40,6 +40,8 @@ Tone: harsh, dark, ironic, in the spirit of "Bully". Written in plain JavaScript
 2. No real brands. Exception by the owner's wish: "H&M Coffee House". **Remind him before release that the name collides with the H&M trademark.**
 3. Money and documents are invented (Blackwood dollars), never copies of real banknotes or IDs.
 4. Voices are English, subtitles Czech; UI text is English. Spoken text is looked up by exact string in `game/a/voice.json`: **changing one letter of a spoken line makes it silent.** New lines need new recordings (`tools/build/mkvox.py`), otherwise list them in `TODO.md`.
+   Extra lines live in `game/a/voice_x.json` (made by `tools/build/voice_x.py`). If you change the hero's voice, re-record those too.
+   Never use `alert`, `confirm` or `prompt`: they do not work in the web version. Draw dialogs in the game.
 5. Use only assets with a clear free licence (CC0, MIT, …) and record them in `CREDITS.md`.
 6. Do not commit builds (`dist/`), `node_modules`, or files above 50 MB.
 7. Do not reformat whole files. Formatting is `prettier --print-width 140 --single-quote`; reformatting creates conflicts with the other agent.

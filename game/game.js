@@ -2108,6 +2108,16 @@ const say = (t, s = 4) => {
 };
 const WHO2 = { Mom: 'mom', 'Mom downstairs': 'mom', Dad: 'dad', Firefighter: 'fire', 'Fire dept': 'dispatch' };
 const CSD = {
+    "Nobody is watching me yet. Time to look around the house.": "Ještě mě nikdo nehlídá. Je čas porozhlédnout se po domě.",
+    "The living room. I may walk through it. Quickly.": "Obývák. Smím jím projít. Rychle.",
+    "The kitchen. Brenda counts the slices of bread. Good thing she counts badly.": "Kuchyně. Brenda počítá krajíce chleba. Naštěstí počítá špatně.",
+    "The front door. My favourite part of the house.": "Vchodové dveře. Moje nejoblíbenější část domu.",
+    "Gordon snores behind this door. When the snoring stops, run.": "Za těmi dveřmi chrápe Gordon. Když přestane, utíkej.",
+    "The bathroom. The only lock in this house that is on my side.": "Koupelna. Jediný zámek v domě, který je na mé straně.",
+    "The laundry. My shirts come out smaller every week. Or I grow. No, they come out smaller.": "Prádelna. Moje trička jsou každý týden menší. Nebo rostu. Ne, jsou menší.",
+    "Gordon's study. His password is password. I wish I was joking.": "Gordonova pracovna. Heslo má heslo. Kéž bych si dělal legraci.",
+    "Kelko's room. He owns a telescope and has never seen a star.": "Kelkův pokoj. Má dalekohled a v životě neviděl hvězdu.",
+    "Good. Now I know where everything is. Time for the trash.": "Dobře. Teď vím, kde co je. Čas na odpadky.",
     'Open the door first.': 'Nejdřív otevři dveře.',
     "Phew… they can't get me here.": 'Uf… sem za mnou nemůžou.',
     "It's them… they want to get me again.": 'To jsou oni… zase na mě chtějí.',
@@ -7361,6 +7371,7 @@ const SK = [
   'stam',
   'fed',
   'tired',
+  'tour',
 ];
 const once = (k, d, w) => {
   G.rday ||= {};
@@ -7515,6 +7526,11 @@ async function loadVoices() {
     const u = await gz(t);
     await breath();
     VO.m = JSON.parse(new TextDecoder().decode(u));
+    // doplnkové vety (voice_x.json) neprepisujú hlavný balík
+    try {
+      const r = await fetch('a/voice_x.json');
+      if (r.ok) VO.m = { ...(await r.json()), ...VO.m };
+    } catch {}
     VO.ok = 1;
   } catch (e) {
     console.warn('hlasy', e);
@@ -13217,16 +13233,41 @@ for (const b of $('mslots').querySelectorAll('button'))
     $('mslot').dispatchEvent(new Event('change'));
   };
 const mPos = () => LA.done && FT.ready;
+// Okno sa kreslí v hre: systémové confirm() sa vo webovej verzii nezobrazí a tlačidlo potom nič nerobí.
+function askNew(on) {
+  const d = saved();
+  $('mask').hidden = !on;
+  if (!on) return $('mnew').focus();
+  $('maskt').textContent = 'Slot ' + slot + ' already has a game' + (d ? ' (day ' + d.day + ')' : '') + '. Starting again deletes it.';
+  $('masky').focus();
+}
+$('maskn').onclick = () => askNew(0);
+$('masky').onclick = () => {
+  $('mask').hidden = true;
+  startNew();
+};
+addEventListener(
+  'keydown',
+  (e) => {
+    if ($('mask').hidden) return;
+    if (e.code === 'Escape') askNew(0);
+    if (e.code === 'Escape' || e.code === 'Space') e.stopImmediatePropagation();
+  },
+  true,
+);
 $('mnew').onclick = () => {
   if (!LA.done) return;
-  if (saved() && !confirm('Overwrite slot ' + slot + ' and start a new game?')) return;
+  if (saved()) return askNew(1);
+  startNew();
+};
+function startNew() {
   snd.init();
   menuOff();
   clearSlot();
   fresh();
   lockM();
   startIntro();
-};
+}
 {
   const b = $('mload').cloneNode(true);
   b.id = 'mron';
@@ -23819,10 +23860,292 @@ function kidsTick(dt) {
     if (n.C.g.visible) kPose(n, dt);
   }
 }
+// ---- prehliadka domu: prvé minúty hry naučia ovládanie a ukážu, čo kde je
+// texty: [anglicky, česky]; jazyk sa riadi nastavením titulkov
+const TORCS = { Mouse: 'Myš', Drag: 'Táhni prstem', 'Left thumb': 'Levý palec', Tap: 'Ťukni', 'Right button': 'Pravé tlačítko', Bag: 'Batoh' };
+const TOR = { a: 0, q: [], P: [], f: 0, z: '' };
+const TORK = [
+  {
+    k: ['Mouse'],
+    m: ['Drag'],
+    t: ['Look around', 'Rozhlédni se'],
+    d: ['Move the mouse. The hero walks where you look.', 'Hýbej myší. Hrdina chodí tam, kam se díváš.'],
+  },
+  { k: ['W', 'A', 'S', 'D'], m: ['Left thumb'], t: ['Walk', 'Choď'], d: ['Take a few steps.', 'Udělej pár kroků.'] },
+  {
+    k: ['E'],
+    m: ['Tap'],
+    t: ['Use things', 'Používej věci'],
+    d: [
+      'Come close to a thing and press E. It also works with the left mouse button. Leave the closet.',
+      'Přijď blízko k věci a stiskni E. Funguje i levé tlačítko myši. Vyjdi z komory.',
+    ],
+  },
+  {
+    k: ['Shift'],
+    m: ['Run'],
+    t: ['Run', 'Běhej'],
+    d: ['Hold it while you walk. Running is loud and makes you tired.', 'Drž při chůzi. Běh je hlučný a unaví tě.'],
+  },
+];
+const TORS = {
+  k: ['C'],
+  m: ['Sneak'],
+  t: ['Sneak', 'Plížení'],
+  d: ['Hold it and walk. The floor creaks and people here sleep lightly.', 'Drž a jdi. Podlaha vrže a lidi tu mají lehké spaní.'],
+};
+const TORI = {
+  k: ['Right button'],
+  m: ['Bag'],
+  t: ['Backpack', 'Batoh'],
+  d: ['Everything you own is in it. Open it and close it again.', 'Je v něm všechno, co máš. Otevři ho a zase zavři.'],
+};
+// miestnosti: kam ukazuje šípka, čo sa o nich hráč dozvie, čo hrdina povie, popisky vecí
+const TORZ = {
+  liv: {
+    p: [0.43, -12.2, 1.2],
+    t: ['Living room', 'Obývák'],
+    d: ['The TV makes the hours pass faster. Your closet is under the stairs.', 'U televize rychleji uteče čas. Tvoje komora je pod schody.'],
+    s: 'The living room. I may walk through it. Quickly.',
+    o: [
+      [-4.45, -14, 1.25, 'TV: pass the time', 'Televize: zkrátí čas'],
+      [0.43, -11.2, 1.2, 'Your closet: bed and clothes', 'Tvoje komora: postel a oblečení'],
+      [1.4, -10.9, 1.4, 'Stairs: bedrooms and bathroom', 'Schody: ložnice a koupelna'],
+    ],
+  },
+  kit: {
+    p: [2.3, -14.8, 1.25],
+    t: ['Kitchen', 'Kuchyně'],
+    d: ['Food gives you strength. The trash bag waits here too.', 'Jídlo ti dodá sílu. Čeká tu i pytel s odpadky.'],
+    s: 'The kitchen. Brenda counts the slices of bread. Good thing she counts badly.',
+    o: [
+      [4.7, -14.05, 1.45, 'Fridge: food', 'Lednice: jídlo'],
+      [4.05, -16.35, 0.7, 'Trash bag: your first job', 'Pytel s odpadky: tvůj první úkol'],
+      [2.75, -17.0, 1.3, 'Garden door', 'Dveře na zahradu'],
+    ],
+  },
+  ves: {
+    p: [3.0, -12.35, 1.2],
+    t: ['Front hall', 'Předsíň'],
+    d: ['The front door leads to the street: school bus, neighbours, trouble.', 'Vchodové dveře vedou na ulici: autobus, sousedé, průšvihy.'],
+    s: 'The front door. My favourite part of the house.',
+    o: [[4.38, -12.3, 1.35, 'Front door: the street', 'Vchod: ulice']],
+  },
+  bed: {
+    p: [0.7, -5.65, 1.25],
+    t: ["Gordon's bedroom", 'Gordonova ložnice'],
+    d: ['He sleeps and his wallet lies next to him. Do not go in yet.', 'Spí a vedle něj leží peněženka. Zatím tam nechoď.'],
+    s: 'Gordon snores behind this door. When the snoring stops, run.',
+    o: [],
+  },
+  bath: {
+    p: [0.7, -3.05, 1.25],
+    t: ['Bathroom', 'Koupelna'],
+    d: ['Wash and comb your hair. People treat you better when you are clean.', 'Umyj se a učeš. K čistému jsou lidi milejší.'],
+    s: 'The bathroom. The only lock in this house that is on my side.',
+    o: [
+      [-0.62, -4, 1.0, 'Toilet', 'Záchod'],
+      [-0.4, -2.05, 1.35, 'Sink: hands, teeth, hair', 'Umyvadlo: ruce, zuby, vlasy'],
+    ],
+  },
+  lau: {
+    p: [2.08, -5.65, 1.25],
+    t: ['Laundry room', 'Prádelna'],
+    d: ['Useful junk lies around the whole house. Pick it up: you will build things from it.', 'Po celém domě se válí užitečné krámy. Seber je, budeš z nich stavět.'],
+    s: 'The laundry. My shirts come out smaller every week. Or I grow. No, they come out smaller.',
+    o: [
+      [3.95, -6.05, 1.2, 'Washer and dryer', 'Pračka a sušička'],
+      [3.1, -6.3, 0.35, 'Old sock: a part for crafting', 'Stará ponožka: díl na výrobu'],
+    ],
+  },
+  stu: {
+    p: [2.08, -3.05, 1.25],
+    t: ['Study', 'Pracovna'],
+    d: ['On the computer you will find rocket fuel, shops and buyers.', 'Na počítači najdeš palivo do raket, obchody i kupce.'],
+    s: "Gordon's study. His password is password. I wish I was joking.",
+    o: [[3.75, -1.7, 1.45, 'Computer: fuel, shopping, sales', 'Počítač: palivo, nákupy, prodej']],
+  },
+  room: {
+    p: [1.28, -1.8, 1.25],
+    t: ["Kelko's room", 'Kelkův pokoj'],
+    d: ['The telescope shows the whole neighbourhood, even the houses you will visit at night.', 'V dalekohledu uvidíš celé okolí i domy, kam půjdeš v noci.'],
+    s: "Kelko's room. He owns a telescope and has never seen a star.",
+    o: [
+      [1.7, 0.9, 1.55, 'Telescope', 'Dalekohled'],
+      [-1.56, -1.2, 1.7, 'Wardrobe', 'Skříň'],
+    ],
+  },
+};
+const TORO = Object.keys(TORZ),
+  tourOn = () => !!G.tour && G.c1 === 0 && C1.sub === 0,
+  tL = (a) => a[subL === 'cs' ? 1 : 0],
+  tourN = () => TORO.filter((k) => G.tour.r[k]).length,
+  tourNext = () => TORO.find((k) => !G.tour.r[k]);
+const tourGoal = () => {
+  const n = G.tour.s;
+  if (n < 3) return ['Look around', 'Take a few steps', 'Leave the closet'][n];
+  if (n < 5) return 'Explore the house (' + tourN() + ' of ' + TORO.length + ')';
+  return n === 5 ? 'Try sneaking' : 'Open your backpack';
+};
+function tourMk(h) {
+  const k = G.tour.s < 5 && tourNext(),
+    up = TR.y > -11.06 && floorZ(TR.x, TR.y) > -1.3;
+  if (!k) return null;
+  const down = /liv|kit|ves/.test(k);
+  if (down === up) return up ? h(1.4, -7.6, 1.2) : h(1.4, -10.7, 1.3);
+  const [x, y, z] = TORZ[k].p;
+  return [x, y, (down ? FZ : 0) + z];
+}
+function tourEnd(skip) {
+  G.tour = 0;
+  TOR.q = [];
+  $('tour').hidden = true;
+  for (const e of TOR.P) e.hidden = true;
+  if (skip !== 2) TOR.q.push(skip ? null : 'Good. Now I know where everything is. Time for the trash.');
+  TOR.q.push('The trash truck comes at 7:10. Ten minutes. Easy. Probably.');
+  TOR.q = TOR.q.filter(Boolean);
+  save();
+  ui();
+}
+function tourCard(c, keys, foot, id) {
+  const sg = id + '|' + foot + '|' + subL;
+  if (TOR.sg === sg) return;
+  if (TOR.id !== id) {
+    snd.tone(740, 0, 0.07, 0.035);
+    $('tour').classList.remove('in');
+    void $('tour').offsetWidth;
+    $('tour').classList.add('in');
+  }
+  TOR.sg = sg;
+  TOR.id = id;
+  const mouse = document.body.classList.contains('mouse') || !mobile;
+  $('tour').innerHTML =
+    (keys ? '<div class="tk">' + keys[mouse ? 'k' : 'm'].map((k) => '<kbd>' + ((subL === 'cs' && TORCS[k]) || k) + '</kbd>').join('') + '</div>' : '') +
+    `<h3>${tL(c.t)}</h3><p>${tL(c.d)}</p><div class="tf"><span>${foot}</span><button id="tskip">${tL(['Skip tour', 'Přeskočit prohlídku'])}${mouse ? ' <kbd>K</kbd>' : ''}</button></div>`;
+  $('tskip').onclick = () => tourOn() && tourEnd(1);
+}
+function tourTick(dt) {
+  // vety hrdinu idú po jednej
+  if (TOR.q.length && G.st === 'walk' && !VO.on.kid && (TOR.w = (TOR.w || 0) - dt) < 0) {
+    kid(TOR.q.shift());
+    TOR.w = 0.6;
+  }
+  if (G.tour && G.c1 === 0 && C1.sub > 0) tourEnd(2);
+  const on = tourOn(),
+    s = G.st,
+    title = $('chap').classList.contains('on'),
+    vis = on && s === 'walk' && !PCM.pau && !title;
+  $('tour').hidden = !vis;
+  if (!on) {
+    for (const e of TOR.P) e.hidden = true;
+    return;
+  }
+  const T = G.tour,
+    z = zoneOf(TR.x, TR.y);
+  if (T.s === 6 && s === 'inv') TOR.inv = 1;
+  if (s !== 'walk' || title) {
+    for (const e of TOR.P) e.hidden = true;
+    TOR.cy = G.camY;
+    return;
+  }
+  const next = () => {
+    T.s++;
+    TOR.a = 0;
+    snd.tone(880, 0, 0.08, 0.04);
+    snd.tone(1175, 0.08, 0.12, 0.04);
+    ui();
+  };
+  if (T.s === 0) {
+    const d = abs(angD(TOR.cy ?? G.camY, G.camY));
+    TOR.cy = G.camY;
+    TOR.a += min(d, 0.3);
+    if (TOR.a > 1.1) next();
+  } else if (T.s === 1) {
+    TOR.a += (G.sp || 0) * dt;
+    if (TOR.a > 0.7 || z !== 'cup') next();
+  } else if (T.s === 2) {
+    if (z !== 'cup') next();
+  } else if (T.s === 3) {
+    if (G.sp > 0.3 && G.rk > 0.6) TOR.a += dt;
+    if (TOR.a > 0.8 || tourN() > 2) next();
+  } else if (T.s === 5) {
+    if (C1.snk && G.sp > 0.05) TOR.a += dt;
+    if (TOR.a > 0.9) next();
+  } else if (T.s === 6 && TOR.inv) {
+    TOR.inv = 0;
+    return tourEnd();
+  }
+  // objavené miestnosti (do Gordonovej spálne netreba vojsť, stačia dvere)
+  const k = z === 'hall' && hypot(TR.x - 0.9, TR.y + 5.65) < 0.95 ? 'bed' : z,
+    Z = TORZ[k];
+  if (Z && T.s > 2 && !T.r[k]) {
+    T.r[k] = 1;
+    TOR.q = [Z.s];
+    TOR.w = 0.5;
+    if (T.s === 4) snd.tone(988, 0, 0.12, 0.04);
+    ui();
+  }
+  if (Z) {
+    TOR.z = k;
+    TOR.f = 5;
+  } else if (TOR.f > 0) TOR.f -= dt;
+  if (T.s === 4 && tourN() === TORO.length && (TOR.l = (TOR.l || 0) + dt) > 6) {
+    TOR.l = 0;
+    next();
+  }
+  const foot = tourN() + ' / ' + TORO.length + tL([' rooms', ' místností']);
+  if (T.s < 4) tourCard(TORK[T.s], TORK[T.s], T.s < 3 ? T.s + 1 + ' / 3' : foot, 'k' + T.s);
+  else if (T.s === 5) tourCard(TORS, TORS, foot, 'c');
+  else if (T.s === 6) tourCard(TORI, TORI, foot, 'i');
+  else if (Z) tourCard(Z, null, foot, k);
+  else {
+    const n = tourNext();
+    tourCard(
+      {
+        t: ['Explore the house', 'Prozkoumej dům'],
+        d: n
+          ? ['Follow the arrow. Next: ' + TORZ[n].t[0] + '.', 'Jdi za šipkou. Další: ' + TORZ[n].t[1] + '.']
+          : ['You have seen everything.', 'Viděl jsi všechno.'],
+      },
+      null,
+      foot,
+      'x' + n,
+    );
+  }
+  // popisky pri veciach v miestnosti
+  const O = (T.s > 2 && Z && Z.o) || [];
+  for (let i = 0; i < 3; i++) {
+    let e = TOR.P[i];
+    if (!e) {
+      e = TOR.P[i] = document.createElement('div');
+      e.className = 'tpoi';
+      $('tour').before(e);
+    }
+    const o = O[i];
+    e.hidden = true;
+    if (!o) continue;
+    toW(o[0], o[1], floorZ(TR.x, TR.y) + o[2], v1);
+    if (v1.distanceTo(cam.position) < 1.6) continue;
+    v1.project(cam);
+    if (v1.z > 1 || abs(v1.x) > 0.96 || abs(v1.y) > 0.9) continue;
+    const px = ((v1.x + 1) / 2) * innerWidth,
+      py = ((1 - v1.y) / 2) * innerHeight,
+      b = (TOR.b = $('tour').getBoundingClientRect());
+    if (px > b.left - 130 && py > b.top - 10 && py < b.bottom + 50) continue; // neprekrývať kartu
+    const t = o[subL === 'cs' ? 4 : 3];
+    if (e.textContent !== t) e.textContent = t;
+    e.style.transform = `translate(${px}px,${py}px) translate(-50%,-100%)`;
+    e.hidden = false;
+  }
+}
+addEventListener('keydown', (e) => {
+  if (e.code === 'KeyK' && !e.repeat && tourOn() && G.st === 'walk' && !PCM.pau) tourEnd(1);
+});
 // ---- príbeh
 const c1Goal = () => {
   const s = G.c1,
     z = zoneOf(TR.x, TR.y);
+  if (tourOn()) return tourGoal();
   if (s === 0)
     return C1.sub === 0
       ? C1.bgp
@@ -23857,6 +24180,7 @@ const c1Mk = () => {
     ck = [KX - 0.8, -0.95, 1.2];
   const h = (x, y, dz = 1.2) => [x, y, floorZ(x, y) + dz];
   if (out && s !== 5 && s !== 11 && !(s === 4)) return ck;
+  if (tourOn() && z !== 'maya') return tourMk(h);
   if (z === 'maya') return [-74.0, -1.6, 1.3];
   if (s === 0)
     return C1.sub === 0
@@ -23906,7 +24230,7 @@ const c1Rate = () => {
   if (CP.on || PO.on || WT.on || CE.on || FW.on) return 0;
   if (!inC1()) return c2Day() && !SH.in && G.clk > 452 && G.clk < 800 ? 0 : null;
   const s = G.c1;
-  return s === 0 ? (C1.sub < 3 && G.clk < 430 && !c1Out() ? 0.07 : 0) : s < 4 ? 0.22 : s === 4 ? 1 : 0.05;
+  return s === 0 ? (C1.sub < 3 && G.clk < 430 && !c1Out() && !tourOn() ? 0.07 : 0) : s < 4 ? 0.22 : s === 4 ? 1 : 0.05;
 };
 const cupRoot = (s) => C1.bedOn && /^(wake|bedsit|stand)$/.test(s);
 function c1Begin() {
@@ -23936,11 +24260,14 @@ function c1Up() {
   title_('Chapter 1', 'The closet under the stairs');
   dress(true);
   c1Clean();
+  G.tour = { s: 0, r: {} };
+  TOR.a = 0;
+  TOR.q = [];
   setTimeout(
     () => {
-      if (G.c1 === 0 && G.st === 'walk') kid('The trash truck comes at 7:10. Ten minutes. Easy. Probably.');
+      if (tourOn() && G.st === 'walk') TOR.q.push('Nobody is watching me yet. Time to look around the house.');
     },
-    TEST ? 5 : 6500,
+    TEST ? 5 : 5200,
   );
 }
 function c1Yell(n = 0) {
@@ -25169,7 +25496,7 @@ function c1Timer(dt) {
   const e = $('c1t'),
     s = G.c1;
   let t = '';
-  if (s === 0 && C1.sub < 3 && !C1.bedOn && inC1()) {
+  if (s === 0 && C1.sub < 3 && !C1.bedOn && inC1() && !tourOn()) {
     const l = max(0, 430 - G.clk);
     t = c1Out() ? 'Trash truck is on its way' : 'Trash truck in ' + Math.floor(l) + ':' + String(Math.floor((l % 1) * 60)).padStart(2, '0');
     if (!c1Out() && G.clk >= 429.95 && /^(walk|act)$/.test(G.st) && !C1.mv) truckFail();
@@ -25369,6 +25696,7 @@ function c1Tick(dt) {
   o.visible = !!p && s === 'walk' && !SH.in && c1on(z) === p[0] < -40 && abs(p[2] - floorZ(TR.x, TR.y)) < 2.9;
   if (o.visible) o.position.set(p[0], p[1], p[2] + 0.05 * sin((G.time || 0) * 3));
   C1.mp = p;
+  tourTick(dt);
 }
 const c1Spd = () => (!C1.ready ? 1 : C1.push ? 0.92 : C1.snk ? 0.52 : (C1.bag && 0) || 1);
 function c1Walk(dt) {
@@ -49362,6 +49690,7 @@ $('snk').onclick = () => {
   $('snk').setAttribute('aria-pressed', !!C1.snT);
 };
 function c1Resume(o) {
+  G.tour = o.tour || 0;
   if (o.c2 === undefined && !(o.c1 < 13)) {
     G.c2 = 0;
     G.sq = 0;
@@ -49573,6 +49902,9 @@ if (TEST) {
   };
   window.keys = keys;
   Object.assign(window, {
+    TOR,
+    TORZ,
+    tourOn,
     resume,
     saved,
     THREE_: THREE,

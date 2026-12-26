@@ -30,5 +30,6 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 
 ## Hotovo
 - [Codex] Ukladanie hry do troch pozícií, Continue a podpora starých uložených hier.
+- [Claude] 0.32: oprava New game (vlastné okno namiesto confirm), prehliadka domu s vysvetlivkami v kapitole 1 (`tourTick`, `TORZ`), nové vety v `game/a/voice_x.json`.
 - [Claude] 0.31: nová obývačka, tlačidlá pozícií v menu.
 - 0.30: nemocnica, kino, knižnica, garáž.
