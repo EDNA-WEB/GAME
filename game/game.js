@@ -1,3 +1,4 @@
+import { detailMaterial, highDetail } from './edward.js';
 import * as THREE from './three.module.min.js';
 import { gunzipSync } from './fflate.module.js';
 import { Reflector } from './reflector.js';
@@ -1166,8 +1167,9 @@ for (const k in M) {
   const o = M[k];
   if (!o.isSkinnedMesh) continue;
   const mom = k.startsWith('m_');
-  o.material = o.material.map((x) => {
+  o.material = o.material.map((x, i) => {
     const c = cloneM(x);
+    if (!LITE && !mom && !i) detailMaterial(c, k, T.t_tee);
     c.sunRef = mom ? SUNM : SUNB;
     (mom ? MOMM : BOYM).add(c);
     return c;
@@ -4216,6 +4218,7 @@ const RR = (a, b, k) => {
   } else R.render(a, b);
 };
 function draw() {
+  highDetail.value = postOn && !LITE;
   if (PO.cap) {
     PO.cap = 0;
     try {
@@ -12382,14 +12385,16 @@ function tick(dt) {
   const onBed = s === 'title' || (s === 'menu' && !MN.set) || (s === 'wake' && t < 10.8);
   ['foot.L', 'foot.R'].forEach((n, i) => {
     at(n);
-    const h = vB.y - 0.055 - fz;
+    const ground = LITE || s !== 'walk' ? fz : floorZ(vB.x, -vB.z);
+    const h = vB.y - 0.055 - ground;
     bF[i].visible = !onBed && !G.cz;
-    bF[i].material.opacity = 0.75 * clamp(1 - h / 0.12);
+    bF[i].material.opacity = LITE ? 0.75 * clamp(1 - h / 0.12) : 0.82 * (1 - ss(0, 0.15, h));
+    if (!LITE) bF[i].scale.setScalar(1.16 + clamp(h * 3, 0, 0.32));
     at('toes' + n.slice(4));
     const tx = vB.x,
       tz = vB.z;
     at(n);
-    bF[i].position.set((vB.x + tx) / 2, -(vB.z + tz) / 2, fz + 0.012);
+    bF[i].position.set((vB.x + tx) / 2, -(vB.z + tz) / 2, ground + 0.012);
     bF[i].rotation.z = Math.atan2(tx - vB.x, tz - vB.z);
   });
   at('hips');

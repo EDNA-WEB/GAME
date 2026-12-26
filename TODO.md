@@ -7,7 +7,7 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
   Prosím, nemeniť zatiaľ: `game/post.js`, funkcie `mat()`, `build()` a vnútro domu.
 
 ## Vhodné pre Codex
-- [ ] **Hlavná postava Edward: vzhľad, pohyb, mimika, hlas** (na rade ako prvá, všetko naraz). Celé zadanie: `docs/uloha-hrdina.md`.
+- [Codex] **Hlavná postava Edward: vzhľad, pohyb, mimika, hlas** (na rade ako prvá, všetko naraz). Celé zadanie: `docs/uloha-hrdina.md`.
 - [ ] Ovládač (gamepad) a zmena kláves v nastaveniach.
 - [ ] Reakcie mesta na zbrane: ľudia utekajú, svedok volá políciu, polícia príde a hrdinu odvedie. Bez krvi a zabíjania.
 - [ ] Automatický test, ktorý prejde kapitoly 1 až 3 od začiatku do konca.

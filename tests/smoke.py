@@ -33,16 +33,22 @@ try:
             time.sleep(.2)
     with sync_playwright() as p:
         b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+        # Also exercise repeated menu returns without reloading the application.
+        reuse = os.getenv('SMOKE_SESSION') == '1'
+        pg = None
         for place in want:
             t0 = time.time()
-            pg = b.new_page(viewport={'width': 640, 'height': 360})
-            pg.set_default_timeout(600000)
-            pg.on('pageerror', lambda e: errors.append((e.stack or str(e))[:600]))
-            pg.on('console', lambda m: errors.append(m.text[:400]) if m.type == 'error' else None)
-            pg.goto(f'http://127.0.0.1:{PORT}/index.html?test=1')
-            pg.wait_for_function("document.body.classList.contains('ready')")
-            pg.evaluate('() => loadAll()')
-            pg.evaluate(HELPERS)
+            if pg is not None and reuse:
+                pg.evaluate('() => { quitMenu(); menuOff(); G.sv = 0; }')
+            else:
+                pg = b.new_page(viewport={'width': 640, 'height': 360})
+                pg.set_default_timeout(600000)
+                pg.on('pageerror', lambda e: errors.append((e.stack or str(e))[:600]))
+                pg.on('console', lambda m: errors.append(m.text[:400]) if m.type == 'error' else None)
+                pg.goto(f'http://127.0.0.1:{PORT}/index.html?test=1')
+                pg.wait_for_function("document.body.classList.contains('ready')")
+                pg.evaluate('() => loadAll()')
+                pg.evaluate(HELPERS)
             pg.evaluate(START)
             n = len(errors)
             if place == 'home':
@@ -89,7 +95,8 @@ try:
             if not ok:
                 errors.append(f'{place}: unexpected result {r}')
             print('OK ' if ok and len(errors) == n else 'BAD', place, r, f'{time.time() - t0:.0f} s', flush=True)
-            pg.close()
+            if not reuse:
+                pg.close()
         b.close()
 finally:
     srv.terminate()
