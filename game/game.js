@@ -1720,7 +1720,7 @@ const snd = {
     }
   },
   tone(f, t0, d, v, ty = 'sine', f2) {
-    if (!AC) return;
+    if (!AC || this.off) return;
     const o = AC.createOscillator(),
       g = AC.createGain(),
       t = AC.currentTime + t0;
@@ -1736,7 +1736,7 @@ const snd = {
     o.stop(t + d + 0.02);
   },
   noise(d, f, v, q = 0.7, t0 = 0, at = 0.3) {
-    if (!AC) return;
+    if (!AC || this.off) return;
     const s = AC.createBufferSource(),
       b = AC.createBiquadFilter(),
       g = AC.createGain(),
@@ -51894,6 +51894,7 @@ function bblTick(dt) {
   }
 }
 function tick40(dt) {
+  trkTick();
   cupTick(dt);
   simTick(dt);
   letTick();
@@ -53623,13 +53624,63 @@ function bsCaught() {
     title_('22:00', 'Locked in');
   });
 }
+// hotová zvuková stopa scény (motor, pneumatiky, hudba); ide presne podľa filmu
+var TRK = { b: null, n: null, S: null };
+async function trkLoad() {
+  if (TRK.b || !AC) return;
+  try {
+    const r = await wait(fetch('a/roklina.mp3'), 9000, 'stopa');
+    TRK.b = await AC.decodeAudioData(await r.arrayBuffer());
+  } catch (e) {
+    console.warn('stopa', e);
+  }
+}
+function trkOff() {
+  if (TRK.n) {
+    try {
+      TRK.g.gain.setTargetAtTime(0, AC.currentTime, 0.08);
+      TRK.n.stop(AC.currentTime + 0.5);
+    } catch {}
+  }
+  TRK.n = null;
+  snd.off = 0;
+}
+function trkTick() {
+  if (!TRK.b || !TRK.S) return;
+  const on = G.st === 'film' && FM_.S === TRK.S && FM_.i >= 6;
+  if (!on) {
+    if (TRK.n) trkOff();
+    return;
+  }
+  let p = G.t - FM_.t0;
+  for (let i = 6; i < FM_.i; i++) p += TRK.S[i].d;
+  snd.off = 1;
+  if (TRK.n) {
+    // pri reči sa stopa stíši
+    let v = 0;
+    for (const w in VO.on) if (VO.on[w]) v = 1;
+    TRK.k = lerp(TRK.k ?? 1, v ? 0.5 : 1, 0.12);
+    TRK.g.gain.value = TRK.k;
+  }
+  if (TRK.n && abs(AC.currentTime - TRK.t0 - p) < 0.18) return;
+  if (TRK.n) TRK.n.stop();
+  if (p >= TRK.b.duration) return;
+  const n = (TRK.n = AC.createBufferSource()),
+    g = (TRK.g = AC.createGain());
+  n.buffer = TRK.b;
+  n.connect(g).connect(AM);
+  n.start(0, p);
+  TRK.t0 = AC.currentTime - p;
+}
 async function bsPeep() {
   G.bs = 12;
   if (!GR.ready)
     try {
       await wait(grLoad(), 25000, 'roklina');
     } catch {}
-  film(GR.ready ? [...FB_C, ...FB_D] : FB_C, () => {
+  await trkLoad();
+  film(GR.ready ? (TRK.S = [...FB_C, ...FB_D]) : FB_C, () => {
+    trkOff();
     grEnd();
     FA.end();
     bsEnd();
@@ -54241,7 +54292,7 @@ const FB_C = [
       BOY.g.visible = false;
       BS.lamp = 1;
       const p = bw_(-0.16, 0.37);
-      G_('gr_sit', t, p[0], p[1], BQP.yaw + PI / 2, BS.z + 0.06, 'str');
+      G_('gr_sit', t, p[0], p[1], BQP.yaw + PI / 2, BS.z + 0.005, 'str');
       FA.eng(dt, 0.8, 1);
       BS.st = 0.25 * sin(t * 5);
       BS.g.position.z += 0.004 * sin(t * 60);
@@ -55252,7 +55303,7 @@ function grLi(k) {
 // stará pani za volantom
 function grG(t, o = {}) {
   const n = bsN(),
-    p = cL(-0.16, 0.37, 0.06);
+    p = cL(-0.16, 0.37, 0.06 - (GR.on === 2 ? 0 : 0.055));
   n.film = 1;
   if (n.C.g.parent !== W) W.add(n.C.g);
   c1Env(n.C, 'str');
@@ -55323,13 +55374,24 @@ function grHand(C, sd, T_, F, B, w, gest) {
   H_.quaternion.copy(q0[2]).slerp(l, w);
   if (gest) {
     const cx = new THREE.Vector3().crossVectors(b0, f0).normalize(),
-      ks = [1.5, 1.7, 1.0];
-    for (const k of [2, 3, 4, 5])
+      ks = { 2: [1.2, 1.48, 0.7], 4: [1.32, 1.6, 0.7], 5: [1.2, 1.55, 0.7] };
+    for (const k of [2, 3, 4, 5]) {
+      // prst sa najprv zrovná vedľa prostredníka, až potom ohne; inak trčia do strán
+      const fk = N('finger' + k + '-2')
+          .position.clone()
+          .normalize(),
+        al = new THREE.Quaternion().setFromUnitVectors(
+          fk,
+          f0.clone().addScaledVector(ac, { 2: 0.05, 3: 0, 4: -0.04, 5: -0.09 }[k]).normalize(),
+        ),
+        ax = cx.clone().applyQuaternion(al.clone().invert());
       for (let i = 1; i < 4; i++) {
         const o = N('finger' + k + '-' + i);
-        qi.setFromAxisAngle(cx, k === 3 ? 0.04 : ks[i - 1]);
+        qi.setFromAxisAngle(i === 1 ? cx : ax, k === 3 ? 0.03 : ks[k][i - 1]);
+        if (i === 1) qi.multiply(al);
         o.quaternion.slerp(qi, gest);
       }
+    }
     const th = [0.5, 0.6, 0.7];
     for (let i = 1; i < 4; i++) {
       qi.setFromAxisAngle(cx, th[i - 1]);
@@ -55503,6 +55565,25 @@ const gkP = (c, t, x, y, yaw, z = 0, pit = 0) => {
     C.g.rotation.order = 'ZYX';
     C.g.rotation.x = pit;
   },
+  gkM = (L, x, y, yaw, z = 0, pit = 0) => {
+    // zmes viacerých póz podľa váh
+    const C = GR.kid;
+    if (!C) return;
+    let s = 0;
+    const Q_ = (GR.kq ||= pose());
+    for (const [c, t, w] of L) {
+      if (w < 0.001) continue;
+      s += w;
+      if (s === w) sample(c, t % clips[c].end, C.P, LOC);
+      else mix(C.P, sample(c, t % clips[c].end, Q_, LOC), w / s);
+    }
+    applyPose(C.P, C);
+    C.g.position.set(x, y, floorZ(x, y) + z);
+    C.g.rotation.order = 'ZYX';
+    C.g.rotation.set(pit, 0, yaw);
+    C.g.visible = true;
+    C.g.updateMatrixWorld(true);
+  },
   gBall = (x, y, z, r = 0, sq = 1) => {
     GR.ba.visible = true;
     GR.ba.position.set(x, y, floorZ(x, y) + z);
@@ -55628,14 +55709,14 @@ const gkP = (c, t, x, y, yaw, z = 0, pit = 0) => {
         const k = ss(0, 0.3, t);
         grAt(
           11.75 + 0.03 * sin(t * 27) * k,
-          -16.4 + 0.25 * u,
+          -16.4 - 0.25 * u,
           floorZ(11.75, -16.4) + 0.012 * sin(t * 71) * k,
           PI / 2 + 0.018 * sin(t * 9) * k,
-          -0.018 * k,
+          0.016 * k,
         );
         grG(t, {});
         // zadné kolesá: 0,1 vpredu, 2,3 vzadu
-        for (const w of BS.wh.slice(2)) w.children[0].rotation.y += 41 * k * dt * (w.children[0].rotation.z ? -1 : 1);
+        for (const w of BS.wh.slice(2)) w.children[0].rotation.y -= 41 * k * dt * (w.children[0].rotation.z ? -1 : 1);
         if (t > 0.15) grTy(dt, 1.2);
         grFx(dt);
         FA.eng(dt, 1, 1);
@@ -55649,32 +55730,55 @@ const gkP = (c, t, x, y, yaw, z = 0, pit = 0) => {
       },
     },
     {
-      // vystrelí
-      d: 2.7,
+      // spiatočkou preč od obchodu, šmyk o 180 stupňov a plný plyn
+      d: 3.5,
       on() {
         this.v = 0;
-        this.y = -16.15;
-        GR.c = [11, -15.4, -2];
+        this.y = -16.65;
+        GR.c = [11.5, -20, -2];
         grSq(1.7, 0.18);
         grTy(0.5, 1);
       },
       run(t, u, dt) {
-        gBoy(9.55, -13.2, lerp(PI / 2, PI - 0.5, ss(0.5, 1.2, t)), t);
-        this.v += (t < 0.25 ? 3 : 15) * dt;
-        this.y += this.v * dt;
-        const w = 0.09 * exp(-t * 1.5) * sin(t * 9);
-        grAt(11.75 + 0.35 * exp(-t * 1.2) * sin(t * 4.5) * ss(0, 0.4, t), this.y, floorZ(11.75, -16), PI / 2 + w, -0.03 * exp(-t));
-        if (this.y > 17) GR.hide = 1;
-        grG(t, {});
-        for (const q of BS.wh) q.children[0].rotation.y += 45 * dt * (q.children[0].rotation.z ? -1 : 1);
-        if (t < 1.5) grTy(dt, 1.3);
+        gBoy(9.55, -13.2, lerp(PI / 2, 0.35, ss(0.4, 1.1, t)), t);
+        // rýchlosť po ulici (kladná = od obchodu)
+        const acc = t < 0.15 ? 4 : t < 0.95 ? 11.5 : t < 1.95 ? -5.2 : 15;
+        this.v = max(2.5 * ss(0, 0.2, t), this.v + acc * dt);
+        this.y -= this.v * dt;
+        const k = ss(0.95, 2.0, t),
+          e = max(0, t - 2.0),
+          w = 0.13 * exp(-e * 2.2) * sin(e * 7) * (e > 0),
+          yaw = PI / 2 - PI * k - w,
+          x = 11.75 + 1.15 * ss(0.3, 1.35, t) * (1 - ss(1.9, 3.1, t));
+        grAt(
+          x,
+          this.y,
+          floorZ(11.75, -16) + 0.01 * sin(t * 47),
+          yaw,
+          0.02 * (t < 0.95) - 0.03 * exp(-e * 1.6) * (e > 0),
+          0.045 * sin(PI * clamp((t - 0.95) / 1.15)),
+        );
+        GR.c = [x, max(this.y, -36), -2];
+        if (this.y < -62) GR.hide = 1;
+        grG(t, { yaw: t < 0.95 ? 0.9 : 0 });
+        BS.st = 0.55 * sin(PI * clamp((t - 0.85) / 1.1));
+        const q_ = t < 1.4 ? -38 : 48;
+        for (const q of BS.wh) q.children[0].rotation.y += q_ * dt * (q.children[0].rotation.z ? -1 : 1);
+        if (t < 3.1) grTy(dt, t > 0.8 && t < 2.6 ? 1.5 : 0.9);
         grFx(dt);
-        grWind(dt, max(0, 1 - t / 3), 1);
+        grWind(dt, max(0, 1 - t / 4), 1);
       },
       cam(t, u) {
-        const y = min(BQP.y, 9);
-        bsC(SZ(9.95, -9.2, 0.62), SZ(11.6, lerp(-15.2, y, ss(0.05, 0.3, u)), 0.75), lerp(38, 50, u), abs(y + 9.2) < 5 ? 4 : 0.7, 2.6);
-        return [max(1.8, abs(y + 9.2)), 0.45];
+        const y = clamp(BQP.y, -44, -15);
+        const d = hypot(BQP.x - 9.5, BQP.y + 28.6);
+        bsC(
+          SZ(9.5, -28.6, 0.95),
+          SZ(lerp(BQP.x, 11.6, 0.35), y, 0.72),
+          lerp(34, 56, ss(0.2, 1.7, t)) - 14 * ss(2.8, 4.2, t),
+          d < 5 ? 3.4 : 1,
+          2.6,
+        );
+        return [clamp(d, 2, 11), 0.2];
       },
     },
     {
@@ -55750,21 +55854,29 @@ const gkP = (c, t, x, y, yaw, z = 0, pit = 0) => {
         him1(9.4, KY + 12, 0, t);
         BOY.g.visible = false;
         gStr();
-        // skok k chodníku (−x)
-        const j = clamp((t - 0.18) / 0.62),
-          x = 11.55 - 2.75 * ss(0, 1, j),
-          z = 0.55 * 4 * j * (1 - j) * 0.55 - 0.03 * ss(0.55, 1, j);
-        if (t < 0.18) gkP('f_dodge', 0.1, 11.55, KY, PI);
-        else
-          gkP(
-            j < 1 ? 'f_flee' : 'f_fall',
-            j < 1 ? 0.12 + 0.2 * j : clips.f_fall.end * 0.98,
+        // skok k chodníku (−x): jeden plynulý pohyb od postoja po dopad
+        {
+          const j = clamp((t - 0.16) / 0.6),
+            e = 1 - (1 - j) ** 1.7,
+            sl = max(0, t - 0.76),
+            x = 11.55 - 2.6 * e - 0.32 * (1 - exp(-sl * 4)),
+            z = 0.62 * 4 * j * (1 - j) * 0.6 + 0.03 * exp(-sl * 9) * abs(sin(sl * 16)),
+            yaw = PI + 0.05 - (PI * 1.5 + 0.05 - PI) * 0 + (PI / 2 - 0.05) * ss(0.02, 0.4, t),
+            pit = 0.95 * ss(0.12, 0.42, t) * (1 - ss(0.5, 0.86, t));
+          gkM(
+            [
+              ['kk_idle', 0.4, 1 - ss(0.0, 0.16, t)],
+              ['f_dodge', 0.06 + 0.12 * ss(0, 0.2, t), ss(0.0, 0.16, t) * (1 - ss(0.16, 0.36, t))],
+              ['f_flee', 0.12 + 0.16 * j, ss(0.16, 0.36, t) * (1 - ss(0.52, 0.84, t))],
+              ['f_fall', clips.f_fall.end * lerp(0.72, 0.98, ss(0.5, 1.15, t)), ss(0.52, 0.84, t)],
+            ],
             x,
-            KY - 0.1 * j,
-            -PI / 2,
-            j < 1 ? z : 0,
-            j < 1 ? 1.15 * ss(0, 0.8, j) : 0,
+            KY - 0.1 * e,
+            yaw,
+            z,
+            pit,
           );
+        }
         const y = KY + 9.5 - 30 * (t - 0.28);
         grAt(11.75, y, floorZ(11.75, KY) + 0.01 * sin(t * 40), -PI / 2, 0.005);
         if (y > KY + 2.5) gBall(11.75, KY + 0.42, 0.13);
@@ -59623,6 +59735,8 @@ if (TEST)
     go,
     busSet,
     loadC2,
+    TRK,
+    AUDK: () => AC,
     loadTown,
     wtNear,
     cupWake,

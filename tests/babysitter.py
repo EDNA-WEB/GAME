@@ -42,6 +42,6 @@ with sync_playwright() as p:
     E("async()=>RUN('bshid',6.2,-26.4)");E("JSON.stringify([G.hid,G.inv])")
     E("async()=>{await SK_(1);TR.x=2.6;TR.y=-15.5;await SK_(.5);TR.x=.6;TR.y=-14;await SK_(3,()=>G.st==='film');return G.st}")
     E("FILM()");E("async()=>{await SK_(20);const a=[document.getElementById('bsc').textContent,C1.lockd];await SK_(60,()=>G.bs===12);return [a,G.bs]}")
-    E("async()=>{await SK_(1.5);RUN('bspeep',-60.8,-.6);await SK_(3,()=>G.st==='film');return FILM()}")
+    E("async()=>{await SK_(1.5);RUN('bspeep',-60.8,-.6);for(let i=0;i<300&&G.st!=='film';i++){await SK_(.1);await new Promise(r=>setTimeout(r,100))}return FILM()}")
     E("async()=>{await SK_(2);return [G.st,G.bs,G.clk,C1.lockd,BS.on,zoneOf(TR.x,TR.y),BS.g.visible,document.getElementById('goal').textContent]}")
     E("async()=>{const r=await RUN('c1ko',-60.8,-.5);await SK_(2);return [r,C1.N.gra.C.g.visible,MOM.g.visible]}")
