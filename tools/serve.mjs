@@ -11,7 +11,7 @@ const mime = {
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json',
   '.jpg': 'image/jpeg',
-  '.png': 'image/png',
+  '.png': 'image/png', '.webp': 'image/webp',
   '.woff2': 'font/woff2'
 };
 http
