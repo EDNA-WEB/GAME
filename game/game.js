@@ -1,3 +1,4 @@
+import { mood, lineMood, express, articulate } from './expression.js';
 import { makeStride } from './stride.js';
 import { detailMaterial, highDetail } from './edward.js';
 import * as THREE from './three.module.min.js';
@@ -7585,6 +7586,7 @@ function vplay(w, t, T) {
       } catch {}
     s.start();
     const h = { s, t0: AC.currentTime, e: b.env, d: b.duration, m: vmood(t) };
+    if (!LITE && w === 'kid') h.emotion = lineMood(t);
     VO.on[w] = h;
     s.onended = () => {
       if (VO.on[w] === h) VO.on[w] = null;
@@ -7596,6 +7598,7 @@ function vplay(w, t, T) {
     AC.decodeAudioData(un64(q[1]).buffer).then(
       (b) => {
         b.env = viseme(b.getChannelData(0), b.sampleRate);
+        if (!LITE && w === 'kid') articulate(b.env, q[2]);
         VO.buf[k] = b;
         go_(b);
       },
@@ -7720,6 +7723,8 @@ function faceFX(P, C) {
   F.fr = lerp(F.fr, md ? md.ex * (md.q ? 0.25 : 0.55) + (bad ? 0.25 : 0) : 0, k2);
   F.bl = lerp(F.bl, md && !md.ex ? (hero ? (md.h > 0.45 ? 0.85 : 0.25) : bad ? 0.35 : md.q * 0.4) : 0, k2);
   F.sl = lerp(F.sl, md && !md.ex ? (hero ? (md.h < 0.6 ? 0.55 : 0.15) : bad ? 0.5 : 0.12) : hero && !sp ? 0.1 : 0, k2);
+  const cue = !LITE && hero && C.expression;
+  if (cue && (cue.name === 'fear' || cue.name === 'pain')) F.nb -= dt * .64;
   // žmurkanie
   F.b += dt;
   F.nb -= dt;
@@ -7740,11 +7745,12 @@ function faceFX(P, C) {
   const ks = 1 - exp(-dt * 45);
   F.sx = lerp(F.sx, F.tx, ks);
   F.sy = lerp(F.sy, F.ty, ks);
+  const dart = cue ? .012 * sin(FCLK * 23) * (cue.name === 'fear' ? 2 : 1) : 0;
   if (!slp)
     for (const n of ['eye.L', 'eye.R']) {
       const b = C.bones[BI[n]];
       if (b) {
-        eQ.setFromAxisAngle(Z, F.sx);
+        eQ.setFromAxisAngle(Z, F.sx + dart);
         b.quaternion.multiply(eQ);
         eQ.setFromAxisAngle(Xh, F.sy);
         b.quaternion.multiply(eQ);
@@ -7771,6 +7777,7 @@ function faceFX(P, C) {
   X[7] = F.sl * (1 - F.o * 0.6);
   X[8] = clamp(F.bl);
   X[9] = F.k * 0.9;
+  if (cue && !slp) express(X, cue, dt, !!sp, F.em, sp ? max(F.k, visAt(w, 'k')) : 0);
   return X;
 }
 function applyPose(P, C = BOY) {
@@ -12327,6 +12334,15 @@ function tick(dt) {
   {
     const m = mouth('kid');
     if (m) P1.x[2] = max(P1.x[2], m * 0.7);
+  }
+  if (!LITE) {
+    const spoken = VO.on.kid?.emotion;
+    if (G.st === 'intro') mood(BOY, IN.i >= 10 ? 'sadness' : 'fear', IN.i < 3 ? .36 : .82);
+    else if (G.st === 'fight') mood(BOY, G.jolt > .2 ? 'pain' : 'anger', .84);
+    else if (spoken && spoken !== 'neutral') mood(BOY, spoken, .78);
+    else if (G.st === 'talk') mood(BOY, TK.N?.angry ? 'fear' : 'irony', .43);
+    else if (gangNear()) mood(BOY, 'fear', .72);
+    else mood(BOY, G.resp > 55 && G.st === 'walk' ? 'joy' : 'neutral', .25);
   }
   applyPose(P1);
   if (!/^(fight|sling|intro|menu)$/.test(G.st)) bodyLife(dt);
