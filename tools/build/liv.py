@@ -19,7 +19,7 @@ def imp(n,loc,yaw=0,sc=(1,1,1),dec=1.,ren=None,drop=(),keep=None): # model z bal
         mm=[m.name.split('.0')[0] if m else '' for m in me.materials]
         if any(any(k in q for k in drop) for q in mm):bpy.data.objects.remove(o);continue
         if dec<1:
-            bpy.context.view_layer.objects.active=o;d=o.modifiers.new('d','DECIMATE');d.ratio=dec;d.use_collapse_triangulate=True;bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.ops.object.modifier_apply(modifier='d');me=o.data
+            bpy.context.view_layer.objects.active=o;d=o.modifiers.new('d','DECIMATE');d.ratio=dec;d.use_collapse_triangulate=True;bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.ops.object.modifier_apply(modifier='d');bpy.ops.mesh.customdata_custom_splitnormals_clear();bpy.ops.object.shade_auto_smooth(angle=.7) if 0 else bpy.ops.object.shade_smooth_by_angle(angle=.75);me=o.data
         while len(me.uv_layers)>1:me.uv_layers.remove(me.uv_layers[-1])
         me.uv_layers[0].name='UVMap'
         for i,q in enumerate(mm):
@@ -145,7 +145,7 @@ for i in range(14): # kábel lampy
 # ---- knižnica
 bx0,bx1,by0,by1,bh=-3.9,-1.7,yn-.30,yn-.004,2.02
 for x in(bx0,(bx0+bx1)/2-.012,bx1-.026):B((x,by0,0),(x+.026,by1,bh),'lv_wal',bev=.003)
-quadu(((bx1,by1-.004,0),(bx0,by1-.004,0),(bx0,by1-.004,bh),(bx1,by1-.004,bh)),'lv_wal',((0,0),(2,0),(2,1.8),(0,1.8)))
+quadu(((bx0,by1-.004,0),(bx1,by1-.004,0),(bx1,by1-.004,bh),(bx0,by1-.004,bh)),'lv_wal',((0,0),(2,0),(2,1.8),(0,1.8)))
 SZ=[.10+i*.375 for i in range(6)]
 for z in SZ:B((bx0,by0+.004,z-.024),(bx1,by1,z),'lv_wal',bev=.002)
 B((bx0-.02,by0-.022,bh-.045),(bx1+.02,by1,bh),'lv_wal',bev=.008,seg=3);B((bx0-.012,by0-.012,0),(bx1+.012,by1,.085),'lv_wal',bev=.006)
@@ -224,7 +224,7 @@ def pframe(ax,p,c,z,w,h,sg,uv,m='pict',fm='lv_wal',t=.034):
             y=sorted((p,p+d*sg));B(*(((a[0],y[0],a[1]),(b[0],y[1],b[1])) if ax=='x' else((y[0],a[0],a[1]),(y[1],b[0],b[1]))),fm,bev=.003)
 mt('pict',tex='out.jpg',r=.4)
 imp('art.frame-landscape',(2.036,-13.65,1.22),math.pi/2,(1.25,1,1.25),drop=('glass',))
-pframe('x',yn,-.25,1.45,.5,.66,-1,(.55,.05,.8,.62),fm='lv_brs');imp('art.frame-small',(.34,yn-.014,1.28),math.pi,(.95,1,.95),drop=('glass',))
+pframe('x',yn,-.25,1.45,.5,.66,-1,(.55,.05,.8,.62),fm='lv_brs');imp('art.frame-small',(2.036,-15.98,1.28),math.pi/2,(.95,1,.95),drop=('glass',))
 def sw(ax,p,c,z,sg,k=1):
     q=lambda a,b,d0,d1,m,bv:B(*(((c+a[0],min(p+sg*d0,p+sg*d1),z+a[1]),(c+b[0],max(p+sg*d0,p+sg*d1),z+b[1])) if ax=='x' else((min(p+sg*d0,p+sg*d1),c+a[0],z+a[1]),(max(p+sg*d0,p+sg*d1),c+b[0],z+b[1]))),m,bev=bv)
     q((-.036,-.058),(.036,.058),0,.006,'lv_wht',.002)
@@ -232,8 +232,8 @@ def sw(ax,p,c,z,sg,k=1):
     else:[q((-.014,y-.013),(.014,y+.013),.006,.0072,'lv_grey',.0) for y in(-.021,.021)]
 sw('y',2.05,-13.0+.0,1.15,-1);sw('y',2.05,-14.18,1.15,-1);sw('y',2.05,-16.0,.32,-1,0);sw('x',yn,-.5+.02,1.15,-1);sw('x',ys,.75,.32,1,0);sw('x',ys,-.28 if 0 else .3,.32,1,0);sw('x',yn,.2,.32,-1,0);sw('y',-4.6,-12.3,.32,1,0)
 # ---- svietidlá
-imp('light.pendant-modern',(-2.3,-14.0,2.45-.62),0,(1,1,.655),ren={'modern_ceiling_lamp_01_glass':'=lampshade'},dec=.35);imp('light.pendant-modern',(.45,-16.17,2.45-.62),0,(1,1,.655),ren={'modern_ceiling_lamp_01_glass':'=lampshade'},dec=.35)
-LA([(0,0),(.15,0),(.158,-.03),(.12,-.075),(0,-.09)],'lampshade',c=(.45,-13.2,H2),n=40);LA([(.15,0),(.172,0),(.172,-.018),(.156,-.022)],'lv_brs',c=(.45,-13.2,H2),n=40)
+imp('light.pendant-modern',(-2.3,-14.0,2.45-.62),0,(1,1,.655),ren={'modern_ceiling_lamp_01_glass':'=lampshade'});imp('light.pendant-modern',(.45,-16.17,2.45-.62),0,(1,1,.655),ren={'modern_ceiling_lamp_01_glass':'=lampshade'})
+LA([(0,0),(.15,0),(.157,-.012),(.158,-.028),(.150,-.048),(.132,-.066),(.10,-.080),(.055,-.088),(0,-.090)],'lampshade',c=(.45,-13.2,H2),n=64);LA([(.15,0),(.172,0),(.172,-.018),(.156,-.022)],'lv_brs',c=(.45,-13.2,H2),n=40)
 # spojenie
 bpy.ops.object.select_all(action='DESELECT')
 for o in OB:o.select_set(True)
@@ -242,9 +242,12 @@ for x in list(bpy.data.objects):
     if x!=o:bpy.data.objects.remove(x)
 def lm(n,mar):
     me=o.data;l=me.uv_layers.new(name='LM');me.uv_layers.active=l
-    bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=1.15,island_margin=mar,area_weight=0,scale_to_bounds=False);bpy.ops.uv.average_islands_scale()
+    bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=1.15,island_margin=mar,area_weight=0,scale_to_bounds=False);bpy.ops.uv.average_islands_scale();bpy.ops.object.mode_set(mode='OBJECT')
+    K=dict(lv_curt=.75,lv_twig=.3,lv_brs=.45,lv_blk=.4,paper=.35,lv_wal=1.15,lv_rug=1.25,lv_plas=1.0,lv_ceil=.8,lv_floor=1.3,q_sofa03=1.7,q_armchair01=1.4,q_bookencyclopediaset01paper=.4,lampshade=.25,q_pottedplant01leaves=.5,q_modernceilingglobe=.3,lv_btl=.5,white=.7);sc=np.array([K.get(m.name,.3 if 'bk' in m.name[:4] else .8 if m.name.startswith('q_') else .8) for m in me.materials],np.float32)
+    mi=np.zeros(len(me.polygons),np.int32);me.polygons.foreach_get('material_index',mi);lt=np.zeros(len(me.polygons),np.int32);me.polygons.foreach_get('loop_total',lt);l=me.uv_layers['LM'];uv=np.zeros(len(me.loops)*2,np.float32);l.data.foreach_get('uv',uv);uv=uv.reshape(-1,2)*np.repeat(sc[mi],lt)[:,None];l.data.foreach_set('uv',uv.ravel())
+    bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.select_all(action='SELECT');bpy.ops.uv.pack_islands(rotate=True,rotate_method='CARDINAL',scale=True,margin_method='FRACTION',margin=mar,shape_method='AABB')
     bpy.ops.object.mode_set(mode='OBJECT')
-if 'nolm' not in sys.argv:lm('liv',.0004)
+if 'nolm' not in sys.argv:lm('liv',.0003)
 o.data.calc_loop_triangles();print('TRI',len(o.data.loop_triangles),len(o.data.polygons));import collections;ct=collections.Counter()
 for p in o.data.polygons:ct[o.data.materials[p.material_index].name]+=len(p.vertices)-2
 print(ct)

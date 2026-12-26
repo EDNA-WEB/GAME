@@ -39,9 +39,16 @@ if md in('view','probe'):
             if len(sys.argv)>4 and str(i) not in sys.argv[4]:continue
             p=Vector((p[0],p[1],p[2]+F));q=Vector((q[0],q[1],q[2]+F));co.location=p;co.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler();c.lens=18/(math.tan(math.radians(fv/2))*16/9);S.render.filepath=f'/tmp/lvv{i}.png';bpy.ops.render.render(write_still=True)
     sys.exit()
+if 'patch' in sys.argv:
+    q=L.copy();q.data=L.data.copy();q.name='patch';S.collection.objects.link(q)
+    fl=lambda f:len(f.verts)==4 and all(abs(v.co.y+11.128)<.002 for v in f.verts) and f.calc_area()>3
+    bm=bmesh.new();bm.from_mesh(q.data);k=[f for f in bm.faces if not fl(f)];print('ploch',len(bm.faces)-len(k));bmesh.ops.delete(bm,geom=k,context='FACES');bm.to_mesh(q.data);bm.free()
+    bm=bmesh.new();bm.from_mesh(L.data);bmesh.ops.delete(bm,geom=[f for f in bm.faces if fl(f)],context='FACES');bm.to_mesh(L.data);bm.free();L=q
 o=L;bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;o.data.uv_layers.active=o.data.uv_layers['LM']
 im=bpy.data.images.new('b',N,N,float_buffer=True)
 for m in {s.material for s in o.material_slots}:
     n=m.node_tree.nodes.new('ShaderNodeTexImage');n.image=im;m.node_tree.nodes.active=n
 S.cycles.samples=sm;t=time.time();bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'},uv_layer='LM',use_clear=True,margin=0)
-np.savez(f'lm5_liv_{md}.npz',a=np.array(im.pixels[:],np.float32).reshape(N,N,4)[::-1]);print('done',md,time.time()-t,flush=True)
+a=np.array(im.pixels[:],np.float32).reshape(N,N,4)[::-1]
+if 'patch' in sys.argv:z=np.load(f'lm5_liv_{md}.npz')['a'];m=a[...,3]>0;print('patch px',m.sum(),a[m][:,:3].mean());z[m]=a[m];a=z
+np.savez(f'lm5_liv_{md}.npz',a=a);print('done',md,time.time()-t,flush=True)

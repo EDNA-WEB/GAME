@@ -1,0 +1,154 @@
+{
+ "q_modernwoodencabinet": {
+  "m": "lx_modernwoodencabinet.jpg",
+  "n": "lx_modernwoodencabinet_n.jpg",
+  "r": "lx_modernwoodencabinet_r.jpg"
+ },
+ "q_pottedplant04": {
+  "m": "lx_pottedplant04.jpg",
+  "n": "lx_pottedplant04_n.jpg",
+  "r": "lx_pottedplant04_r.jpg"
+ },
+ "q_brassvase001": {
+  "m": "lx_brassvase001.jpg",
+  "n": "lx_brassvase001_n.jpg",
+  "r": "lx_brassvase001_r.jpg",
+  "me": 1
+ },
+ "q_sofa03": {
+  "m": "lx_sofa03.jpg",
+  "n": "lx_sofa03_n.jpg",
+  "r": "lx_sofa03_r.jpg"
+ },
+ "q_sofa03fringe": {
+  "m": "lx_sofa03fringe.webp",
+  "n": "lx_sofa03_n.jpg",
+  "r": "lx_sofa03_r.jpg",
+  "a": 1
+ },
+ "q_moderncoffeetable01": {
+  "m": "lx_moderncoffeetable01.jpg",
+  "n": "lx_moderncoffeetable01_n.jpg",
+  "r": "lx_moderncoffeetable01_r.jpg"
+ },
+ "q_armchair01": {
+  "m": "lx_armchair01.jpg",
+  "n": "lx_armchair01_n.jpg",
+  "r": "lx_armchair01_r.jpg"
+ },
+ "q_sidetable01": {
+  "m": "lx_sidetable01.jpg",
+  "n": "lx_sidetable01_n.jpg",
+  "r": "lx_sidetable01_r.jpg"
+ },
+ "q_bk3": {
+  "c": [
+   0.0467,
+   0.0685,
+   0.0343
+  ],
+  "r": 0.62
+ },
+ "q_bk1": {
+  "c": [
+   0.0685,
+   0.0137,
+   0.0116
+  ],
+  "r": 0.62
+ },
+ "q_bk5": {
+  "c": [
+   0.0232,
+   0.0194,
+   0.0176
+  ],
+  "r": 0.62
+ },
+ "q_bk4": {
+  "c": [
+   0.2542,
+   0.1441,
+   0.0395
+  ],
+  "r": 0.62
+ },
+ "q_bk2": {
+  "c": [
+   0.0185,
+   0.0369,
+   0.0685
+  ],
+  "r": 0.62
+ },
+ "q_bookencyclopediaset01cover": {
+  "m": "lx_bookencyclopediaset01cover.jpg",
+  "n": "lx_bookencyclopediaset01cover_n.jpg",
+  "r": "lx_bookencyclopediaset01cover_r.jpg"
+ },
+ "q_bookencyclopediaset01paper": {
+  "m": "lx_bookencyclopediaset01paper.jpg",
+  "n": "lx_bookencyclopediaset01paper_n.jpg",
+  "ro": 0.3
+ },
+ "q_bk6": {
+  "c": [
+   0.4851,
+   0.3968,
+   0.2462
+  ],
+  "r": 0.62
+ },
+ "q_ceramicvase03": {
+  "m": "lx_ceramicvase03.jpg",
+  "n": "lx_ceramicvase03_n.jpg",
+  "r": "lx_ceramicvase03_r.jpg"
+ },
+ "q_ceramicvase01": {
+  "m": "lx_ceramicvase01.jpg",
+  "n": "lx_ceramicvase01_n.jpg",
+  "r": "lx_ceramicvase01_r.jpg"
+ },
+ "q_diningchair02": {
+  "m": "lx_diningchair02.jpg",
+  "n": "lx_diningchair02_n.jpg",
+  "r": "lx_diningchair02_r.jpg"
+ },
+ "q_pottedplant01pot": {
+  "m": "lx_pottedplant01pot.jpg",
+  "n": "lx_pottedplant01pot_n.jpg",
+  "r": "lx_pottedplant01pot_r.jpg"
+ },
+ "q_pottedplant01leaves": {
+  "m": "lx_pottedplant01leaves.webp",
+  "n": "lx_pottedplant01leaves_n.jpg",
+  "r": "lx_pottedplant01leaves_r.jpg",
+  "a": 1
+ },
+ "q_pottedplant02pot": {
+  "m": "lx_pottedplant02pot.jpg",
+  "n": "lx_pottedplant02pot_n.jpg",
+  "r": "lx_pottedplant02pot_r.jpg"
+ },
+ "q_pottedplant02leaves": {
+  "m": "lx_pottedplant02leaves.webp",
+  "n": "lx_pottedplant02leaves_n.jpg",
+  "r": "lx_pottedplant02leaves_r.jpg",
+  "a": 1
+ },
+ "q_hangingpictureframe03": {
+  "m": "lx_hangingpictureframe03.jpg",
+  "n": "lx_hangingpictureframe03_n.jpg",
+  "r": "lx_hangingpictureframe03_r.jpg"
+ },
+ "q_hangingpictureframe03artwork": {
+  "m": "lx_hangingpictureframe03artwork.jpg",
+  "n": "lx_hangingpictureframe03artwork_n.jpg",
+  "ro": 0.38
+ },
+ "q_modernceilingglobe": {
+  "m": "lx_modernceilingglobe.jpg",
+  "n": "lx_modernceilingglobe_n.jpg",
+  "r": "lx_modernceilingglobe_r.jpg"
+ }
+}

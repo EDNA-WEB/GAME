@@ -17,7 +17,7 @@ a=rd(A+'WoodFloor041_2K-JPG/WoodFloor041_2K_Color.jpg').astype(np.float32);l=a.m
 wr('lv_floor_n',rd(A+'WoodFloor041_2K-JPG/WoodFloor041_2K_Normal.jpg',1024) if 0 else rd(A+'WoodFloor041_2K-JPG/WoodFloor041_2K_Normal.jpg'),84)
 r=rd(A+'WoodFloor041_2K-JPG/WoodFloor041_2K_Roughness.jpg',1024)[...,0].astype(np.float32);r=(r-r.mean())/r.std();f=fbm(1024,5,4,3);r=np.clip(.36+.09*r+.42*(f-.5),.14,.85)*255;z=np.zeros_like(r);wr('lv_floor_r',np.dstack([z,r,z]))
 # tmavý orech
-a=rd(A+'Wood027_2K-JPG/Wood027_2K_Color.jpg',1024).astype(np.float32);wr('lv_wal',a*1.28+4);wr('lv_wal_n',rd(A+'Wood027_2K-JPG/Wood027_2K_Normal.jpg',1024));r=rd(A+'Wood027_2K-JPG/Wood027_2K_Roughness.jpg',1024)[...,1].astype(np.float32);r=np.clip(.40+.10*(r-r.mean())/r.std()+.22*(fbm(1024,4,3,8)-.5),.2,.8)*255;wr('lv_wal_r',np.dstack([0*r,r,0*r]))
+a=rd(A+'Wood027_2K-JPG/Wood027_2K_Color.jpg',1024).astype(np.float32);l=a.mean(2,keepdims=True);wr('lv_wal',(a*.72+l*.28*np.array([.55,.95,1.5]))*1.22+4);wr('lv_wal_n',rd(A+'Wood027_2K-JPG/Wood027_2K_Normal.jpg',1024));r=rd(A+'Wood027_2K-JPG/Wood027_2K_Roughness.jpg',1024)[...,1].astype(np.float32);r=np.clip(.40+.10*(r-r.mean())/r.std()+.22*(fbm(1024,4,3,8)-.5),.2,.8)*255;wr('lv_wal_r',np.dstack([0*r,r,0*r]))
 # omietka
 p=rd(T+'wall.plaster-white__diff.jpg.png',1024).astype(np.float32);l=p.mean(2);l=l/cv2.GaussianBlur(l,(0,0),90,borderType=cv2.BORDER_WRAP if 0 else cv2.BORDER_REFLECT);f=fbm(1024,6,3,5)
 def plas(n,h,k,st):
@@ -80,7 +80,7 @@ wl=rd(T+'floor.carpet-wool__diff.jpg.png',512).astype(np.float32).mean(2);wl/=wl
 no=rng.normal(0,1,(H//2,W//2)).astype(np.float32);no=cv2.resize(cv2.GaussianBlur(no,(0,0),.7),(W,H))*1.6
 fb=cv2.resize(fbm(1024,5,3,31),(W,H));ab=rng.normal(0,1,(H,1)).astype(np.float32);ab=cv2.GaussianBlur(ab,(1,0) if 0 else (0,0),1.6)*.10
 wear=np.clip((fb-.5)*3.2,0,1);g=(1+(wl-1)*1.1+.075*no+ab)*(.80+.40*fb);im=im*g[...,None];gr=im.mean(2,keepdims=True)*.6+np.array([70,92,108])*.4;im=im*(1-.45*wear[...,None])+gr*.45*wear[...,None]
-wr('lv_rug',im*1.12,87);hh=cv2.GaussianBlur(no*.5+(wl-1)*3,(0,0),.9);wr('lv_rug_n',nrm(hh,.9),82)
+l=im.mean(2,keepdims=True);wr('lv_rug',(im*.78+l*.22*np.array([.9,1.,1.1]))*1.05,87);hh=cv2.GaussianBlur(no*.5+(wl-1)*3,(0,0),.9);wr('lv_rug_n',nrm(hh,.9),82)
 # látky
 ln=rd(T+'fabric.linen__diff.jpg.png',512).astype(np.float32).mean(2);ln/=ln.mean();wr('lv_curt',hexc('c9bda3')[None,None]*(1+(ln-1)*2.2)[...,None]);wr('lv_lin_n',rd(T+'fabric.linen__nor_gl.jpg.png',512));wr('lv_plaid',rd(T+'fabric.boucle__diff.jpg.png',512)*np.array([.62,.72,.92]));wr('lv_plaid_n',rd(T+'fabric.boucle__nor_gl.jpg.png',512))
 # noviny

@@ -3,8 +3,8 @@
 Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 
 ## Robí sa
-- [Claude] Lepšia grafika: obývačka ako ukážka (nové modely, materiály, svetlo). Ak sa bude páčiť, pokračovať na celý dom.
-  Prosím, nemeniť zatiaľ: `game/post.js`, funkcie `mat()`, `build()` a obývačku (`zoneOf` = 'liv').
+- [Claude] Lepšia grafika: obývačka je hotová (0.31), nasleduje zvyšok domu.
+  Prosím, nemeniť zatiaľ: `game/post.js`, funkcie `mat()`, `build()` a vnútro domu.
 
 ## Vhodné pre Codex
 - [ ] **Hlavná postava Edward: vzhľad, pohyb, mimika, hlas** (na rade ako prvá, po častiach). Celé zadanie: `docs/uloha-hrdina.md`.
@@ -30,4 +30,5 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 
 ## Hotovo
 - [Codex] Ukladanie hry do troch pozícií, Continue a podpora starých uložených hier.
+- [Claude] 0.31: nová obývačka, tlačidlá pozícií v menu.
 - 0.30: nemocnica, kino, knižnica, garáž.
