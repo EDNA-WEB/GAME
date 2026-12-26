@@ -12,6 +12,12 @@ with sync_playwright() as p:
     pg.evaluate("""async()=>{R.render=()=>{};window.W8=ms=>new Promise(r=>setTimeout(r,ms));window.D=async t=>{for(let i=0;i<t*30;i++){tick(1/30);if(i%30==0)await W8(1)}};
       await loadC1();fresh();dress(true);G.c1=6;G.clk=1380;G.st='walk';c1Put(11,-14,0);
       window.RUN=async(W_,T,end,slow)=>{let t=0,k=0;keys.ShiftLeft=slow?0:1;keys.KeyC=slow?1:0;keys.KeyW=1;while(t<T&&!end()&&k<W_.length){if(G.st!=='walk'){tick(1/30);t+=1/30;await W8(1);continue}const w=W_[k];if(w[2]&&zoneOf(TR.x,TR.y)===w[2]||(!w[2]&&Math.hypot(w[0]-TR.x,w[1]-TR.y)<.6)){k++;continue}G.camY=Math.atan2(w[1]-TR.y,w[0]-TR.x)+Math.PI/2+Math.PI;tick(1/30);t+=1/30;if((t*30|0)%60==0)await W8(1)}keys.ShiftLeft=0;keys.KeyW=0;keys.KeyC=0;return [+t.toFixed(1),k]}}""")
+    # od vlastných dverí len podľa žltého bodu, bez prenášania
+    r=pg.evaluate("""async()=>{c1Put(6.6,-12.4,-Math.PI/2);await D(.3);let t=0,mx=0;const L=[];keys.KeyW=1;while(t<170&&G.c1===6){const m=c1Mk();if(!m)return ['bez bodu',TR.x,TR.y];const k=m.slice(0,2).map(v=>v.toFixed(0)).join();if(L[L.length-1]!==k)L.push(k);const x=TR.x,y=TR.y;G.camY=Math.atan2(m[1]-TR.y,m[0]-TR.x)+Math.PI/2+Math.PI;tick(1/30);t+=1/30;if(G.c1===6)mx=Math.max(mx,Math.hypot(TR.x-x,TR.y-y));if((t*30|0)%60==0)await W8(1)}keys.KeyW=0;return [+t.toFixed(0),+mx.toFixed(2),L]}""")
+    ok('žltý bod dovedie až k bránke',pg.evaluate("G.c1===7"),r)
+    pg.evaluate("async()=>{G.c1=6;c1Put(9.6,-27.5,0);await D(.5)}");ok('dá sa aj preskočiť cesta',pg.evaluate("!acts.find(a=>a.id==='c1skp').el.hidden"))
+    pg.evaluate("async()=>{acts.find(a=>a.id==='c1skp').run();await W8(50);await D(.5)}");ok('preskočenie ku bránke',pg.evaluate("G.c1===6&&TR.y<-133&&G.st==='walk'"),pg.evaluate("[TR.x,TR.y,G.st]"))
+    pg.evaluate("async()=>{c1Put(11,-14,0);await D(.3)}")
     r=pg.evaluate("RUN([[10,-120],[9.6,-134.2],[.2,-134.2],[.2,-130,'gg']],150,()=>G.c1===7)")
     ok('cesta pešo do záhrady',pg.evaluate("G.c1===7&&zoneOf(TR.x,TR.y)==='gg'"),r)
     pg.evaluate("async()=>{await RUN([[-100,-3.6]],20,()=>0);acts.find(a=>a.id==='c1ter').run();await D(1);await RUN([[-100,-1.2],[-102.2,.6]],20,()=>0)}")

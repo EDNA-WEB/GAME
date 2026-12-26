@@ -24820,7 +24820,7 @@ const c1Goal = () => {
       "Look through the telescope in Kelko's room",
       'Wait for the night: watch TV or sleep',
       'Put on black clothes in your closet',
-      "Sneak out. Walk down the street to the old lady's house, on the left",
+      "Sneak out. Follow the yellow dot down the street to the old lady's house, on the right",
       z === 'gh' ? 'Take the Tucker clock' : 'Get in through the terrace',
       'Get the camera tape from her bedroom upstairs. Quietly!',
       z === 'gh'
@@ -24832,6 +24832,18 @@ const c1Goal = () => {
       'Go to bed',
     ][s] || ''
   );
+};
+// žltý bod ide po ulici vždy kúsok pred hráčom: tam k bránke starej panej, späť k domovým dverám
+const xtWay = (h, to) => {
+  if (zoneOf(TR.x, TR.y) !== 'str') return to ? h(5.9, -12.4, 1.3) : h(4.5, -12.8, 1.4);
+  if (to) {
+    if (TR.y > -20 && TR.x < 8.3) return h(9.7, -14.5, 1.4);
+    for (const y of [-30, -48, -66, -84, -102, -120]) if (TR.y > y + 5) return h(9.6, y, 1.4);
+    return TR.x > 7.6 && TR.y > -133.5 ? h(9.4, -134.2, 1.4) : TR.x > XG + 0.7 ? h(XG + 0.1, -134.1, 1.4) : h(XG, -131.5, 1.4);
+  }
+  if (TR.x < 8) return TR.y < -100 ? h(9.6, -134.2, 1.4) : h(4.5, -12.8, 1.4);
+  for (const y of [-118, -100, -82, -64, -46, -28]) if (TR.y < y - 5) return h(9.6, y, 1.4);
+  return h(4.5, -12.8, 1.4);
 };
 const c1Mk = () => {
   const s = G.c1,
@@ -24857,7 +24869,7 @@ const c1Mk = () => {
   if (s === 3 || s === 10) return h(1.7, 0.9, 1.65);
   if (s === 4) return out ? [KX - 1.5, 0.6, 0.9] : isDown(z) ? h(-1.4, -14.4, 1.1) : h(1.4, -7.2, 0.9);
   if (s === 5) return out ? [...WLKR, 1.5] : h(KDX, -11.2, 1.1);
-  if (s === 6) return h(11.4, -27.2, 1.4);
+  if (s === 6) return xtWay(h, 1);
   if (s === 7) return z === 'gg' ? [GX_, -2.7, 1.6] : [GX_ - 2.8, 0.6, 1.85];
   if (s === 8) return z === 'gh' && TR.y > 3.8 ? [GX_ - 0.6, 8.25, UPZ + 1.3] : [GX_ + 2.1, 3.9, 1.4];
   if (s === 9)
@@ -24869,7 +24881,7 @@ const c1Mk = () => {
         ? TR.y > -10
           ? [GX_, -12.7, 1.4]
           : null
-        : h(4.5, -12.8, 1.4);
+        : xtWay(h, 0);
   if (s === 11) return out ? [KX - 1.5, 0.6, 0.9] : h(KDX, -11.2, 1.1);
   return null;
 };
@@ -26468,6 +26480,14 @@ function c1Actor(N, C, f) {
 const C1A_ = (id, z, text, ok, pos, run) => ({ id, z, text, ok: () => C1.ready && !SH.in && ok(), pos, run, toy: 1 }),
   st1 = (...a) => inC1() && a.includes(G.c1);
 const CAC = [
+  C1A_(
+    'c1skp',
+    'str',
+    () => "Skip the walk to the old lady's house",
+    () => G.c1 === 6 && XT.ok && abs(TR.y + 27.5) < 3.5 && TR.x < 13,
+    () => [9.7, -28.2, -1.5],
+    () => c1Go(2.4, -134.2, -PI / 2, () => (G.camY = PI / 2), 0),
+  ),
   C1A_(
     'c1kd',
     'liv',
@@ -59735,6 +59755,7 @@ if (TEST)
     go,
     busSet,
     loadC2,
+    c1Mk,
     TRK,
     AUDK: () => AC,
     loadTown,
