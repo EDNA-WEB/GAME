@@ -1,3 +1,4 @@
+import { makeStride } from './stride.js';
 import { detailMaterial, highDetail } from './edward.js';
 import * as THREE from './three.module.min.js';
 import { gunzipSync } from './fflate.module.js';
@@ -1126,6 +1127,7 @@ const BOY = makeChar(H.bones),
   faces = BOY.faces,
   M = {},
   MK = 1.235;
+const stride = LITE ? null : makeStride(bones, BI);
 MOM.g.scale.setScalar(MK);
 MOM.g.visible = false;
 const lmOf = { shell: 'shell', furn: 'furn', doorL: 'furn', doorR: 'furn', handle: 'furn', door: 'shell' };
@@ -11417,13 +11419,21 @@ function stepWalk(dt) {
     }
   } else want = 0;
   const run = G.go && (G.go.near || (G.go.exact && G.go.P.length < 2));
+  const startX = TR.x, startY = TR.y;
   advance(TR, dir, want, dt, c1Spd() * lerp(1.02, G.vr, G.rk * ss(0.35, 0.8, want)), !run);
   G.sp = TR.sp;
   pushOut();
-  const a = G.ph;
-  G.ph = (G.ph + ((dt * c1Spd() * 1.02) / spdOf('walk', 0.9)) * max(0.5, G.sp ** 0.7) * (G.sp > 0.03 ? 1 : 0)) % 0.98;
-  const c = G.pr || 0;
-  G.pr = (c + (dt * max(0.6, G.sp) * G.vr) / spdOf('run', 1.95)) % 0.6;
+  const a = G.ph, c = G.pr || 0;
+  if (LITE) {
+    G.ph = (G.ph + ((dt * c1Spd() * 1.02) / spdOf('walk', 0.9)) * max(0.5, G.sp ** 0.7) * (G.sp > 0.03 ? 1 : 0)) % 0.98;
+    G.pr = (c + (dt * max(0.6, G.sp) * G.vr) / spdOf('run', 1.95)) % 0.6;
+  } else {
+    // Match the mocap phase to actual travel after collisions, independently of input.
+    const distance = min(.25, hypot(TR.x - startX, TR.y - startY));
+    const period = lerp(.98 * spdOf('walk', .9), .6 * spdOf('run', 1.95), G.rk);
+    G.ph = (a + .98 * distance / period) % .98;
+    G.pr = G.ph * (.6 / .98);
+  }
   if (
     J.t < 0 &&
     (G.rk > 0.5 ? G.sp > 0.3 && (G.pr < c || (c < 0.3 && G.pr >= 0.3)) : G.sp > 0.2 && (G.ph < a || (a < 0.49 && G.ph >= 0.49)))
@@ -12280,10 +12290,11 @@ function tick(dt) {
     fidget(dt);
     if (!G.toy && G.sp < 0.5) gest(dt, 0.6 * (1 - ss(0.05, 0.5, G.sp)));
     turnStep(dt);
-    if (G.sp > 0.01) {
+    const blend = LITE ? G.sp : (G.gait = lerp(G.gait || 0, G.sp, 1 - exp(-dt * 19)));
+    if (blend > 0.01) {
       sample('walk', G.ph, P2, TR);
       if (G.rk > 0.02) mix(P2, sample(G.toy ? 'runr' : 'run', G.pr || 0, P3, TR), G.rk);
-      mix(P1, P2, ss(0.02, 0.45, G.sp));
+      mix(P1, P2, ss(0.02, 0.45, blend));
     }
     c1Walk(dt);
     c2Walk(dt);
@@ -12319,6 +12330,11 @@ function tick(dt) {
   }
   applyPose(P1);
   if (!/^(fight|sling|intro|menu)$/.test(G.st)) bodyLife(dt);
+  if (stride) {
+    const active = G.st === 'walk' && !RD.on && J.t < 0 && !C1.push && !C1.snk && !G.cz;
+    if (!active) G.gait = 0;
+    stride(dt, FCLK, G, TR, floorZ, active, gangNear());
+  }
   setDuvet(dt_, br, dK);
   M.chair.position.y = G.chair;
   bC.position.set(0.55, 0.64 + G.chair, 0.004);
@@ -12532,6 +12548,9 @@ function tags() {
   }
 }
 // živšie telo: pohľad na veci, naklonenie v zákrutách, dýchanie po behu
+function gangNear() {
+  return GN.m?.some((g) => g.C.g.visible && !g.gone && hypot(g.T.x - TR.x, g.T.y - TR.y) < 4.5);
+}
 function bodyLife(dt) {
   const s = G.st,
     H_ = bones[BI.head],
@@ -12548,7 +12567,16 @@ function bodyLife(dt) {
         zoneOf(N.pos[0], N.pos[1]) === zoneOf(TR.x, TR.y)
       )
         p = [N.pos[0], N.pos[1], N.pos[2] + 1.5];
+    if (!LITE && gangNear()) {
+      for (const g of GN.m) {
+        if (g.C.g.visible && !g.gone && hypot(g.T.x - TR.x, g.T.y - TR.y) < 4.5) {
+          p = [g.T.x, g.T.y, floorZ(g.T.x, g.T.y) + 1.37];
+          break;
+        }
+      }
+    }
     if (!p && G.near) p = G.near.pos();
+    if (!LITE && !p) ty = .19 * sin(FCLK * .94) * (1 - ss(.04, .36, G.sp));
     if (p) {
       const d = hypot(p[0] - TR.x, p[1] - TR.y),
         a = angD(TR.yaw, Math.atan2(p[0] - TR.x, -(p[1] - TR.y)));
@@ -12571,6 +12599,13 @@ function bodyLife(dt) {
       nq.setFromAxisAngle(Vh.set(1, 0, 0), G.hp_ * w);
       b.quaternion.multiply(nq);
     }
+  if (!LITE && /^(walk|talk)$/.test(s)) {
+    for (const side of ['eye.L', 'eye.R']) {
+      const eye = bones[BI[side]];
+      eye.rotateZ(clamp((ty - G.hy) * .32 + .09 * G.hy, -.22, .22));
+      eye.rotateX(.18 * G.hp_);
+    }
+  }
   const ac = s === 'walk' ? clamp((G.sp - (G.sq_ ?? G.sp)) / max(dt, 0.004), -4, 4) : 0;
   G.sq_ = G.sp;
   G.la_ = lerp(G.la_ || 0, ac * (0.03 + 0.045 * (G.rk || 0)), 1 - exp(-dt * 6));
