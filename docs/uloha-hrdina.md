@@ -1,7 +1,7 @@
 # Úloha: hlavná postava Edward – vzhľad, pohyb, mimika, hlas
 
 Cieľ: Edward má pôsobiť ako skutočný malý chlapec z realistickej hry, nie ako figurína. Musí ostať rozpoznateľný: malý, chudý, tmavé kučeravé vlasy, béžovo-tyrkysové tričko, rifle.
-Pracuj vo vetvách `codex/hrdina-1-vzhlad` až `codex/hrdina-4-hlas`. **Každá časť je samostatný pull request.** Ďalšiu začni, až keď je predošlá v `main`.
+**Urob všetky 4 časti naraz** vo vetve `codex/hrdina` a otvor jeden pull request. Každú časť daj ako samostatný commit, aby sa dala vrátiť, keby sa niečo pokazilo.
 
 ## Kde čo je
 - Model, textúry a kosti: `tools/build/char.py`, `face.py`, `faceb.py`, scéna `tools/blend/char.blend` (Blender `bpy`), výsledok `game/a/scene.json`. Export: `tools/build/export6.py`.
@@ -39,7 +39,7 @@ Pracuj vo vetvách `codex/hrdina-1-vzhlad` až `codex/hrdina-4-hlas`. **Každá 
 - [ ] Použiť aspoň v úvodnom filme, v rozhovoroch a pri strete s partiou.
 
 ## 4. Hlas
-- [ ] Najprv **iba ukážka**: 3 varianty hlasu, v každom tie isté 4 vety (pokojná, vystrašená, nahnevaná, ironická), ako mp3 v `docs/hlas/`. Majiteľ vyberie. Až potom nahrať všetko.
+- [ ] Vyber najlepší hlas a nahraj ním všetky vety hrdinu. Do `docs/hlas/` pridaj krátku ukážku starého a nového hlasu (tie isté 4 vety: pokojná, vystrašená, nahnevaná, ironická). Ak sa hlas nedá vytvoriť (chýba model alebo internet), starý nechaj a napíš to.
 - [ ] Hlas má znieť ako chlapec okolo 11 rokov, nie ako zrýchlený dospelý. Má mať prirodzené pauzy a dych.
 - [ ] Len modely s licenciou na komerčné použitie. Zapísať do `CREDITS.md`. Nenapodobňovať hlas skutočného človeka.
 - [ ] Texty viet sa nesmú zmeniť ani o písmeno. `voice.json` musí ostať pod 50 MB.
