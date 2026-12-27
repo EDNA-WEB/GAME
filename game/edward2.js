@@ -249,7 +249,8 @@ export function makeLook(data, { THREE, C, like: LK, cloneM, mat, eyesGeo }) {
       s.fragmentShader = f;
     },
     E = {},
-    foot = { value: 0 };
+    foot = { value: 0 },
+    wet = { value: 0 };
   // ---------------------------------------------------------------- koža
   {
     const skinGeo = () => {
@@ -484,6 +485,7 @@ export function makeLook(data, { THREE, C, like: LK, cloneM, mat, eyesGeo }) {
         { map: like.map, normalMap: null, side: 2, roughness: 0.92, k2: k + (k === 'shirt' ? O.shirt : '') },
         (s) => {
           s.uniforms.uDay2 = day;
+          s.uniforms.uWt = wet;
           Object.assign(s.uniforms, uni);
           vs(
             s,
@@ -493,13 +495,13 @@ export function makeLook(data, { THREE, C, like: LK, cloneM, mat, eyesGeo }) {
           s.fragmentShader = s.fragmentShader.replace(/float dd = texture2D\(uDet[^;]*;/, 'float dd = 0.;');
           fs(
             s,
-            'uniform float uDay2; uniform sampler2D pT; uniform vec3 jA, jB, jT; varying vec3 edP; varying vec3 edN; varying vec2 edA; float hB=0.; float rG=.92;\n',
+            'uniform float uDay2, uWt; uniform sampler2D pT; uniform vec3 jA, jB, jT; varying vec3 edP; varying vec3 edN; varying vec2 edA; float hB=0.; float rG=.92;\n',
             [
               [
                 '#include <map_fragment>',
                 '#include <map_fragment>\n{ vec3 p=vec3(abs(edP.x),edP.yz); float px=max(length(dFdx(edP)),length(dFdy(edP)));\n' +
                   frag +
-                  '\n if(!gl_FrontFacing) diffuseColor.rgb*=.45; }',
+                  '\n if(!gl_FrontFacing) diffuseColor.rgb*=.45; diffuseColor.rgb*=1.-.35*uWt; rG=mix(rG,.42,uWt); }',
               ],
               ['#include <roughnessmap_fragment>', 'float roughnessFactor=rG;'],
               ['#include <normal_fragment_maps>', 'normal=edBump(normalize(vNormal)*faceDirection,hB,.00030);'],
@@ -517,12 +519,27 @@ export function makeLook(data, { THREE, C, like: LK, cloneM, mat, eyesGeo }) {
      float knit=sin((p.x*1.05+edP.y*.8)*4300.), kn2=sin(p.z*5200.+knit*1.2), vk=edV(px*4300.*.45);
      float hz=edN2(vec2(p.x*420.,p.z*2600.)+edP.y*300.), mt=edN2(edP.xz*34.+edP.y*20.);
      float rb=p.x>.17&&p.z<.93?sin((p.x*.55-p.z*.83+edP.y*1.6)*1150.):sin(an*(p.z>1.05?150.:230.)); float vr=edV(px*1250.*.30);
-     if(uDay2>.5){
-       ${SHIRT[O.shirt]}
+     if(uDay2>2.5){
+       // nemocničné pyžamo: zvislé prúžky
+       float sx=p.x>.165?(p.x*.57+p.z*.82)*0.+edP.y*1.: an*.135; float a_=max(fwidth(sx),1e-5); float q=abs(fract(sx/.0125)-.5)*.0125; float b=1.-smoothstep(.0019-a_,.0019+a_,q);
+       vec3 c=mix(vec3(.40,.60,.65),vec3(.16,.36,.44),b*.8)*(.90+.12*hz+.06*mt); float pl=edL(edP.x,.012)*step(edP.y,.0); float e2=exp(-pow((abs(edP.x)-.012)/.0007,2.))*step(edP.y,.0); c*=1.-.35*e2; hB-=e2;
+       float bt=1.; for(int i=0;i<5;i++) bt=min(bt,length(vec2(edP.x,p.z-(1.085-.085*float(i))))); float bb=(1.-edS(.0046,bt))*step(edP.y,.0); c=mix(c,vec3(.62,.64,.62)*(1.-.5*(1.-edS(.0009,abs(bt-.0015)))),bb); hB+=bb*3.; rG=mix(rG,.4,bb);
        diffuseColor.rgb=c;
+     } else if(uDay2>1.5){
+       // mikina s kapucňou: vrecko, šnúrky, hrubší úplet
+       vec3 c=diffuse*(.78+.40*hz+.22*mt); float fr=step(edP.y,.0)*smoothstep(.0,.2,-edN.y); float dz=smoothstep(-.3,.3,sin((p.z*1.05+p.x*.7)*2300.));
+       float pk=max(max(p.z-.800,.706-p.z),p.x-(.098-.42*max(0.,p.z-.752))); float pg=exp(-pow(pk/.0010,2.))*fr; c*=1.-.5*pg; hB-=pg*2.; hB+=smoothstep(.0,-.004,pk)*fr*1.2;
+       float ps=(edL(pk+.0030,.0003)+edL(pk+.0062,.0003))*fr*dz; c=mix(c,diffuse*2.1+.01,ps*.7); hB+=ps;
+       float sl=(edA.x-.5)*.04, gv=exp(-pow(sl/.0008,2.))*(1.-hm); c*=1.-.35*gv; hB-=gv*1.3; float st=edL(abs(sl)-.0030,.0003)*dz*(1.-hm); c=mix(c,diffuse*1.9+.008,st*.6);
+       float wob=.0022*sin(p.z*46.+(edP.x>0.?0.:1.7)); float co=abs(p.x-.024-wob); float cz=step(.985,p.z)*step(p.z,1.125)*fr; float cd=(1.-edS(.0024,co))*cz; float tw=sin(p.z*2100.+edP.x*900.); c=mix(c,vec3(.50,.48,.43)*(.82+.2*tw),cd); hB+=cd*(2.2+tw*.5); c*=1.-.35*(1.-smoothstep(.0024,.0058,co))*cz*(1.-cd);
+       float ti=(1.-edS(.0031,co))*step(.972,p.z)*step(p.z,.988)*fr; c=mix(c,vec3(.30,.29,.27),ti); rG=mix(rG,.35,ti); hB+=ti*2.;
+       diffuseColor.rgb=c;
+     } else if(uDay2>.5){
+       ${SHIRT[O.shirt]}
+       diffuseColor.rgb=c*diffuse;
      } else diffuseColor.rgb*=.90+.20*hz;
      diffuseColor.rgb*=1.+.10*knit*kn2*vk*(1.-hm); hB+=knit*kn2*vk*.35*(1.-hm);
-     float he=exp(-pow(hd/.0009,2.)); diffuseColor.rgb*=1.-.25*he*uDay2; diffuseColor.rgb*=mix(1.,.80+.20*rb,hm*vr); hB+=rb*hm*vr*1.5;`,
+     float he=exp(-pow(hd/.0009,2.)); diffuseColor.rgb*=1.-.25*he*min(uDay2,1.); diffuseColor.rgb*=mix(1.,.80+.20*rb,hm*vr); hB+=rb*hm*vr*1.5;`,
     { pT: { value: print }, jA: v3(O.jeans[0]), jB: v3(O.jeans[1]), jT: v3(O.jeans[2]) },
   );
   E.pants = cloth(
@@ -530,7 +547,8 @@ export function makeLook(data, { THREE, C, like: LK, cloneM, mat, eyesGeo }) {
     LK.pants,
     `float s=edP.x>0.?1.:-1.; float mt=edN2(edP.xz*26.+edP.y*31.), slub=edN2(vec2((p.x+edP.y*.8)*900.,p.z*38.));
      float tw=sin((p.x*.9+edP.y*.75+p.z*.8)*3100.), vt=edV(px*3100.*.42);
-     if(uDay2>.5){
+     if(uDay2>2.5){ float sx=atan(edN.x*s,-edN.y)*.052; float a_=max(fwidth(sx),1e-5); float q=abs(fract(sx/.0125)-.5)*.0125; float b=1.-smoothstep(.0019-a_,.0019+a_,q); diffuseColor.rgb=mix(vec3(.40,.60,.65),vec3(.16,.36,.44),b*.8)*(.90+.16*slub); }
+     else if(uDay2>.5){
        float cx=p.x-(.150-.115*smoothstep(.10,.70,p.z)+.03*smoothstep(.5,.70,p.z)); // os nohavice
        float fr=smoothstep(.1,.9,-edN.y), bk=smoothstep(.1,.9,edN.y);
        float knee=exp(-pow((p.z-.375)/.075,2.))*fr, thi=exp(-pow((p.z-.53)/.10,2.))*fr, seat=exp(-pow((p.z-.60)/.05,2.))*bk;
@@ -544,10 +562,11 @@ export function makeLook(data, { THREE, C, like: LK, cloneM, mat, eyesGeo }) {
        float hz=.0985; float hd=smoothstep(-.25,.3,sin(side*46.)); float hst=edL(p.z-hz,.00045)*hd; float hw=smoothstep(.0855,.080,p.z); c=mix(c,jB*1.25,hw*.5); c*=1.-.25*exp(-pow((p.z-hz)/.0011,2.));
        vec2 b=vec2(p.x-.072-.10*(.60-p.z)*.3,p.z-.585); vec2 bs=vec2(.034-.05*max(0.,-b.y),.040); float bx=max(abs(b.x)-bs.x,abs(b.y+.10*abs(b.x)*step(b.y,0.)*-1.)-bs.y); float bp=bk*step(.0,edP.y);
        float bst=(edL(bx+.0016,.00040)+edL(bx+.0048,.00040))*smoothstep(-.25,.3,sin((p.x*1.1+p.z)*1850.))*bp; float be=exp(-pow(bx/.0009,2.))*bp; c*=1.-.45*be; hB-=be*1.5; c*=1.+.05*step(bx,0.)*bp;
-       float ss=clamp(st+hst+bst,0.,1.); c*=1.-.40*gv; hB+=ss*1.6-gv*1.8; c=mix(c,th*(.8+.4*mt),ss*.95); diffuseColor.rgb=c; rG=.90;
+       float ss=clamp(st+hst+bst,0.,1.); c*=1.-.40*gv; hB+=ss*1.6-gv*1.8; c=mix(c,th*(.8+.4*mt),ss*.95); diffuseColor.rgb=c*diffuse; rG=.90;
      } else { diffuseColor.rgb*=.92+.16*slub; }`,
     { pT: { value: print }, jA: v3(O.jeans[0]), jB: v3(O.jeans[1]), jT: v3(O.jeans[2]) },
   );
+  E.wet = wet;
   E.foot = foot;
   return E;
 }

@@ -2,6 +2,7 @@ import { mood, lineMood, express, articulate } from './expression.js';
 import { makeStride } from './stride.js';
 import { detailMaterial, highDetail } from './edward.js';
 import { loadLook, makeLook } from './edward2.js';
+import { natural } from './natural.js';
 import * as THREE from './three.module.min.js';
 import { gunzipSync } from './fflate.module.js';
 import { Reflector } from './reflector.js';
@@ -1184,6 +1185,24 @@ for (const k in M) {
     return c;
   });
 }
+// nový Edward: kým sa nenačíta, ostáva pôvodný
+let ED2 = null,
+  ED2on = Q.has('old') ? 0 : 1;
+const LKO = { tex, loadJson: async (n) => (await fetch('a/' + n)).json() },
+  NEWB = {}; // násilníci: b1 Kevin, b2 Rusty, b3 Micky
+const loadBul = () =>
+  Promise.all(['b1', 'b2', 'b3'].map(async (k) => (NEWB[k] = await loadLook(k, LKO)))).catch((e) => console.warn('postavy', e));
+if (!LITE)
+  try {
+    const l = {};
+    for (const k of ['skin', 'eyes', 'hair', 'shirt', 'pants']) l[k] = M[k].material[0];
+    const E = makeLook(await loadLook('ed2', LKO), { THREE, C: BOY, like: l, cloneM, mat, eyesGeo: M.eyes.geometry });
+    for (const k in E) if (E[k].isMesh) for (const m of [].concat(E[k].material)) BOYM.add(m);
+    faces.push(E.skin);
+    ED2 = E;
+  } catch (e) {
+    console.warn('edward', e);
+  }
 // krídla dverí okolo pántov
 function hinge(ms, x, y) {
   const g = new THREE.Group();
@@ -4504,7 +4523,7 @@ function loadOutside() {
     total += 1;
     const buf = await binary('gang.json', 3953120),
       tx = {};
-    if (!LITE && ED2B) await loadBul();
+    if (!LITE) await loadBul();
     await Promise.all(
       ['b1', 'b2', 'b3'].flatMap((w) =>
         ['skin', 'skin_n', 'shirt', 'shirt_n', 'pants', 'pants_n'].map(
@@ -4808,13 +4827,6 @@ const RR = (a, b, k) => {
     POST.render(a, b, k);
   } else R.render(a, b);
 };
-// nový Edward: až po načítaní nahradí starú hlavu, vlasy a topánky
-let ED2 = null,
-  ED2on = 1,
-  ED2B = 1;
-const LKO = { tex, loadJson: async (n) => (await fetch('a/' + n)).json() },
-  NEWB = {}; // násilníci: b1 Kevin, b2 Rusty, b3 Micky
-const loadBul = () => Promise.all(['b1', 'b2', 'b3'].map(async (k) => (NEWB[k] = await loadLook(k, LKO))));
 // zblízka nový model, z diaľky pôvodný (menej trojuholníkov)
 const LODC = [],
   lodV = new THREE.Vector3();
@@ -4829,38 +4841,31 @@ function lodTick() {
     for (const o of q.b) o.visible = on;
   }
 }
-async function ed2Load() {
-  const l = {};
-  for (const k of ['skin', 'eyes', 'hair', 'shirt', 'pants']) l[k] = M[k].material[0];
-  const E = makeLook(await loadLook('ed2', LKO), { THREE, C: BOY, like: l, cloneM, mat, eyesGeo: M.eyes.geometry });
-  for (const k in E) if (E[k].isMesh) for (const m of [].concat(E[k].material)) BOYM.add(m);
-  faces.push(E.skin);
-  ED2 = E;
-}
+const edCol = new THREE.Color();
 function ed2Tick() {
   lodTick();
   if (!ED2) return;
-  const on = !!ED2on;
-  M.skin.visible = !on;
-  ED2.skin.visible = on;
-  ED2.eyes.visible = on;
-  M.eyes.visible = !on;
-  if (on) for (const h of HAIR) h.visible = false;
-  else HAIR.forEach((h, i) => (h.visible = i === (G.hair || 0)));
-  ED2.hair.visible = on;
-  ED2.shoes.visible = on && G.dressed && M.shoes.wanted;
+  const on = !!ED2on,
+    S = M.shirt.material[0],
+    coat = !!(SF.coat && SF.coat.visible);
+  M.skin.visible = M.eyes.visible = !on;
+  ED2.skin.visible = ED2.eyes.visible = ED2.hair.visible = on;
+  HAIR.forEach((h, i) => (h.visible = !on && i === (G.hair || 0)));
+  ED2.shoes.visible = on && G.dressed && !!M.shoes.wanted;
   M.shoes.visible = !on && !!M.shoes.wanted;
   ED2.foot.value = ED2.shoes.visible ? 0.082 : -1;
-  if (ED2.shirt) {
-    ED2.shirt.visible = on;
-    M.shirt.visible = !on;
-    ED2.day.value = M.shirt.material[0].map === T.t_tee ? 1 : 0;
-    for (const k of ['shirt', 'pants']) ED2[k].material.map = M[k].material[0].map;
+  ED2.shirt.visible = on && !coat;
+  M.shirt.visible = !on && !coat;
+  ED2.pants.visible = on;
+  M.pants.visible = !on;
+  // tričko 1, mikina s kapucňou 2, pyžamo a nemocničné pyžamo 0
+  ED2.day.value = C4.wear === 'hood' ? 2 : C4.wear === 'pyj' ? 3 : S.map === T.t_tee ? 1 : 0;
+  for (const k of ['shirt', 'pants']) {
+    ED2[k].material.map = M[k].material[0].map;
+    ED2[k].material.color.copy(M[k].material[0].color);
   }
-  if (ED2.pants) {
-    ED2.pants.visible = on;
-    M.pants.visible = !on;
-  }
+  const w = WCA.wet > 0 ? min(1, WCA.wet / 15) : 0;
+  ED2.wet.value = lerp(ED2.wet.value, max(w, coat ? 0.25 : 0), 0.2);
 }
 function draw() {
   ed2Tick();
@@ -8456,6 +8461,8 @@ function applyPose(P, C = BOY) {
   const bones = C.bones;
   bones[0].position.copy(P.h);
   for (let i = 0; i < nb; i++) bones[i].quaternion.fromArray(P.q, i * 4);
+  if (!LITE && C.live !== 0)
+    natural(C, BI, FCLK, { lie: P.x[0] > 0.8, hold: C === BOY && G.toy, calm: C === BOY && (G.st === 'cem' || G.st === 'pick') ? 0.6 : 0 });
   const X = faceFX(P, C);
   {
     const j = C.bones[BI.jaw];
@@ -14355,8 +14362,8 @@ function noseOf(o) {
 function mkWear() {
   if (WR.f) return;
   const z = noseOf(M.skin);
-  WR.f = mkOver(M.skin, BOY, [-0.08, z - 0.09, 0.08, z + 0.07], 1, BOYM);
-  WR.p = mkOver(M.pants, BOY, [-0.2, 0.05, 0.2, 0.72], 0, BOYM);
+  WR.f = mkOver(ED2 ? { geometry: ED2.skin.geometry, material: M.skin.material } : M.skin, BOY, [-0.08, z - 0.09, 0.08, z + 0.07], 1, BOYM);
+  WR.p = mkOver(ED2 ? { geometry: ED2.pants.geometry, material: M.pants.material } : M.pants, BOY, [-0.2, 0.05, 0.2, 0.72], 0, BOYM);
   {
     [].concat(WR.p.s.material)[0].roughness = 1;
     [].concat(WR.p.s.material)[0].envMapIntensity = 0.2;
@@ -14381,7 +14388,8 @@ function mkWear() {
       .find((q) => q.geometry.attributes.position.count > 11000 && q.geometry.attributes.position.count < 11400);
     if (o) {
       const y = noseOf(o);
-      g.ov = mkOver(o, g.C, [-0.08, y - 0.09, 0.08, y + 0.07], 1);
+      const nw = LODC.find((q) => q.C === g.C);
+      g.ov = mkOver(nw ? { geometry: nw.b[0].geometry, material: o.material } : o, g.C, [-0.08, y - 0.09, 0.08, y + 0.07], 1);
       drawFace(g.ov, 2, 0);
     }
   });
@@ -49255,7 +49263,7 @@ const sfTry = () => {
 function sfCoat() {
   // kabát = rukávy a hrudník z trička o kúsok ďalej od tela, k tomu sukňa kabáta a kapucňa
   if (SF.coat) return SF.coat;
-  const src = M.shirt.geometry,
+  const src = (ED2 ? ED2.shirt : M.shirt).geometry,
     sp = src.attributes.position,
     sn = src.attributes.normal,
     pos = [],
@@ -49337,14 +49345,14 @@ function sfCoat() {
     22,
     (u, v) => {
       const b = u * 6.28318,
-        a = lerp(1.0, PI, v ** 0.92),
+        a = lerp(1.1, PI, v ** 0.92),
         s = sin(a),
         dn = clamp(-sin(b)) ** 2,
-        n = 0.005 * sin(b * 5 + v * 6) * v;
+        n = 0.004 * sin(b * 5 + v * 6) * v;
       return [
-        cos(b) * s * (0.152 + n) * (1 - 0.18 * dn),
-        -0.044 - cos(a) * 0.178 + 0.03 * v * clamp(sin(b)) * s + 0.02 * dn * s,
-        1.283 + sin(b) * s * (sin(b) > 0 ? 0.163 : 0.178) + 0.012 * v,
+        cos(b) * s * (0.13 + n) * (1 - 0.14 * dn),
+        -0.05 - cos(a) * 0.146 + 0.03 * v * clamp(sin(b)) * s + 0.02 * dn * s,
+        1.268 + sin(b) * s * (sin(b) > 0 ? 0.146 : 0.168) + 0.012 * v,
       ];
     },
     (p) => {
@@ -60930,21 +60938,27 @@ function c4Clp() {
   }));
 }
 // ---- oblečenie: mikina s kapucňou a nemocničné pyžamo
-const HR4 = 1.02;
+const HR4 = 1.08;
 function c4Hood() {
   const P_ = (u, v) => {
       // u okolo osi hľadiacej dopredu (-y), v od tváre dozadu
       const x = sin(v) * cos(u),
         z = sin(v) * sin(u),
         y = -cos(v),
-        k = z < 0 ? 1 - 0.24 * z * z : 1;
-      return [x * 0.15 * k, y * (y > 0 ? 0.156 : 0.15) + 0.018, z * (z > 0 ? 0.165 : 0.195) + (y > 0 && z > 0 ? 0.03 * y * z : 0)];
+        k = z < 0 ? 1 - 0.2 * z * z : 1,
+        // mäkké záhyby pri krku a na boku
+        f = 0.0045 * sin(u * 7 + v * 5) * sin(v) * clamp(0.4 - z) + 0.003 * sin(v * 17 + 3 * x) * clamp(y + 0.3) * clamp(0.7 - z);
+      return [
+        x * (0.123 + f) * k * (1 + 0.05 * clamp(-z)),
+        y * (y > 0 ? 0.118 : 0.128) + 0.004 + f - 0.018 * clamp(-z) * clamp(-y),
+        z * (z > 0 ? 0.166 : 0.178) + (y > 0 && z > 0 ? 0.035 * y * z : 0) + f,
+      ];
     },
     P = [],
     U = [],
     I = [],
-    nu = 40,
-    nv = 18;
+    nu = 72,
+    nv = 34;
   for (let j = 0; j <= nv; j++)
     for (let i = 0; i <= nu; i++) {
       P.push(...P_((i / nu) * 2 * PI, lerp(HR4, PI, j / nv)));
@@ -60967,14 +60981,14 @@ function c4Hood() {
         Array.from({ length: 28 }, (_, i) => new THREE.Vector3(...P_((i / 28) * 2 * PI, HR4))),
         true,
       ),
-      60,
-      0.0095,
-      8,
+      80,
+      0.0068,
+      10,
       true,
     );
   o.add(new THREE.Mesh(r, m));
-  const n = new THREE.TorusGeometry(0.082, 0.034, 10, 28);
-  n.scale(1.2, 1, 0.85);
+  const n = new THREE.TorusGeometry(0.076, 0.027, 14, 40);
+  n.scale(1.22, 1.02, 0.8);
   n.translate(0, 0.012, -0.175);
   o.add(new THREE.Mesh(n, m));
   o.traverse((q) => {
@@ -75130,7 +75144,6 @@ if (TEST) {
     DR,
     hhmm,
     sleepNow,
-    ed2Load,
     ed2Tick,
     ed2Set: (v) => (ED2on = v),
     TK,
