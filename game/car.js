@@ -105,7 +105,7 @@ export const carLo = new Map([
   [body, grid(bodyF, 34, 26)],
   [cab, grid(cabF, 26, 10)],
 ]);
-export const carGeo = (U, V, U2, V2) =>
+const carGeoOld = (U, V, U2, V2) =>
   [
     [bodyF, U, V],
     [cabF, U2, V2],
@@ -167,6 +167,11 @@ const PM = (o, r, me, env, envRef, sun) => {
 const HUB = new THREE.CylinderGeometry(0.17, 0.17, 0.01, 32),
   SPK = new THREE.BoxGeometry(0.155, 0.03, 0.045);
 export function mkWheel(env, envRef, sun) {
+  if (AU.ok) {
+    const g = new THREE.Group();
+    auMesh('wheel', auMat(0xffffff, env, envRef, sun, 0), g).scale.set(1.079, 0.904, 1.079);
+    return g;
+  }
   const g = new THREE.Group(),
     T = PM(0x101113, 0.82, 0, env, envRef, sun),
     A = PM(0xb9bdc2, 0.28, 0.95, env, envRef, sun),
@@ -201,8 +206,287 @@ const WRK = `{float n=fb3(vO*3.1+uW.w),n2=fb3(vO*11.+uW.w*2.),st=clamp(vS,0.,1.)
   if(h13(vec3(id,uW.w))<(uW.y-.12)*1.2)discard;float cr=(1.-smoothstep(.02,.09,d2-d1))*min(1.,uW.y*7.);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.68,.70),cr*.8+.12*min(1.,uW.y*3.));gG*=1.-cr*.8;}`,
   NZ3 =
     'float h13(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}float vn3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h13(i),h13(i+vec3(1,0,0)),f.x),mix(h13(i+vec3(0,1,0)),h13(i+vec3(1,1,0)),f.x),f.y),mix(mix(h13(i+vec3(0,0,1)),h13(i+vec3(1,0,1)),f.x),mix(h13(i+vec3(0,1,1)),h13(i+vec3(1,1,1)),f.x),f.y),f.z);}float fb3(vec3 p){return vn3(p)*.56+vn3(p*2.3+5.)*.29+vn3(p*5.1+9.)*.15;}';
+// ---- nové auto: "Generic Sedan Car" od Márcio Meireles (MMC Works), CC BY 4.0, upravené pre hru
+const AU = { ok: 0, n: 0 };
+export const carNew = () => !!AU.ok;
+export function carSet({ h, g1 }, map) {
+  for (const k of ['body', 'glass', 'wheel']) {
+    const e = h[k],
+      at = {
+        position: new THREE.BufferAttribute(
+          Float32Array.from(g1(Int16Array, e.p), (v) => v / 10000),
+          3,
+        ),
+        normal: new THREE.BufferAttribute(g1(Int8Array, e.n), 3, true),
+        uv: new THREE.BufferAttribute(g1(Float32Array, e.uv), 2),
+        aC: new THREE.BufferAttribute(g1(Uint8Array, e.c), 3, true),
+        aM: new THREE.BufferAttribute(g1(Uint8Array, e.m), 4, true),
+      };
+    AU[k] = e.i.map((i) => {
+      const g = new THREE.BufferGeometry();
+      for (const n in at) g.setAttribute(n, at[n]);
+      g.setIndex(new THREE.BufferAttribute(g1(e.b === 2 ? Uint16Array : Uint32Array, i), 1));
+      return g;
+    });
+    carLo.set(AU[k][1], AU[k][2]);
+  }
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  AU.map = map;
+  AU.ok = 1;
+}
+// vlastná kópia tvaru (dá sa krčiť, hrdzavieť a lámať): aO = pôvodná poloha, aS = poškodenie
+function auSub(k, lv, keep) {
+  const g = AU[k][lv],
+    ix = g.index.array,
+    mz = g.attributes.aM.array,
+    I = [],
+    M = new Map(),
+    V = [];
+  for (let i = 0; i < ix.length; i += 3) {
+    if (keep && !keep(mz[ix[i] * 4 + 2])) continue;
+    for (let j = 0; j < 3; j++) {
+      let v = M.get(ix[i + j]);
+      if (v === undefined) {
+        M.set(ix[i + j], (v = V.length));
+        V.push(ix[i + j]);
+      }
+      I.push(v);
+    }
+  }
+  const o = new THREE.BufferGeometry();
+  for (const n in g.attributes) {
+    const a = g.attributes[n],
+      z = a.itemSize,
+      f = n === 'normal',
+      b = f ? new Float32Array(V.length * z) : new a.array.constructor(V.length * z);
+    V.forEach((v, i) => {
+      for (let q = 0; q < z; q++) b[i * z + q] = f ? a.array[v * z + q] / 127 : a.array[v * z + q];
+    });
+    o.setAttribute(n, new THREE.BufferAttribute(b, z, !f && a.normalized));
+  }
+  o.setIndex(I);
+  o.setAttribute('aO', new THREE.BufferAttribute(o.attributes.position.array.slice(), 3));
+  o.setAttribute('aS', new THREE.BufferAttribute(new Float32Array(V.length), 1));
+  o.setAttribute('aN', new THREE.BufferAttribute(o.attributes.normal.array.slice(), 3));
+  return o;
+}
+const isLid = (z) => (z > 20 && z < 40) || (z > 215 && z < 245);
+export const carGeo = (U, V, U2, V2) => {
+  if (!AU.ok) return carGeoOld(U, V, U2, V2);
+  const l = U >= 110 ? 0 : U >= 60 ? 1 : 2;
+  return [auSub('body', l), auSub('glass', l)];
+};
+// auto s kufrom, ktorý sa dá otvoriť: [karoséria, sklá, veko]
+export const carGeoLid = () => (AU.ok ? [auSub('body', 0, (z) => !isLid(z)), auSub('glass', 0), auSub('body', 0, isLid)] : null);
+// normály po náraze: kde sa nič nepohlo, ostanú pôvodné
+export function carNorm(g) {
+  g.computeVertexNormals();
+  const { aN: n, aS: s, aO: o, position: p, normal: m } = g.attributes;
+  if (!n || !s || !o) return;
+  for (let j = 0, i = 0; j < s.count; j++, i += 3)
+    if (
+      s.array[j] < 0.004 &&
+      Math.abs(o.array[i] - p.array[i]) + Math.abs(o.array[i + 1] - p.array[i + 1]) + Math.abs(o.array[i + 2] - p.array[i + 2]) < 0.004
+    )
+      for (let q = 0; q < 3; q++) m.array[i + q] = n.array[i + q];
+  m.needsUpdate = true;
+}
+// kde má auto svetlá: [x, y, z] vpredu a vzadu
+export const carLt = () =>
+  AU.ok
+    ? { f: [2.153, 0.542, 0.643], r: [-2.155, 0.513, 0.852], bf: [2.05, 0.678, 0.648], br: [-2.1, 0.658, 0.847] }
+    : { f: [2.13, 0.57, 0.625], r: [-2.13, 0.57, 0.7], bf: [2.13, 0.76, 0.625], br: [-2.13, 0.76, 0.7] };
+// vlastné (vymyslené) ŠPZ
+function plate() {
+  const c = document.createElement('canvas'),
+    x = c.getContext('2d'),
+    n = AU.n++,
+    A = 'BDFHKLRTVZ',
+    r = (k) => Math.floor(Math.abs(Math.sin(n * 12.9 + k * 78.2) * 43758.5)) % 1000;
+  c.width = 256;
+  c.height = 56;
+  x.fillStyle = '#e9e8e0';
+  x.fillRect(0, 0, 256, 56);
+  x.strokeStyle = '#1a1c20';
+  x.lineWidth = 4;
+  x.strokeRect(3, 3, 250, 50);
+  x.fillStyle = '#15171b';
+  x.font = '600 44px "Barlow Condensed",Arial,sans-serif';
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  x.fillText(`${A[r(1) % 10]}${A[r(2) % 10]} ${String(100 + (r(3) % 900))} ${A[r(4) % 10]}${A[r(5) % 10]}`, 128, 31);
+  const t = new THREE.CanvasTexture(c);
+  t.anisotropy = 4;
+  return t;
+}
+function auMat(col, env, envRef, sun, gl, pl, W) {
+  const pol = !gl && pl && !W && col === POLC,
+    m = new THREE.MeshPhysicalMaterial({
+      color: col,
+      roughness: 1,
+      metalness: 1,
+      clearcoat: gl ? 0 : 1,
+      clearcoatRoughness: 0.04,
+      envMap: env,
+      envMapIntensity: gl ? 1.3 : 0.95,
+      transparent: !!gl,
+      depthWrite: !gl,
+    });
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, {
+      uEnv: envRef,
+      uS: sun,
+      uP: { value: AU.map },
+      uPl: { value: pl || null },
+      uLv: { value: pol ? polTex() : null },
+    });
+    s.vertexShader =
+      'attribute vec3 aC;attribute vec4 aM;varying vec3 vO,vC;varying vec4 vQ;varying vec2 vU;\n' +
+      s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvO=position;vC=aC*aC;vQ=aM;vU=uv;');
+    s.fragmentShader =
+      'varying vec3 vO,vC;varying vec4 vQ;varying vec2 vU;uniform vec3 uEnv;uniform float uS;uniform sampler2D uP,uPl,uLv;\n' +
+      s.fragmentShader
+        .replace('void main() {', 'float kR,kM,kC,kA;\nvoid main() {')
+        .replace(
+          '#include <map_fragment>',
+          gl
+            ? 'kR=.05;kM=0.;kC=0.;kA=1.;diffuseColor=vec4(vec3(.006,.007,.008),mix(.12,.86,vQ.z));'
+            : `kR=vQ.x;kM=vQ.y;kA=vQ.w;kC=step(vQ.x,.2)*(1.-vQ.y);
+  if(vQ.z>.75){vec3 t=texture2D(uP,vU).rgb;float k=smoothstep(.35,.65,t.g);kA=t.r;kC=k;kM=.45*k;kR=mix(.5,.36,k);
+    ${
+      pol
+        ? 'if(abs(vO.y)>.55&&vO.x>-.834&&vO.x<.909&&vO.z<1.02){vec3 w=texture2D(uLv,vec2((vO.y>0.?.909-vO.x:vO.x+.834)/1.743,(vO.z-.36)/.58)).rgb;diffuseColor.rgb=w*w*.9;kM=0.;}'
+        : ''
+    }
+    diffuseColor.rgb=mix(vec3(.012)+t.b*t.b*.05,diffuseColor.rgb*.8,k)*mix(.7,1.,smoothstep(.2,.5,vO.z+.02*sin(vO.x*9.+vO.y*7.)));}
+  else if(vQ.z>.25){vec3 t=texture2D(uPl,vU).rgb;diffuseColor.rgb=t*t;}
+  else diffuseColor.rgb=vC;`,
+        )
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=kR;')
+        .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=kM;')
+        .replace(
+          '#include <lights_physical_fragment>',
+          '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoat*=kC;\n#endif',
+        )
+        .replace(
+          '#include <lights_fragment_end>',
+          `#include <lights_fragment_end>
+  reflectedLight.directDiffuse*=uS;reflectedLight.directSpecular*=uS;reflectedLight.indirectDiffuse*=uEnv;reflectedLight.indirectSpecular*=uEnv;
+  {float ao_=kA*mix(.4,1.,smoothstep(.12,.6,vO.z));reflectedLight.indirectDiffuse*=ao_;reflectedLight.indirectSpecular*=mix(.3,1.,ao_);
+  #ifdef USE_CLEARCOAT
+  clearcoatSpecularDirect*=uS;clearcoatSpecularIndirect*=uEnv*mix(.15,1.,ao_);
+  #endif
+  }`,
+        );
+    if (gl)
+      s.fragmentShader = s.fragmentShader.replace(
+        '#include <opaque_fragment>',
+        '{vec3 sp=reflectedLight.directSpecular+reflectedLight.indirectSpecular;float a=diffuseColor.a,l=clamp(max(sp.r,max(sp.g,sp.b)),0.,1.),b=max(a,l);outgoingLight=(outgoingLight-sp)*a/b+sp/b;diffuseColor.a=b;}\n#include <opaque_fragment>',
+      );
+  };
+  if (W) {
+    const f = m.onBeforeCompile,
+      wr = WRK.replace('(1.-gG*.6)*.55*', '(1.-gG*.6)*.55*clamp(uW.x*4.+.12+vS,0.,1.)*');
+    m.side = 2;
+    m.onBeforeCompile = (s) => {
+      f(s);
+      s.uniforms.uW = { value: W.u };
+      s.uniforms.uLt = { value: (W.lt ||= new THREE.Vector4()) };
+      s.vertexShader = 'attribute vec3 aO;attribute float aS;varying float vS;' + s.vertexShader.replace('vO=position;', 'vO=aO;vS=aS;');
+      s.fragmentShader =
+        'uniform vec4 uW,uLt;varying float vS;' +
+        NZ3 +
+        s.fragmentShader.replace(
+          gl ? 'mix(.12,.86,vQ.z));' : 'else diffuseColor.rgb=vC;',
+          gl
+            ? `mix(.12,.86,vQ.z));float gM=0.,gG=1.,gl=1.,isS=step(.8,abs(normalize(cross(dFdx(vO),dFdy(vO))).y));float a0=diffuseColor.a;${GLS}
+  if(uW.z!=0.&&(vO.x+.05)*uW.z<0.)discard;kR=mix(.5,.05,gG);diffuseColor.a=mix(max(a0,.8),a0,gG);`
+            : `else diffuseColor.rgb=vC;float gM=0.,gG=0.;vec3 d0=diffuseColor.rgb;${wr}
+  if(vQ.z<.75){float k=clamp(uW.x+vS,0.,1.)*.6;diffuseColor.rgb=mix(d0,diffuseColor.rgb,k);gM*=k;}
+  kR=mix(kR,.78,gM);kM*=1.-gM;kC*=1.-gM;`,
+        );
+      // svetlá svietia priamo v reflektoroch: uLt = (vpredu, vzadu, smerovky)
+      s.fragmentShader = s.fragmentShader.replace(
+        '#include <opaque_fragment>',
+        gl
+          ? '#include <opaque_fragment>\nif(vQ.z<.5&&vO.x>1.5){float y_=abs(vO.y),b_=smoothstep(.668,.697,y_),e_=uLt.x*(1.-b_)*(.35+.65*smoothstep(.13,.0,length(vec2(y_-.58,(vO.z-.643)*1.5))));gl_FragColor.rgb+=vec3(3.2,2.9,2.3)*e_+vec3(3.,1.1,.08)*uLt.z*b_;gl_FragColor.a=max(gl_FragColor.a,clamp(e_+uLt.z*b_,0.,.95));}'
+          : '#include <opaque_fragment>\nif(vO.x<-1.8&&vO.z>.767&&vC.r>.2&&vC.g<.02&&vQ.z<.25){float b_=step(.64,abs(vO.y));gl_FragColor.rgb+=vec3(2.2,.05,.03)*uLt.y*(.35+.65*fract(vO.z*22.))*(1.-b_*step(.01,uLt.z))+vec3(2.6,.9,.05)*uLt.z*b_;}',
+      );
+    };
+  }
+  m.customProgramCacheKey = () => 'auN' + (gl ? 1 : 0) + (W ? 'w' : '') + (pol ? 'p' : '');
+  return m;
+}
+// policajný náter: biele dvere s nápisom
+const POLC = 0x1d3f78;
+let polT = null;
+function polTex() {
+  if (polT) return polT;
+  const c = document.createElement('canvas'),
+    x = c.getContext('2d');
+  c.width = 1024;
+  c.height = 320;
+  x.fillStyle = '#e8eaec';
+  x.fillRect(0, 0, 1024, 320);
+  x.fillStyle = '#c8a02c';
+  x.fillRect(0, 214, 1024, 14);
+  x.fillStyle = '#16305e';
+  x.fillRect(0, 234, 1024, 26);
+  x.font = '700 150px "Barlow Condensed",Arial,sans-serif';
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  x.fillText('P O L I C E', 512, 128);
+  polT = new THREE.CanvasTexture(c);
+  polT.anisotropy = 8;
+  return polT;
+}
+const auV = new THREE.Vector3();
+// podrobnosť podľa vzdialenosti (vrcholy sú spoločné, mení sa len zoznam trojuholníkov)
+function auMesh(k, m, p) {
+  const o = new THREE.Mesh(AU[k][1], m);
+  o.castShadow = k !== 'glass';
+  o.onBeforeRender = (R, s, c) => {
+    const d = auV.setFromMatrixPosition(o.matrixWorld).distanceTo(c.position) * Math.tan(((c.fov || 60) * Math.PI) / 360) * 1.73;
+    o.geometry = AU[k][d < 13 ? 0 : d < 38 ? 1 : 2];
+  };
+  p.add(o);
+  return o;
+}
+function mkAuto(col, env, envRef, sun, W) {
+  const g = new THREE.Group(),
+    m = auMat(col, env, envRef, sun, 0, plate(), W);
+  g.au = 1;
+  const gm = auMat(0xffffff, env, envRef, sun, 1, 0, W);
+  if (W) {
+    W.lt ||= new THREE.Vector4();
+    g.add((g.bd = new THREE.Mesh(W.geo[0], m)), (g.cb = new THREE.Mesh(W.geo[1], gm)));
+    g.bd.castShadow = true;
+    g.lt = W.lt;
+  } else {
+    g.bd = auMesh('body', m, g);
+    g.cb = auMesh('glass', gm, g);
+  }
+  g.cb.renderOrder = 2;
+  if (W && W.bare) return g;
+  const wm = auMat(0xffffff, env, envRef, sun, 0);
+  for (const x of [1.427, -1.197])
+    for (const s of [1, -1]) {
+      const w = new THREE.Group(),
+        k = new THREE.Group();
+      w.position.set(x, s * 0.734, 0.31);
+      w.rotation.z = s > 0 ? 0 : Math.PI;
+      w.isWh = true;
+      w.spin = k;
+      w.sg = s;
+      w.add(k);
+      auMesh('wheel', wm, k);
+      g.add(w);
+    }
+  return g;
+}
 // W = {u: Vector4(hrdza, rozbité sklá, polovica -1|0|1, semienko), geo: [karoséria, kabína]}
 export function mkCar(col, env, envRef, sun, W) {
+  if (AU.ok) return mkAuto(col, env, envRef, sun, W);
   const g = new THREE.Group(),
     S = { value: new THREE.Color(col) };
   const pm = (part) => {

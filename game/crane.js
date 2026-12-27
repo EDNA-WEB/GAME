@@ -1,7 +1,7 @@
 // Šrotovisko: hydraulická ruka, ktorá láme autá, lis na kocky, fyzika (cannon-es, MIT) a deformácia plechu
 import * as THREE from './three.module.min.js';
 import * as CN from './cannon.js';
-import { carGeo, mkCar } from './car.js';
+import { carGeo, mkCar, carNew, carNorm } from './car.js';
 const { sin, cos, abs, min, max, hypot, PI, sqrt, exp, sign } = Math,
   V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z),
   cl = (x, a = 0, b = 1) => min(b, max(a, x)),
@@ -1064,8 +1064,7 @@ export function createYard(o) {
     COL = [0x8c2c1c, 0x2c6a70, 0xb9bcb8, 0x33373e, 0x34527e, 0x8c7c48, 0x4d6b3c, 0xb0671e],
     cp = (g) => {
       const n = new THREE.BufferGeometry();
-      for (const k of ['position', 'normal', 'aO', 'aS'])
-        n.setAttribute(k, new THREE.BufferAttribute(g.attributes[k].array.slice(), k === 'aS' ? 1 : 3));
+      for (const k in g.attributes) n.setAttribute(k, g.attributes[k].clone());
       n.setIndex(g.index);
       return n;
     };
@@ -1083,6 +1082,7 @@ export function createYard(o) {
       }
     });
   function inside(g, s) {
+    if (carNew()) return new THREE.Group(); // nové auto má vlastný interiér
     const P = new Part(),
       S = s || 0;
     if (S >= 0) {
@@ -1378,9 +1378,7 @@ export function createYard(o) {
       e.material.opacity = 0.85 * (1 - ss(0.45, 2.6, f.z));
     };
   const norm = (it) => {
-    for (const g of it.G) {
-      g.computeVertexNormals();
-    }
+    for (const g of it.G) carNorm(g);
     it.nd = 0;
   };
   function sync(it) {

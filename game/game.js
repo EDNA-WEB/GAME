@@ -12,7 +12,7 @@ import { createShop, GOODS } from './shop.js';
 import { createCrazy } from './crazy.js';
 import { createLab } from './lab.js';
 import { createPost } from './post.js';
-import { mkCar, mkWheel, carLo } from './car.js';
+import { mkCar, mkWheel, carLo, carSet, carNew, carNorm, carLt, carGeoLid } from './car.js';
 const UWET = (window.UWET = { value: 0 }),
   LOOK = (window.LOOK = {});
 // ---------------------------------------------------------------- pomôcky
@@ -9151,7 +9151,24 @@ const ULI = !LITE && !Q.has('oldstreet'),
     u_num: ['u_met', 0x2c4f7c, 0.35],
     u_ttb: ['u_pnt', 0xf0f0ea, 0.95],
   };
+// nové autá (?oldcars = staré)
+let AUTP = null;
+const loadAuto = () =>
+  (AUTP ||= (async () => {
+    if (LITE || Q.has('oldcars')) return;
+    const P = await loadPack('auto', 1356228, ['au_p']);
+    carSet(P, P.tx.au_p);
+  })().catch((e) => console.warn('auto', e)));
+// nové auto: svetlá sú v modeli, jas sa berie z herných svetiel
+const auLit = (c, f) => {
+  if (c.lt)
+    c.bd.onBeforeRender = () => {
+      const [a, b, d] = f();
+      c.lt.set(a, b, d, 0);
+    };
+};
 async function loadUli() {
+  await loadAuto();
   const X = {},
     F = [...new Set(Object.values(ULM).map((q) => q[0]))].flatMap((n) => [n + '.jpg', n + '_n.jpg']);
   F.push(
@@ -44640,6 +44657,7 @@ const tvM = new THREE.Matrix4(),
   tvE = new THREE.Euler(),
   tvV = new THREE.Vector3(),
   tvO = new THREE.Vector3(1, 1, 1),
+  tvLs = new THREE.Vector3(0.62, 0.75, 1),
   tvC = new THREE.Color();
 function tvDraw() {
   if (!TV.L) return;
@@ -44652,7 +44670,9 @@ function tvDraw() {
     fx_ = d_.x,
     fy_ = -d_.z;
   const light = (x, y, z, r, g, b) => {
-    tvN.compose(tvV.set(x, y, z), tvQ.setFromEuler(tvE.set(PI / 2, (PI / 2) * Math.sign(x), 0, 'XYZ')), tvO).premultiply(tvM);
+    tvN
+      .compose(tvV.set(x, y, z), tvQ.setFromEuler(tvE.set(PI / 2, (PI / 2) * Math.sign(x), 0, 'XYZ')), carNew() ? tvLs : tvO)
+      .premultiply(tvM);
     TV.L.setMatrixAt(nl, tvN);
     TV.L.setColorAt(nl++, tvC.setRGB(r, g, b));
   };
@@ -44691,12 +44711,13 @@ function tvDraw() {
         p.I.setMatrixAt(p.c++, tvN);
       }
     }
-    const N = WT.n;
+    const N = WT.n,
+      clt = carLt();
     for (const s of [1, -1]) {
-      if (c.br || N) light(-2.13, s * 0.56, 0.7, c.br ? 2.6 : 0.8, 0.08, 0.05);
-      if (N) light(2.13, s * 0.58, 0.625, 3, 2.7, 2.1);
+      if (c.br || N) light(clt.r[0], s * clt.r[1], clt.r[2], c.br ? 2.6 : 0.8, 0.08, 0.05);
+      if (N) light(clt.f[0], s * clt.f[1], clt.f[2], 3, 2.7, 2.1);
       if ((c.bl === s || c.hz) && (WT.t * 1.5) % 1 < 0.5)
-        (light(2.1, s * 0.52, 0.47, 2.8, 1.2, 0.1), light(-2.13, s * 0.56, 0.58, 2.8, 1.2, 0.1));
+        (light(clt.bf[0], s * clt.bf[1], clt.bf[2], 2.8, 1.2, 0.1), light(clt.br[0], s * clt.br[1], clt.br[2], 2.8, 1.2, 0.1));
     }
   }
   for (const p of TV.P) {
@@ -47499,6 +47520,7 @@ function scEngT(load) {
 }
 function scLoad() {
   return (SCR.p ||= (async () => {
+    await loadAuto();
     const m = await import('./crane.js');
     const c = WT.ch['9_3'];
     if (c && c.b) {
@@ -49172,6 +49194,7 @@ const crOwn = () => HQ() >= 4;
 async function crLoad() {
   if (CR.p) return CR.p;
   return (CR.p = (async () => {
+    await loadAuto();
     const m = await import('./car.js'),
       geo = m.carGeo(120, 90, 90, 30),
       u = new THREE.Vector4(0.2, 0, 0, 11),
@@ -49191,11 +49214,11 @@ async function crLoad() {
     b.position.z = 0.02;
     for (const s of [1, -1])
       for (const [x, k] of [
-        [2.13, 0xfff2c8],
-        [-2.13, 0xff2010],
+        [1, 0xfff2c8],
+        [-1, 0xff2010],
       ]) {
         const l = new THREE.Mesh(
-          new THREE.PlaneGeometry(0.3, 0.1),
+          new THREE.PlaneGeometry(0.22, 0.09),
           new THREE.MeshBasicMaterial({
             color: new THREE.Color(k).multiplyScalar(x > 0 ? 3 : 1.6),
             transparent: true,
@@ -49204,7 +49227,8 @@ async function crLoad() {
             depthWrite: false,
           }),
         );
-        l.position.set(x, s * 0.57, x > 0 ? 0.625 : 0.7);
+        const lp = carLt()[x > 0 ? 'f' : 'r'];
+        l.position.set(lp[0], s * lp[1], lp[2]);
         l.rotation.set(PI / 2, (PI / 2) * Math.sign(x), 0);
         g.add(l);
         (CR.li ||= []).push([l, x > 0]);
@@ -49249,6 +49273,11 @@ async function crLoad() {
       w.add(p);
       CR.hl = p;
     }
+    auLit(c, () => {
+      const o = (f) => (CR.li.find((q) => q[1] === f) || [])[0]?.material.opacity || 0;
+      return [o(true), o(false), 0];
+    });
+    if (c.lt) for (const [l] of CR.li) l.visible = false;
     CR.sh = w;
     CR.m = c;
     CR.wh = c.children.filter((o) => o.isWh);
@@ -49932,7 +49961,7 @@ const FSCR = [
       SF.hd = 0.2 - 0.12 * ss(1, 2.4, t);
     },
     cam(t, u) {
-      fC(fA(-1.3 - 0.08 * u, -0.22, 1.2), fA(-2.45, 0.14, 1.15), 25, 0.4);
+      fC(fA(-1.52 - 0.05 * u, -0.22, 1.24), fA(-2.45, 0.14, 1.16), 28, 0.4);
       return [0.95, 1.5];
     },
   },
@@ -50212,7 +50241,7 @@ async function sfStart() {
   if ($('joy')) $('joy').hidden = true;
   Object.assign(SF, { ph: 0, s: 0, g: null, sq: 0, b: null, it: null, p: null, hit: 0, fd: 0, gone: 0, ik: null, hd: 0 });
   crPlace(1);
-  SF.tz = 0.952;
+  SF.tz = carNew() ? 1.045 : 0.952;
   Y.wipe((q) => q.kind === 'bale' || q.b.position.y > 0.5 || q.b.position.x < -2);
   Object.assign(Y, { rot: 2.15, r: 8.6, H: 5.6, in: 0, view: 0, cut: 1 });
   SCR.cut = sfCut;
@@ -58004,7 +58033,7 @@ function crDent(k) {
       }
     }
     p.needsUpdate = g.attributes.aS.needsUpdate = true;
-    g.computeVertexNormals();
+    carNorm(g);
   }
   CR.u.x = min(0.5, CR.u.x + 0.02);
 }
@@ -58091,7 +58120,7 @@ const crCol = (q, r) => {
     dy = q.y - CR.y,
     u = dx * c + dy * s,
     v = -dx * s + dy * c,
-    ex = 2.12 + r - abs(u),
+    ex = 2.24 + r - abs(u),
     ey = 0.9 + r - abs(v);
   if (ex <= 0 || ey <= 0) return;
   if (ex < ey) {
@@ -60600,7 +60629,7 @@ function crFix() {
       p.array.set(g.attributes.aO.array);
       g.attributes.aS.array.fill(0); // 0 = bez škrabancov
       p.needsUpdate = g.attributes.aS.needsUpdate = true;
-      g.computeVertexNormals();
+      carNorm(g);
     }
   if (CR.u) CR.u.x = 0.04;
 }
@@ -60627,7 +60656,8 @@ function crFix() {
       P.lt = 1.55;
       P.cg = new THREE.Group();
       P.g.add(P.cg);
-      import('./car.js')
+      loadAuto()
+        .then(() => import('./car.js'))
         .then((m) => {
           const c = (P.car = m.mkCar(0x6f7f56, envs[28], P.ei, P.sun, {
             u: new THREE.Vector4(0.06, 0, 0, 5),
@@ -67408,9 +67438,13 @@ const CA5 = [-250.5, -3.55, 0]; // zaparkované, čelom na východ
 async function c5CarMk() {
   if (C5.cp) return C5.cp;
   return (C5.cp = (async () => {
+    await loadAuto();
     const m = await import('./car.js'),
       u = new THREE.Vector4(0, 0, 0, 11),
-      c = m.mkCar(0xb8342a, envs[31], (C5.ce = { value: new THREE.Vector3(1, 1, 1) }), WT.cs, { u, geo: m.carGeo(120, 90, 90, 30) }),
+      c = m.mkCar(0xb8342a, envs[31], (C5.ce = { value: new THREE.Vector3(1, 1, 1) }), WT.cs, {
+        u,
+        geo: (C5.gL = carGeoLid()) || m.carGeo(120, 90, 90, 30),
+      }),
       g = (C5.car = new THREE.Group()),
       b = blob(1.15, 2.6, 0.75);
     g.add(c);
@@ -67429,12 +67463,12 @@ async function c5CarMk() {
     // svetlá
     C5.cl = [];
     for (const s of [1, -1])
-      for (const [x, k, y, w] of [
-        [2.135, 0xfff2c8, 0.57, 0.3],
-        [-2.135, 0xff2010, 0.6, 0.26],
-        [2.13, 0xff8a10, 0.76, 0.1],
-        [-2.13, 0xff8a10, 0.76, 0.1],
-      ]) {
+      for (const [x, k, y, w, z] of [
+        ['f', 0xfff2c8, 0.22],
+        ['r', 0xff2010, 0.22],
+        ['bf', 0xff8a10, 0.1],
+        ['br', 0xff8a10, 0.1],
+      ].map(([q, k, w]) => [carLt()[q][0], k, carLt()[q][1], w, carLt()[q][2]])) {
         const l = new THREE.Mesh(
           new THREE.PlaneGeometry(w, 0.1),
           new THREE.MeshBasicMaterial({
@@ -67445,7 +67479,7 @@ async function c5CarMk() {
             depthWrite: false,
           }),
         );
-        l.position.set(x, s * y, x > 0 ? 0.625 : 0.7);
+        l.position.set(x, s * y, z);
         l.rotation.set(PI / 2, (PI / 2) * Math.sign(x), 0);
         g.add(l);
         C5.cl.push({ l, k: k === 0xff8a10 ? 'b' : x > 0 ? 'f' : 'r' });
@@ -67453,10 +67487,15 @@ async function c5CarMk() {
         h.material.color.set(k);
         h.material.opacity = 0;
         h.scale.setScalar(k === 0xff8a10 ? 0.9 : 1.3);
-        h.position.set(x * 1.03, s * y, x > 0 ? 0.625 : 0.7);
+        h.position.set(x * 1.03, s * y, z);
         g.add(h);
         C5.cl.push({ l: h, k: k === 0xff8a10 ? 'b' : x > 0 ? 'f' : 'r', h: 1 });
       }
+    auLit(c, () => {
+      const o = (k) => C5.cl.find((q) => q.k === k && !q.h)?.l.material.opacity || 0;
+      return [o('f'), o('r'), o('b')];
+    });
+    if (c.lt) for (const q of C5.cl) if (!q.h) q.l.scale.setScalar(0);
     // veko kufra a tmavý vnútrajšok
     const pt = new THREE.MeshPhysicalMaterial({
         color: 0xb8342a,
@@ -67480,6 +67519,16 @@ async function c5CarMk() {
     ld.visible = false;
     C5.tk = new THREE.Mesh(bxG(-2.02, -1.54, -0.6, 0.6, 0.93, 0.955), dk);
     C5.tk.visible = false;
+    if (C5.gL) {
+      // skutočné veko z modelu; kĺb je pri zadnom skle
+      const o = new THREE.Mesh(C5.gL[2], c.bd.material);
+      ld.remove(lm, li);
+      o.position.set(1.627, 0, -1.026);
+      o.castShadow = true;
+      ld.add(o);
+      ld.position.set(-1.627, 0, 1.026);
+      ld.visible = true;
+    }
     g.add(ld, C5.tk);
     C5.bl = 0;
     C5.lt = 0;
@@ -67511,7 +67560,8 @@ const c5CP = (a, b, z = 0) => {
     return [g.position.x + a * c - b * s - 3000, g.position.y + a * s + b * c, g.position.z + z];
   },
   c5Lid = (k) => {
-    C5.lid.visible = C5.tk.visible = k > 0.01;
+    C5.tk.visible = !C5.gL && k > 0.01;
+    C5.lid.visible = !!C5.gL || k > 0.01;
     C5.lid.rotation.y = 1.25 * k;
   };
 function c5Storm(on) {
