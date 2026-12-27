@@ -44,7 +44,7 @@ const progressKeys = new Set(
 // testovanie misií (ADM): zápisy idú len do pamäte, uložené hry ostanú nedotknuté
 const ADM = { on: 0, bz: 0, m: {} };
 const store = (k, v) => {
-  if (ADM.on && !/^mr_(vol|sens|sub|q|ql|cap|cap30|fps|slot|run|snd)$/.test(k))
+  if (ADM.on && !/^mr_(vol|sens|sub|q|ql|cap|cap30|fps|slot|run|cr|snd)$/.test(k))
     return v === undefined ? (ADM.m[k] ?? null) : v === null ? delete ADM.m[k] : void (ADM.m[k] = String(v));
   if (slot > 1 && progressKeys.has(k)) k += '_' + slot;
   try {
@@ -56,9 +56,17 @@ const store = (k, v) => {
 const lastSlot = Number(store('mr_slot'));
 if (lastSlot === 2 || lastSlot === 3) slot = lastSlot;
 // Ak hra naposledy skončila pádom (telefónu došla pamäť), spustí sa v najľahšom režime.
-const SAFE = Q.has('safe') || store('mr_run') === '1',
-  LITE = SAFE || Q.has('lite') || mobile || (navigator.deviceMemory || 8) <= 4;
+// Vo Windows verzii až po dvoch pádoch za sebou; málo pamäte tam znamená len menšie textúry (SMALL), nie starú grafiku.
+const VER = '0.53',
+  APP = !!window.MR_APP || Q.has('app'),
+  CRASH = store('mr_run') === '1' ? +(store('mr_cr') || 0) + 1 : 0,
+  SAFE = Q.has('safe') || CRASH >= (APP ? 2 : 1),
+  LOWM = +(Q.get('mem') || navigator.deviceMemory || 8) <= 4,
+  LITE = SAFE || Q.has('lite') || mobile || (LOWM && !APP),
+  SMALL = LOWM && !LITE;
 if (!TEST) {
+  store('mr_cr', CRASH ? String(CRASH) : null);
+  setTimeout(() => store('mr_cr', null), 180000);
   store('mr_run', '1');
   addEventListener('pagehide', () => store('mr_run', null));
   document.addEventListener('visibilitychange', () => store('mr_run', document.hidden ? null : '1'));
@@ -76,7 +84,7 @@ const GPUW = () =>
     }
   })());
 const texMax = (n) =>
-  !LITE
+  !LITE && !SMALL
     ? GPUW()
       ? /^lm_/.test(n)
         ? 2048
@@ -14164,6 +14172,11 @@ const weakGPU = (() => {
   }
 })();
 // ---- hlavné menu
+{
+  // číslo verzie a režim grafiky, aby bolo jasné, čo je spustené
+  const c = document.querySelector('#menu .cr');
+  if (c) c.textContent += ` · version ${VER} · ${SAFE ? 'safe mode (old graphics)' : LITE ? 'light graphics' : 'new graphics'}`;
+}
 const MN = { on: false, clk: 0 };
 function menuShow() {
   mkOff();
@@ -22675,7 +22688,7 @@ $('skip2').onclick = () => {
 };
 
 // ================================================================ grafická pamäť: textúry, ktoré dlho nevidno, sa z karty uvoľnia
-const GM = { use: new Map(), t: 0, now: 0, cap: (SAFE ? 170 : LITE ? 220 : weakGPU ? 400 : 620) * 1048576, sum: 0 };
+const GM = { use: new Map(), t: 0, now: 0, cap: (SAFE ? 170 : LITE ? 220 : SMALL ? 300 : weakGPU ? 400 : 620) * 1048576, sum: 0 };
 const gmSize = (t) => {
     const i = t.image,
       w = (i && (i.width || i.videoWidth)) || 0,
@@ -58189,7 +58202,7 @@ function fpsT(d) {
   FP.n = FP.t = 0;
   FP.e.className = f < 28 ? 's' : f < 50 ? 'm' : '';
   const s = R.getDrawingBufferSize(new THREE.Vector2());
-  FP.e.innerHTML = `<b>${Math.round(f)}</b> FPS · lowest ${Math.round(lo)} · ${s.x}×${s.y} · ${QNM[PCM.q]}`;
+  FP.e.innerHTML = `<b>${Math.round(f)}</b> FPS · lowest ${Math.round(lo)} · ${s.x}×${s.y} · ${QNM[PCM.q]} · v${VER}${SAFE ? ' safe mode' : LITE ? ' light' : ''}`;
 }
 // ---- pauza a nastavenia
 {
