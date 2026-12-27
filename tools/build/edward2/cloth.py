@@ -11,6 +11,20 @@ def prep(n, lv=1):
     for b in range(4): np.add.at(W, (np.arange(len(p)), d['skinIndex'][:, b]), d['skinWeight'][:, b] / 255.)
     uv = d['uv'].astype(float); uv = np.c_[uv, np.zeros(len(uv))]; tr = np.zeros(len(F), bool)
     for _ in range(lv): p, uv, W, _m, F = level(p, uv, W, [], F, np.ones(len(F), bool))
+    # malé diery pri golieri zaplátať
+    if n == 4:
+        r, w = weld(p, F); G = w[F]; e = np.concatenate([G[:, [0, 1]], G[:, [1, 2]], G[:, [2, 0]]]); S = {(a, b) for a, b in e.tolist()}; nx = {}
+        for a, b in S:
+            if a != b and (b, a) not in S: nx.setdefault(b, []).append(a)
+        seen = set(); add = []; X = p[r]
+        for s0 in list(nx):
+            if s0 in seen: continue
+            L = [s0]; seen.add(s0); c = nx[s0][0]
+            while c != s0 and c in nx and c not in seen and len(L) < 60: L.append(c); seen.add(c); c = nx[c][0]
+            if c == s0 and len(L) > 2 and X[L][:, 2].min() > 1.05:
+                per = np.linalg.norm(X[L] - X[np.roll(L, 1)], axis=1).sum()
+                if per < .16: add += [[r[L[0]], r[L[i]], r[L[i + 1]]] for i in range(1, len(L) - 1)]; print('diera', len(L), round(per, 3), X[L].mean(0).round(3))
+        if add: F = np.concatenate([F, np.array(add)])
     # vyhladené váhy kostí a okolie goliera: švy potom netvoria zuby
     r, w = weld(p, F); G = w[F]; e = np.unique(np.sort(np.concatenate([G[:, [0, 1]], G[:, [1, 2]], G[:, [2, 0]]]), 1), axis=0); e = e[e[:, 0] != e[:, 1]]; N = len(r)
     from scipy.sparse import coo_matrix, diags

@@ -281,7 +281,7 @@ export function makeLook(data, { THREE, C, like: LK, cloneM, mat, eyesGeo }) {
           'edP=can; edN=normal; edC=scalp;',
         );
         // presvitanie: červené svetlo sa v koži rozleje ďalej než modré, okraj tieňa je mäkký
-        const a = s.fragmentShader;
+        const a = s.fragmentShader.replace(/float dd = texture2D\(uDet[^;]*;/, 'float dd = 0.;');
         s.fragmentShader = a
           .replace(/vec3 wr = vec3\([^;]*;/, 'vec3 wr = vec3(.24,.165,.135);')
           .replace('/ (1. + wr))', '/ (1. + wr)) * vec3(.93,1.,1.)');
@@ -295,7 +295,7 @@ export function makeLook(data, { THREE, C, like: LK, cloneM, mat, eyesGeo }) {
             #include <map_fragment>
             { vec2 q=vec2((edP.x+.075)/.15,(edP.z-1.165)/.16); vec3 nn=normalize(edN);
               edF=smoothstep(.12,.48,-nn.y)*smoothstep(-.02,-.075,edP.y)*smoothstep(1.166,1.182,edP.z)*(1.-smoothstep(1.302,1.322,edP.z))*(1.-smoothstep(.066,.072,abs(edP.x)));
-              float inside=step(-.155,edP.y)*step(edP.y,-.02);
+              float lipL=exp(-pow((edP.z-1.1885+1.8*edP.x*edP.x)/.0016,2.))*(1.-smoothstep(.018,.022,abs(edP.x)))*smoothstep(-.10,-.115,edP.y);
               vec3 fc=texture2D(fT,q).rgb;
               vec3 bs=uB;
               float ear=smoothstep(.071,.080,abs(edP.x))*step(1.17,edP.z);
@@ -305,7 +305,7 @@ export function makeLook(data, { THREE, C, like: LK, cloneM, mat, eyesGeo }) {
               float mouth=step(diffuseColor.g,.075)*step(.09,diffuseColor.r)*step(-.112,edP.y);
               diffuseColor.rgb=mix(mix(body,diffuseColor.rgb,mouth),fc,edF*(1.-mouth));
               diffuseColor.rgb=mix(diffuseColor.rgb,uS*(.7+.6*edN2(edP.xy*1400.)),edC*.94);
-              edB=edF*texture2D(fH,q).r+(1.-edF)*.5; }`,
+              diffuseColor.rgb*=1.-.85*lipL; edB=edF*texture2D(fH,q).r+(1.-edF)*.5; }`,
             ],
             [
               '#include <roughnessmap_fragment>',
@@ -317,7 +317,7 @@ export function makeLook(data, { THREE, C, like: LK, cloneM, mat, eyesGeo }) {
             ],
             [
               '#include <normal_fragment_maps>',
-              `normal=normalize(vNormal)*faceDirection; { float px_=max(length(dFdx(vViewPosition)),length(dFdy(vViewPosition))); normal=edBump(normal,edB,.00019*(1.-smoothstep(.0002,.0011,px_))); }`,
+              `normal=normalize(vNormal)*faceDirection; { float px_=max(length(dFdx(vViewPosition)),length(dFdy(vViewPosition))); normal=edBump(normal,edB,.00012*(1.-smoothstep(.0002,.0011,px_))); }`,
             ],
             [
               '#include <opaque_fragment>',
