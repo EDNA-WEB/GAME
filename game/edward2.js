@@ -140,6 +140,32 @@ const SHIRT = {
        float pu=(1.-edS(.0030,length(vec2(x*1.1,max(0.,abs(p.z-.977)-.0065)))))*step(edP.y,.0); c=mix(c,vec3(.40,.39,.37),pu); rG=mix(rG,.30,pu); hB+=pu*4.;
        float k=edS(0.,sl), gv=exp(-pow(sl/.0008,2.))*(1.-hm); c*=1.-.4*gv; hB-=gv*1.4; float st=edL(sl+.0028,.0003)*dz*(1.-hm); c=mix(c,vec3(.075,.085,.11),st*.8); hB+=st;`,
 };
+// zuby: jednotlivé zuby s medzerami, ďasná a tieň dozadu (kreslí sa v súradniciach základného postoja)
+export const teethFx = (m) => {
+  const old = m.onBeforeCompile,
+    key = m.customProgramCacheKey();
+  m.color.set(0xffffff);
+  m.roughness = 0.42;
+  m.onBeforeCompile = (s, r) => {
+    old.call(m, s, r);
+    s.vertexShader = 'varying vec3 tP;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntP=position;');
+    s.fragmentShader =
+      'varying vec3 tP;\n' +
+      s.fragmentShader
+        .replace(
+          '#include <map_fragment>',
+          `#include <map_fragment>
+      { float x=abs(tP.x), w=max(fwidth(tP.x),.0002), g=min(min(x,abs(x-.0082)),min(abs(x-.0146),abs(x-.0208)));
+        float r=min(g,.0035)/.0035; if(tP.z<1.1838-.0011*r*(2.-r)) discard;
+        float gap=1.-smoothstep(.0001,.0005+w,g), e=tP.z-(1.1985+.0016*r*(2.-r));
+        vec3 c=vec3(.60,.53,.42)*(1.-.10*smoothstep(.010,.022,x)); c*=1.-.5*gap; c=mix(c,vec3(.34,.10,.10),smoothstep(-.0004,.0006,e));
+        diffuseColor.rgb=c*mix(.22,1.,smoothstep(-.104,-.128,tP.y)); }`,
+        )
+        .replace('#include <opaque_fragment>', 'outgoingLight*=.62;\n#include <opaque_fragment>');
+  };
+  m.customProgramCacheKey = () => key + 'zub';
+  m.needsUpdate = true;
+};
 const DATA = {};
 export const loadLook = (id, { tex, loadJson }) =>
   (DATA[id] ||= (async () => {
@@ -288,7 +314,7 @@ export function makeLook(data, { THREE, C, like: LK, cloneM, mat, eyesGeo }) {
           .replace('/ (1. + wr))', '/ (1. + wr)) * vec3(.93,1.,1.)');
         fs(
           s,
-          'uniform sampler2D fT, fH; uniform float uFoot; uniform vec3 uB, uS; varying vec3 edP; varying vec3 edN; varying float edC; float edF=0.; float edB=0.;\n',
+          'uniform sampler2D fT, fH; uniform float uFoot; uniform vec3 uB, uS; varying vec3 edP; varying vec3 edN; varying float edC; float edF=0.; float edB=0.; float edM=0.;\n',
           [
             [
               '#include <map_fragment>',
@@ -304,6 +330,8 @@ export function makeLook(data, { THREE, C, like: LK, cloneM, mat, eyesGeo }) {
               vec3 body=mix(diffuseColor.rgb,bs*(.93+.14*edN2(edP.xz*90.+edP.y*70.)),.72);
               body=mix(body,body*vec3(1.0,.72,.66),.45*ear+.28*kn);
               float mouth=step(diffuseColor.g,.075)*step(.09,diffuseColor.r)*step(-.112,edP.y);
+              float inm=step(abs(edP.x),.036)*step(1.155,edP.z)*step(edP.z,1.222)*step(edP.y,-.07)*max(smoothstep(.0,.25,nn.y),step(-.120,edP.y)*step(.5,nn.z)); // vnútro pier a úst
+              diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.23,.055,.055),vec3(.035,.008,.008),smoothstep(-.138,-.095,edP.y)),inm); mouth=max(mouth,inm); edM=inm;
               diffuseColor.rgb=mix(mix(body,diffuseColor.rgb,mouth),fc,edF*(1.-mouth));
               diffuseColor.rgb=mix(diffuseColor.rgb,uS*(.7+.6*edN2(edP.xy*1400.)),edC*.94);
               diffuseColor.rgb*=1.-.85*lipL; edB=edF*texture2D(fH,q).r+(1.-edF)*.5; }`,
@@ -323,7 +351,7 @@ export function makeLook(data, { THREE, C, like: LK, cloneM, mat, eyesGeo }) {
             [
               '#include <opaque_fragment>',
               `{ float ear=smoothstep(.072,.082,abs(edP.x))*step(1.17,edP.z), rm=pow(1.-abs(dot(normal,normalize(vViewPosition))),3.);
-              outgoingLight+=vec3(.20,.035,.014)*ear*rm*uEnv; float m_=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b)); outgoingLight*=1./(1.+1.1*max(0.,m_-.55)); }
+              outgoingLight*=1.-.72*edM; outgoingLight+=vec3(.20,.035,.014)*ear*rm*uEnv; float m_=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b)); outgoingLight*=1./(1.+1.1*max(0.,m_-.55)); }
             #include <opaque_fragment>`,
             ],
           ],

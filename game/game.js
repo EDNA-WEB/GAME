@@ -1,7 +1,7 @@
 import { mood, lineMood, express, articulate } from './expression.js';
 import { makeStride } from './stride.js';
 import { detailMaterial, highDetail } from './edward.js';
-import { loadLook, makeLook } from './edward2.js';
+import { loadLook, makeLook, teethFx } from './edward2.js';
 import { natural } from './natural.js';
 import * as THREE from './three.module.min.js';
 import { gunzipSync } from './fflate.module.js';
@@ -1196,6 +1196,7 @@ if (!LITE)
   try {
     const l = {};
     for (const k of ['skin', 'eyes', 'hair', 'shirt', 'pants']) l[k] = M[k].material[0];
+    [].concat(M.teeth.material).forEach(teethFx);
     const E = makeLook(await loadLook('ed2', LKO), { THREE, C: BOY, like: l, cloneM, mat, eyesGeo: M.eyes.geometry });
     for (const k in E) if (E[k].isMesh) for (const m of [].concat(E[k].material)) BOYM.add(m);
     faces.push(E.skin);
@@ -4597,6 +4598,7 @@ function loadOutside() {
         C.g.add(o);
         o.nm = n;
       }
+      if (!LITE) teethFx(ms.teeth);
       if (NEWB[w] && !LITE && k !== 'd') {
         const g_ = (n) => C.g.children.find((q) => q.nm === n),
           l = {};
