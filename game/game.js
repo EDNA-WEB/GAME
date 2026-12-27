@@ -49785,6 +49785,7 @@ async function sfStart() {
 async function sfEnd() {
   const Y = SCR.Y;
   $('fade').classList.add('on');
+  const c4 = C5.scr;
   SCR.cut = null;
   scEng(0);
   if (SCR.e) scEngT(0);
@@ -49797,6 +49798,7 @@ async function sfEnd() {
     Y.press.L = [];
     Y.press.t = -1;
   }
+  if (c4) return void c5ScE();
   go('walk', 0);
   await new Promise((r) => setTimeout(r, TEST ? 5 : 450));
   await sfWeather(false);
@@ -60089,11 +60091,11 @@ const CRC = {
     grn: ['Green', 0x2f7a48],
     wht: ['White', 0xe6e4dc],
   },
-  crCl = () => (CRC[store('mr_carc')] || CRC.blue)[1],
+  crCl = () => (C5.scr ? C5R : (CRC[store('mr_carc')] || CRC.blue)[1]),
   carPaint = (o, c) =>
     o &&
     o.traverse((q) => {
-      for (const m of [].concat(q.material || [])) if (m.isMeshPhysicalMaterial) m.color.set(c);
+      for (const m of [].concat(q.material || [])) if (m.isMeshPhysicalMaterial || q.isMir) m.color.set(c);
     });
 function crFix() {
   CR.dt = 0;
@@ -60101,7 +60103,7 @@ function crFix() {
     for (const g of CR.geo) {
       const p = g.attributes.position;
       p.array.set(g.attributes.aO.array);
-      g.attributes.aS.array.fill(1);
+      g.attributes.aS.array.fill(0); // 0 = bez škrabancov
       p.needsUpdate = g.attributes.aS.needsUpdate = true;
       g.computeVertexNormals();
     }
@@ -67390,10 +67392,65 @@ const FC5D = [
     () => c5CP(0.2, 1.05, 1.1),
     () => {
       snd.latch();
-      film(FC5D, c5End);
+      film(FC5D, c5Scr);
     },
     () => G.c4 === 34 && C5.car,
   );
+}
+// po odchode auta nasleduje film zo šrotoviska (FSCR) s autom Mickyho otca
+const C5R = 0xb8342a;
+async function c5Scr() {
+  $('fade').classList.add('on');
+  go('dett', 0);
+  C1.stay = 1;
+  C5.lt = 0;
+  c5Storm(0);
+  c5Wear(0);
+  const live = () => G.c4 === 34 && !/^(menu|intro|title)$/.test(G.st);
+  try {
+    await c5At(SCC[0] - 4, SCC[1] + 14, 0);
+    await crLoad();
+    await scLoad();
+  } catch (e) {
+    console.warn('c5 šrotovisko', e);
+  }
+  if (!live()) return;
+  if (!SCR.Y || !CR.g) return void c5End(); // bez šrotoviska kapitola skončí ako predtým
+  // hráčovo vlastné auto sa po filme vráti presne tam, kde stálo
+  C5.scr = { x: CR.x, y: CR.y, yaw: CR.yaw, z: CR.z, st: CR.st, sq: CR.sq, crsh: G.crsh };
+  if (C5.car) C5.car.visible = false;
+  crFix();
+  carPaint(CR.m, C5R);
+  await sfStart();
+}
+function c5ScB() {
+  // upratanie po filme aj po odchode do menu
+  const o = C5.scr;
+  if (!o) return;
+  SCR.cut = null;
+  Object.assign(SF, { ik: null, hd: 0, on: 0, gone: 0, s: null, g: null, sq: 0 });
+  if (SF.b && SCR.Y) SCR.Y.wipe((q) => q === SF.b);
+  if (SF.p) SF.p.u.value = 0;
+  SF.b = SF.p = SF.it = null;
+  if (SCR.Y) {
+    Object.assign(SCR.Y, { in: 0, cut: 0, sq: 0 });
+    scEng(0);
+  }
+  C5.scr = null;
+  carPaint(CR.m, crCl());
+  G.crsh = o.crsh;
+  delete o.crsh;
+  Object.assign(CR, o);
+  crPlace(1);
+  BOY.g.visible = true;
+}
+async function c5ScE() {
+  go('dett', 0);
+  C1.stay = 1;
+  await sfWeather(false);
+  if (!C5.scr) return;
+  c5ScB();
+  await c5End();
 }
 async function c5End() {
   $('fade').classList.add('on');
@@ -67420,6 +67477,10 @@ async function c5End() {
   setTimeout(() => $('fade').classList.remove('on'), TEST ? 5 : 1200);
 }
 function c5Off() {
+  if (C5.scr) {
+    c5ScB();
+    sfWeather(false);
+  }
   c5Storm(0);
   c5Wear(0);
   c5Hand(0);
@@ -67517,7 +67578,7 @@ function c5Tick(dt) {
   if (WT.on && WT.fr === 'twn' && !FW.on) {
     if (n >= 26) c5CarMk();
     if (C5.car) {
-      C5.car.visible = true;
+      C5.car.visible = !C5.scr;
       C5.ce.value.copy(WT.ce.value).multiplyScalar(WT.n ? 2.6 : 1);
       const bl = C5.bl;
       for (const q of C5.cl) {
@@ -67542,7 +67603,7 @@ function c5Tick(dt) {
     }
     // po načítaní hry sa počasie a oblečenie vráti
     if (n >= 33 && !C5.rn && s === 'walk') c5Storm(1);
-    if (n === 34) c5Wear(1);
+    if (n === 34 && s === 'walk') c5Wear(1);
     if (n === 33 && C5.car && s === 'walk') c5Lid(1);
     if (n >= 27 && !WT.n && s === 'walk' && !C5.nn) {
       C5.nn = 1;
