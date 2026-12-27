@@ -1,6 +1,7 @@
 import { mood, lineMood, express, articulate } from './expression.js';
 import { makeStride } from './stride.js';
 import { detailMaterial, highDetail } from './edward.js';
+import { edward2 } from './edward2.js';
 import * as THREE from './three.module.min.js';
 import { gunzipSync } from './fflate.module.js';
 import { Reflector } from './reflector.js';
@@ -4791,7 +4792,41 @@ const RR = (a, b, k) => {
     POST.render(a, b, k);
   } else R.render(a, b);
 };
+// nový Edward: až po načítaní nahradí starú hlavu, vlasy a topánky
+let ED2 = null,
+  ED2on = 1;
+async function ed2Load() {
+  const E = await edward2({ THREE, BOY, M, cloneM, mat, tex, loadJson: async (n) => (await fetch('a/' + n)).json() });
+  for (const k in E) if (E[k].isMesh) for (const m of [].concat(E[k].material)) BOYM.add(m);
+  faces.push(E.skin);
+  ED2 = E;
+}
+function ed2Tick() {
+  if (!ED2) return;
+  const on = !!ED2on;
+  M.skin.visible = !on;
+  ED2.skin.visible = on;
+  ED2.eyes.visible = on;
+  M.eyes.visible = !on;
+  if (on) for (const h of HAIR) h.visible = false;
+  else HAIR.forEach((h, i) => (h.visible = i === (G.hair || 0)));
+  ED2.hair.visible = on;
+  ED2.shoes.visible = on && G.dressed && M.shoes.wanted;
+  M.shoes.visible = !on && !!M.shoes.wanted;
+  ED2.foot.value = ED2.shoes.visible ? 0.082 : -1;
+  if (ED2.shirt) {
+    ED2.shirt.visible = on;
+    M.shirt.visible = !on;
+    ED2.day.value = M.shirt.material[0].map === T.t_tee ? 1 : 0;
+    for (const k of ['shirt', 'pants']) ED2[k].material.map = M[k].material[0].map;
+  }
+  if (ED2.pants) {
+    ED2.pants.visible = on;
+    M.pants.visible = !on;
+  }
+}
 function draw() {
+  ed2Tick();
   highDetail.value = postOn && !LITE;
   if (PO.cap) {
     PO.cap = 0;
@@ -11573,7 +11608,7 @@ function shoesTick() {
   if (!M.shoes) return;
   const z = zoneOf(bones[0].position.x, bones[0].position.y),
     on = G.dressed && (/^(gar|str|she|bus|sch|sco|bas|sat|gg|gh|kmp|kmi|pol|poi|twn|cel|ceo|mkt)$/.test(z) || /^(tree|climb)$/.test(G.st));
-  M.shoes.visible = on;
+  M.shoes.visible = M.shoes.wanted = on;
   M.socks.visible = G.dressed && !on;
 }
 acts.push(
@@ -75058,6 +75093,9 @@ if (TEST) {
     DR,
     hhmm,
     sleepNow,
+    ed2Load,
+    ed2Tick,
+    ed2Set: (v) => (ED2on = v),
     TK,
     THREE,
     scene,
