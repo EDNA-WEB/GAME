@@ -1763,25 +1763,43 @@ export function createYard(o) {
     it.b.sleep();
   };
   Y.shade = blobT;
+  Y.mkb = mkBale;
   const PNT = `float ph(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
     float pn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ph(i),ph(i+vec2(1,0)),f.x),mix(ph(i+vec2(0,1)),ph(i+vec2(1,1)),f.x),f.y);}`;
   const paintM = (fn, uni) => {
-    const m = mk({ color: 0x9c0509, emissive: 0x240002, roughness: 0.12, metalness: 0, envMapIntensity: 0.32, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -5 }),
+    const m = mk({
+        color: 0x9c0509,
+        emissive: 0x240002,
+        roughness: 0.12,
+        metalness: 0,
+        envMapIntensity: 0.32,
+        polygonOffset: true,
+        polygonOffsetFactor: -5,
+        polygonOffsetUnits: -5,
+      }),
       f = m.onBeforeCompile;
     if (mats.env) m.envMap = mats.env;
     m.onBeforeCompile = (s) => {
       f(s);
       s.uniforms.uT = uni;
       s.vertexShader =
-        'varying vec3 vO;varying vec3 vNo;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvO=position;vNo=normal;');
-      s.fragmentShader = 'varying vec3 vO;varying vec3 vNo;uniform float uT;\n' + PNT + fn + s.fragmentShader
-        .replace('#include <map_fragment>', '#include <map_fragment>\nfloat pH=pf(vO,vNo);if(pH<=.02)discard;diffuseColor.rgb*=mix(.62,1.,smoothstep(0.,.5,pH));')
-        .replace(
-          '#include <normal_fragment_maps>',
-          `#include <normal_fragment_maps>
+        'varying vec3 vO;varying vec3 vNo;\n' +
+        s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvO=position;vNo=normal;');
+      s.fragmentShader =
+        'varying vec3 vO;varying vec3 vNo;uniform float uT;\n' +
+        PNT +
+        fn +
+        s.fragmentShader
+          .replace(
+            '#include <map_fragment>',
+            '#include <map_fragment>\nfloat pH=pf(vO,vNo);if(pH<=.02)discard;diffuseColor.rgb*=mix(.62,1.,smoothstep(0.,.5,pH));',
+          )
+          .replace(
+            '#include <normal_fragment_maps>',
+            `#include <normal_fragment_maps>
           {float hh=sqrt(clamp(pH,0.,1.))*PHS;vec3 px=dFdx(vViewPosition),py=dFdy(vViewPosition);vec2 dh=vec2(dFdx(hh),dFdy(hh));vec3 r1=cross(py,normal),r2=cross(normal,px);float dt_=dot(px,r1);
           vec3 g_=sign(dt_)*(dh.x*r1+dh.y*r2);normal=normalize(abs(dt_)*normal+clamp(g_,-abs(dt_)*2.5,abs(dt_)*2.5));}`,
-        );
+          );
     };
     m.customProgramCacheKey = () => 'pnt' + fn.length;
     return m;
