@@ -1,9 +1,11 @@
-Malý raketár 0.5
+FROM ZERO TO HERO
 Developed by Matúš Bereš
 
 Použité súčasti
 - three.js r170 (MIT), fflate (MIT), Electron (MIT) a Chromium (súbor LICENSES.chromium.html)
 - postavy: MakeHuman (export CC0)
+- textúry ulice, domov a obývačky: Poly Haven a ambientCG (CC0)
+- stromy a listy: ez-tree, Dan Greenheck (MIT)
 - hlasy: modely Piper sk_SK-lili a cs_CZ-jirka (dátové sady CC0), upravené pre jednotlivé postavy
 
 
