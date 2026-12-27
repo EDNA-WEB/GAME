@@ -323,7 +323,7 @@ export function makeLook(data, { THREE, C, like: LK, cloneM, mat, eyesGeo }) {
             [
               '#include <opaque_fragment>',
               `{ float ear=smoothstep(.072,.082,abs(edP.x))*step(1.17,edP.z), rm=pow(1.-abs(dot(normal,normalize(vViewPosition))),3.);
-              outgoingLight+=vec3(.20,.035,.014)*ear*rm*uEnv; }
+              outgoingLight+=vec3(.20,.035,.014)*ear*rm*uEnv; float m_=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b)); outgoingLight*=1./(1.+1.1*max(0.,m_-.55)); }
             #include <opaque_fragment>`,
             ],
           ],
@@ -409,6 +409,7 @@ export function makeLook(data, { THREE, C, like: LK, cloneM, mat, eyesGeo }) {
                 float a1=pow(max(0.,1.-s1*s1),70.), a2=pow(max(0.,1.-s2*s2),14.), w=clamp(dot(normal,directionalLights[0].direction)*.7+.45,0.,1.);
                 reflectedLight.directSpecular=directionalLights[0].color*sh*w*(diffuseColor.rgb*1.3*a1+diffuseColor.rgb*1.0*a2)*(.35+.9*tx.r)*smoothstep(.08,.5,vMapUv.y)*uSun; } }
             #endif
+            { vec3 d_=reflectedLight.directDiffuse+reflectedLight.directSpecular; float m_=max(d_.r,max(d_.g,d_.b)), k_=1./(1.+1.6*max(0.,m_-.16)); reflectedLight.directDiffuse*=k_*.8; reflectedLight.directSpecular*=k_; float g_=dot(reflectedLight.directDiffuse,vec3(.3,.59,.11)); reflectedLight.directDiffuse=mix(reflectedLight.directDiffuse,vec3(g_),.38); g_=dot(reflectedLight.indirectDiffuse,vec3(.3,.59,.11)); reflectedLight.indirectDiffuse=mix(reflectedLight.indirectDiffuse,vec3(g_),.22); }
             reflectedLight.indirectSpecular*=.45;`,
             ],
           ]);
@@ -505,6 +506,8 @@ export function makeLook(data, { THREE, C, like: LK, cloneM, mat, eyesGeo }) {
               ],
               ['#include <roughnessmap_fragment>', 'float roughnessFactor=rG;'],
               ['#include <normal_fragment_maps>', 'normal=edBump(normalize(vNormal)*faceDirection,hB,.00030);'],
+              // látka rozptyľuje svetlo: v izbách a v noci nesmie sčernieť
+              ['#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.indirectDiffuse*=1.4;'],
             ],
           );
         },
@@ -554,19 +557,21 @@ export function makeLook(data, { THREE, C, like: LK, cloneM, mat, eyesGeo }) {
        float knee=exp(-pow((p.z-.375)/.075,2.))*fr, thi=exp(-pow((p.z-.53)/.10,2.))*fr, seat=exp(-pow((p.z-.60)/.05,2.))*bk;
        float w=clamp(.10+.36*knee+.26*thi+.20*seat+.16*(mt-.5)+.22*(slub-.5),0.,1.);
        vec3 c=mix(jA,jB,w); c*=1.+.20*tw*vt; hB=tw*vt*.30;
-       float side=atan(edN.y,abs(edN.x)*sign(edN.x*edP.x)); // 0 = vonkajší šev
-       float so=side*.052, si=(abs(side)-3.14159)*.05; float seam=min(abs(so),abs(si)); float gv=exp(-pow(seam/.0008,2.));
+       float side=atan(edP.y+.012+.028*exp(-pow((p.z-.45)/.12,2.)),p.x-(.165-.145*p.z+.012*(1.-smoothstep(.2,.42,p.z)))); // 0 = vonkajší šev
+       float so=side*.064, si=(abs(side)-3.14159)*.062; float seam=min(abs(so),abs(si)); float gv=exp(-pow(seam/.0008,2.));
        float dz=smoothstep(-.25,.3,sin(p.z*1850.)); vec3 th=jT;
        float st=(edL(abs(so)-.0034,.00042)+edL(abs(so)-.0066,.00042))*dz*step(.10,p.z);
        float puck=sin(p.z*620.+3.*mt)*exp(-pow(so/.010,2.)); c*=1.+.10*puck; hB+=puck*.8;
        float hz=.0985; float hd=smoothstep(-.25,.3,sin(side*46.)); float hst=edL(p.z-hz,.00045)*hd; float hw=smoothstep(.0855,.080,p.z); c=mix(c,jB*1.25,hw*.5); c*=1.-.25*exp(-pow((p.z-hz)/.0011,2.));
        vec2 b=vec2(p.x-.072-.10*(.60-p.z)*.3,p.z-.585); vec2 bs=vec2(.034-.05*max(0.,-b.y),.040); float bx=max(abs(b.x)-bs.x,abs(b.y+.10*abs(b.x)*step(b.y,0.)*-1.)-bs.y); float bp=bk*step(.0,edP.y);
        float bst=(edL(bx+.0016,.00040)+edL(bx+.0048,.00040))*smoothstep(-.25,.3,sin((p.x*1.1+p.z)*1850.))*bp; float be=exp(-pow(bx/.0009,2.))*bp; c*=1.-.45*be; hB-=be*1.5; c*=1.+.05*step(bx,0.)*bp;
-       float ss=clamp(st+hst+bst,0.,1.); c*=1.-.40*gv; hB+=ss*1.6-gv*1.8; c=mix(c,th*(.8+.4*mt),ss*.95); diffuseColor.rgb=c*diffuse; rG=.90;
+       float ss=clamp(st+hst+bst,0.,1.); c*=1.-.40*gv; hB+=ss*1.6-gv*1.8; c=mix(c,th*(.8+.4*mt),ss*(.9-.5*smoothstep(.0004,.0016,px))); diffuseColor.rgb=c*diffuse; rG=.90;
      } else { diffuseColor.rgb*=.92+.16*slub; }`,
     { pT: { value: print }, jA: v3(O.jeans[0]), jB: v3(O.jeans[1]), jT: v3(O.jeans[2]) },
   );
   E.wet = wet;
   E.foot = foot;
+  // dekódované: surové dáta už netreba držať v pamäti
+  J.hair = J.shoes = K.skin = L_.shirt = L_.pants = null;
   return E;
 }

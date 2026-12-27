@@ -7,6 +7,59 @@ const Q = new THREE.Quaternion(),
   cl = (v, a, b) => (v < a ? a : v > b ? b : v),
   sm = (a, b, x) => ((x = cl((x - a) / (b - a), 0, 1)), x * x * (3 - 2 * x));
 let SEED = 0;
+// nohy: chodidlo ostáva presne tam, kde ho dala animácia, aj keď sa panva pohne (dvojkosťová IK)
+const V = () => new THREE.Vector3(),
+  leg = (n) => ({ n, h: V(), k: V(), f: V(), qt: new THREE.Quaternion(), qs: new THREE.Quaternion(), qf: new THREE.Quaternion() }),
+  LEG = [leg('.L'), leg('.R')],
+  ax = V(),
+  po = V(),
+  v1 = V(),
+  v2 = V(),
+  qi = new THREE.Quaternion();
+function feet(B, root) {
+  for (const l of LEG) {
+    const t = B('thigh' + l.n),
+      s = B('shin' + l.n),
+      f = B('foot' + l.n);
+    l.h.copy(t.position).applyQuaternion(root.quaternion).add(root.position);
+    l.qt.multiplyQuaternions(root.quaternion, t.quaternion);
+    l.k.copy(s.position).applyQuaternion(l.qt).add(l.h);
+    l.qs.multiplyQuaternions(l.qt, s.quaternion);
+    l.f.copy(f.position).applyQuaternion(l.qs).add(l.k);
+    l.qf.multiplyQuaternions(l.qs, f.quaternion);
+    l.a = s.position.length();
+    l.b = f.position.length();
+  }
+}
+// o koľko sa dá zdvihnúť panva, kým sa niektorá noha celkom nevystrie
+const room = () => Math.min(...LEG.map((l) => (l.a + l.b) * 0.985 - l.h.distanceTo(l.f)));
+function plant(B, root) {
+  for (const l of LEG) {
+    const t = B('thigh' + l.n),
+      s = B('shin' + l.n),
+      f = B('foot' + l.n);
+    v1.copy(t.position).applyQuaternion(root.quaternion).add(root.position);
+    ax.subVectors(l.f, v1);
+    const d = cl(ax.length(), Math.abs(l.a - l.b) + 0.01, (l.a + l.b) * 0.997);
+    ax.normalize();
+    po.subVectors(l.k, v1).addScaledVector(ax, -po.dot(ax));
+    if (po.lengthSq() < 1e-6) po.set(0, -1, 0).applyQuaternion(root.quaternion).addScaledVector(ax, -po.dot(ax));
+    po.normalize();
+    const x = (l.a * l.a - l.b * l.b + d * d) / (2 * d),
+      y = Math.sqrt(Math.max(0, l.a * l.a - x * x));
+    // stehno
+    v2.copy(ax).multiplyScalar(x).addScaledVector(po, y);
+    ax.multiplyScalar(d).sub(v2).normalize();
+    v2.normalize();
+    v1.copy(s.position).normalize().applyQuaternion(l.qt);
+    l.qt.premultiply(Q.setFromUnitVectors(v1, v2));
+    v1.copy(f.position).normalize().applyQuaternion(l.qs);
+    l.qs.premultiply(Q.setFromUnitVectors(v1, ax));
+    t.quaternion.multiplyQuaternions(qi.copy(root.quaternion).invert(), l.qt);
+    s.quaternion.multiplyQuaternions(qi.copy(l.qt).invert(), l.qs);
+    f.quaternion.multiplyQuaternions(qi.copy(l.qs).invert(), l.qf);
+  }
+}
 // t = čas hry, o: { lie: leží alebo spí, sit: sedí, calm: 0–1 stlmenie }
 export function natural(C, BI, t, o) {
   const b = C.bones,
@@ -34,11 +87,12 @@ export function natural(C, BI, t, o) {
     // chôdza: predná noha ťahá bok dopredu, hrudník ide opačne, hlava ostáva rovno
     ph = 0.17 * d * w,
     roll = cl(S.v * 0.011, -0.05, 0.05) * w,
-    bob = Math.abs(d) * w;
+    bob = Math.abs(d) * w,
+    ik = !sit && amp > 0.02;
+  if (ik) feet(B, b[0]);
   if (w > 0.01) {
     b[0].rotateZ(ph);
     b[0].rotateY(roll);
-    for (const n of ['thigh.L', 'thigh.R']) B(n).quaternion.premultiply(Q.setFromAxisAngle(Z, -ph * 0.8));
     B('spine05').rotateZ(-ph * 0.9);
     B('spine05').rotateY(-roll * 0.9);
     B('spine03').rotateZ(-ph * 1.0);
@@ -55,8 +109,7 @@ export function natural(C, BI, t, o) {
     const q = (sit ? 0.35 : 1) * idle;
     if (!sit) {
       b[0].rotateY(0.013 * a * q);
-      B('thigh.L').rotateY(-0.013 * a * q);
-      B('thigh.R').rotateY(-0.013 * a * q);
+      b[0].position.addScaledVector(v1.set(1, 0, 0).applyQuaternion(b[0].quaternion), 0.007 * a * q);
     }
     B('spine04').rotateY(-0.018 * a * q);
     B('spine02').rotateY(-0.012 * a * q);
@@ -64,6 +117,10 @@ export function natural(C, BI, t, o) {
     B('neck02').rotateY(0.02 * a * q);
     B('head').rotateZ((0.035 * Math.sin(t * 0.37 + s * 3.1) + 0.02 * Math.sin(t * 0.93 + s)) * idle);
     B('head').rotateX((0.018 * Math.sin(t * 0.52 + s * 1.3) + 0.01 * Math.sin(t * 1.71 + s * 2)) * idle);
+  }
+  if (ik) {
+    b[0].position.z += cl(room() * 0.8, 0, 0.03) * w * (1 - 0.75 * S.r);
+    plant(B, b[0]);
   }
   // dych
   B('spine03').rotateX(-0.01 * br * amp);
