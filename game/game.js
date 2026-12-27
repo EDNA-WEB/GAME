@@ -651,6 +651,7 @@ const zenv = {
     up2: 5,
     down: 7,
     liv: 7,
+    kuch: 8,
     gard: 9,
     lab: 10,
     strt: 11,
@@ -718,7 +719,18 @@ const V3 = () => ({ value: new THREE.Vector3(1, 1, 1) }),
   EB = V3(),
   EM = V3(),
   ED = V3(),
-  LG = { liv: 'down', shell: 'room', furn: 'room', house: 'house', up2: 'up2', down: 'down', gard: 'gard', strt: 'strt', shed: 'shed' },
+  LG = {
+    liv: 'down',
+    kuch: 'down',
+    shell: 'room',
+    furn: 'room',
+    house: 'house',
+    up2: 'up2',
+    down: 'down',
+    gard: 'gard',
+    strt: 'strt',
+    shed: 'shed',
+  },
   LAMP = {},
   EMI = [];
 for (const k of ['room', 'house', 'up2', 'down', 'gard', 'strt', 'shed']) LAMP[k] = { value: 0 };
@@ -818,7 +830,7 @@ function mat(n, lm, extra = '') {
             THREE.ShaderChunk.lights_fragment_maps
               .replace(
                 'vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapIntensity;',
-                `vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapTexel.rgb * uDay; ${ntx ? 'float nt = texture2D( lmN, vLightMapUv ).r; lightMapIrradiance += nt * nt * uLamp * vec3( 1., .74, .47 );' : ''} lightMapIrradiance *= ${LMAX.toFixed(1)} * lightMapIntensity; lightMapIrradiance = max(lightMapIrradiance, vec3(${/^(liv|cupn)$/.test(lm) ? '.05' : '.22'}) * max(uDay, vec3(.05, .06, .09))); float occl = ${n === 'metal' ? '.85 * clamp(dot(lightMapIrradiance, vec3(.8)), .05, 1.)' : 'clamp(dot(lightMapIrradiance, vec3(.33)) * .55, .012, 1.)'};`,
+                `vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapTexel.rgb * uDay; ${ntx ? 'float nt = texture2D( lmN, vLightMapUv ).r; lightMapIrradiance += nt * nt * uLamp * vec3( 1., .74, .47 );' : ''} lightMapIrradiance *= ${LMAX.toFixed(1)} * lightMapIntensity; lightMapIrradiance = max(lightMapIrradiance, vec3(${/^(liv|cupn|kuch)$/.test(lm) ? '.05' : '.22'}) * max(uDay, vec3(.05, .06, .09))); float occl = ${n === 'metal' ? '.85 * clamp(dot(lightMapIrradiance, vec3(.8)), .05, 1.)' : 'clamp(dot(lightMapIrradiance, vec3(.33)) * .55, .012, 1.)'};`,
               )
               .replace('iblIrradiance += getIBLIrradiance( geometryNormal );', ''),
           )
@@ -863,12 +875,16 @@ function mat(n, lm, extra = '') {
               ? '\nreflectedLight.indirectSpecular *= diffuseColor.rgb * 1.6; reflectedLight.directSpecular *= diffuseColor.rgb * 3.2; reflectedLight.indirectSpecular = min(reflectedLight.indirectSpecular, vec3(.35)); reflectedLight.directSpecular = min(reflectedLight.directSpecular, vec3(.5));'
               : ''),
         );
-    if (lm === 'liv') {
+    if (lm === 'liv' || lm === 'kuch') {
+      const [bA, bB, bC] =
+        lm === 'liv'
+          ? ['2.05, -.07, 17.', '-4.6, -2.52, 11.12', '-1.2, -1.27, 14.6']
+          : ['5.4, -.07, 17.', '2.17, -2.52, 13.72', '3.55, -1.27, 15.6'];
       s.fragmentShader = s.fragmentShader.replace(
         '#include <envmap_physical_pars_fragment>',
         THREE.ShaderChunk.envmap_physical_pars_fragment.replace(
           'vec4 envMapColor = textureCubeUV( envMap, envMapRotation * reflectVec, roughness );',
-          `{ vec3 wp = cameraPosition - transpose(mat3(viewMatrix)) * vViewPosition, sg = mix(vec3(-1.), vec3(1.), step(0., reflectVec)), rd = sg * max(abs(reflectVec), vec3(1e-4)); vec3 a_ = (vec3(2.05, -.07, 17.) - wp) / rd, b_ = (vec3(-4.6, -2.52, 11.12) - wp) / rd, m_ = max(a_, b_); reflectVec = normalize(wp + rd * max(min(min(m_.x, m_.y), m_.z), 0.) - vec3(-1.2, -1.27, 14.6)); }
+          `{ vec3 wp = cameraPosition - transpose(mat3(viewMatrix)) * vViewPosition, sg = mix(vec3(-1.), vec3(1.), step(0., reflectVec)), rd = sg * max(abs(reflectVec), vec3(1e-4)); vec3 a_ = (vec3(${bA}) - wp) / rd, b_ = (vec3(${bB}) - wp) / rd, m_ = max(a_, b_); reflectVec = normalize(wp + rd * max(min(min(m_.x, m_.y), m_.z), 0.) - vec3(${bC})); }
 			vec4 envMapColor = textureCubeUV( envMap, envMapRotation * reflectVec, roughness );`,
         ),
       );
@@ -987,7 +1003,7 @@ function mat(n, lm, extra = '') {
   }
   m.customProgramCacheKey = () =>
     (/^(asph|slab|kgnd|tgnd)$/.test(n) ? n : /^fac/.test(n) ? 'fac' : '') +
-    (lm === 'liv' ? 'V' : '') +
+    (lm === 'liv' ? 'V' : lm === 'kuch' ? 'K' : '') +
     (lm ? 'L' + (n === 'metal') + !!LME[lm] + /gard|strt/.test(lm) + !!ntx + dt : 'd' + dt) +
     (wrap || '') +
     (hair || '') +
@@ -6509,6 +6525,112 @@ async function mkLiv() {
   livCut(HM.down.geometry);
   homeSolids.push(L_(-3.56, -16.62, -2.06, -15.72)); // kreslo a stolček pri okne
 }
+// ---- nová kuchyňa (?oldkit = stará): objekt kuch má vlastnú svetelnú mapu pre deň aj noc, kufd sú dvere chladničky
+async function mkKit() {
+  if (Q.has('oldkit')) return;
+  const X = {},
+    F = [
+      'flr',
+      'flr_n',
+      'flr_r',
+      'til',
+      'til_n',
+      'til_r',
+      'dor',
+      'pnt',
+      'pnt_n',
+      'cre',
+      'wop',
+      'wop_n',
+      'wop_r',
+      'pls',
+      'pls_n',
+      'cei',
+      'enm',
+      'gin',
+      'pap',
+    ].map((n) => `kt_${n}.jpg`);
+  F.push('k_lin.jpg', 'k_lin_n.jpg', 'k_blk.jpg', 'k_blk_n.jpg');
+  const [{ h, g1, tx }, pb] = await Promise.all([
+    loadPack('kuch', 1196848, ['lm_kuch', 'lm_kuch_n']),
+    binary('probek.json', 137344),
+    ...F.map(async (n) => (X[n] = await tex(n, !/_[nr]\.jpg$/.test(n)))),
+  ]);
+  Object.assign(T, tx);
+  const e0 = envs[8];
+  envs[8] = mkEnv(pb, 0);
+  const t = (n, nr, roughness, o) => ({
+      map: X[n + '.jpg'],
+      normalMap: nr ? X[nr + '.jpg'] : null,
+      roughnessMap: X[n + '_r.jpg'] || null,
+      roughness,
+      ...o,
+    }),
+    c = (color, roughness, metalness = 0) => ({ color, roughness, metalness });
+  Object.assign(defs, {
+    kt_flr: t('kt_flr', 'kt_flr_n', 1),
+    kt_til: t('kt_til', 'kt_til_n', 1),
+    kt_wop: t('kt_wop', 'kt_wop_n', 1),
+    kt_dor: t('kt_dor', null, 0.55),
+    kt_pnt: t('kt_pnt', 'kt_pnt_n', 0.6),
+    kt_cre: t('kt_cre', 'kt_pnt_n', 0.6),
+    kt_pls: t('kt_pls', 'kt_pls_n', 0.93),
+    kt_cei: t('kt_cei', 'kt_pls_n', 0.95, { ns: 0.6 }),
+    kt_enm: t('kt_enm', null, 0.28),
+    kt_gin: t('kt_gin', 'k_lin_n', 0.95, { side: 2 }),
+    kt_pap: t('kt_pap', null, 0.85, { side: 2 }),
+    kt_lin: t('k_lin', 'k_lin_n', 0.95, { color: 0xb9b39f, side: 2 }),
+    kt_rag: t('k_blk', 'k_blk_n', 1),
+    kt_blk: c(0x17181a, 0.5),
+    kt_dim: c(0x2a2724, 0.8),
+    kt_brs: c(0x8a6a34, 0.35, 0.8),
+    kt_stl: c(0x8d9092, 0.3, 0.6),
+    kt_irn: c(0x2b2a29, 0.65, 0.3),
+    kt_chr: c(0xc9ccd0, 0.22, 0.25),
+    kt_porc: c(0xe2ddcf, 0.18),
+    kt_red: c(0x8f2a1e, 0.3),
+    kt_blu: c(0x34506a, 0.35),
+    kt_grn: c(0x4c6446, 0.4),
+    kt_yel: c(0xc79a3a, 0.5),
+    kt_gls: c(0x0d1012, 0.08),
+    kt_jar: c(0xa9b5a8, 0.12),
+    kt_oil: c(0xa08a34, 0.12),
+    kt_brd: c(0xa86f3a, 0.85),
+    kt_crm: c(0xd9b98a, 0.9),
+    kt_dol: c(0x57402a, 0.7),
+    kt_spg: c(0xc2b04a, 0.95),
+    kt_apl: c(0xa4352a, 0.4),
+    kt_soi: c(0x2c2118, 1),
+  });
+  const g0 = get;
+  get = g1;
+  const b = build(h.mesh[0], 'kuch'),
+    d = build(h.mesh[1], null);
+  get = g0;
+  const o = new THREE.Mesh(...b),
+    f = new THREE.Mesh(
+      d[0],
+      d[1].map((m) => {
+        const q = cloneM(m);
+        q.sunRef = SUN0;
+        q.envMap = envs[8];
+        q.color.multiply(new THREE.Color(1.12, 1.24, 1.42)); // dvere sú otočené k oknu, treba studenšie svetlo
+        return q;
+      }),
+    );
+  o.visible = f.visible = false;
+  W.traverse((q) => {
+    for (const m of [q.material].flat()) if (m && m.envMap && m.envMap === e0) m.envMap = envs[8];
+  });
+  f.position.copy(HM.fd.position);
+  W.remove(HM.fd);
+  HM.dnD.splice(HM.dnD.indexOf(HM.fd), 1, f, o);
+  HM.fd = f;
+  HM.kit = o;
+  W.add(o, f);
+  // z pôvodného prízemia vyhodí starú kuchyňu
+  triCut(HM.down, (x, y, z) => x > 2.06 && x < 5.43 && y > -17.13 && y < -13.7 && z > -2.56 && z < -0.04);
+}
 function loadHome() {
   return (HM.p ||= (async () => {
     await loadHouse();
@@ -6813,6 +6935,12 @@ function loadHome() {
         await mkLiv();
       } catch (e) {
         console.warn(e); // ostane pôvodná obývačka
+      }
+    if (!LITE)
+      try {
+        await mkKit();
+      } catch (e) {
+        console.warn(e); // ostane pôvodná kuchyňa
       }
     HM.ready = true;
     lightTick(0);
@@ -68330,14 +68458,15 @@ function c6Kit() {
   const g = (C6.kit = new THREE.Group()),
     old = (C6.kold = new THREE.Group()),
     cut = (x0, x1, y0, y1, z0, z1) => {
-      const o = triCut(HM.down, (x, y, z) => x > x0 && x < x1 && y > y0 && y < y1 && z > FZ + z0 && z < FZ + z1);
+      const o = triCut(HM.kit || HM.down, (x, y, z) => x > x0 && x < x1 && y > y0 && y < y1 && z > FZ + z0 && z < FZ + z1);
       o.castShadow = true;
       return o;
     },
-    ch = cut(2.86, 3.34, -14.78, -14.33, 0.003, 0.95),
-    c2 = cut(3.36, 3.84, -14.78, -14.33, 0.003, 0.95),
-    bw = cut(3.0, 3.75, -14.25, -13.76, 0.747, 0.95),
-    tb = cut(2.74, 3.96, -14.345, -13.6, 0.003, 0.77);
+    nk = !!HM.kit,
+    ch = cut(2.86, 3.345, nk ? -14.8 : -14.78, -14.33, 0.003, 0.95),
+    c2 = cut(3.36, 3.84, nk ? -14.8 : -14.78, -14.33, 0.003, 0.95),
+    bw = nk ? cut(2.95, 3.8, -14.25, -13.745, 0.7363, 0.95) : cut(3.0, 3.75, -14.25, -13.76, 0.747, 0.95),
+    tb = nk ? cut(2.74, 3.96, -14.345, -13.745, 0.003, 0.7362) : cut(2.74, 3.96, -14.345, -13.6, 0.003, 0.77);
   old.add(ch, c2, bw, tb);
   const at_ = (o, cx, cy, x, y, r, sx = 1, sy = 1) => {
     const q = new THREE.Group(),
@@ -68386,6 +68515,32 @@ function c6Kit() {
       40,
     );
   pl.rotateX(PI / 2);
+  if (nk) {
+    // obrus: prikryje tiene, ktoré sú na doske stola zapečené z pôvodného miesta
+    const w = 0.9,
+      l = 1.46,
+      q = new THREE.PlaneGeometry(w + 0.2, l + 0.2, 44, 60),
+      p = q.attributes.position,
+      u = q.attributes.uv;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i),
+        y = p.getY(i),
+        dx = abs(x) - w / 2,
+        dy = abs(y) - l / 2,
+        d = max(dx, dy, 0),
+        f = min(1, d / 0.05) * 0.008 * sin((dx > dy ? y : x) * 34);
+      u.setXY(i, x / 0.42, y / 0.42);
+      p.setXYZ(
+        i,
+        dx > 0 ? Math.sign(x) * (w / 2 + 0.012 * min(1, dx / 0.03) + f) : x,
+        dy > 0 ? Math.sign(y) * (l / 2 + 0.012 * min(1, dy / 0.03) + f) : y,
+        -d,
+      );
+    }
+    q.computeVertexNormals();
+    const o = add(q, mt(0xd8d8d8, 0.95, { map: defs.kt_gin.map, normalMap: defs.kt_gin.normalMap, side: 2 }), ...T6, FZ + 0.7415);
+    o.castShadow = false;
+  }
   const wh = mt(0xe9e6dc, 0.22),
     bt = cTx(256, 64, (x) => {
       const G_ = x.createLinearGradient(0, 0, 0, 64);
