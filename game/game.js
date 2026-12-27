@@ -665,6 +665,7 @@ const zenv = {
     scK: 14,
     strtS: 11,
     c1A: 15,
+    cupn: 15,
     c1B: 16,
     c1C: 17,
     c1D: 18,
@@ -803,7 +804,7 @@ function mat(n, lm, extra = '') {
     }
     if (lm) {
       // svetelná mapa už obsahuje difúzne okolie -> z env mapy berieme len odlesky; dekódovanie sqrt
-      s.uniforms.uDay = lm === 'lab' || /^(c[12]|km|pt|tw|ce|mk|cf|ch|mu|th|i\d)/.test(lm) ? ONE : DAY;
+      s.uniforms.uDay = lm === 'lab' || /^(c[12]|cupn|km|pt|tw|ce|mk|cf|ch|mu|th|i\d)/.test(lm) ? ONE : DAY;
       if (ntx) {
         s.uniforms.lmN = { value: ntx };
         s.uniforms.uLamp = LAMP[LG[lm]];
@@ -817,7 +818,7 @@ function mat(n, lm, extra = '') {
             THREE.ShaderChunk.lights_fragment_maps
               .replace(
                 'vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapIntensity;',
-                `vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapTexel.rgb * uDay; ${ntx ? 'float nt = texture2D( lmN, vLightMapUv ).r; lightMapIrradiance += nt * nt * uLamp * vec3( 1., .74, .47 );' : ''} lightMapIrradiance *= ${LMAX.toFixed(1)} * lightMapIntensity; lightMapIrradiance = max(lightMapIrradiance, vec3(${lm === 'liv' ? '.05' : '.22'}) * max(uDay, vec3(.05, .06, .09))); float occl = ${n === 'metal' ? '.85 * clamp(dot(lightMapIrradiance, vec3(.8)), .05, 1.)' : 'clamp(dot(lightMapIrradiance, vec3(.33)) * .55, .012, 1.)'};`,
+                `vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapTexel.rgb * uDay; ${ntx ? 'float nt = texture2D( lmN, vLightMapUv ).r; lightMapIrradiance += nt * nt * uLamp * vec3( 1., .74, .47 );' : ''} lightMapIrradiance *= ${LMAX.toFixed(1)} * lightMapIntensity; lightMapIrradiance = max(lightMapIrradiance, vec3(${/^(liv|cupn)$/.test(lm) ? '.05' : '.22'}) * max(uDay, vec3(.05, .06, .09))); float occl = ${n === 'metal' ? '.85 * clamp(dot(lightMapIrradiance, vec3(.8)), .05, 1.)' : 'clamp(dot(lightMapIrradiance, vec3(.33)) * .55, .012, 1.)'};`,
               )
               .replace('iblIrradiance += getIBLIrradiance( geometryNormal );', ''),
           )
@@ -24443,6 +24444,63 @@ const WHT = () =>
     t.flipY = T.t_tee.flipY;
     return t;
   })());
+// ---- nová Edwardova komora (?oldcup = stará): objekt cupn má vlastnú svetelnú mapu
+const KOM = { ok: 0 };
+async function loadKom() {
+  if (LITE || Q.has('oldcup')) return null;
+  try {
+    const X = {},
+      F = ['brd', 'flr', 'wal', 'lin', 'blk'].flatMap((n) => [`k_${n}.jpg`, `k_${n}_n.jpg`]);
+    F.push('k_mat.jpg', 'k_crd.jpg', 'k_pap.jpg', 'k_web.webp', 'u_met.jpg', 'u_met_n.jpg');
+    const [{ h, g1, tx }] = await Promise.all([
+      loadPack('komora', 1066776, ['lm_cupn']),
+      ...F.map(async (n) => (X[n] = await tex(n, !/_n\.jpg$/.test(n)))),
+    ]);
+    T.lm_cupn = tx.lm_cupn;
+    const t = (n, color, roughness, nr = n, o) => ({ map: X[n + '.jpg'], normalMap: X[nr + '_n.jpg'], color, roughness, ...o }),
+      c = (color, roughness, o) => ({ color, roughness, ...o });
+    Object.assign(defs, {
+      k_brd: t('k_brd', 0xc9bfb4, 0.88),
+      k_bdk: t('k_brd', 0x8d8379, 0.9),
+      k_bdr: t('k_brd', 0x97806a, 0.72),
+      k_flr: t('k_flr', 0xffffff, 0.72),
+      k_wal: t('k_wal', 0xffffff, 0.95),
+      k_mat: t('k_mat', 0xffffff, 0.95, 'k_lin'),
+      k_sht: t('k_lin', 0xd9d0bd, 0.95, 'k_lin', { side: 2 }),
+      k_pil: t('k_lin', 0xc9c2b2, 0.95),
+      k_blk: t('k_blk', 0xffffff, 1, 'k_blk', { side: 2 }),
+      k_c1: t('k_lin', 0x8f3d31, 0.95),
+      k_c2: t('k_lin', 0x3a5474, 0.95),
+      k_c3: t('k_lin', 0xb8a884, 0.95),
+      k_c4: t('k_lin', 0x55643f, 0.95),
+      k_c5: t('k_lin', 0x2b2e36, 0.95),
+      k_met: t('u_met', 0x8f9498, 0.38, 'u_met', { metalness: 0.35 }),
+      k_pip: t('u_met', 0x8a5f45, 0.55),
+      k_crd: { map: X['k_crd.jpg'], roughness: 0.95 },
+      k_pap: { map: X['k_pap.jpg'], roughness: 0.9, side: 2 },
+      k_web: { map: X['k_web.webp'], roughness: 1, transparent: true, opacity: 0.55, depthWrite: false, side: 2 },
+      k_blk1: c(0x17161a, 0.6),
+      k_brs: c(0x8a6a34, 0.35, { metalness: 0.7 }),
+      k_irn: c(0x2e2c2b, 0.55, { metalness: 0.4 }),
+      k_red: c(0xa5352a, 0.5),
+      k_wht: c(0xdcd8cc, 0.55),
+      k_grn: c(0x4d6a4a, 0.5),
+      k_gls: c(0x5a7a62, 0.12),
+      k_glw: c(0xfff0d8, 0.5, { emissive: 0xffd9a0, emissiveIntensity: 2.6 }),
+      k_gap: c(0x402010, 0.9, { emissive: 0xffa860, emissiveIntensity: 1.3 }),
+    });
+    const g0 = get,
+      E = {};
+    get = g1;
+    for (const e of h.mesh) E[e.n] = build(e, e.n === 'cupn' ? 'cupn' : null);
+    get = g0;
+    KOM.X = X;
+    return E;
+  } catch (e) {
+    console.warn('komora', e);
+    return null;
+  }
+}
 function loadC1() {
   return (C1.p ||= (async () => {
     const txn = [
@@ -24510,10 +24568,24 @@ function loadC1() {
     const g = (C1.g = new THREE.Group());
     g.visible = false;
     W.add(g);
+    const NK = await loadKom();
     for (const k of 'ABCDE') {
-      const o = (C1.m[k] = new THREE.Mesh(...E['c1' + k]));
+      const o = (C1.m[k] = new THREE.Mesh(...((k === 'A' && NK?.cupn) || E['c1' + k])));
       o.visible = false;
       g.add(o);
+    }
+    if (NK) {
+      KOM.ok = 1;
+      for (const n of ['cupw', 'cupg']) {
+        const o = new THREE.Mesh(...NK[n]);
+        for (const m of o.material) {
+          m.sunRef = C1.sun;
+          m.envMap = envs[15];
+          m.envRef = EVN[15];
+        }
+        o.renderOrder = n === 'cupw' ? 2 : 0;
+        C1.m.A.add(o);
+      }
     }
     C1.dy = (n, env = 15, par = g, sun = C1.sun) => {
       const o = new THREE.Mesh(
@@ -51315,60 +51387,61 @@ function cupBuild() {
         h.position.set(X + 0.004, hy, 0);
         m.position.set(-h.position.x, -h.position.y, 0);
         i.add(m);
-        const bk = new THREE.Mesh(bxG(-0.004, 0.0, a - hy + 0.004, b - hy - 0.004, 0.065, 1.935), mt(0xa8825c));
-        i.add(bk);
+        if (!KOM.ok) i.add(new THREE.Mesh(bxG(-0.004, 0.0, a - hy + 0.004, b - hy - 0.004, 0.065, 1.935), mt(0xa8825c)));
         h.add(i);
         g.add(h);
         return h;
       };
     CU.d = [dr(-1.045, -0.78, -1.04), dr(-0.7785, -0.515, -0.52)];
-    // čelná stena korpusu preč, dnu vlastné vnútro
-    triCut(o, (x, y, z) => x > X - 0.012 && x < X + 0.003 && y > -1.07 && y < -0.49 && z > -0.01 && z < 1.99);
-    const inn = mt(0x6a4c33, 0.85, { side: THREE.BackSide }),
-      w = mt(0x80674f);
-    add(bxG(KX - 1.985, X - 0.002, -1.045, -0.515, 0.05, 1.95), inn);
-    for (const [a, b, c, d] of [
-      [-1.06, -1.04, 0, 1.98],
-      [-0.52, -0.5, 0, 1.98],
-      [-1.06, -0.5, 0, 0.06],
-      [-1.06, -0.5, 1.94, 1.98],
-    ])
-      add(bxG(X - 0.02, X, a, b, c, d), w);
-    const rod = add(new THREE.CylinderGeometry(0.01, 0.01, 0.53, 8), mt(0xb9bcc0, 0.3));
-    rod.position.set(KX - 1.74, -0.78, 1.72);
-    // oblečenie na vešiakoch
-    const S = new THREE.Shape();
-    [
-      [-0.07, 0],
-      [-0.2, -0.07],
-      [-0.25, -0.24],
-      [-0.17, -0.27],
-      [-0.14, -0.17],
-      [-0.145, -0.52],
-      [0.145, -0.52],
-      [0.14, -0.17],
-      [0.17, -0.27],
-      [0.25, -0.24],
-      [0.2, -0.07],
-      [0.07, 0],
-      [0, -0.035],
-    ].forEach((p, i) => S[i ? 'lineTo' : 'moveTo'](...p));
-    const sh = new THREE.ExtrudeGeometry(S, {
-        depth: 0.022,
-        bevelEnabled: true,
-        bevelSize: 0.012,
-        bevelThickness: 0.012,
-        bevelSegments: 2,
-      }),
-      P = sh.attributes.position;
-    for (let i = 0; i < P.count; i++) P.setZ(i, P.getZ(i) + 0.008 * sin(P.getX(i) * 34 + P.getY(i) * 9));
-    sh.computeVertexNormals();
-    sh.rotateX(PI / 2);
-    [0x8a3a2c, 0x2f4a68, 0xb8a27a, 0x4a5a3a].forEach((c, i) => {
-      const q = add(sh, mt(c, 0.95));
-      q.position.set(KX - 1.745, -0.96 + i * 0.105, 1.67);
-      q.rotation.z = 0.08 * sin(i * 5);
-    });
+    if (!KOM.ok) {
+      // čelná stena korpusu preč, dnu vlastné vnútro
+      triCut(o, (x, y, z) => x > X - 0.012 && x < X + 0.003 && y > -1.07 && y < -0.49 && z > -0.01 && z < 1.99);
+      const inn = mt(0x6a4c33, 0.85, { side: THREE.BackSide }),
+        w = mt(0x80674f);
+      add(bxG(KX - 1.985, X - 0.002, -1.045, -0.515, 0.05, 1.95), inn);
+      for (const [a, b, c, d] of [
+        [-1.06, -1.04, 0, 1.98],
+        [-0.52, -0.5, 0, 1.98],
+        [-1.06, -0.5, 0, 0.06],
+        [-1.06, -0.5, 1.94, 1.98],
+      ])
+        add(bxG(X - 0.02, X, a, b, c, d), w);
+      const rod = add(new THREE.CylinderGeometry(0.01, 0.01, 0.53, 8), mt(0xb9bcc0, 0.3));
+      rod.position.set(KX - 1.74, -0.78, 1.72);
+      // oblečenie na vešiakoch
+      const S = new THREE.Shape();
+      [
+        [-0.07, 0],
+        [-0.2, -0.07],
+        [-0.25, -0.24],
+        [-0.17, -0.27],
+        [-0.14, -0.17],
+        [-0.145, -0.52],
+        [0.145, -0.52],
+        [0.14, -0.17],
+        [0.17, -0.27],
+        [0.25, -0.24],
+        [0.2, -0.07],
+        [0.07, 0],
+        [0, -0.035],
+      ].forEach((p, i) => S[i ? 'lineTo' : 'moveTo'](...p));
+      const sh = new THREE.ExtrudeGeometry(S, {
+          depth: 0.022,
+          bevelEnabled: true,
+          bevelSize: 0.012,
+          bevelThickness: 0.012,
+          bevelSegments: 2,
+        }),
+        P = sh.attributes.position;
+      for (let i = 0; i < P.count; i++) P.setZ(i, P.getZ(i) + 0.008 * sin(P.getX(i) * 34 + P.getY(i) * 9));
+      sh.computeVertexNormals();
+      sh.rotateX(PI / 2);
+      [0x8a3a2c, 0x2f4a68, 0xb8a27a, 0x4a5a3a].forEach((c, i) => {
+        const q = add(sh, mt(c, 0.95));
+        q.position.set(KX - 1.745, -0.96 + i * 0.105, 1.67);
+        q.rotation.z = 0.08 * sin(i * 5);
+      });
+    }
     // krabica RON a v nej starý mobil
     const lb = cTx(256, 128, (x) => {
       x.fillStyle = '#a57c4c';
@@ -51378,7 +51451,7 @@ function cupBuild() {
       x.textAlign = 'center';
       x.fillText('RON', 128, 92);
     });
-    const kr = mt(0xa57c4c, 0.95);
+    const kr = mt(KOM.ok ? 0xffffff : 0xa57c4c, 0.95, KOM.ok ? { map: KOM.X['k_crd.jpg'] } : {});
     {
       const q = add(bxG(KX - 1.86, KX - 1.6, -0.97, -0.6, 0.06, 0.24), [mt(0xffffff, 0.95, { map: lb }), kr, kr, kr, kr, kr]).geometry
         .attributes;
