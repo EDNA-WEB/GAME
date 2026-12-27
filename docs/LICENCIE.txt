@@ -8,6 +8,9 @@ Použité súčasti
 - stromy a listy: ez-tree, Dan Greenheck (MIT)
 - auto: "Generic Sedan Car", Márcio Meireles (MMC Works), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/),
   https://sketchfab.com/3d-models/generic-sedan-car-58c33766470d46e7b2aed542650494e5, upravené pre hru (zjednodušené, prefarbené, ŠPZ)
+- SUV: "MMC Generic Small SUV Car", MMC Works, CC BY 4.0, https://sketchfab.com/3d-models/mmc-generic-small-suv-car-5db696c6ed5d4bdc87905c1040fa072a, upravené pre hru
+- hatchback: "Hot Hatchback" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0, upravené pre hru
+- kombi: "Sport Sedan" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0, prestavba na kombi olaheavy-dev/kerbscope, upravené pre hru
 - hlasy: modely Piper sk_SK-lili a cs_CZ-jirka (dátové sady CC0), upravené pre jednotlivé postavy
 
 

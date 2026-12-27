@@ -209,34 +209,44 @@ const WRK = `{float n=fb3(vO*3.1+uW.w),n2=fb3(vO*11.+uW.w*2.),st=clamp(vS,0.,1.)
 // ---- nové auto: "Generic Sedan Car" od Márcio Meireles (MMC Works), CC BY 4.0, upravené pre hru
 const AU = { ok: 0, n: 0 };
 export const carNew = () => !!AU.ok;
+// typy áut: 0 sedan, 1 malé SUV, 2 hatchback, 3 kombi (kým sa typ nenačíta, použije sa sedan)
+AU.t = [];
+const auT = (k) => AU.t[k | 0] || AU.t[0];
+const SED = { f: 1.427, r: -1.197, y: 0.734, z: 0.31, lf: [2.153, 0.542, 0.643], lr: [-2.155, 0.513, 0.852] };
+const auGeo = (e, g1) => {
+  const at = {
+    position: new THREE.BufferAttribute(
+      Float32Array.from(g1(Int16Array, e.p), (v) => v / 10000),
+      3,
+    ),
+    normal: new THREE.BufferAttribute(g1(Int8Array, e.n), 3, true),
+    uv: new THREE.BufferAttribute(g1(Float32Array, e.uv), 2),
+    aC: new THREE.BufferAttribute(g1(Uint8Array, e.c), 3, true),
+    aM: new THREE.BufferAttribute(g1(Uint8Array, e.m), 4, true),
+  };
+  const L = e.i.map((i) => {
+    const g = new THREE.BufferGeometry();
+    for (const n in at) g.setAttribute(n, at[n]);
+    g.setIndex(new THREE.BufferAttribute(g1(e.b === 2 ? Uint16Array : Uint32Array, i), 1));
+    return g;
+  });
+  carLo.set(L[1], L[2]);
+  return L;
+};
 export function carSet({ h, g1 }, map) {
-  for (const k of ['body', 'glass', 'wheel']) {
-    const e = h[k],
-      at = {
-        position: new THREE.BufferAttribute(
-          Float32Array.from(g1(Int16Array, e.p), (v) => v / 10000),
-          3,
-        ),
-        normal: new THREE.BufferAttribute(g1(Int8Array, e.n), 3, true),
-        uv: new THREE.BufferAttribute(g1(Float32Array, e.uv), 2),
-        aC: new THREE.BufferAttribute(g1(Uint8Array, e.c), 3, true),
-        aM: new THREE.BufferAttribute(g1(Uint8Array, e.m), 4, true),
-      };
-    AU[k] = e.i.map((i) => {
-      const g = new THREE.BufferGeometry();
-      for (const n in at) g.setAttribute(n, at[n]);
-      g.setIndex(new THREE.BufferAttribute(g1(e.b === 2 ? Uint16Array : Uint32Array, i), 1));
-      return g;
-    });
-    carLo.set(AU[k][1], AU[k][2]);
-  }
   map.wrapS = map.wrapT = THREE.RepeatWrapping;
   AU.map = map;
+  AU.t[0] = { m: SED, body: auGeo(h.body, g1), glass: auGeo(h.glass, g1), wheel: auGeo(h.wheel, g1) };
   AU.ok = 1;
+}
+export function carMore({ h, g1 }) {
+  ['suv', 'hat', 'kom'].forEach((n, i) => {
+    AU.t[i + 1] = { m: h.meta[n], body: auGeo(h[n + '_body'], g1), glass: auGeo(h[n + '_glass'], g1), wheel: auGeo(h[n + '_wheel'], g1) };
+  });
 }
 // vlastná kópia tvaru (dá sa krčiť, hrdzavieť a lámať): aO = pôvodná poloha, aS = poškodenie
 function auSub(k, lv, keep) {
-  const g = AU[k][lv],
+  const g = AU.t[0][k][lv],
     ix = g.index.array,
     mz = g.attributes.aM.array,
     I = [],
@@ -292,10 +302,12 @@ export function carNorm(g) {
   m.needsUpdate = true;
 }
 // kde má auto svetlá: [x, y, z] vpredu a vzadu
-export const carLt = () =>
-  AU.ok
-    ? { f: [2.153, 0.542, 0.643], r: [-2.155, 0.513, 0.852], bf: [2.05, 0.678, 0.648], br: [-2.1, 0.658, 0.847] }
-    : { f: [2.13, 0.57, 0.625], r: [-2.13, 0.57, 0.7], bf: [2.13, 0.76, 0.625], br: [-2.13, 0.76, 0.7] };
+export const carLt = (k = 0) =>
+  AU.ok && k && AU.t[k]
+    ? { f: AU.t[k].m.lf, r: AU.t[k].m.lr, bf: AU.t[k].m.lf, br: AU.t[k].m.lr }
+    : AU.ok
+      ? { f: [2.153, 0.542, 0.643], r: [-2.155, 0.513, 0.852], bf: [2.05, 0.678, 0.648], br: [-2.1, 0.658, 0.847] }
+      : { f: [2.13, 0.57, 0.625], r: [-2.13, 0.57, 0.7], bf: [2.13, 0.76, 0.625], br: [-2.13, 0.76, 0.7] };
 // vlastné (vymyslené) ŠPZ
 function plate() {
   const c = document.createElement('canvas'),
@@ -359,6 +371,7 @@ function auMat(col, env, envRef, sun, gl, pl, W) {
         : ''
     }
     diffuseColor.rgb=mix(vec3(.012)+t.b*t.b*.05,diffuseColor.rgb*.8,k)*mix(.7,1.,smoothstep(.2,.5,vO.z+.02*sin(vO.x*9.+vO.y*7.)));}
+  else if(vQ.z>.57){kA*=.9;kC=1.;kM=.45;kR=.36;diffuseColor.rgb*=.8*mix(.7,1.,smoothstep(.2,.5,vO.z+.02*sin(vO.x*9.+vO.y*7.)));}
   else if(vQ.z>.25){vec3 t=texture2D(uPl,vU).rgb;diffuseColor.rgb=t*t;}
   else diffuseColor.rgb=vC;`,
         )
@@ -442,20 +455,23 @@ function polTex() {
 }
 const auV = new THREE.Vector3();
 // podrobnosť podľa vzdialenosti (vrcholy sú spoločné, mení sa len zoznam trojuholníkov)
-function auMesh(k, m, p) {
-  const o = new THREE.Mesh(AU[k][1], m);
+function auMesh(k, m, p, kd = 0) {
+  const L = auT(kd)[k],
+    o = new THREE.Mesh(L[1], m);
   o.castShadow = k !== 'glass';
   o.onBeforeRender = (R, s, c) => {
     const d = auV.setFromMatrixPosition(o.matrixWorld).distanceTo(c.position) * Math.tan(((c.fov || 60) * Math.PI) / 360) * 1.73;
-    o.geometry = AU[k][d < 13 ? 0 : d < 38 ? 1 : 2];
+    o.geometry = L[d < 13 ? 0 : d < 38 ? 1 : 2];
   };
   p.add(o);
   return o;
 }
-function mkAuto(col, env, envRef, sun, W) {
+function mkAuto(col, env, envRef, sun, W, kd = 0) {
   const g = new THREE.Group(),
     m = auMat(col, env, envRef, sun, 0, plate(), W);
   g.au = 1;
+  const T = auT(kd).m;
+  g.kd = AU.t[kd] ? kd : 0;
   const gm = auMat(0xffffff, env, envRef, sun, 1, 0, W);
   if (W) {
     W.lt ||= new THREE.Vector4();
@@ -463,30 +479,30 @@ function mkAuto(col, env, envRef, sun, W) {
     g.bd.castShadow = true;
     g.lt = W.lt;
   } else {
-    g.bd = auMesh('body', m, g);
-    g.cb = auMesh('glass', gm, g);
+    g.bd = auMesh('body', m, g, kd);
+    g.cb = auMesh('glass', gm, g, kd);
   }
   g.cb.renderOrder = 2;
   if (W && W.bare) return g;
   const wm = auMat(0xffffff, env, envRef, sun, 0);
-  for (const x of [1.427, -1.197])
+  for (const x of [T.f, T.r])
     for (const s of [1, -1]) {
       const w = new THREE.Group(),
         k = new THREE.Group();
-      w.position.set(x, s * 0.734, 0.31);
+      w.position.set(x, s * T.y, T.z);
       w.rotation.z = s > 0 ? 0 : Math.PI;
       w.isWh = true;
       w.spin = k;
       w.sg = s;
       w.add(k);
-      auMesh('wheel', wm, k);
+      auMesh('wheel', wm, k, kd);
       g.add(w);
     }
   return g;
 }
 // W = {u: Vector4(hrdza, rozbité sklá, polovica -1|0|1, semienko), geo: [karoséria, kabína]}
-export function mkCar(col, env, envRef, sun, W) {
-  if (AU.ok) return mkAuto(col, env, envRef, sun, W);
+export function mkCar(col, env, envRef, sun, W, kd) {
+  if (AU.ok) return mkAuto(col, env, envRef, sun, W, W ? 0 : kd);
   const g = new THREE.Group(),
     S = { value: new THREE.Color(col) };
   const pm = (part) => {

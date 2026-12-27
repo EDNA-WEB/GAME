@@ -12,7 +12,7 @@ import { createShop, GOODS } from './shop.js';
 import { createCrazy } from './crazy.js';
 import { createLab } from './lab.js';
 import { createPost } from './post.js';
-import { mkCar, mkWheel, carLo, carSet, carNew, carNorm, carLt, carGeoLid } from './car.js';
+import { mkCar, mkWheel, carLo, carSet, carMore, carNew, carNorm, carLt, carGeoLid } from './car.js';
 const UWET = (window.UWET = { value: 0 }),
   LOOK = (window.LOOK = {});
 // ---------------------------------------------------------------- pomôcky
@@ -57,7 +57,7 @@ const lastSlot = Number(store('mr_slot'));
 if (lastSlot === 2 || lastSlot === 3) slot = lastSlot;
 // Ak hra naposledy skončila pádom (telefónu došla pamäť), spustí sa v najľahšom režime.
 // Vo Windows verzii až po dvoch pádoch za sebou; málo pamäte tam znamená len menšie textúry (SMALL), nie starú grafiku.
-const VER = '0.53',
+const VER = '0.54',
   APP = !!window.MR_APP || Q.has('app'),
   CRASH = store('mr_run') === '1' ? +(store('mr_cr') || 0) + 1 : 0,
   SAFE = Q.has('safe') || CRASH >= (APP ? 2 : 1),
@@ -9166,6 +9166,7 @@ const loadAuto = () =>
     if (LITE || Q.has('oldcars')) return;
     const P = await loadPack('auto', 1356228, ['au_p']);
     carSet(P, P.tx.au_p);
+    carMore(await loadPack('autok', 1921924, []));
   })().catch((e) => console.warn('auto', e)));
 // nové auto: svetlá sú v modeli, jas sa berie z herných svetiel
 const auLit = (c, f) => {
@@ -30526,9 +30527,9 @@ function newCars() {
     P = o.geometry.attributes.position,
     I = o.geometry.index,
     C = [
-      [15.15, -17.5, 0xb03a22],
-      [15.15, -9.8, 0x2f7f86],
-      [15.15, -26.5, 0xd9dcdc],
+      [15.15, -17.5, 0xb03a22, 0],
+      [15.15, -9.8, 0x2f7f86, 1],
+      [15.15, -26.5, 0xd9dcdc, 2],
     ],
     a = I.array.slice();
   for (let i = 0; i < a.length; i += 3) {
@@ -30548,25 +30549,25 @@ function newCars() {
   }
   o.geometry.index = new THREE.BufferAttribute(a, 1);
   TRF.S = { value: 1 };
-  for (const [x, y, c] of C) {
-    const g = mkCar(c, envs[11], EVN[11], TRF.S);
+  for (const [x, y, c, kd] of C) {
+    const g = mkCar(c, envs[11], EVN[11], TRF.S, null, kd);
     g.position.set(x, y, floorZ(x, y));
     g.rotation.z = PI / 2;
     W.add(g);
     TRF.L.push({ g, st: 1, y });
   }
-  for (const [c, s] of [
-    [0x33485e, 0],
-    [0xc9a227, 48],
+  for (const [c, s, kd] of [
+    [0x33485e, 0, 3],
+    [0xc9a227, 48, 2],
     ...(LITE
       ? []
       : [
-          [0x7a2f2a, 92],
-          [0x4a6b4f, 131],
+          [0x7a2f2a, 92, 1],
+          [0x4a6b4f, 131, 0],
         ]),
   ]) {
     const r = new THREE.Group(),
-      g = mkCar(c, envs[11], EVN[11], TRF.S);
+      g = mkCar(c, envs[11], EVN[11], TRF.S, null, kd);
     g.rotation.z = -PI / 2;
     r.add(g);
     {
@@ -31958,7 +31959,7 @@ function loadPol() {
         [-9, -27.4, PI, 0x1d3f78],
         [22.95, -15, PI / 2, 0x6a6f74],
       ].map(([x, y, a, col], i) => {
-        const c = mkCar(col, envs[26], PO.eo, PO.sun);
+        const c = mkCar(col, envs[26], PO.eo, PO.sun, null, i === 3 ? 3 : 0);
         c.traverse((o) => {
           if (o.material) for (const m of [].concat(o.material)) if (m.envMap) (PO.dm ||= []).includes(m) || PO.dm.push(m);
         });
@@ -34366,7 +34367,7 @@ function wtCars() {
   cols.forEach((col, k) => {
     const P = L.filter((c) => c[3] === k);
     if (!P.length) return;
-    const c = mkCar(col, envs[30], WT.ce, WT.cs),
+    const c = mkCar(col, envs[30], WT.ce, WT.cs, null, (k + 1) % 4),
       parts = new Map();
     c.updateMatrixWorld(true);
     c.traverse((o) => {
@@ -44620,20 +44621,19 @@ function tvBuild(cols, n, g) {
     TV.P.push({ I, c: 0, ...o });
   };
   cols.forEach((col, k) => {
-    const c = mkCar(col, envs[30], WT.ce, WT.cs);
+    const c = mkCar(col, envs[30], WT.ce, WT.cs, null, k % 4);
+    (TV.kd ||= [])[k] = c.kd || 0;
     for (const o of c.children) {
       if (o.isWh) {
-        if (k) continue;
         const by = new Map();
         for (const q of o.spin.children) {
           q.updateMatrix();
           (by.get(q.geometry.uuid) || by.set(q.geometry.uuid, { q, L: [] }).get(q.geometry.uuid)).L.push(q.matrix.clone());
         }
-        TV.w ||= [];
-        TV.w.push({ x: o.position.x, y: o.position.y, z: o.position.z, r: o.rotation.z, f: o.position.x > 0 });
-        if (!TV.wp) {
-          TV.wp = 1;
-          for (const { q, L } of by.values()) add(q.geometry, q.material, L.length * 4, { w: L });
+        TV.w ||= {};
+        (TV.w[k] ||= []).push({ x: o.position.x, y: o.position.y, z: o.position.z, r: o.rotation.z, f: o.position.x > 0 });
+        if (TV.w[k].length === 1) {
+          for (const { q, L } of by.values()) add(q.geometry, q.material, L.length * 4, { w: L, k });
         }
         continue;
       }
@@ -44704,8 +44704,8 @@ function tvDraw() {
     tvM.compose(tvV.set(c.x, c.y, (zf + zr) / 2 || z), tvQ.setFromEuler(tvE.set(0, c.pt + c.nd, c.yaw, 'ZYX')), tvO);
     for (const p of TV.P) {
       if (p.w) {
-        if (far_) continue;
-        for (const w of TV.w) {
+        if (far_ || p.k !== c.ci) continue;
+        for (const w of TV.w[p.k]) {
           tvW
             .makeRotationFromEuler(tvE.set(0, 0, w.r + (w.f ? c.st : 0), 'XYZ'))
             .setPosition(w.x, w.y, w.z)
@@ -44725,7 +44725,7 @@ function tvDraw() {
       }
     }
     const N = WT.n,
-      clt = carLt();
+      clt = carLt(TV.kd[c.ci]);
     for (const s of [1, -1]) {
       if (c.br || N) light(clt.r[0], s * clt.r[1], clt.r[2], c.br ? 2.6 : 0.8, 0.08, 0.05);
       if (N) light(clt.f[0], s * clt.f[1], clt.f[2], 3, 2.7, 2.1);
