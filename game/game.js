@@ -771,9 +771,9 @@ function mat(n, lm, extra = '') {
     m.envMapIntensity = 1;
     dyn.push(m);
   }
-  if (/^(frost|outq|lampshade|glow)$/.test(n) && lm) {
+  if (/^(frost|u_win|outq|lampshade|glow)$/.test(n) && lm) {
     m.userData = {
-      en: n === 'frost' ? 'win' : n === 'outq' ? 'pic' : n === 'glow' ? 'glow' : 'lamp',
+      en: n === 'frost' || n === 'u_win' ? 'win' : n === 'outq' ? 'pic' : n === 'glow' ? 'glow' : 'lamp',
       eg: LG[lm] || lm,
       eb: m.emissiveIntensity,
       e0: n === 'lampshade' ? m.emissiveIntensity : 0,
@@ -952,10 +952,12 @@ function mat(n, lm, extra = '') {
           .replace('reflectedLight.directDiffuse += irradiance *', 'reflectedLight.directDiffuse += irrW *'),
       );
     if (cards)
-      s.fragmentShader = s.fragmentShader.replace(
-        '#include <normal_fragment_begin>',
-        '#include <normal_fragment_begin>\nnormal = vNormal / max(length(vNormal), 1e-4);',
-      );
+      s.fragmentShader = s.fragmentShader
+        .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = vNormal / max(length(vNormal), 1e-4);')
+        .replace(
+          '#include <opaque_fragment>',
+          'outgoingLight -= (reflectedLight.directSpecular + reflectedLight.indirectSpecular) * .85; { float ml_ = max(outgoingLight.r, outgoingLight.g); outgoingLight *= 1. / (1. + max(0., ml_ - .45)); }\n#include <opaque_fragment>',
+        );
     if (hair)
       s.fragmentShader = s.fragmentShader
         .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = vNormal / max(length(vNormal), 1e-4);')
@@ -9103,6 +9105,126 @@ function lifeDad(dt, t) {
   SUND.value = outz(z) ? 1 : 0;
 }
 
+// ---- nová hlavná ulica (balík ulica.json, textúry u_*.jpg: Poly Haven / ambientCG CC0, listy ez-tree MIT, zvyšok vlastný)
+const ULI = !LITE && !Q.has('oldstreet'),
+  // materiál: [textúra, farba, drsnosť]
+  ULM = {
+    u_asph: ['u_asph', 0xffffff, 0.95],
+    u_asph2: ['u_asph2', 0xffffff, 0.95],
+    u_aspd: ['u_asph', 0xa8a8ac, 0.95],
+    u_gut: ['u_conc', 0xa9a7a2, 0.95],
+    u_pave: ['u_pave', 0xffffff, 0.95],
+    u_curb: ['u_conc', 0xdcdad4, 0.95],
+    u_conc: ['u_conc', 0xffffff, 0.95],
+    u_stn: ['u_conc', 0xcfc4b2, 0.95],
+    u_plth: ['u_conc', 0x98948c, 0.95],
+    u_grass: ['u_grass', 0xffffff, 0.95],
+    u_plw: ['u_plas', 0xd6c9ae, 0.95],
+    u_plb1: ['u_plas', 0x9fb4bd, 0.95],
+    u_plc: ['u_plas', 0xe3cf9f, 0.95],
+    u_plo: ['u_plas', 0xd0a466, 0.95],
+    u_plr: ['u_plas', 0xc08a74, 0.95],
+    u_brk: ['u_brk', 0xffffff, 0.92],
+    u_brw: ['u_brw', 0xf0ece4, 0.95],
+    u_sidb: ['u_sid', 0x7f98a6, 0.7],
+    u_sidw: ['u_sid', 0xf0ece2, 0.7],
+    u_roof: ['u_roof', 0xffffff, 0.86],
+    u_rofd: ['u_roof', 0x8f8a90, 0.82],
+    u_cly: ['u_conc', 0xb0664a, 0.95],
+    u_fen: ['u_fen', 0xe2dfd6, 0.75],
+    u_wht: ['u_pnt', 0xddd9ce, 0.55],
+    u_trm: ['u_conc', 0xfffaf0, 0.95],
+    u_sof: ['u_sid', 0xd8d2c6, 0.95],
+    u_dgr: ['u_pnt', 0x3e5a48, 0.45],
+    u_dbl: ['u_pnt', 0x3d5f7a, 0.45],
+    u_drd: ['u_pnt', 0x8f3a30, 0.45],
+    u_dwd: ['u_wod', 0xffffff, 0.5],
+    u_wod: ['u_wod', 0xc8b8a8, 0.62],
+    u_bark: ['u_bark', 0xffffff, 0.95],
+    u_zin: ['u_met', 0xb4b9bc, 0.42],
+    u_lmp: ['u_met', 0x3a4146, 0.45],
+    u_pob: ['u_met', 0xc0402c, 0.38],
+    u_plt: ['u_met', 0x2f7a74, 0.5],
+    u_iron: ['u_iron', 0xffffff, 0.6],
+    u_irn: ['u_iron', 0x8a8a8a, 0.6],
+    u_mat: ['u_wod', 0x6a5a48, 0.95],
+    u_num: ['u_met', 0x2c4f7c, 0.35],
+    u_ttb: ['u_pnt', 0xf0f0ea, 0.95],
+  };
+async function loadUli() {
+  const X = {},
+    F = [...new Set(Object.values(ULM).map((q) => q[0]))].flatMap((n) => [n + '.jpg', n + '_n.jpg']);
+  F.push(
+    'u_asph_r.jpg',
+    'u_pave_r.jpg',
+    'u_conc_r.jpg',
+    'u_win.jpg',
+    'u_win_e.jpg',
+    'u_line.webp',
+    'u_lf1.webp',
+    'u_lf2.webp',
+    'u_tuf.webp',
+  );
+  const [{ h, g1, tx }] = await Promise.all([
+    loadPack('ulica', 4254248, ['lm_uli', 'lm_uli_n']),
+    ...F.map(async (n) => (X[n] = await tex(n, !/_[nr]\.jpg$/.test(n)))),
+  ]);
+  T.lm_strt = tx.lm_uli;
+  T.lm_strt_n = tx.lm_uli_n;
+  for (const k in ULM) {
+    const [t, color, roughness] = ULM[k],
+      R_ = X[t + '_r.jpg'];
+    defs[k] = { map: X[t + '.jpg'], normalMap: X[t + '_n.jpg'], color, roughness: R_ ? 1 : roughness, ...(R_ ? { roughnessMap: R_ } : {}) };
+  }
+  const po = (k) => ({ polygonOffset: true, polygonOffsetFactor: -k, polygonOffsetUnits: -k });
+  for (const k of ['u_aspd', 'u_gut', 'u_irn']) Object.assign(defs[k], po(1));
+  Object.assign(defs.u_iron, po(3));
+  const mt = (color, roughness, o) => ({ color, roughness, ...o });
+  Object.assign(defs, {
+    u_win: { map: X['u_win.jpg'], emissiveMap: X['u_win_e.jpg'], emissive: 0xffffff, emissiveIntensity: 1.5, roughness: 0.07 },
+    u_line: { map: X['u_line.webp'], alphaTest: 0.5, roughness: 0.8, ...po(2) },
+    u_lf1: { map: X['u_lf1.webp'], color: 0xa4a282, alphaTest: 0.42, side: 2, roughness: 0.75, wrap: [0.34, 0.42, 0.1], cards: 1 },
+    u_lf2: { map: X['u_lf2.webp'], color: 0x94966e, alphaTest: 0.42, side: 2, roughness: 0.75, wrap: [0.34, 0.42, 0.1], cards: 1 },
+    u_tuf: { map: X['u_tuf.webp'], color: 0xc8cfa6, alphaTest: 0.4, side: 2, roughness: 1, cards: 1 },
+    u_blk: mt(0x17181a, 0.55),
+    u_brs: mt(0x8a6a34, 0.35, { metalness: 0.8 }),
+    u_plg: mt(0x1f3a2c, 0.5),
+    u_plb: mt(0x2b2e31, 0.5),
+    u_grl: mt(0x60666a, 0.45),
+  });
+  defs.glass ||= { color: 0xaec4cc, roughness: 0.04, transparent: true, opacity: 0.14, depthWrite: false };
+  const g0 = get,
+    E = {};
+  get = g1;
+  for (const e of h.mesh) E[e.n] = build(e, e.n === 'strt' ? 'strt' : null);
+  get = g0;
+  UL.X = X;
+  // rovnaké materiály aj na zvyšku domu a dvora
+  const rep = (n, k) => {
+      const t = X[n].clone();
+      t.repeat.set(k, k);
+      t.needsUpdate = true;
+      return t;
+    },
+    AL = {
+      facade: ['u_plas', 0.5, 0xd6c9ae],
+      roof: ['u_roof', 1, 0xffffff],
+      grass: ['u_grass', 1.2, 0xffffff],
+      slab: ['u_pave', 1, 0xffffff],
+    };
+  for (const k in mats) {
+    const q = AL[k.split('|')[0]],
+      m = mats[k];
+    if (!q || !/\|(house|gard|up2|down)/.test(k)) continue;
+    m.map = rep(q[0] + '.jpg', q[1]);
+    m.normalMap = rep(q[0] + '_n.jpg', q[1]);
+    m.normalScale.set(1, 1);
+    m.color.set(q[2]);
+    m.needsUpdate = true;
+  }
+  return E;
+}
+const UL = { ok: 0 };
 // ---- ďalší balík: ulica, laboratórium, vnútro domčeka, nové pohyby
 async function loadLife() {
   const [{ h, g1, tx }, b] = await Promise.all([
@@ -9146,10 +9268,19 @@ async function loadLife() {
   [0xd8472f, 0x2f7fd0, 0x58b04a, 0xe0b23a, 0x8b4bb8, 0x38b3a6].forEach(
     (c, i) => (defs['lq' + (i + 1)] = { color: c, roughness: 0.06, emissive: c, emissiveIntensity: 0.12 }),
   );
+  let N = null;
+  if (ULI)
+    try {
+      N = await loadUli();
+      UL.ok = 1;
+    } catch (e) {
+      console.warn('nová ulica', e); // ostane pôvodná ulica
+    }
   const g0 = get,
     E = {};
   get = g1;
-  for (const e of h.mesh) E[e.n] = build(e, /^(strt|lab|shed)$/.test(e.n) ? e.n : null);
+  for (const e of h.mesh) if (!(N && N[e.n])) E[e.n] = build(e, /^(strt|lab|shed)$/.test(e.n) ? e.n : null);
+  if (N) Object.assign(E, N);
   get = g0;
   await breath();
   const add = (n) => {
@@ -15629,7 +15760,12 @@ void main(){ vec2 g = W.xz; float m = n(g * .55) * .6 + n(g * 1.7 + 7.) * .3 + n
     return o;
   });
   const am = [].concat(LF.strt.material);
-  RN.as = am.filter((m) => m.map === T.asph || m.map === T.slab).map((m) => [m, m.color.clone(), m.roughness, m.envMapIntensity]);
+  RN.as = am
+    .filter(
+      (m) =>
+        m.map === T.asph || m.map === T.slab || (UL.X && [UL.X['u_asph.jpg'], UL.X['u_asph2.jpg'], UL.X['u_pave.jpg']].includes(m.map)),
+    )
+    .map((m) => [m, m.color.clone(), m.roughness, m.envMapIntensity]);
 }
 function rain(on) {
   mkRain();
@@ -50201,13 +50337,13 @@ function xtBuild() {
       [-77.5, -75.2],
       [-110.1, -107.6],
     ]) {
-      pl(T.asph, 0x454648, 10.4, 16.4, a, b, -2.762, 0.1, 3);
+      pl(UL.X ? UL.X['u_asph.jpg'] : T.asph, UL.X ? 0xd0d0d0 : 0x454648, 10.4, 16.4, a, b, -2.762, 0.1, UL.X ? 2 : 3);
       for (const [x0, x1, y0, y1] of [
         [8.5, 10.38, 10.38, 10.58],
         [16.42, 17.9, 16.22, 16.42],
       ]) {
-        pl(T.slab, 0x84827d, x0, x1, a, b, -2.652, 0.16, 1.88);
-        pl(T.concr, 0x7d7b76, y0, y1, a, b, -2.651, 0.16, 1);
+        pl(UL.X ? UL.X['u_pave.jpg'] : T.slab, UL.X ? 0xd0d0d0 : 0x84827d, x0, x1, a, b, -2.652, 0.16, UL.X ? 2 : 1.88);
+        pl(UL.X ? UL.X['u_conc.jpg'] : T.concr, UL.X ? 0xc0beb8 : 0x7d7b76, y0, y1, a, b, -2.651, 0.16, 1);
       }
     }
   }
