@@ -67470,11 +67470,16 @@ async function c5End() {
   G.snap = true;
   cutK = null;
   go('walk', 0);
-  title_('Chapter 4', 'To be continued');
   resp(5, 'one bully less');
   save();
   ui();
-  setTimeout(() => $('fade').classList.remove('on'), TEST ? 5 : 1200);
+  setTimeout(
+    () => {
+      $('fade').classList.remove('on');
+      if (G.c4 === 40 && G.st === 'walk') title_('Chapter 5', 'Consequences');
+    },
+    TEST ? 5 : 1200,
+  );
 }
 function c5Off() {
   if (C5.scr) {
