@@ -19,16 +19,186 @@ float edL(float d,float w){float a=fwidth(d);return 1.-smoothstep(w-a,w+a,abs(d)
 float edS(float e,float d){float a=max(fwidth(d),1e-6);return smoothstep(e-a,e+a,d);}
 float edV(float f){return 1.-smoothstep(.25,.9,f);}
 `;
-export async function edward2({ THREE, BOY, M, cloneM, mat, tex, loadJson, dom }) {
-  const [J, K, L_, hairT, faceT, faceH, printT] = await Promise.all([
-      loadJson('ed2.json'),
-      loadJson('ed2_skin.json'),
-      loadJson('ed2_cloth.json'),
-      tex('ed2_hair.webp'),
-      tex('ed2_face.jpg'),
-      tex('ed2_faceh.jpg', false),
-      tex('ed2_print.webp'),
-    ]),
+// čo má kto na sebe: farby sú v lineárnom priestore
+export const LOOKS = {
+  ed2: {
+    base: [0.799, 0.497, 0.366],
+    hair: [
+      [0.03, 0.0145, 0.0075],
+      [0.105, 0.053, 0.026],
+      [0.215, 0.118, 0.058],
+    ],
+    iris: [
+      [0.05, 0.092, 0.125],
+      [0.185, 0.27, 0.315],
+    ],
+    shoe: [
+      [0.36, 0.04, 0.028],
+      [0.36, 0.04, 0.028],
+    ],
+    shirt: 'tee',
+    jeans: [
+      [0.02, 0.04, 0.092],
+      [0.165, 0.25, 0.37],
+      [0.5, 0.26, 0.075],
+    ],
+    print: 'ed2_print.webp',
+  },
+  // Kevin: tmavomodrá mikina na zips s pruhom, čierne tenisky
+  b1: {
+    base: [0.73, 0.434, 0.296],
+    hair: [
+      [0.008, 0.006, 0.0055],
+      [0.026, 0.018, 0.0145],
+      [0.075, 0.05, 0.038],
+    ],
+    iris: [
+      [0.03, 0.016, 0.008],
+      [0.12, 0.062, 0.026],
+    ],
+    shoe: [
+      [0.018, 0.019, 0.022],
+      [0.3, 0.03, 0.025],
+    ],
+    shirt: 'zip',
+    jeans: [
+      [0.012, 0.018, 0.034],
+      [0.07, 0.095, 0.15],
+      [0.3, 0.2, 0.1],
+    ],
+  },
+  // Rusty: pruhovaný sveter, sivé rifle
+  b2: {
+    base: [0.823, 0.479, 0.352],
+    hair: [
+      [0.115, 0.066, 0.026],
+      [0.31, 0.195, 0.085],
+      [0.56, 0.4, 0.2],
+    ],
+    iris: [
+      [0.045, 0.075, 0.045],
+      [0.2, 0.26, 0.14],
+    ],
+    shoe: [
+      [0.045, 0.06, 0.1],
+      [0.05, 0.07, 0.12],
+    ],
+    shirt: 'stripe',
+    jeans: [
+      [0.05, 0.052, 0.056],
+      [0.23, 0.235, 0.24],
+      [0.3, 0.3, 0.29],
+    ],
+  },
+  // Micky: zelené tričko so sedmičkou, svetlé rifle
+  b3: {
+    base: [0.847, 0.552, 0.423],
+    hair: [
+      [0.085, 0.019, 0.005],
+      [0.29, 0.072, 0.016],
+      [0.56, 0.2, 0.05],
+    ],
+    iris: [
+      [0.03, 0.075, 0.06],
+      [0.17, 0.32, 0.22],
+    ],
+    shoe: [
+      [0.62, 0.6, 0.54],
+      [0.05, 0.16, 0.06],
+    ],
+    shirt: 'seven',
+    jeans: [
+      [0.035, 0.075, 0.15],
+      [0.26, 0.37, 0.5],
+      [0.5, 0.26, 0.075],
+    ],
+  },
+};
+// potlač a strih vrchného dielu; premenné: p, sl = vzdialenosť od raglánového švu, hm = lem, hz a mt = nite
+const RAG = `float sl=(edA.x-.5)*.04, k=edS(0.,sl), dash=smoothstep(-.3,.3,sin((p.z*1.05+p.x*.4)*2300.));
+       float st=(edL(sl-.0030,.00030)+edL(sl+.0030,.00030))*dash*(1.-hm), gv=exp(-pow(sl/.00075,2.))*(1.-hm);`;
+const SHIRT = {
+  tee: `float sl=(edA.x-.5)*.04;
+       float k=edS(0.,sl); vec3 cr=vec3(.735,.690,.600)*(.93+.09*hz+.06*mt), te=vec3(.026,.118,.148)*(.80+.42*hz+.16*mt);
+       vec3 c=mix(cr,te,max(k,hm));
+       float dash=smoothstep(-.3,.3,sin((p.z*1.05+p.x*.4)*2300.));
+       float st=(edL(sl-.0030,.00030)+edL(sl+.0030,.00030))*dash*(1.-hm), gv=exp(-pow(sl/.00075,2.))*(1.-hm);
+       c*=1.-.42*gv; c=mix(c,mix(vec3(.50,.46,.38),vec3(.05,.19,.23),k),st*.75); hB+=st*1.1-gv*1.6;
+       vec2 q=vec2((edP.x+.068)/.136,(p.z-.8625)/.154); if(edP.y<.0&&q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.&&k<.5){ vec4 t=texture2D(pT,q); float w=t.a*smoothstep(.0,.3,-edN.y+.15); c=mix(c,t.rgb*(.86+.12*hz),w*.94); rG=mix(rG,.72,w); hB+=w*.6; }`,
+  seven: `${RAG} vec3 cr=vec3(.062,.128,.040)*(.86+.24*hz+.12*mt), te=vec3(.022,.030,.022)*(.80+.5*hz+.2*mt); vec3 c=mix(cr,te,max(k,hm));
+       c*=1.-.42*gv; c=mix(c,vec3(.12,.17,.09),st*.7); hB+=st*1.1-gv*1.6;
+       vec2 q=vec2((edP.x+.075)/.150,(p.z-.865)/.170); if(edP.y<.0&&q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.&&k<.5){ vec4 t=texture2D(pT,q); float cr2=smoothstep(.62,.70,edN2(p.xz*vec2(700.,260.)+edP.x*90.)*.6+edN2(edP.xz*900.)*.4); float w=t.a*smoothstep(.0,.3,-edN.y+.15)*(1.-.8*cr2); c=mix(c,t.rgb*(.86+.12*hz),w); rG=mix(rG,.66,w); hB+=w*.6; }`,
+  stripe: `float tz=p.z*(p.x>.17?1.:1.), ph=fract((tz-.01*sin(edP.x*9.))/.0560); float a_=max(fwidth(tz)/.056,1e-4); float b=smoothstep(.0,a_*1.5,ph)*(1.-smoothstep(.5,.5+a_*1.5,ph));
+       vec3 ra=vec3(.255,.046,.024)*(.82+.32*hz+.16*mt), nv=vec3(.016,.019,.030)*(.80+.5*hz+.2*mt); vec3 c=mix(nv,ra,b*(1.-hm)); c=mix(c,vec3(.150,.030,.018)*(.8+.3*hz),hm*.0);
+       float rw=sin(p.z*1750.), sw=sin((p.x*1.05+edP.y*.8)*1500.+(rw>0.?1.6:-1.6)); float vw=edV(px*1750.*.42); c*=1.+.16*rw*sw*vw*(1.-hm); hB+=rw*sw*vw*.9*(1.-hm);
+       float pil=smoothstep(.80,.92,edN2(edP.xz*430.+edP.y*300.)); c=mix(c,c*1.5+.02,pil*.35);`,
+  zip: `float sl=(edA.x-.5)*.04; vec3 nv=vec3(.0135,.0195,.036)*(.80+.45*hz+.2*mt); vec3 c=nv; float fr=smoothstep(.0,.25,-edN.y);
+       float z0=p.z-.906; float w1=edL(z0-.0215,.0052)+edL(z0+.0215,.0052), r1=edL(z0,.0128); float tor=1.-smoothstep(.139,.142,p.x)*step(p.z,.93); tor*=step(p.x,.17);
+       c=mix(c,vec3(.62,.60,.55)*(.92+.1*hz),clamp(w1,0.,1.)*tor); c=mix(c,vec3(.33,.035,.026)*(.9+.14*hz),r1*tor); hB+=(w1+r1)*tor*.5;
+       float zz=step(.985,p.z)*step(edP.y,.0); float x=edP.x; float tape=(1.-edS(.0078,abs(x)))*zz, te2=(1.-edS(.0024,abs(x)))*zz; c=mix(c,vec3(.007),tape*(1.-hm*.0)); float tt=sin(p.z*3300.+(x>0.?3.1416:0.)); c=mix(c,vec3(.36,.35,.33)*(.55+.45*smoothstep(-.2,.4,tt)),te2); rG=mix(rG,.34,te2); hB+=te2*(1.2+1.4*tt)-tape*.6;
+       float dz=smoothstep(-.3,.3,sin(p.z*2300.)); float zs=edL(abs(x)-.0112,.0003)*zz*dz; c=mix(c,vec3(.075,.085,.11),zs); hB+=zs;
+       float pu=(1.-edS(.0030,length(vec2(x*1.1,max(0.,abs(p.z-.977)-.0065)))))*step(edP.y,.0); c=mix(c,vec3(.40,.39,.37),pu); rG=mix(rG,.30,pu); hB+=pu*4.;
+       float k=edS(0.,sl), gv=exp(-pow(sl/.0008,2.))*(1.-hm); c*=1.-.4*gv; hB-=gv*1.4; float st=edL(sl+.0028,.0003)*dz*(1.-hm); c=mix(c,vec3(.075,.085,.11),st*.8); hB+=st;`,
+};
+const DATA = {};
+export const loadLook = (id, { tex, loadJson }) =>
+  (DATA[id] ||= (async () => {
+    const n = id === 'ed2' ? 'ed2_' : id + 'n_',
+      [J, K, L_, faceT, faceH, printT, hairT] = await Promise.all([
+        loadJson(n + 'a.json'),
+        loadJson(n + 'skin.json'),
+        loadJson(n + 'cloth.json'),
+        tex(n + 'face.jpg'),
+        tex(n + 'faceh.jpg', false),
+        LOOKS[id].print ? tex(LOOKS[id].print) : null,
+        (DATA.hairT ||= tex('ed2_hair.webp')),
+      ]);
+    return { id, J, K, L_, faceT, faceH, printT, hairT, g: {} };
+  })().catch((e) => {
+    delete DATA[id];
+    throw e;
+  }));
+// sedmička na Mickyho tričku
+const seven = (THREE) => {
+  const c = document.createElement('canvas');
+  c.width = 900;
+  c.height = 1020;
+  const x = c.getContext('2d'),
+    p = (o) => {
+      x.beginPath();
+      for (const q of [
+        [130, 120],
+        [770, 120],
+        [770, 300],
+        [500, 900],
+        [290, 900],
+        [545, 310],
+        [310, 310],
+        [310, 380],
+        [130, 380],
+      ])
+        x.lineTo(...q);
+      x.closePath();
+      x.lineJoin = 'miter';
+      x.lineWidth = o;
+      x.stroke();
+    };
+  x.strokeStyle = x.fillStyle = '#d8d2bf';
+  p(74);
+  x.strokeStyle = '#1d2b16';
+  p(40);
+  x.fillStyle = '#d8d2bf';
+  x.fill();
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+};
+export function makeLook(data, { THREE, C, like: LK, cloneM, mat, eyesGeo }) {
+  const { J, K, L_, faceT, faceH, printT, hairT, id, g: GEO } = data,
+    O = LOOKS[id],
+    print = printT || (O.shirt === 'seven' ? (data.pr ||= seven(THREE)) : null),
+    v3 = (a) => ({ value: new THREE.Vector3(...a) }),
     at = (g, n, a, s, nm) => g.setAttribute(n, new THREE.BufferAttribute(a, s, nm)),
     geo = (d) => {
       const g = new THREE.BufferGeometry();
@@ -43,11 +213,11 @@ export async function edward2({ THREE, BOY, M, cloneM, mat, tex, loadJson, dom }
     },
     mesh = (g, m, like) => {
       const o = new THREE.SkinnedMesh(g, m);
-      o.bind(BOY.skel, new THREE.Matrix4());
+      o.bind(C.skel, new THREE.Matrix4());
       o.frustumCulled = false;
       o.castShadow = o.receiveShadow = true;
       o.visible = false;
-      BOY.g.add(o);
+      C.g.add(o);
       return o;
     },
     // nový materiál prevezme svetlo a prostredie od pôvodného Edwardovho materiálu
@@ -82,23 +252,34 @@ export async function edward2({ THREE, BOY, M, cloneM, mat, tex, loadJson, dom }
     foot = { value: 0 };
   // ---------------------------------------------------------------- koža
   {
-    const d = dec(K.skin),
-      g = geo(d);
-    at(g, 'scalp', d.scalp, 1, true);
-    const n = d.position.length / 3;
-    g.morphAttributes.position = Array.from({ length: 10 }, (_, j) => {
-      const a = new Float32Array(n * 3),
-        q = d['m' + j];
-      for (let i = 0; i < a.length; i++) a[i] = q[i] * K.mo;
-      return new THREE.BufferAttribute(a, 3);
-    });
-    g.morphTargetsRelative = true;
-    const like = M.skin.material[0],
+    const skinGeo = () => {
+      const d = dec(K.skin),
+        g = geo(d);
+      at(g, 'scalp', d.scalp, 1, true);
+      at(g, 'can', d.can, 3);
+      const n = d.position.length / 3;
+      g.morphAttributes.position = Array.from({ length: 10 }, (_, j) => {
+        const a = new Float32Array(n * 3),
+          q = d['m' + j];
+        for (let i = 0; i < a.length; i++) a[i] = q[i] * K.mo;
+        return new THREE.BufferAttribute(a, 3);
+      });
+      g.morphTargetsRelative = true;
+      return g;
+    };
+    const g = (GEO.skin ||= skinGeo());
+    const like = LK.skin,
       m = make('skin', like, { roughness: 0.52, k2: 's' }, (s) => {
         s.uniforms.fT = { value: faceT };
         s.uniforms.fH = { value: faceH };
         s.uniforms.uFoot = foot;
-        vs(s, 'attribute float scalp; varying vec3 edP; varying vec3 edN; varying float edC;\n', 'edP=position; edN=normal; edC=scalp;');
+        s.uniforms.uB = v3(O.base);
+        s.uniforms.uS = v3(O.hair[0].map((v, i) => v * 0.8 + O.hair[1][i] * 0.25));
+        vs(
+          s,
+          'attribute float scalp; attribute vec3 can; varying vec3 edP; varying vec3 edN; varying float edC;\n',
+          'edP=can; edN=normal; edC=scalp;',
+        );
         // presvitanie: červené svetlo sa v koži rozleje ďalej než modré, okraj tieňa je mäkký
         const a = s.fragmentShader;
         s.fragmentShader = a
@@ -106,7 +287,7 @@ export async function edward2({ THREE, BOY, M, cloneM, mat, tex, loadJson, dom }
           .replace('/ (1. + wr))', '/ (1. + wr)) * vec3(.93,1.,1.)');
         fs(
           s,
-          'uniform sampler2D fT, fH; uniform float uFoot; varying vec3 edP; varying vec3 edN; varying float edC; float edF=0.; float edB=0.;\n',
+          'uniform sampler2D fT, fH; uniform float uFoot; uniform vec3 uB, uS; varying vec3 edP; varying vec3 edN; varying float edC; float edF=0.; float edB=0.;\n',
           [
             [
               '#include <map_fragment>',
@@ -116,14 +297,14 @@ export async function edward2({ THREE, BOY, M, cloneM, mat, tex, loadJson, dom }
               edF=smoothstep(.12,.48,-nn.y)*smoothstep(-.02,-.075,edP.y)*smoothstep(1.166,1.182,edP.z)*(1.-smoothstep(1.302,1.322,edP.z))*(1.-smoothstep(.066,.072,abs(edP.x)));
               float inside=step(-.155,edP.y)*step(edP.y,-.02);
               vec3 fc=texture2D(fT,q).rgb;
-              vec3 bs=vec3(.799,.497,.366);
+              vec3 bs=uB;
               float ear=smoothstep(.071,.080,abs(edP.x))*step(1.17,edP.z);
               float kn=(1.-smoothstep(.0,.03,abs(abs(edP.x)-.392)))*step(edP.z,1.);
               vec3 body=mix(diffuseColor.rgb,bs*(.93+.14*edN2(edP.xz*90.+edP.y*70.)),.72);
               body=mix(body,body*vec3(1.0,.72,.66),.45*ear+.28*kn);
               float mouth=step(diffuseColor.g,.075)*step(.09,diffuseColor.r)*step(-.112,edP.y);
               diffuseColor.rgb=mix(mix(body,diffuseColor.rgb,mouth),fc,edF*(1.-mouth));
-              diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.052,.028,.017)*(.7+.6*edN2(edP.xy*1400.)),edC*.94);
+              diffuseColor.rgb=mix(diffuseColor.rgb,uS*(.7+.6*edN2(edP.xy*1400.)),edC*.94);
               edB=edF*texture2D(fH,q).r+(1.-edF)*.5; }`,
             ],
             [
@@ -136,7 +317,7 @@ export async function edward2({ THREE, BOY, M, cloneM, mat, tex, loadJson, dom }
             ],
             [
               '#include <normal_fragment_maps>',
-              `normal=normalize(vNormal)*faceDirection; { float px_=max(length(dFdx(vViewPosition)),length(dFdy(vViewPosition))); normal=edBump(normal,edB,.00027*(1.-smoothstep(.0002,.0011,px_))); }`,
+              `normal=normalize(vNormal)*faceDirection; { float px_=max(length(dFdx(vViewPosition)),length(dFdy(vViewPosition))); normal=edBump(normal,edB,.00019*(1.-smoothstep(.0002,.0011,px_))); }`,
             ],
             [
               '#include <opaque_fragment>',
@@ -152,16 +333,22 @@ export async function edward2({ THREE, BOY, M, cloneM, mat, tex, loadJson, dom }
   }
   // ---------------------------------------------------------------- oči: dúhovka kreslená v shaderi, ostrá aj zblízka
   {
-    const like = M.eyes.material[0],
+    const like = LK.eyes,
       m = make('eyes', like, { roughness: 0.08, k2: 'e' }, (s) => {
+        Object.assign(s.uniforms, {
+          eC: v3([K.eye[0], K.eye[1] + 0.005, K.eye[2]]),
+          eR: { value: 0.0158 / K.er },
+          iA: v3(O.iris[0]),
+          iB: v3(O.iris[1]),
+        });
         vs(s, 'varying vec3 edP;\n', 'edP=position;');
-        fs(s, 'varying vec3 edP; vec2 iU; float iR;\n', [
+        fs(s, 'uniform vec3 eC, iA, iB; uniform float eR; varying vec3 edP; vec2 iU; float iR;\n', [
           [
             '#include <roughnessmap_fragment>',
             `iU=vMapUv-(edP.x>0.?vec2(.29,.29):vec2(.705,.705)); iR=length(iU);
-            { vec3 q=vec3(abs(edP.x),edP.yz)-vec3(.028,-.118,1.252); float an=atan(iU.y,iU.x), lid=smoothstep(-.002,.0065,q.z), duct=1.-smoothstep(.001,.0048,length(q.xz-vec2(-.011,-.001)));
+            { vec3 q=(vec3(abs(edP.x),edP.yz)-eC)*eR; float an=atan(iU.y,iU.x), lid=smoothstep(-.002,.0065,q.z), duct=1.-smoothstep(.001,.0048,length(q.xz-vec2(-.011,-.001)));
               float t=clamp(iR/.113,0.,1.), f1=edN2(vec2(an*22.,t*3.)), f2=edN2(vec2(an*58.+7.,t*7.)), cr=edN2(vec2(an*9.,t*8.+3.));
-              vec3 a=vec3(.050,.092,.125), b=vec3(.185,.270,.315), am=vec3(.24,.17,.075);
+              vec3 a=iA, b=iB, am=vec3(.24,.17,.075);
               vec3 c=mix(a,b,clamp(.15+.75*f1*f2*1.6+.25*cr,0.,1.)); c=mix(c,am*(.6+.8*f2),.75*exp(-pow((t-.44)/.10,2.))*(.5+.6*f1));
               c*=mix(1.,.16,smoothstep(.80,.98,t)); c*=1.+.9*smoothstep(.25,-.9,iU.y/.113)*(1.-smoothstep(.7,.95,t)); c*=smoothstep(.31,.38,t+.03*(f2-.5));
               vec3 w=diffuseColor.rgb*vec3(1.02,.99,.985); w=mix(w,vec3(.62,.25,.21),.6*duct); w*=1.-.30*smoothstep(.115,.150,.265-iR);
@@ -176,29 +363,34 @@ export async function edward2({ THREE, BOY, M, cloneM, mat, tex, loadJson, dom }
           ],
         ]);
       });
-    E.eyes = mesh(M.eyes.geometry, m);
+    E.eyes = mesh(eyesGeo, m);
+    E.eyes.castShadow = false;
   }
   // ---------------------------------------------------------------- vlasy
   {
-    const d = dec(J.hair),
-      g = geo(d);
-    at(g, 'ed', d.ed, 4, true);
+    const g = (GEO.hair ||= (() => {
+      const d = dec(J.hair),
+        g = geo(d);
+      at(g, 'ed', d.ed, 4, true);
+      return g;
+    })());
     hairT.wrapS = hairT.wrapT = THREE.ClampToEdgeWrapping;
     hairT.flipY = false;
     hairT.anisotropy = 8;
     hairT.needsUpdate = true;
-    const like = M.hair.material[0],
+    const like = LK.hair,
       m = make(
         'shirt',
         like,
         { map: hairT, normalMap: null, side: 2, alphaTest: 0.3, alphaToCoverage: true, roughness: 0.62, k2: 'h' },
         (s) => {
+          Object.assign(s.uniforms, { hA: v3(O.hair[0]), hM: v3(O.hair[1]), hL: v3(O.hair[2]) });
           vs(s, 'attribute vec4 ed; varying vec4 edA; varying vec3 edP;\n', 'edA=ed; edP=position;');
-          fs(s, 'varying vec4 edA; varying vec3 edP;\n', [
+          fs(s, 'uniform vec3 hA, hM, hL; varying vec4 edA; varying vec3 edP;\n', [
             [
               '#include <map_fragment>',
               `vec4 tx=texture2D(map,vMapUv);
-            { float t=vMapUv.y; vec3 dk=vec3(.030,.0145,.0075), md=vec3(.105,.053,.026), lt=vec3(.215,.118,.058);
+            { float t=vMapUv.y; vec3 dk=hA, md=hM, lt=hL;
               float g=clamp(tx.r*.80+(edA.x-.5)*.30+.03,0.,1.);
               vec3 c=mix(mix(dk,md,smoothstep(.05,.6,g)),lt,smoothstep(.45,1.05,g+.22*t));
               float rt=mix(.30,1.,smoothstep(.0,.42,t)), ly=mix(.42,1.,smoothstep(.0,.62,edA.z+.18*t));
@@ -232,22 +424,26 @@ export async function edward2({ THREE, BOY, M, cloneM, mat, tex, loadJson, dom }
   }
   // ---------------------------------------------------------------- tenisky
   {
-    const d = dec(J.shoes),
-      g = geo(d);
-    at(g, 'ed', d.ed, 4);
-    const m = make('shirt', M.shirt.material[0], { map: null, normalMap: null, side: 0, roughness: 0.85, k2: 't' }, (s) => {
+    const g = (GEO.shoes ||= (() => {
+      const d = dec(J.shoes),
+        g = geo(d);
+      at(g, 'ed', d.ed, 4);
+      return g;
+    })());
+    const m = make('shirt', LK.shirt, { map: null, normalMap: null, side: 0, roughness: 0.85, k2: 't' }, (s) => {
+      Object.assign(s.uniforms, { sA: v3(O.shoe[0]), sB: v3(O.shoe[1]) });
       vs(s, 'attribute vec4 ed; varying vec4 edA; varying vec3 edP; varying vec3 edN;\n', 'edA=ed; edP=position; edN=normal;');
       const cut = (x) => x.replace(/float dd = texture2D\(uDet[^;]*;/, 'float dd = 0.;');
       s.fragmentShader = cut(s.fragmentShader);
-      fs(s, 'varying vec4 edA; varying vec3 edP; varying vec3 edN; float hB=0.; float rG=.85;\n', [
+      fs(s, 'uniform vec3 sA, sB; varying vec4 edA; varying vec3 edP; varying vec3 edN; float hB=0.; float rG=.85;\n', [
         [
           '#include <map_fragment>',
           `{ vec3 p=vec3(abs(edP.x),edP.yz); float pt=floor(edA.x+.5); float dx=p.x-(.1612-.45*(p.y+.055)*(p.y+.055));
             float sp=.006*smoothstep(-.115,-.175,p.y)+.002*smoothstep(.02,.045,p.y); float fz=p.z-sp;
-            vec3 rub=vec3(.70,.68,.62), red=vec3(.36,.040,.028); float dirt=edN2(edP.xy*vec2(120.,120.)+edP.z*60.);
+            vec3 rub=vec3(.70,.68,.62), red=sA; float dirt=edN2(edP.xy*vec2(120.,120.)+edP.z*60.);
             float px=max(length(dFdx(edP)),length(dFdy(edP)));
             vec2 wv=vec2(dx*.8+p.y,p.z*.9+dx*.5)*1250.; float vis=edV(px*1250.*.35); float yarn=(sin(wv.x*3.1416)*sin(wv.y*3.1416));
-            if(pt<.5){ vec3 c=rub; float st=edL(fz-.0122,.0009)+edL(fz-.0052,.00045)*.55; c=mix(c,red*1.1,clamp(st,0.,1.)*step(-.0025,fz)); rG=.62;
+            if(pt<.5){ vec3 c=rub; float st=edL(fz-.0122,.0009)+edL(fz-.0052,.00045)*.55; c=mix(c,sB*1.1,clamp(st,0.,1.)*step(-.0025,fz)); rG=.62;
               float rib=step(p.y,-.128)*step(fz,.0105)*step(.0,fz); hB=rib*sin(edP.x*2600.)*.5*edV(px*900.); c*=mix(1.,.80+.2*hB,rib);
               c*=mix(.42+.25*dirt,1.,smoothstep(-.004,.009,fz+.003*dirt)); if(edN.z<-.6) c*=.45; diffuseColor.rgb=c; }
             else if(pt<1.5){ float cp=p.y+9.*dx*dx; float cap=1.-edS(-.1345,cp);
@@ -258,7 +454,7 @@ export async function edward2({ THREE, BOY, M, cloneM, mat, tex, loadJson, dom }
               float dsh=smoothstep(-.35,.25,sin(p.y*2600.));
               float sew=max(edL(te-.0024,.00032),edL(te-.0092,.00032)*step(-.108,p.y))*inr*dsh; float sw2=edL(cp+.1310,.00033)*smoothstep(-.35,.25,sin(dx*2600.));
               float bk=(1.-edS(.0075,abs(dx+.0015)))*step(.02,p.y); c=mix(c,rub*.92,bk); float sw3=edL(abs(dx+.0015)-.0062,.0003)*step(.02,p.y)*smoothstep(-.35,.25,sin(p.z*2600.));
-              c=mix(c,vec3(.78,.74,.66),clamp(sew+sw2,0.,1.)*(1.-cap)); c=mix(c,red,sw3); hB+=(sew+sw2)*1.4-.8*exp(-pow((te-.0002)/.0006,2.))*inr;
+              c=mix(c,vec3(.78,.74,.66),clamp(sew+sw2,0.,1.)*(1.-cap)); c=mix(c,sB,sw3); hB+=(sew+sw2)*1.4-.8*exp(-pow((te-.0002)/.0006,2.))*inr;
               vec3 cc=rub*(.95+.06*dirt); c=mix(c,cc,cap); hB=mix(hB,0.,cap); rG=mix(rG,.50,cap); c*=mix(1.,.6,exp(-pow((cp+.1343)/.0008,2.)));
               c*=mix(.55+.2*dirt,1.,smoothstep(.0175,.026,fz)); c*=.94+.10*edN2(edP.xy*40.); diffuseColor.rgb=c; }
             else if(pt<2.5){ float w=sin((edP.x*.9+edP.y*1.3+edP.z)*5200.); diffuseColor.rgb=vec3(.72,.70,.64)*(.90+.14*w*edV(px*5200.*.25)); hB=w*.35*edV(px*5200.*.25); rG=.9; }
@@ -274,62 +470,64 @@ export async function edward2({ THREE, BOY, M, cloneM, mat, tex, loadJson, dom }
   // ---------------------------------------------------------------- tričko a rifle: záhyby sú priamo v sieti, švy a tkanina v shaderi
   const day = (E.day = { value: 1 }),
     cloth = (k, like, frag, uni = {}) => {
-      const d = dec(L_[k]),
-        g = geo(d);
-      at(g, 'rest', d.rest, 3);
-      at(g, 'arm', d.arm, 1, true);
-      at(g, 'hem', d.hem, 1, true);
-      const m = make('shirt', like, { map: like.map, normalMap: null, side: 2, roughness: 0.92, k2: k }, (s) => {
-        s.uniforms.uDay2 = day;
-        Object.assign(s.uniforms, uni);
-        vs(
-          s,
-          'attribute vec3 rest; attribute float arm, hem; varying vec3 edP; varying vec3 edN; varying vec2 edA;\n',
-          'edP=rest; edN=normal; edA=vec2(arm,hem);',
-        );
-        s.fragmentShader = s.fragmentShader.replace(/float dd = texture2D\(uDet[^;]*;/, 'float dd = 0.;');
-        fs(
-          s,
-          'uniform float uDay2; uniform sampler2D pT; varying vec3 edP; varying vec3 edN; varying vec2 edA; float hB=0.; float rG=.92;\n',
-          [
+      const g = (GEO[k] ||= (() => {
+        const d = dec(L_[k]),
+          g = geo(d);
+        at(g, 'rest', d.rest, 3);
+        at(g, 'arm', d.arm, 1, true);
+        at(g, 'hem', d.hem, 1, true);
+        return g;
+      })());
+      const m = make(
+        'shirt',
+        like,
+        { map: like.map, normalMap: null, side: 2, roughness: 0.92, k2: k + (k === 'shirt' ? O.shirt : '') },
+        (s) => {
+          s.uniforms.uDay2 = day;
+          Object.assign(s.uniforms, uni);
+          vs(
+            s,
+            'attribute vec3 rest; attribute float arm, hem; varying vec3 edP; varying vec3 edN; varying vec2 edA;\n',
+            'edP=rest; edN=normal; edA=vec2(arm,hem);',
+          );
+          s.fragmentShader = s.fragmentShader.replace(/float dd = texture2D\(uDet[^;]*;/, 'float dd = 0.;');
+          fs(
+            s,
+            'uniform float uDay2; uniform sampler2D pT; uniform vec3 jA, jB, jT; varying vec3 edP; varying vec3 edN; varying vec2 edA; float hB=0.; float rG=.92;\n',
             [
-              '#include <map_fragment>',
-              '#include <map_fragment>\n{ vec3 p=vec3(abs(edP.x),edP.yz); float px=max(length(dFdx(edP)),length(dFdy(edP)));\n' +
-                frag +
-                '\n if(!gl_FrontFacing) diffuseColor.rgb*=.45; }',
+              [
+                '#include <map_fragment>',
+                '#include <map_fragment>\n{ vec3 p=vec3(abs(edP.x),edP.yz); float px=max(length(dFdx(edP)),length(dFdy(edP)));\n' +
+                  frag +
+                  '\n if(!gl_FrontFacing) diffuseColor.rgb*=.45; }',
+              ],
+              ['#include <roughnessmap_fragment>', 'float roughnessFactor=rG;'],
+              ['#include <normal_fragment_maps>', 'normal=edBump(normalize(vNormal)*faceDirection,hB,.00030);'],
             ],
-            ['#include <roughnessmap_fragment>', 'float roughnessFactor=rG;'],
-            ['#include <normal_fragment_maps>', 'normal=edBump(normalize(vNormal)*faceDirection,hB,.00030);'],
-          ],
-        );
-      });
+          );
+        },
+      );
       return mesh(g, m);
     };
-  printT.wrapS = printT.wrapT = THREE.ClampToEdgeWrapping;
+  if (print) print.wrapS = print.wrapT = THREE.ClampToEdgeWrapping;
   E.shirt = cloth(
     'shirt',
-    M.shirt.material[0],
+    LK.shirt,
     `float an=atan(edP.x,-(edP.y+.03)), wd=p.z>1.05?.0135:p.x>.2?.020:.017, hd=edA.y*.05-wd, hm=1.-edS(0.,hd);
      float knit=sin((p.x*1.05+edP.y*.8)*4300.), kn2=sin(p.z*5200.+knit*1.2), vk=edV(px*4300.*.45);
      float hz=edN2(vec2(p.x*420.,p.z*2600.)+edP.y*300.), mt=edN2(edP.xz*34.+edP.y*20.);
      float rb=p.x>.17&&p.z<.93?sin((p.x*.55-p.z*.83+edP.y*1.6)*1150.):sin(an*(p.z>1.05?150.:230.)); float vr=edV(px*1250.*.30);
      if(uDay2>.5){
-       float sl=(edA.x-.5)*.04;
-       float k=edS(0.,sl); vec3 cr=vec3(.735,.690,.600)*(.93+.09*hz+.06*mt), te=vec3(.026,.118,.148)*(.80+.42*hz+.16*mt);
-       vec3 c=mix(cr,te,max(k,hm));
-       float dash=smoothstep(-.3,.3,sin((p.z*1.05+p.x*.4)*2300.));
-       float st=(edL(sl-.0030,.00030)+edL(sl+.0030,.00030))*dash*(1.-hm), gv=exp(-pow(sl/.00075,2.))*(1.-hm);
-       c*=1.-.42*gv; c=mix(c,mix(vec3(.50,.46,.38),vec3(.05,.19,.23),k),st*.75); hB+=st*1.1-gv*1.6;
-       vec2 q=vec2((edP.x+.068)/.136,(p.z-.8625)/.154); if(edP.y<.0&&q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.&&k<.5){ vec4 t=texture2D(pT,q); float w=t.a*smoothstep(.0,.3,-edN.y+.15); c=mix(c,t.rgb*(.86+.12*hz),w*.94); rG=mix(rG,.72,w); hB+=w*.6; }
+       ${SHIRT[O.shirt]}
        diffuseColor.rgb=c;
      } else diffuseColor.rgb*=.90+.20*hz;
      diffuseColor.rgb*=1.+.10*knit*kn2*vk*(1.-hm); hB+=knit*kn2*vk*.35*(1.-hm);
      float he=exp(-pow(hd/.0009,2.)); diffuseColor.rgb*=1.-.25*he*uDay2; diffuseColor.rgb*=mix(1.,.80+.20*rb,hm*vr); hB+=rb*hm*vr*1.5;`,
-    { pT: { value: printT } },
+    { pT: { value: print }, jA: v3(O.jeans[0]), jB: v3(O.jeans[1]), jT: v3(O.jeans[2]) },
   );
   E.pants = cloth(
     'pants',
-    M.pants.material[0],
+    LK.pants,
     `float s=edP.x>0.?1.:-1.; float mt=edN2(edP.xz*26.+edP.y*31.), slub=edN2(vec2((p.x+edP.y*.8)*900.,p.z*38.));
      float tw=sin((p.x*.9+edP.y*.75+p.z*.8)*3100.), vt=edV(px*3100.*.42);
      if(uDay2>.5){
@@ -337,18 +535,18 @@ export async function edward2({ THREE, BOY, M, cloneM, mat, tex, loadJson, dom }
        float fr=smoothstep(.1,.9,-edN.y), bk=smoothstep(.1,.9,edN.y);
        float knee=exp(-pow((p.z-.375)/.075,2.))*fr, thi=exp(-pow((p.z-.53)/.10,2.))*fr, seat=exp(-pow((p.z-.60)/.05,2.))*bk;
        float w=clamp(.10+.36*knee+.26*thi+.20*seat+.16*(mt-.5)+.22*(slub-.5),0.,1.);
-       vec3 c=mix(vec3(.020,.040,.092),vec3(.165,.250,.370),w); c*=1.+.20*tw*vt; hB=tw*vt*.30;
+       vec3 c=mix(jA,jB,w); c*=1.+.20*tw*vt; hB=tw*vt*.30;
        float side=atan(edN.y,abs(edN.x)*sign(edN.x*edP.x)); // 0 = vonkajší šev
        float so=side*.052, si=(abs(side)-3.14159)*.05; float seam=min(abs(so),abs(si)); float gv=exp(-pow(seam/.0008,2.));
-       float dz=smoothstep(-.25,.3,sin(p.z*1850.)); vec3 th=vec3(.50,.26,.075);
+       float dz=smoothstep(-.25,.3,sin(p.z*1850.)); vec3 th=jT;
        float st=(edL(abs(so)-.0034,.00042)+edL(abs(so)-.0066,.00042))*dz*step(.10,p.z);
        float puck=sin(p.z*620.+3.*mt)*exp(-pow(so/.010,2.)); c*=1.+.10*puck; hB+=puck*.8;
-       float hz=.0985; float hd=smoothstep(-.25,.3,sin(side*46.)); float hst=edL(p.z-hz,.00045)*hd; float hw=smoothstep(.0855,.080,p.z); c=mix(c,vec3(.24,.32,.42),hw*.5); c*=1.-.25*exp(-pow((p.z-hz)/.0011,2.));
+       float hz=.0985; float hd=smoothstep(-.25,.3,sin(side*46.)); float hst=edL(p.z-hz,.00045)*hd; float hw=smoothstep(.0855,.080,p.z); c=mix(c,jB*1.25,hw*.5); c*=1.-.25*exp(-pow((p.z-hz)/.0011,2.));
        vec2 b=vec2(p.x-.072-.10*(.60-p.z)*.3,p.z-.585); vec2 bs=vec2(.034-.05*max(0.,-b.y),.040); float bx=max(abs(b.x)-bs.x,abs(b.y+.10*abs(b.x)*step(b.y,0.)*-1.)-bs.y); float bp=bk*step(.0,edP.y);
        float bst=(edL(bx+.0016,.00040)+edL(bx+.0048,.00040))*smoothstep(-.25,.3,sin((p.x*1.1+p.z)*1850.))*bp; float be=exp(-pow(bx/.0009,2.))*bp; c*=1.-.45*be; hB-=be*1.5; c*=1.+.05*step(bx,0.)*bp;
        float ss=clamp(st+hst+bst,0.,1.); c*=1.-.40*gv; hB+=ss*1.6-gv*1.8; c=mix(c,th*(.8+.4*mt),ss*.95); diffuseColor.rgb=c; rG=.90;
      } else { diffuseColor.rgb*=.92+.16*slub; }`,
-    { pT: { value: printT } },
+    { pT: { value: print }, jA: v3(O.jeans[0]), jB: v3(O.jeans[1]), jT: v3(O.jeans[2]) },
   );
   E.foot = foot;
   return E;

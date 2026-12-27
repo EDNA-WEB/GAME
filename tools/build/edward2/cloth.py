@@ -2,7 +2,7 @@
 python3 tools/build/edward2/cloth.py"""
 import numpy as np, json, sys
 from scipy.spatial import cKDTree
-from gen import P, OUT, pack, normals, level, ss, norm
+from gen import CH, OUTN, P, OUT, pack, normals, level, ss, norm
 import bpy
 def weld(p, F):
     key = np.round(p * 1e4).astype(np.int64); _, r, w = np.unique(key, axis=0, return_index=True, return_inverse=True); return r, w.ravel()
@@ -10,7 +10,6 @@ def prep(n, lv=1):
     d = P(n); p = d['position'].astype(float); F = d['ix'].reshape(-1, 3).astype(int); W = np.zeros((len(p), 64))
     for b in range(4): np.add.at(W, (np.arange(len(p)), d['skinIndex'][:, b]), d['skinWeight'][:, b] / 255.)
     uv = d['uv'].astype(float); uv = np.c_[uv, np.zeros(len(uv))]; tr = np.zeros(len(F), bool)
-    k = {4: 13125, 5: 9840}[n]; mk = np.zeros(len(p)); mk[F[k // 3:].ravel()] = 1; uv[:, 2] = mk        # lem
     for _ in range(lv): p, uv, W, _m, F = level(p, uv, W, [], F, np.ones(len(F), bool))
     # vyhladené váhy kostí a okolie goliera: švy potom netvoria zuby
     r, w = weld(p, F); G = w[F]; e = np.unique(np.sort(np.concatenate([G[:, [0, 1]], G[:, [1, 2]], G[:, [2, 0]]]), 1), axis=0); e = e[e[:, 0] != e[:, 1]]; N = len(r)
@@ -94,6 +93,7 @@ if __name__ == '__main__':
     for n, k, sh, fr in ((4, 'shirt', .045, 36), (5, 'pants', .05, 36)):
         p, F, W, uv = prep(n); Y, YW, G = sim(p, F, pins[k], sh, fr); r, w = weld(p, F); nn = normals(YW, G)[w]
         o = np.argsort(-W, 1)[:, :4]; v = np.take_along_axis(W, o, 1); v /= v.sum(1, keepdims=True); q = np.round(v * 255).astype(int); q[:, 0] += 255 - q.sum(1)
-        res[k] = pack(dict(position=Y.astype('f4'), rest=p.astype('f4'), normal=q8(nn), uv=uv[:, :2].astype('f4'), arm=(np.clip(rag(p, F) / .04 + .5, 0, 1) * 255).astype('u1'), hem=(np.clip(bdist(p, F) / .05, 0, 1) * 255).astype('u1'), index=F.astype('u2' if len(p) < 65536 else 'u4').ravel(), skinIndex=o.astype('u1'), skinWeight=q.astype('u1'))); print(k, len(p), len(F))
-        np.savez(f'/tmp/ed/cl_{k}.npz', p=Y, r=p, F=F, n=nn, uv=uv)
-    json.dump(res, open(OUT + 'ed2_cloth.json', 'w')); prints()
+        res[k] = pack(dict(position=Y.astype('f4'), rest=(p * [1, 1, 0] + np.c_[p[:, :2] * 0, np.interp(p[:, 2], [p[:, 2].min(), p[:, 2].max()], [.66745, 1.16568] if k == 'shirt' else [.07612, .78290])]).astype('f4'), normal=q8(nn), uv=uv[:, :2].astype('f4'), arm=(np.clip(rag(p, F) / .04 + .5, 0, 1) * 255).astype('u1'), hem=(np.clip(bdist(p, F) / .05, 0, 1) * 255).astype('u1'), index=F.astype('u2' if len(p) < 65536 else 'u4').ravel(), skinIndex=o.astype('u1'), skinWeight=q.astype('u1'))); print(k, len(p), len(F))
+        np.savez(f'/tmp/ed/{CH}_cl_{k}.npz', p=Y, r=p, F=F, n=nn, uv=uv)
+    json.dump(res, open(OUT + OUTN + 'cloth.json', 'w'))
+    if CH == 'ed2': prints()

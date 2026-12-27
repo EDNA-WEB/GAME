@@ -1,7 +1,7 @@
 import { mood, lineMood, express, articulate } from './expression.js';
 import { makeStride } from './stride.js';
 import { detailMaterial, highDetail } from './edward.js';
-import { edward2 } from './edward2.js';
+import { loadLook, makeLook } from './edward2.js';
 import * as THREE from './three.module.min.js';
 import { gunzipSync } from './fflate.module.js';
 import { Reflector } from './reflector.js';
@@ -4504,6 +4504,7 @@ function loadOutside() {
     total += 1;
     const buf = await binary('gang.json', 3953120),
       tx = {};
+    if (!LITE && ED2B) await loadBul();
     await Promise.all(
       ['b1', 'b2', 'b3'].flatMap((w) =>
         ['skin', 'skin_n', 'shirt', 'shirt_n', 'pants', 'pants_n'].map(
@@ -4575,6 +4576,21 @@ function loadOutside() {
         }
         if (n === 'lashes') o.renderOrder = 2;
         C.g.add(o);
+        o.nm = n;
+      }
+      if (NEWB[w] && !LITE && k !== 'd') {
+        const g_ = (n) => C.g.children.find((q) => q.nm === n),
+          l = {};
+        for (const n of ['skin', 'eyes', 'hair', 'shirt', 'pants']) l[n] = [].concat(ms[n])[0];
+        const E = makeLook(NEWB[w], { THREE, C, like: l, cloneM, mat, eyesGeo: geo[w + 'eyes'] });
+        E.foot.value = 0.082;
+        C.faces.push(E.skin);
+        LODC.push({
+          C,
+          on: false,
+          a: ['skin', 'eyes', 'hair', 'shirt', 'pants', 'socks'].map(g_),
+          b: ['skin', 'eyes', 'hair', 'shirt', 'pants', 'shoes'].map((n) => E[n]),
+        });
       }
       return C;
     };
@@ -4794,14 +4810,35 @@ const RR = (a, b, k) => {
 };
 // nový Edward: až po načítaní nahradí starú hlavu, vlasy a topánky
 let ED2 = null,
-  ED2on = 1;
+  ED2on = 1,
+  ED2B = 1;
+const LKO = { tex, loadJson: async (n) => (await fetch('a/' + n)).json() },
+  NEWB = {}; // násilníci: b1 Kevin, b2 Rusty, b3 Micky
+const loadBul = () => Promise.all(['b1', 'b2', 'b3'].map(async (k) => (NEWB[k] = await loadLook(k, LKO))));
+// zblízka nový model, z diaľky pôvodný (menej trojuholníkov)
+const LODC = [],
+  lodV = new THREE.Vector3();
+function lodTick() {
+  for (const q of LODC) {
+    if (!q.C.g.visible) continue;
+    q.C.g.getWorldPosition(lodV);
+    const d = lodV.distanceTo(cam.position) * (cam.fov / 60),
+      on = !!ED2on && d < (q.on ? 9 : 8);
+    q.on = on;
+    for (const o of q.a) o.visible = !on;
+    for (const o of q.b) o.visible = on;
+  }
+}
 async function ed2Load() {
-  const E = await edward2({ THREE, BOY, M, cloneM, mat, tex, loadJson: async (n) => (await fetch('a/' + n)).json() });
+  const l = {};
+  for (const k of ['skin', 'eyes', 'hair', 'shirt', 'pants']) l[k] = M[k].material[0];
+  const E = makeLook(await loadLook('ed2', LKO), { THREE, C: BOY, like: l, cloneM, mat, eyesGeo: M.eyes.geometry });
   for (const k in E) if (E[k].isMesh) for (const m of [].concat(E[k].material)) BOYM.add(m);
   faces.push(E.skin);
   ED2 = E;
 }
 function ed2Tick() {
+  lodTick();
   if (!ED2) return;
   const on = !!ED2on;
   M.skin.visible = !on;

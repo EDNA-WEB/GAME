@@ -4,8 +4,22 @@ import numpy as np, json, sys, base64
 from scipy.spatial import cKDTree
 from scipy.interpolate import PchipInterpolator
 rng = np.random.default_rng(7)
+import os
 OUT = '/home/claude/repo/game/a/'
-P = lambda n: np.load(f'/tmp/ed/p{n}.npz')
+CH = os.environ.get('CH', 'ed2')                     # ed2 = Edward, b1 = Kevin, b2 = Rusty, b3 = Micky
+PRE = '' if CH == 'ed2' else CH + '_'
+OUTN = CH + '_' if CH == 'ed2' else CH + 'n_'
+P = lambda n: np.load(f'/tmp/ed/{PRE}p{7 if CH != "ed2" and n == 8 else n}.npz')
+# prepočet súradníc postavy na Edwardove (oči, ústa, temeno sú na iných miestach)
+_e = P(3)['position']; _t = P(1)['position']; ER = (_e[:, 2].max() - _e[:, 2].min()) / 2; EC = np.array([_e[:, 0].max() - ER, (_e[:, 1].max() + _e[:, 1].min()) / 2, (_e[:, 2].max() + _e[:, 2].min()) / 2]); TC = (_t[:, 2].max() + _t[:, 2].min()) / 2
+E0 = np.array([.02847, -.12284, 1.25212]); T0 = 1.19046; _h = P(0)['position']; _h = _h[(_h[:, 2] > 1.29) & (_h[:, 2] < 1.31)]; XW = abs(_h[:, 0]).max(); XW0 = .0790
+if CH == 'ed2': XW0 = XW
+_zc = [0, 1.05, TC - .0255 * (EC[2] - TC) / (E0[2] - T0), TC, EC[2], 1.36, 1.5]; _zE = [0, 1.05, T0 - .0255, T0, E0[2], 1.36, 1.5]; _xc = [0, EC[0], XW, XW + 1]; _xE = [0, E0[0], XW0, XW0 + 1]
+def c2e(p):
+    p = np.asarray(p, float); q = p.copy()
+    if CH == 'ed2': return q
+    f = ss(1.10, 1.16, p[..., 2]); q[..., 2] = np.interp(p[..., 2], _zc, _zE); q[..., 0] = p[..., 0] + f * (np.sign(p[..., 0]) * np.interp(abs(p[..., 0]), _xc, _xE) - p[..., 0]); q[..., 1] = p[..., 1] + f * (E0[1] - EC[1]) * ss(.02, -.06, p[..., 1]); return q
+def e2c(x, z): return np.sign(x) * np.interp(abs(x), _xE, _xc), np.interp(z, _zE, _zc)
 lerp = lambda a, b, t: a + (b - a) * t
 def ss(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 def norm(v): return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
@@ -72,7 +86,7 @@ def level(pos, uv, W, MO, F, sel):
     for v in range(nw):
         if not full[v] or not nb[v]: continue
         if bd[v]:
-            if len(bd[v]) == 2: a, b = bd[v]; Y[v] = .75 * X[v] + .125 * (X[a] + X[b])
+            if len(bd[v]) == 2 and MO: a, b = bd[v]; Y[v] = .75 * X[v] + .125 * (X[a] + X[b])
         else:
             n = len(nb[v]); be = 3 / 16 if n == 3 else 3 / (8 * n); Y[v] = (1 - n * be) * X[v] + be * X[list(nb[v])].sum(0)
     V = [Y[w]]; U = [uv]; WW = [W]; new = {}; n0 = len(pos); R = []; Xn, Un, Wn = [], [], []
@@ -104,7 +118,7 @@ def shoe():
     t = np.linspace(0, 1, len(ys)); d = np.linspace(0, 1, 90)
     L = np.stack([PchipInterpolator(t, xl)(d), PchipInterpolator(t, ys)(d)], 1); R = np.stack([PchipInterpolator(t, xr)(d), PchipInterpolator(t, ys)(d)], 1)
     C = np.concatenate([L, R[::-1]]); C = np.concatenate([C, C[:1]]); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]
-    N = 120; u = np.linspace(0, s[-1], N, endpoint=False); O = np.stack([np.interp(u, s, C[:, k]) for k in (0, 1)], 1)
+    N = 80; u = np.linspace(0, s[-1], N, endpoint=False); O = np.stack([np.interp(u, s, C[:, k]) for k in (0, 1)], 1)
     for _ in range(4): O = .5 * O + .25 * (np.roll(O, 1, 0) + np.roll(O, -1, 0))
     c0 = O.mean(0); nr = np.stack([-(np.roll(O, -1, 0) - np.roll(O, 1, 0))[:, 1], (np.roll(O, -1, 0) - np.roll(O, 1, 0))[:, 0]], 1); nr = norm(nr)
     if ((O - c0) * nr).sum() < 0: nr = -nr
@@ -117,7 +131,7 @@ def shoe():
     # zvršok ako kupola nad pôdorysom
     H = PchipInterpolator([-.18, -.165, -.150, -.130, -.112, -.095, -.075, -.055, -.035, -.01, .02, .05], [.030, .0375, .0425, .0465, .0510, .0590, .0705, .0815, .0900, .0945, .0985, .0985])
     xs = PchipInterpolator(ys[::-1], ((xl + xr) / 2)[::-1])
-    K = 26; rows = []
+    K = 17; rows = []
     sy = np.clip(O[:, 1], -.128, .012); S = np.stack([xs(sy), sy], 1)
     for j in range(K):
         v = j / (K - 1); a = 1 - np.cos(v * np.pi / 2) ** 1.35; b = np.sin(v * np.pi / 2) ** .92
@@ -160,9 +174,16 @@ def shoe():
         tube(M, pts, np.r_[np.full(15, .0017), .0021, .0021, .0016], [2, 0, 5, 0], 8, .62)
     p, f, a = M.out(); n = normals(p, f); return p, n, f, a
 
+# účesy
+STY = dict(
+    ed2=dict(front=0, den=1, mess=.30, sweep=1.45, L=.066, Lf=.069, Ls=.74, Ln=.74, lift=1, quiff=1, ls=1, w=1, curl=1, cf=1, g=1),
+    b1=dict(front=.004, den=.80, mess=.34, sweep=-.55, L=.040, Lf=.044, Ls=.52, Ln=.54, lift=1.5, quiff=2.1, ls=.42, w=.74, curl=.8, cf=1, g=.10),
+    b2=dict(front=.003, den=.78, mess=.95, sweep=.2, L=.044, Lf=.042, Ls=.62, Ln=.60, lift=1.35, quiff=1.25, ls=1.0, w=.62, curl=5.2, cf=2.3, g=.25),
+    b3=dict(front=-.001, den=.96, mess=.50, sweep=-1.25, L=.080, Lf=.078, Ls=.88, Ln=.98, lift=1.45, quiff=1.1, ls=1.25, w=.95, curl=1.7, cf=1.2, g=.85))
+ST = STY[CH]
 # ================================================================ vlasy
 sk = P(0); SP = sk['position'].astype(float); SF = sk['ix'].reshape(-1, 3).astype(int); SN = normals(SP, SF)
-HC = np.array([0, -.050, 1.285])                     # stred hlavy
+HC = np.array([0, -.050 + (EC[1] - E0[1]) * .5, 1.285])                     # stred hlavy
 hm = (SP[:, 2] > 1.17) & (SP[:, 1] < .07); hv = np.where(hm)[0]
 # pôvodná lebka bez uší: hladká funkcia vzdialenosti podľa smeru
 inner = []
@@ -178,9 +199,9 @@ def proj(p, h):                                      # vytlač bod nad lebku asp
     d = p - HC; r = np.linalg.norm(d, axis=-1); m = SKR(d) + h; k = r < m; q = p.copy(); q[k] = HC + d[k] / r[k, None] * m[k, None]; return q
 def hairline(p):
     """>0 = vnútri vlasov"""
-    x, y, z = abs(p[..., 0]), p[..., 1], p[..., 2]
+    p = c2e(p); x, y, z = abs(p[..., 0]), p[..., 1], p[..., 2]
     ang = np.arctan2(x, -(y - HC[1]))                # 0 vpredu, pi vzadu
-    z0 = PchipInterpolator([0, .35, .62, .85, 1.05, 1.2, 1.36, 1.5, 1.75, 2.1, 2.6, np.pi], [1.3185, 1.3165, 1.313, 1.301, 1.281, 1.262, 1.2475, 1.262, 1.268, 1.232, 1.203, 1.195])(np.clip(ang, 0, np.pi))
+    z0 = PchipInterpolator([0, .35, .62, .85, 1.05, 1.2, 1.36, 1.5, 1.75, 2.1, 2.6, np.pi], [1.3185, 1.3165, 1.313, 1.301, 1.281, 1.262, 1.2475, 1.262, 1.268, 1.232, 1.203, 1.195])(np.clip(ang, 0, np.pi)) + ST['front'] * ss(1.0, .5, ang)
     return z - z0
 def hair():
     # korene
@@ -194,8 +215,8 @@ def hair():
             if dead[i]: continue
             keep.append(i); dead[t.query_ball_point(R[i], r)] = True
         return R[keep]
-    base = poisson(R[:4500], .0072); top = poisson(R[4500:], .0050); print('korene', len(base), len(top))
-    cl = R[rng.permutation(len(R))[:95]]; clt = cKDTree(cl); cla = rng.normal(0, .30, len(cl)); cll = rng.uniform(.7, 1.45, len(cl)); clL = rng.uniform(.88, 1.10, len(cl))
+    base = poisson(R[:4500], .0072 * ST['den']); top = poisson(R[4500:], .0050 * ST['den']); print('korene', len(base), len(top))
+    cl = R[rng.permutation(len(R))[:95]]; clt = cKDTree(cl); cla = rng.normal(0, ST['mess'], len(cl)); cll = rng.uniform(.7, 1.45, len(cl)); clL = rng.uniform(.88, 1.10, len(cl))
     whorl = norm(np.array([.012, .058, .088]))
     V, F, UV, A, N_, cnt = [], [], [], [], [], 0
     def card(root, layer, k):
@@ -205,19 +226,19 @@ def hair():
         d = n - whorl; d = d - n * (d @ n); d = norm(d)
         front = ss(1.25, .5, aa) * ss(.25, .8, upz) ; crown = ss(.80, .95, upz)
         sweep = np.array([.95, -.75, .0]) - n * (np.array([.95, -.75, 0]) @ n)
-        d = norm(d + 1.45 * front * norm(sweep) + rng.normal(0, .10, 3)); d = norm(d - n * (d @ n)); ci = clt.query(root)[1]; ca = cla[ci] * (1 - .5 * front); d = norm(d * np.cos(ca) + np.cross(n, d) * np.sin(ca))
+        d = norm(d + ST['sweep'] * front * norm(sweep) + rng.normal(0, .10, 3)); d = norm(d - n * (d @ n)); ci = clt.query(root)[1]; ca = cla[ci] * (1 - .5 * front); d = norm(d * np.cos(ca) + np.cross(n, d) * np.sin(ca))
         side = ss(.9, 1.2, aa) * (1 - ss(.55, .85, upz)); nape = ss(2.0, 2.6, aa) * (1 - ss(.3, .7, upz))
         d = norm(d + np.array([0, .25 * side, -.9 * side - 1.1 * nape]) - n * 0); 
-        L = clL[ci] * lerp(.066, .069, front) * lerp(1, .74, side) * lerp(1, .74, nape) * lerp(1, .92, crown) * rng.uniform(.80, 1.12)
-        lift = [.0025, .0075, .0125][layer] * lerp(1, .55, max(side, nape)) * cll[ci] * rng.uniform(.8, 1.2); w = [.0125, .0078, .0052][layer] * rng.uniform(.8, 1.2)
+        L = clL[ci] * lerp(ST['L'], ST['Lf'], front) * lerp(1, ST['Ls'], side) * lerp(1, ST['Ln'], nape) * lerp(1, .92, crown) * rng.uniform(.80, 1.12)
+        lift = ST['lift'] * lerp(1, ST['quiff'], front) * [.0025, .0075, .0125][layer] * lerp(1, .55 * ST['ls'], max(side, nape)) * cll[ci] * rng.uniform(.8, 1.2); w = ST['w'] * [.0125, .0078, .0052][layer] * rng.uniform(.8, 1.2)
         if layer == 3: pass
         S = 8; q = root - n * .0015; pts = [q]; v = norm(d + n * [.45, .75, 1.0][layer]); step = L / (S - 1)
-        ph = rng.uniform(0, 6.28); amp = rng.uniform(.04, .16); tw = norm(np.cross(d, n))
+        ph = rng.uniform(0, 6.28); amp = rng.uniform(.04, .16) * ST['curl']; fr_ = 5.5 * ST['cf']; tw = norm(np.cross(d, n))
         for s in range(1, S):
             t = s / (S - 1); q = q + v * step * [.55, .85, 1.05, 1.1, 1.1, 1.1, 1.1, 1.1][s - 1]
             m = norm(q - HC); h = lift * np.sin(np.pi * min(1, t * 1.15) * .5 + .0) ** .8 * (1 - .35 * t * t) + .0012
             q = proj(q[None], h)[0]
-            v = norm(v + np.array([0, 0, -(.10 + .30 * t)]) - m * (.42 * max(0, v @ m)) + tw * amp * np.cos(ph + 5.5 * t)); pts.append(q)
+            v = norm(v + np.array([0, 0, -(.10 + .30 * t) * ST['g']]) - m * (.42 * max(0, v @ m)) + tw * amp * np.cos(ph + fr_ * t) + m * amp * .6 * (ST['curl'] > 2) * np.sin(ph + fr_ * t)); pts.append(q)
         pts = np.array(pts); 
         for _ in range(1): pts[1:-1] = .5 * pts[1:-1] + .25 * (pts[:-2] + pts[2:])
         T = norm(np.gradient(pts, axis=0)); m = norm(pts - HC); sd = norm(np.cross(T, m)); a = rng.normal(0, .38 if layer else .2); 
@@ -273,4 +294,5 @@ if __name__ == '__main__':
     p, n, f, uv, a = hair(); si = np.tile(np.array([9, 0, 0, 0], 'u1'), (len(p), 1)); sw = np.tile(np.array([255, 0, 0, 0], 'u1'), (len(p), 1))
     res['hair'] = pack(dict(position=p.astype('f4'), normal=q8(n), uv=uv.astype('f4'), ed=(a * 255).astype('u1'), index=f.astype('u2' if len(p) < 65536 else 'u4').ravel(), skinIndex=si, skinWeight=sw)); print('vlasy', len(p), len(f))
     res['scalp'] = pack(dict(v=(np.clip(ss(-.004, .010, hairline(SP)) * (SP[:, 2] > 1.19) * ((SN * norm(SP - HC)).sum(1) > 0) * ~((abs(SP[:, 0]) > .0745) & (SP[:, 2] < 1.28) & (SP[:, 1] > -.085) & (SP[:, 1] < -.015)), 0, 1) * 255).astype('u1')))
-    json.dump(res, open(OUT + 'ed2.json', 'w')); hairtex()
+    json.dump(res, open(OUT + OUTN + 'a.json', 'w'))
+    if CH == 'ed2': hairtex()
