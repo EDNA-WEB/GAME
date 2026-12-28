@@ -652,6 +652,7 @@ const zenv = {
     down: 7,
     liv: 7,
     kuch: 8,
+    vest: 61,
     gard: 9,
     lab: 10,
     strt: 11,
@@ -722,6 +723,7 @@ const V3 = () => ({ value: new THREE.Vector3(1, 1, 1) }),
   LG = {
     liv: 'down',
     kuch: 'down',
+    vest: 'down',
     shell: 'room',
     furn: 'room',
     house: 'house',
@@ -830,7 +832,7 @@ function mat(n, lm, extra = '') {
             THREE.ShaderChunk.lights_fragment_maps
               .replace(
                 'vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapIntensity;',
-                `vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapTexel.rgb * uDay; ${ntx ? 'float nt = texture2D( lmN, vLightMapUv ).r; lightMapIrradiance += nt * nt * uLamp * vec3( 1., .74, .47 );' : ''} lightMapIrradiance *= ${LMAX.toFixed(1)} * lightMapIntensity; lightMapIrradiance = max(lightMapIrradiance, vec3(${/^(liv|cupn|kuch)$/.test(lm) ? '.05' : '.22'}) * max(uDay, vec3(.05, .06, .09))); float occl = ${n === 'metal' ? '.85 * clamp(dot(lightMapIrradiance, vec3(.8)), .05, 1.)' : 'clamp(dot(lightMapIrradiance, vec3(.33)) * .55, .012, 1.)'};`,
+                `vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapTexel.rgb * uDay; ${ntx ? 'float nt = texture2D( lmN, vLightMapUv ).r; lightMapIrradiance += nt * nt * uLamp * vec3( 1., .74, .47 );' : ''} lightMapIrradiance *= ${LMAX.toFixed(1)} * lightMapIntensity; lightMapIrradiance = max(lightMapIrradiance, vec3(${/^(liv|cupn|kuch|vest)$/.test(lm) ? '.05' : '.22'}) * max(uDay, vec3(.05, .06, .09))); float occl = ${n === 'metal' ? '.85 * clamp(dot(lightMapIrradiance, vec3(.8)), .05, 1.)' : 'clamp(dot(lightMapIrradiance, vec3(.33)) * .55, .012, 1.)'};`,
               )
               .replace('iblIrradiance += getIBLIrradiance( geometryNormal );', ''),
           )
@@ -875,11 +877,13 @@ function mat(n, lm, extra = '') {
               ? '\nreflectedLight.indirectSpecular *= diffuseColor.rgb * 1.6; reflectedLight.directSpecular *= diffuseColor.rgb * 3.2; reflectedLight.indirectSpecular = min(reflectedLight.indirectSpecular, vec3(.35)); reflectedLight.directSpecular = min(reflectedLight.directSpecular, vec3(.5));'
               : ''),
         );
-    if (lm === 'liv' || lm === 'kuch') {
+    if (/^(liv|kuch|vest)$/.test(lm)) {
       const [bA, bB, bC] =
         lm === 'liv'
           ? ['2.05, -.07, 17.', '-4.6, -2.52, 11.12', '-1.2, -1.27, 14.6']
-          : ['5.4, -.07, 17.', '2.17, -2.52, 13.72', '3.55, -1.27, 15.6'];
+          : lm === 'kuch'
+            ? ['5.4, -.07, 17.', '2.17, -2.52, 13.72', '3.55, -1.27, 15.6']
+            : ['4.4, -.07, 13.6', '2.17, -2.52, 11.12', '3.3, -1.27, 12.4'];
       s.fragmentShader = s.fragmentShader.replace(
         '#include <envmap_physical_pars_fragment>',
         THREE.ShaderChunk.envmap_physical_pars_fragment.replace(
@@ -1003,7 +1007,7 @@ function mat(n, lm, extra = '') {
   }
   m.customProgramCacheKey = () =>
     (/^(asph|slab|kgnd|tgnd)$/.test(n) ? n : /^fac/.test(n) ? 'fac' : '') +
-    (lm === 'liv' ? 'V' : lm === 'kuch' ? 'K' : '') +
+    (lm === 'liv' ? 'V' : lm === 'kuch' ? 'K' : lm === 'vest' ? 'H' : '') +
     (lm ? 'L' + (n === 'metal') + !!LME[lm] + /gard|strt/.test(lm) + !!ntx + dt : 'd' + dt) +
     (wrap || '') +
     (hair || '') +
@@ -6631,6 +6635,63 @@ async function mkKit() {
   // z pôvodného prízemia vyhodí starú kuchyňu
   triCut(HM.down, (x, y, z) => x > 2.06 && x < 5.43 && y > -17.13 && y < -13.7 && z > -2.56 && z < -0.04);
 }
+// ---- nová chodba pri vchode (?oldves = stará): objekt vest má vlastnú svetelnú mapu pre deň aj noc
+async function mkVes() {
+  if (!HM.kit || Q.has('oldves')) return;
+  const X = {},
+    F = ['flr', 'flr_n', 'flr_r', 'wpp', 'wpp_n', 'mat', 'pap', 'mir', 'mir_r', 'mir_m'].map((n) => `ht_${n}.jpg`);
+  F.push('k_lin.jpg', 'k_lin_n.jpg', 'k_crd.jpg');
+  const [{ h, g1, tx }, pb] = await Promise.all([
+    loadPack('vest', 1099244, ['lm_vest', 'lm_vest_n']),
+    binary('probev.json', 137312),
+    ...F.map(async (n) => (X[n] = await tex(n, !/_[nrm]\.jpg$/.test(n)))),
+  ]);
+  Object.assign(T, tx);
+  envs[61] = mkEnv(pb, 0);
+  const t = (n, nr, roughness, o) => ({
+      map: X[n + '.jpg'],
+      normalMap: nr ? X[nr + '.jpg'] : null,
+      roughnessMap: X[n + '_r.jpg'] || null,
+      roughness,
+      ...o,
+    }),
+    c = (color, roughness, metalness = 0) => ({ color, roughness, metalness }),
+    l = (color) => t('k_lin', 'k_lin_n', 0.95, { color, side: 2 });
+  Object.assign(defs, {
+    ht_flr: t('ht_flr', 'ht_flr_n', 1),
+    ht_wpp: t('ht_wpp', 'ht_wpp_n', 0.92),
+    ht_mat: t('ht_mat', null, 1),
+    ht_pap: t('ht_pap', null, 0.8, { side: 2 }),
+    ht_mir: t('ht_mir', null, 1, { metalness: 1, metalnessMap: X['ht_mir_m.jpg'] }),
+    lv_wak: { ...defs.lv_wal, color: 0xd6cec2 },
+    k_crd2: t('k_crd', null, 0.95),
+    ht_c1: l(0x2b3340),
+    ht_c2: l(0xb8862e),
+    ht_c3: l(0x7a2f2c),
+    ht_c4: l(0x4b5238),
+    ht_c5: l(0x8a7358),
+    ht_c6: l(0xc47a8a),
+    ht_lt1: c(0x2a1d14, 0.42),
+    ht_lt2: c(0x6a3f22, 0.45),
+    ht_lt3: c(0x8e1f2a, 0.25),
+    ht_sol: c(0x1c1a18, 0.8),
+    ht_swh: c(0xd9d6cc, 0.55),
+    ht_blu: c(0x2f5fa0, 0.5),
+    ht_old: c(0x6f6252, 0.9),
+    ht_rad: c(0xc9c2ae, 0.45),
+    ht_ora: c(0xc8641e, 0.6),
+  });
+  const g0 = get;
+  get = g1;
+  const b = build(h.mesh[0], 'vest');
+  get = g0;
+  const o = new THREE.Mesh(...b);
+  o.visible = false;
+  W.add(o);
+  HM.vest = o;
+  HM.dnD.push(o);
+  triCut(HM.down, (x, y, z) => x > 2.06 && x < 4.54 && y > -13.63 && y < -11.0 && z > -2.56 && z < -0.04);
+}
 function loadHome() {
   return (HM.p ||= (async () => {
     await loadHouse();
@@ -6941,6 +7002,12 @@ function loadHome() {
         await mkKit();
       } catch (e) {
         console.warn(e); // ostane pôvodná kuchyňa
+      }
+    if (!LITE)
+      try {
+        await mkVes();
+      } catch (e) {
+        console.warn(e); // ostane pôvodná chodba
       }
     HM.ready = true;
     lightTick(0);
