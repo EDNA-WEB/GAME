@@ -4,7 +4,7 @@ Developed by Matúš Bereš
 Použité súčasti
 - three.js r170 (MIT), fflate (MIT), Electron (MIT) a Chromium (súbor LICENSES.chromium.html)
 - postavy: MakeHuman (export CC0)
-- textúry ulice, domov, obývačky, komory, kuchyne a chodby: Poly Haven a ambientCG (CC0)
+- textúry ulice, domov, obývačky, komory, kuchyne, chodby a Kelkovej izby: Poly Haven a ambientCG (CC0)
 - stromy a listy: ez-tree, Dan Greenheck (MIT)
 - auto: "Generic Sedan Car", Márcio Meireles (MMC Works), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/),
   https://sketchfab.com/3d-models/generic-sedan-car-58c33766470d46e7b2aed542650494e5, upravené pre hru (zjednodušené, prefarbené, ŠPZ)
