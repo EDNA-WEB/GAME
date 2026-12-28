@@ -362,7 +362,10 @@ function auMat(col, env, envRef, sun, gl, pl, W) {
         .replace(
           '#include <map_fragment>',
           gl
-            ? 'kR=.05;kM=0.;kC=0.;kA=1.;diffuseColor=vec4(vec3(.006,.007,.008),mix(.12,.86,vQ.z));'
+            ? `kR=.065;kM=0.;kC=0.;kA=1.;
+  float tint=smoothstep(.88,1.48,vO.z);
+  diffuseColor=vec4(vec3(.006,.013,.016),mix(.12,.86,vQ.z));
+  diffuseColor.a+=tint*(1.-diffuseColor.a)*.24;`
             : `kR=vQ.x;kM=vQ.y;kA=vQ.w;kC=step(vQ.x,.2)*(1.-vQ.y);
   if(vQ.z>.75){vec3 t=texture2D(uP,vU).rgb;float k=smoothstep(.35,.65,t.g);kA=t.r;kC=k;kM=.45*k;kR=mix(.5,.36,k);
     ${
@@ -373,7 +376,13 @@ function auMat(col, env, envRef, sun, gl, pl, W) {
     diffuseColor.rgb=mix(vec3(.012)+t.b*t.b*.05,diffuseColor.rgb*.8,k)*mix(.7,1.,smoothstep(.2,.5,vO.z+.02*sin(vO.x*9.+vO.y*7.)));}
   else if(vQ.z>.57){kA*=.9;kC=1.;kM=.45;kR=.36;diffuseColor.rgb*=.8*mix(.7,1.,smoothstep(.2,.5,vO.z+.02*sin(vO.x*9.+vO.y*7.)));}
   else if(vQ.z>.25){vec3 t=texture2D(uPl,vU).rgb;diffuseColor.rgb=t*t;}
-  else diffuseColor.rgb=vC;`,
+  else diffuseColor.rgb=vC;
+  // Jemný cestný prach na spodku lakovaných panelov, čistejší lak pri streche.
+  if(vQ.z>.57){
+    float dust=(1.-smoothstep(.16,.58,vO.z+.025*sin(13.*vO.x+7.*vO.y)))*kC;
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.12,.095,.07),.19*dust);
+    kR+=.23*dust;kC*=1.-.56*dust;
+  }`,
         )
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=kR;')
         .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=kM;')
