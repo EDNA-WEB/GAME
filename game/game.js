@@ -4416,6 +4416,7 @@ $('act').onclick = () => {
   else if (s === 'over') reset();
 };
 $('skip').onclick = () => {
+  if (G.st === 'townOpening') return townOpeningEnd();
   if (G.st === 'intro') {
     $('fade').classList.add('on');
     return endIntro();
@@ -12736,7 +12737,8 @@ function camera(dt) {
   }
   const s = G.st,
     asp = cam.aspect;
-  if (s === 'walk' || s === 'inv' || (s === 'act' && G.ac.fol)) {
+  if (s === 'townOpening') townOpeningCamera(G.t);
+  else if (s === 'walk' || s === 'inv' || (s === 'act' && G.ac.fol)) {
     if (cutK !== 'walk') {
       cutK = 'walk';
       G.momc = G.momc2 = 0;
@@ -13061,7 +13063,10 @@ function tick(dt) {
     br = 0,
     dK = G.made ? D2 : D1;
   if (s === 'menu') menuTick(dt);
-  else if (s === 'intro') introTick(dt);
+  else if (s === 'townOpening') {
+    sample('idle', t % 5, P1, TR);
+    if (t >= 9) townOpeningEnd();
+  } else if (s === 'intro') introTick(dt);
   else if (s === 'fight') fightTick(dt);
   else if (s === 'sling') slingTick(dt);
   else if (s === 'mk') mkTick(dt);
@@ -14517,7 +14522,7 @@ function startNew() {
     dress(true);
     if (c) store('mr_save', c);
     lockM();
-    townGo().finally(() => (WT.bk = 0));
+    townGo(undefined, true).finally(() => (WT.bk = 0));
   };
 }
 {
@@ -35637,7 +35642,36 @@ addEventListener(
 );
 $('map').addEventListener('click', () => WT.on && mapOpen(1));
 // ---- vstup a odchod
-async function townGo(at_) {
+// Film pri ručnom vstupe do voľnej hry. Kamera používa miestne súradnice domu.
+function townOpeningCamera(t) {
+  const z = floorZ(TR.x, TR.y);
+  if (t < 3) {
+    const u = ss(0, 1, t / 3);
+    toW(12.6 - u, -13 - 3 * u, z + 4.8 - 2 * u, cp);
+    toW(14, -23 - 2 * u, z + 0.6, cl);
+    cf = 46;
+  } else if (t < 6) {
+    const u = ss(0, 1, (t - 3) / 3);
+    toW(13.6 - 1.4 * u, -22.6 - 1.8 * u, z + 0.49 + 0.43 * u, cp);
+    toW(15.15, -26.1, z + 0.7, cl);
+    cf = 41;
+  } else {
+    const u = ss(0, 1, (t - 6) / 3);
+    toW(TR.x + 0.85 - 0.6 * u, TR.y - 2.6 + u, z + 0.65 + 0.35 * u, cp);
+    toW(TR.x, TR.y, z + 0.89, cl);
+    cf = 39;
+  }
+  cam.position.copy(cp);
+}
+
+function townOpeningEnd() {
+  if (G.st !== 'townOpening') return;
+  cutK = null;
+  go('walk', 0);
+  townGreeting();
+}
+
+async function townGo(at_, opening = false) {
   $('fade').classList.add('on');
   say('Loading Blackwood...', 12);
   try {
@@ -35678,7 +35712,15 @@ async function townGo(at_) {
   } catch {}
   say('', 0.1);
   $('fade').classList.remove('on');
+  if (opening && WT.on && G.st === 'walk' && WT.fr === 'home') {
+    go('townOpening', 0);
+    title_('Blackwood', 'Free roam');
+    return;
+  }
   title_('Blackwood', 'Free roam');
+  townGreeting();
+}
+function townGreeting() {
   setTimeout(() => WT.on && kid('A whole town. And everybody in it is taller than me.'), TEST ? 5 : 1500);
   setTimeout(
     () => WT.on && !VO.on.kid && subt(PCM.on ? 'M: map · tap the small map to open it' : 'Tap the small map to open it', 4),
@@ -58685,7 +58727,7 @@ const skOn = () =>
   !CE.sa &&
   $('ask').hidden &&
   cewH() &&
-  (G.st === 'intro' || G.st === 'wake' || (G.st === 'film' && !$('skip2').hidden && (!!FM_.S || !!CE.busy)));
+  (G.st === 'townOpening' || G.st === 'intro' || G.st === 'wake' || (G.st === 'film' && !$('skip2').hidden && (!!FM_.S || !!CE.busy)));
 function skTick(dt) {
   const o = skOn(),
     e = SKH.e;
@@ -58694,7 +58736,7 @@ function skTick(dt) {
     SKH.k = 0;
     if (o) e.querySelector('small').textContent = PCM.on ? 'Hold Space or click' : 'Hold';
   }
-  document.body.classList.toggle('skh', G.st === 'intro' || G.st === 'wake');
+  document.body.classList.toggle('skh', G.st === 'townOpening' || G.st === 'intro' || G.st === 'wake');
   const d = o && (SKH.p || SKH.key);
   if (!o) SKH.k = 0;
   SKH.k = clamp(SKH.k + (d ? dt / SKT : -dt * 2.4));
@@ -58713,7 +58755,7 @@ function skTick(dt) {
   $('skb').className = CE.sa ? 'on' : '';
 }
 function skGo() {
-  if (G.st === 'intro' || G.st === 'wake') return $('skip').click();
+  if (G.st === 'townOpening' || G.st === 'intro' || G.st === 'wake') return $('skip').click();
   if (FM_.S) {
     FM_.i = 99;
     FM_.t0 = -1e9;
