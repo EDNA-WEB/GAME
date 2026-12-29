@@ -36,3 +36,12 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 - [Claude] 0.32: oprava New game (vlastné okno namiesto confirm), prehliadka domu s vysvetlivkami v kapitole 1 (`tourTick`, `TORZ`), nové vety v `game/a/voice_x.json`.
 - [Claude] 0.31: nová obývačka, tlačidlá pozícií v menu.
 - 0.30: nemocnica, kino, knižnica, garáž.
+
+## Tón hry od kapitoly 7 (pokyn majiteľa, 29. 12. 2026)
+
+- Od kapitoly 7 je hra temnejšia a dialógy tiež. Kapitoly 1 až 6 sa nemenia.
+- Edward: kratšie vety, menej vtipov, suchá a trpká irónia. Častejšie mlčí. Zoznam ľudí zo skrine sa vracia.
+- Dospelí: chladní a pokojní, nie karikatúry. Vyhrážka potichu je horšia ako krik.
+- Humor ostáva, ale čierny a zriedkavý, nikdy hneď po ťažkej scéne.
+- Obraz a zvuk: viac večera, dažďa a tieňov, menej hudby, viac ticha.
+- Stále platí: žiadne krváky, bitie dieťaťa nikdy v zábere, nič sexuálne.
