@@ -17,7 +17,7 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 ## Vhodné pre Claude (3D, svetlo, hlasy)
 - [ ] Interiéry: hasičská stanica, súd, noviny The Gazette, pohrebníctvo, benzínka, motel, detský domov, polepšovňa, stará plaváreň, továreň na hračky, lodenica, rádiová veža, príves, dom Waltera Greya, dom starej pani, štadión.
 - [ ] Misia maliar (majiteľ ju plánuje, nadviaže na červenú farbu zo šrotoviska).
-- [ ] Kapitola 4 „Štart".
+- [ ] Kapitola 6 „Small Victories": časť 2 (písomka, telocvik, obed) a časť 3 (Frank, nemocnica, pivnica, šrotovisko). Časť 1 je hotová (0.58).
 - [ ] Android verzia.
 
 ## Pred vydaním
