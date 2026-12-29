@@ -39,9 +39,8 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 
 ## Tón hry od kapitoly 7 (pokyn majiteľa, 29. 12. 2026)
 
-- Od kapitoly 7 je hra temnejšia a dialógy tiež. Kapitoly 1 až 6 sa nemenia.
-- Edward: kratšie vety, menej vtipov, suchá a trpká irónia. Častejšie mlčí. Zoznam ľudí zo skrine sa vracia.
-- Dospelí: chladní a pokojní, nie karikatúry. Vyhrážka potichu je horšia ako krik.
-- Humor ostáva, ale čierny a zriedkavý, nikdy hneď po ťažkej scéne.
-- Obraz a zvuk: viac večera, dažďa a tieňov, menej hudby, viac ticha.
+- Temnejšia je ATMOSFÉRA. Humor aj rozprávanie ostávajú ako doteraz: Edward hovorí rovnako veľa, je ironický a vtipkuje.
+- Atmosféra: viac večera, dažďa, hmly a tieňov, tlmenejšie farby, temnejšia hudba a zvuky, vážnejšie situácie a následky.
+- Dialógy sedia k temnejším situáciám, ale nestrácajú vtip.
+- Kapitoly 1 až 6 sa nemenia.
 - Stále platí: žiadne krváky, bitie dieťaťa nikdy v zábere, nič sexuálne.
