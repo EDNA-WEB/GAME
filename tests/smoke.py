@@ -3,6 +3,10 @@
 python3 tests/smoke.py            všetko (niekoľko minút)
 python3 tests/smoke.py home hos   len vybrané miesta
 """
+import json as _j, os as _o
+_v = _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '../game/a/voice_x.json')))
+_z = [k for k, q in _v.items() if len(q) < 2 or not q[1]]
+assert not _z, f'{len(_z)} viet bez zvuku, spusti tools/build/edward_voice_x.py: {_z[:3]}'
 import os
 import subprocess
 import sys
