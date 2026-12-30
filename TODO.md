@@ -18,6 +18,7 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 - [ ] Interiéry: hasičská stanica, súd, noviny The Gazette, pohrebníctvo, benzínka, motel, detský domov, polepšovňa, stará plaváreň, továreň na hračky, lodenica, rádiová veža, príves, dom Waltera Greya, dom starej pani, štadión.
 - [ ] Misia maliar (majiteľ ju plánuje, nadviaže na červenú farbu zo šrotoviska).
 - [ ] Kapitola 8: scenár čaká od majiteľa. Kapitola 7 „Who Is Crazy Here" je hotová (0.62 až 0.64).
+- [ ] [Claude] Nová mapa (M): návrh je v `docs/navrh-mapa/`. Zapracovať až spolu s kapitolou 8, po schválení farby majiteľom.
 - [ ] Android verzia.
 
 ## Pred vydaním
