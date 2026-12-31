@@ -17,7 +17,7 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 ## Vhodné pre Claude (3D, svetlo, hlasy)
 - [ ] Interiéry: hasičská stanica, súd, noviny The Gazette, pohrebníctvo, benzínka, motel, detský domov, polepšovňa, stará plaváreň, továreň na hračky, lodenica, rádiová veža, príves, dom Waltera Greya, dom starej pani, štadión.
 - [ ] Misia maliar (majiteľ ju plánuje, nadviaže na červenú farbu zo šrotoviska).
-- [x] Kapitola 8: scenár čaká od majiteľa. Kapitola 7 „Who Is Crazy Here" je hotová (0.62 až 0.64). Hotové v 0.66 (kroky G.c4 119 až 130).
+- [x] Kapitola 8. Kapitola 7 „Who Is Crazy Here" je hotová (0.62 až 0.64). Hotové v 0.66 (kroky G.c4 119 až 130).
 - [x] [Claude] Nová mapa (M): v hre od 0.66 (tmavá), podklad `game/a/map_dark.jpg`, vyrába ho `tools/build/mapimg2.py`
 - [ ] Android verzia.
 
@@ -45,3 +45,4 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 - Dialógy sedia k temnejším situáciám, ale nestrácajú vtip.
 - Kapitoly 1 až 6 sa nemenia.
 - Stále platí: žiadne krváky, bitie dieťaťa nikdy v zábere, nič sexuálne.
+- [ ] Kapitola 9: scenár čaká od majiteľa.
