@@ -18,6 +18,8 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 - [ ] Interiéry: hasičská stanica, súd, noviny The Gazette, pohrebníctvo, benzínka, motel, detský domov, polepšovňa, stará plaváreň, továreň na hračky, lodenica, rádiová veža, príves, dom Waltera Greya, dom starej pani, štadión.
 - [ ] Misia maliar (majiteľ ju plánuje, nadviaže na červenú farbu zo šrotoviska).
 - [x] Kapitola 8. Kapitola 7 „Who Is Crazy Here" je hotová (0.62 až 0.64). Hotové v 0.66 (kroky G.c4 119 až 130), záver v 0.67 (130 až 133). Nová trieda (objekt trie) v 0.68.
+- [x] Kapitola 9 „Suspicion“ v 0.69 (kroky G.c4 133 až 145): autobus č. 9, útulok, dom pani Millerovej (`PLS.mil`), výbuch, šrotovisko, biela dodávka. Frank a Trevor sa po kapitole 8 neobjavia, Maya je od kroku 145 preč.
+- [ ] [Claude] Kapitola 10 „Obvyklí podozriví“ (detektív Richard Matthews, 20+ minút), začína na G.c4 = 145.
 - [x] [Claude] Nová mapa (M): v hre od 0.66 (tmavá), podklad `game/a/map_dark.jpg`, vyrába ho `tools/build/mapimg2.py`
 - [ ] Android verzia.
 
