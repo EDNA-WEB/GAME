@@ -57,7 +57,7 @@ const lastSlot = Number(store('mr_slot'));
 if (lastSlot === 2 || lastSlot === 3) slot = lastSlot;
 // Ak hra naposledy skončila pádom (telefónu došla pamäť), spustí sa v najľahšom režime.
 // Vo Windows verzii až po dvoch pádoch za sebou; málo pamäte tam znamená len menšie textúry (SMALL), nie starú grafiku.
-const VER = '0.69',
+const VER = '0.70',
   APP = !!window.MR_APP || Q.has('app'),
   CRASH = store('mr_run') === '1' ? +(store('mr_cr') || 0) + 1 : 0,
   SAFE = Q.has('safe') || CRASH >= (APP ? 2 : 1),
@@ -3386,6 +3386,316 @@ const CSD = {
     'Maya? Her bed is made. Her pink pen is here. She is not.': 'Mayo? Postel má ustlanou. Růžové pero je tady. Ona ne.',
     'Maya! Not here either. Only the wind.': 'Mayo! Tady taky ne. Jenom vítr.',
     'Her dolls. On the floor. She never leaves them on the floor.': 'Její panenky. Na zemi. Nikdy je nenechává na zemi.',
+    'Too much. The carpet has had more coffee than I have.': 'Moc. Ten koberec už měl víc kávy než já.',
+    'Mrs Butters. Mr Butters. Richard Matthews, police. When did you see him last?':
+      'Paní Buttersová. Pane Buttersi. Richard Matthews, policie. Kdy jste ho viděli naposledy?',
+    'Not a thing?': 'Vůbec nic?',
+    'I can count them from here, sir.': 'Já je odsud spočítám, pane.',
+    'They always are. Until you ask the neighbours.': 'To jsou vždycky. Dokud se nezeptáte sousedů.',
+    'You always are. That is not a role, Stone. That is your face.': 'To jsi pokaždé. To není role, Stone. To je tvůj obličej.',
+    'Walter Grey. Toy maker. We found a piece of a sweatshirt in your basement, red hair, and a tube of blood.':
+      'Walter Grey. Výrobce hraček. Ve vašem sklepě jsme našli kus mikiny, zrzavé vlasy a zkumavku s krví.',
+    'He is guilty of many things. But not of this one.': 'Je vinný ve spoustě věcí. Ale v téhle ne.',
+    'Then the television can arrest him.': 'Tak ať ho zatkne televize.',
+    'I want to look at your crane.': 'Chci se podívat na váš jeřáb.',
+    'On Monday night it was not. Your neighbours heard it at two in the morning.':
+      'V pondělí v noci rozbitý nebyl. Sousedi ho slyšeli ve dvě ráno.',
+    'Go and have a smoke, Bruno. A long one.': 'Běžte si zakouřit, Bruno. Na dlouho.',
+    'Trevor on Wednesday. Frank today. Two funerals in one school, in one week.':
+      'Trevor ve středu. Frank dneska. Dva pohřby v jedné škole za jeden týden.',
+    'And the twelfth?': 'A ten dvanáctý?',
+    'Which boy?': 'Který kluk?',
+    'The neighbours always say gas.': 'Sousedi vždycky říkají plyn.',
+    'Everybody in this case is so polite, Hayes. It makes my skin crawl.':
+      'V tomhle případu jsou všichni tak slušní, Hayesová. Až mi z toho běhá mráz po zádech.',
+    'No. I am going to look at my board.': 'Ne. Jdu se podívat na svou nástěnku.',
+    'No runaway. No ransom note. No broken window. Somebody came for him, and only for him.':
+      'Žádný útěk. Žádné výkupné. Žádné rozbité okno. Někdo si přišel pro něj, a jenom pro něj.',
+    'This was not a madman. This was a plan.': 'Tohle nebyl šílenec. Tohle byl plán.',
+    'Who says?': 'Kdo to říká?',
+    'I have done this for twenty-two years. The worst part is always the same. It is the doorbell.':
+      'Dělám to dvaadvacet let. Nejhorší je pořád to samé. Zvonek u dveří.',
+    'A boy steals from the lab. A boy gives away his lunch. A boy dies on a toilet.':
+      'Kluk krade v laboratoři. Kluk rozdává oběd. Kluk umře na záchodě.',
+    'And the boiler room is right under my feet.': 'A kotelna je přímo pod mýma nohama.',
+    'Micky. Trevor. Frank. Three accidents would be bad luck.': 'Micky. Trevor. Frank. Tři nehody by byla smůla.',
+    'Three accidents in four days is somebody with a list.': 'Tři nehody za čtyři dny, to je někdo se seznamem.',
+    'He turned on the gas, walked forty metres and made a phone call. And then he said something. They always say something.':
+      'Pustil plyn, odešel čtyřicet metrů a zavolal. A pak něco řekl. Vždycky něco řeknou.',
+    'A phone call leaves a number.': 'Telefonát po sobě nechá číslo.',
+    'Tuesday, eleven thirty-one in the evening. Tape forty.': 'Úterý, jedenáct třicet jedna večer. Páska čtyřicet.',
+    'Forty-six. With that voice I would sue my doctor.': 'Čtyřicet šest. S takovým hlasem bych žaloval doktora.',
+    'That is a child. And he knew what was in that basement before we did.': 'To je dítě. A vědělo, co je v tom sklepě, dřív než my.',
+    'Where do you get blood, oil and paint in one drop?': 'Kde se v jedné kapce potká krev, olej a lak?',
+    'In a very small car. Get me the scrapyard.': 'Ve velmi malém autě. Sežeňte mi šrotoviště.',
+    'Matthews.': 'Matthews.',
+    'I heard about the fire, Father. A candle, they say.': 'Slyšel jsem o tom požáru, otče. Prý svíčka.',
+    'Does the devil have a name?': 'Má ten ďábel jméno?',
+    'Two hundred people saw it, Father. They all say it was an accident.':
+      'Vidělo to dvě stě lidí, otče. Všichni říkají, že to byla nehoda.',
+    'Get well soon, Father.': 'Brzy se uzdravte, otče.',
+    'A priest who sees the devil. I would laugh, if it was the only thing on fire this week.':
+      'Kněz, který vidí ďábla. Smál bych se, kdyby to bylo to jediné, co tenhle týden hořelo.',
+    'Nine seconds. That is how long she had.': 'Devět vteřin. Tak dlouho měla.',
+    'The same number.': 'To samé číslo.',
+    'On Tuesday he gave us Walter Grey. On Saturday he called an old lady, and her house flew over the street.':
+      'V úterý nám dal Waltera Greye. V sobotu zavolal staré paní a její dům přeletěl ulici.',
+    'Prepaid. No name. Of course.': 'Předplacená karta. Beze jména. Jak jinak.',
+    'Photos. String. And a person who still believes that things make sense.':
+      'Fotky. Provázek. A člověk, který ještě věří, že věci dávají smysl.',
+    'A child on the phone. A child on the crane. A child on the carpet.': 'Dítě v telefonu. Dítě na jeřábu. Dítě na koberci.',
+    'I hope you are right, Stone. I really do.': 'Doufám, že máš pravdu, Stone. Opravdu.',
+    'They all knew the same school. And somebody in that school knew all of them.':
+      'Všichni znali stejnou školu. A někdo v té škole znal je všechny.',
+    'Give me until Sunday.': 'Dejte mi čas do neděle.',
+    'Nothing, I hope. But he does not like to wait.': 'Doufám, že nic. Ale on nerad čeká.',
+    'Everybody is up here. The dead ones, the loud ones and the stupid ones. So who is missing?':
+      'Jsou tady všichni. Mrtví, hluční i hloupí. Tak kdo tu chybí?',
+    'One boy. Every line goes to one boy. Now give him a face.': 'Jeden kluk. Každá čára vede k jednomu klukovi. Teď mu dát tvář.',
+    'Micky beat him. Trevor stole his lunch. Frank laughed at him. The priest burned. The old lady tripped him in the street.':
+      'Micky ho mlátil. Trevor mu kradl oběd. Frank se mu smál. Kněz hořel. Stará paní mu na ulici podrazila nohy.',
+    'He is small. He is polite. He wears thirty-six.': 'Je malý. Je slušný. Nosí šestatřicítky.',
+    'No. He is a child, Richard. Go home.': 'Ne. Je to dítě, Richarde. Běž domů.',
+    'The address.': 'Adresu.',
+    'Of course he is.': 'No jistě.',
+    'Boys go missing every week. They come back when they are hungry.': 'Kluci se ztrácejí každý týden. Vrátí se, když mají hlad.',
+    'A boy who steals a car, but leaves before breakfast. That does not happen.':
+      'Kluk, co ukradne auto, ale odejde před snídaní. To se nestává.',
+    'I had one sip. It was the best part of the week.': 'Dal jsem si jeden doušek. Nejlepší chvíle celého týdne.',
+    'Half a cup is for half a detective.': 'Půl hrnku je pro půlku detektiva.',
+    'It tastes like coffee. In this building that is suspicious.': 'Chutná to jako káva. V téhle budově je to podezřelé.',
+    'It tastes like a wet newspaper. Perfect.': 'Chutná to jako mokré noviny. Dokonalé.',
+    'At ten. I turned off his lamp. He hates it when I do that.': 'V deset. Zhasla jsem mu lampičku. Nesnáší, když to dělám.',
+    'I was here all night. In my chair. I did not hear a thing.': 'Byl jsem tady celou noc. V křesle. Nic jsem neslyšel.',
+    'I had a beer.': 'Dal jsem si pivo.',
+    'Please, find him. He is a good boy.': 'Prosím, najděte ho. Je to hodný kluk.',
+    'I will be the bad one.': 'Já budu ten zlý.',
+    'I want to go home.': 'Chci jít domů.',
+    'The chief has already told the television.': 'Náčelník už to řekl televizi.',
+    'Agatha Miller. The new school psychologist. The neighbours say gas.':
+      'Agatha Millerová. Nová školní psycholožka. Sousedi říkají, že plyn.',
+    'One of them saw a boy at her door. In a hood. He said good morning. Very polite.':
+      'Jeden z nich viděl u jejích dveří kluka. V kapuci. Řekl dobré ráno. Velmi slušně.',
+    'We caught him with a stolen catalytic converter. He was hugging it.': 'Chytili jsme ho s kradeným katalyzátorem. Objímal ho.',
+    'I am a businessman.': 'Jsem obchodník.',
+    'A kid in a hood. Again. You are not going to say it, are you?': 'Kluk v kapuci. Zase. Ty to neřekneš, že ne?',
+    'Detective? Somebody called about the boy. He says: look in the basement of Walter Grey.':
+      'Detektive? Někdo volal kvůli tomu klukovi. Říká: podívejte se do sklepa Waltera Greye.',
+    'He hung up. He said he was forty-six.': 'Zavěsil. Prý mu je čtyřicet šest.',
+    'Detective? The lab called. The tube. It is not only blood. There is engine oil in it, and red car paint.':
+      'Detektive? Volali z laboratoře. Ta zkumavka. Není v ní jenom krev. Je tam motorový olej a červený autolak.',
+    'In a car?': 'V autě?',
+    'Detective. This is Father Kunda. I am calling from the hospital. I can only move one arm.':
+      'Detektive. Tady otec Kunda. Volám z nemocnice. Hýbu jenom jednou rukou.',
+    'It was no candle. It was the devil. The devil was holding a candle!': 'To nebyla svíčka. To byl ďábel. Ďábel tu svíčku držel!',
+    'Edward. He was my altar boy for eleven minutes. He has very tidy hair.':
+      'Edward. Byl mým ministrantem jedenáct minut. Má velmi úhledné vlasy.',
+    'He looked at me and said: he went first. What does that mean, detective? Who goes second?':
+      'Podíval se na mě a řekl: on šel první. Co to znamená, detektive? Kdo půjde druhý?',
+    'Matthews! Leave the paper. We have Bruno from the scrapyard. You are going to love this.':
+      'Matthewsi! Nech ty papíry. Máme Bruna ze šrotoviště. Tohle se ti bude líbit.',
+    'A kid? Go home, Matthews. Sleep. Eat something green.': 'Dítě? Běž domů, Matthewsi. Vyspi se. Sněz něco zeleného.',
+    'Detective! It is the school. There was an explosion. Everybody is out. Almost everybody.':
+      'Detektive! Ta škola. Byl tam výbuch. Všichni jsou venku. Skoro všichni.',
+    'Richard. The boiler was old. The boy ate too much. The boy with the car is a tragedy. Close it.':
+      'Richarde. Kotel byl starý. Kluk moc jedl. Ten s autem, to je tragédie. Uzavři to.',
+    'What happens on Sunday?': 'Co bude v neděli?',
+    'Detective? A girl is missing. Somebody pulled her into a white van. Her brother ran after it.':
+      'Detektive? Pohřešuje se holčička. Někdo ji vtáhl do bílé dodávky. Bratr za ní běžel.',
+    'Six Oak Lane. The girl is called Maya. The brother is Edward.': 'Oak Lane šest. Holčička se jmenuje Maya. Bratr je Edward.',
+    'Put the coffee down, Richard. A boy is missing.': 'Polož to kafe, Richarde. Pohřešuje se kluk.',
+    'Micky Butters. He went to bed at ten. At five his bed was empty. And so was the garage.':
+      'Micky Butters. V deset šel spát. V pět byla postel prázdná. A garáž taky.',
+    'Find him. Before the television does.': 'Najdi ho. Dřív než televize.',
+    'Five in the morning. It is raining. And I still have not had a coffee.': 'Pět ráno. Prší. A já ještě neměl kávu.',
+    'One phone call, and we had a killer in twenty minutes. Nobody is that lucky.':
+      'Jeden telefonát a za dvacet minut jsme měli vraha. Takové štěstí nemá nikdo.',
+    'The firemen wrote "old boiler". They write that every time. It saves ink.':
+      'Hasiči napsali „starý kotel“. To píšou pokaždé. Šetří inkoust.',
+    'She was answering the phone. So somebody was calling.': 'Zvedala telefon. Takže někdo volal.',
+    'A missing girl. So I have a reason to ring this bell. I wish I had only one.':
+      'Pohřešovaná holčička. Mám tedy důvod zazvonit. Kéž bych měl jenom jeden.',
+    'My name is Richard Matthews. Detective. Twenty-two years in the same coat.':
+      'Jmenuji se Richard Matthews. Detektiv. Dvaadvacet let ve stejném kabátě.',
+    'In this town I have found four bicycles, one cow, and a mayor who did not want to be found.':
+      'V tomhle městě jsem našel čtyři kola, jednu krávu a starostu, který nechtěl být nalezen.',
+    'My brother James signs papers at the Town Hall. I read them. Guess which of us has the bigger office.':
+      'Můj bratr James na radnici papíry podepisuje. Já je čtu. Hádejte, kdo z nás má větší kancelář.',
+    'I have knocked on a thousand doors. I have never hoped that nobody was home.':
+      'Zaklepal jsem na tisíc dveří. Nikdy jsem nedoufal, že nikdo nebude doma.',
+    'Good evening, son. Richard Matthews, police. I am here because of your sister.':
+      'Dobrý večer, synku. Richard Matthews, policie. Jsem tu kvůli tvé sestře.',
+    'You ran after the van. I would like to know everything you saw.': 'Běžel jsi za tou dodávkou. Rád bych věděl všechno, co jsi viděl.',
+    'Thirty-six.': 'Šestatřicet.',
+    'I saw everything, sir. Please, come in. Mind your hat.': 'Viděl jsem všechno, pane. Prosím, pojďte dál. Pozor na klobouk.',
+    'The crane is broken.': 'Jeřáb je rozbitý.',
+    'On Monday night I was asleep. I have a certificate for that.': 'V pondělí v noci jsem spal. Mám na to potvrzení.',
+    'He ate eleven burgers, sweetie. I counted. I always count.': 'Snědl jedenáct hamburgerů, zlatíčko. Počítala jsem. Vždycky počítám.',
+    'I did not give him a twelfth. Some boy did. He got up and gave him his own. For free!':
+      'Dvanáctý jsem mu nedala. Nějaký kluk ano. Vstal a dal mu svůj. Zadarmo!',
+    'In this school! Somebody giving food away! I nearly cried.': 'V téhle škole! Někdo rozdává jídlo! Málem jsem brečela.',
+    'I look at trays, sweetie. Not at faces.': 'Já koukám na tácy, zlatíčko. Ne na obličeje.',
+    'Not broken. Picked. Fresh scratches, and all of them on the outside.':
+      'Není vypáčený. Je odemčený šperhákem. Čerstvé škrábance, a všechny zvenku.',
+    'And three broken picks on the mat. A professional needs one. This one was only stubborn.':
+      'A tři zlomené šperháky na rohožce. Profesionál potřebuje jeden. Tenhle byl jenom tvrdohlavý.',
+    'House key. Shed key. A coupon for a pizza. No car key.': 'Klíč od domu. Klíč od kůlny. Kupon na pizzu. Klíč od auta nikde.',
+    'He took the car, and he left the wallet. So this is not about money.': 'Vzal auto a peněženku nechal. Takže o peníze nejde.',
+    'Somebody walked through here in the dark. Small steps, one at a time.': 'Někdo tudy šel potmě. Malé kroky, jeden po druhém.',
+    'Two metres from a sleeping man. That is not courage. That is practice.': 'Dva metry od spícího chlapa. To není odvaha. To je cvik.',
+    'Mud. Size thirty-six. Micky wears forty-one, and his father has feet like a bus.':
+      'Bláto. Velikost třicet šest. Micky nosí jedenačtyřicítky a jeho táta má nohy jako autobus.',
+    'It points to the door, and it is deep. Somebody small was carrying something heavy.':
+      'Míří ke dveřím a je hluboká. Někdo malý nesl něco těžkého.',
+    'The blanket is on the floor. He did not get up. Somebody got him up.': 'Deka je na zemi. Nevstal sám. Někdo ho zvedl.',
+    'And his shoes are still here. Nobody runs away from home barefoot, in the rain.':
+      'A boty má pořád tady. Nikdo neutíká z domova bosý a v dešti.',
+    'A plastic cap. From a needle.': 'Plastová krytka. Z jehly.',
+    'The hospital reported a stolen bottle of Somnofol last week. One little shot, and an elephant sleeps.':
+      'Nemocnice minulý týden hlásila ukradenou lahvičku Somnofolu. Jedna malá injekce a slon spí.',
+    'So. Somebody small and patient, with a needle. I do not like this sentence.':
+      'Takže. Někdo malý a trpělivý, s jehlou. Tahle věta se mi nelíbí.',
+    "The Butters family car. Same tyres. Look at this line. He drove like a man who can't see over the wheel.":
+      'Rodinné auto Buttersových. Stejné pneumatiky. Koukněte na tu čáru. Řídil jako někdo, kdo nevidí přes volant.',
+    'Left, right, two bins and a fence. And then straight to the crane.': 'Vlevo, vpravo, dvě popelnice a plot. A pak rovnou k jeřábu.',
+    'The seat is pushed all the way forward. In this position my knees would be in my ears.':
+      'Sedačka je posunutá úplně dopředu. Takhle bych měl kolena v uších.',
+    'And there is a phone book on it. Somebody needed ten more centimetres.': 'A na ní telefonní seznam. Někomu chybělo deset centimetrů.',
+    'The lever is clean. Everything else here has never been clean.': 'Páka je čistá. Všechno ostatní tady nebylo čisté nikdy.',
+    'The same hand. The front door of that house, and this crane.': 'Stejná ruka. Vchodové dveře toho domu a tenhle jeřáb.',
+    'Four fingers. Short ones. My daughter had fingers like that. In the fourth grade.':
+      'Čtyři prsty. Krátké. Takové měla moje dcera. Ve čtvrté třídě.',
+    'A strip of yellow plastic. From a raincoat.': 'Proužek žlutého plastu. Z pláštěnky.',
+    'It rained on Monday night. Nobody who works here owns a raincoat. They own beer.':
+      'V pondělí v noci pršelo. Nikdo, kdo tu pracuje, nemá pláštěnku. Mají pivo.',
+    'Oil, red paint, and something I am not going to name. Here is my drop.':
+      'Olej, červený lak a něco, co nebudu jmenovat. Tady je ta moje kapka.',
+    'The licence plate is still readable. The rest I am not going to read.': 'Značka se ještě dá přečíst. Zbytek číst nebudu.',
+    'Hayes. Close the yard. And call the family. No. I will do it.': 'Hayesová. Zavřete to tady. A zavolejte rodině. Ne. Udělám to sám.',
+    'Nobody has cleaned this table. Respect, or laziness. In this school it is hard to say.':
+      'Nikdo ten stůl neuklidil. Úcta, nebo lenost. V téhle škole se to těžko pozná.',
+    'Under this bun is something that is not ketchup. Five drops. Maybe six.':
+      'Pod tou houskou je něco, co není kečup. Pět kapek. Možná šest.',
+    'He locked the door, and nobody missed him until the evening.': 'Zamkl se a do večera nikomu nechyběl.',
+    'The report says heart attack. The report was written by a man who wanted to go home.':
+      'Ve zprávě stojí infarkt. Tu zprávu psal člověk, který chtěl domů.',
+    'A glass dropper. There is a number on it. C, two, zero, one.': 'Skleněné kapátko. Je na něm číslo. C, dva, nula, jedna.',
+    'That is not a toilet number. That is the chemistry lab.': 'To není číslo záchodu. To je chemická laboratoř.',
+    '"To the person who took five bottles from my lab. Bring them back. No questions asked."':
+      '„Tomu, kdo mi vzal z laboratoře pět lahviček. Vraťte je. Nebudu se na nic ptát.“',
+    'I have questions.': 'Já se ptát budu.',
+    'The firemen say it burst. Pipes burst like this: ugly.': 'Hasiči říkají, že praskla. Trubky praskají takhle: ošklivě.',
+    'This one is straight. This one was sawn. Twenty strokes, maybe less.': 'Tahle je rovná. Tuhle někdo přeřízl. Dvacet tahů, možná míň.',
+    'A hacksaw. Back in its place, wiped clean. Everything else in this room is covered in soot.':
+      'Pilka na železo. Vrácená na místo, otřená. Všechno ostatní je tu od sazí.',
+    'Whoever did this was brought up well. Or was afraid of being shouted at.':
+      'Kdo to udělal, je dobře vychovaný. Nebo se bál, že na něj budou křičet.',
+    'His cap. Twenty years he cleaned up after other people.': 'Jeho čepice. Dvacet let uklízel po druhých.',
+    'They sent a boy with a brush. Then they sent him down here to see why the radiators were cold.':
+      'Poslali na něj kluka s kartáčem. A pak poslali jeho sem, podívat se, proč netopí topení.',
+    "Frank's notebook. Toilet paper. Bulbs. Toilet paper.": 'Frankův zápisník. Toaletní papír. Žárovky. Toaletní papír.',
+    '"Monday. E. was crying in the boiler room again. Told him to grow up. Told the principal. We laughed."':
+      '„Pondělí. E. zase brečel v kotelně. Řekl jsem mu, ať vyroste. Řekl jsem to řediteli. Smáli jsme se.“',
+    'E.': 'E.',
+    'It is amazing what people write down when they think nobody will read it.':
+      'Je úžasné, co si lidé zapíšou, když si myslí, že to nikdo nebude číst.',
+    'The stove. Four knobs are off, and the fifth is turned all the way.':
+      'Sporák. Čtyři knoflíky jsou zavřené a pátý je otočený na doraz.',
+    'The kettle was still in the cupboard. She was not making tea.': 'Konvice byla pořád ve skříňce. Čaj si nevařila.',
+    'The receiver is off the hook. She was answering when it happened.': 'Sluchátko je vyvěšené. Zrovna ho zvedala, když se to stalo.',
+    'An old telephone makes a small spark when it rings. One is enough.': 'Starý telefon udělá při zvonění malou jiskru. Jedna stačí.',
+    'Half a page. "To eject the disc, press the button marked eject."': 'Půlka stránky. „Pro vysunutí disku stiskněte tlačítko vysunout.“',
+    'Instructions for a DVD player. She did not have a DVD player. Somebody brought her this.':
+      'Návod na DVD přehrávač. DVD přehrávač neměla. Tohle jí někdo přinesl.',
+    'A biscuit tin. Rat poison, pink. And a jar of broken glass.': 'Plechovka od sušenek. Jed na krysy, růžový. A sklenice střepů.',
+    'Nine dogs died at the shelter since spring. She went there every Saturday. With sausages.':
+      'Od jara umřelo v útulku devět psů. Chodila tam každou sobotu. S klobásami.',
+    'So the school hired her to repair children.': 'Tak ji škola najala, aby opravovala děti.',
+    'Her cane. Forty metres from the house.': 'Její hůl. Čtyřicet metrů od domu.',
+    'And next to it two footprints. Side by side. Thirty-six.': 'A vedle dvě stopy. Jedna u druhé. Šestatřicet.',
+    'Somebody stood here, with the best view in the street. And waited.': 'Někdo tu stál, na nejlepším místě v ulici. A čekal.',
+    'A van stood here. A long time. There is a circle of cigarette ends, like around a tent.':
+      'Stála tu dodávka. Dlouho. Dokola samé nedopalky, jako kolem stanu.',
+    'Two days he watched this house. And I was looking at gas stoves.': 'Dva dny hlídal tenhle dům. A já se zatím díval na sporáky.',
+    'A red bicycle. Grass on the tyres. Ash on the saddle.': 'Červené kolo. Tráva na pneumatikách. Popel na sedle.',
+    'Many children have a red bicycle.': 'Červené kolo má spousta dětí.',
+    'Sit down, Walter. Would you like some tea?': 'Posaďte se, Waltere. Dáte si čaj?',
+    'Tea? Yes. Nobody has offered me tea since 1994.': 'Čaj? Ano. Čaj mi nikdo nenabídl od roku 1994.',
+    'Where is the boy?! WHERE IS HE?!': 'Kde je ten kluk?! KDE JE?!',
+    'I want a lawyer. A louder one than you.': 'Chci právníka. Hlasitějšího, než jste vy.',
+    'Is this his sweatshirt?': 'Je to jeho mikina?',
+    'I have never seen it! You people put it there!': 'Nikdy jsem ji neviděl! To jste mi tam podstrčili vy!',
+    'How was your day, Walter?': 'Jaký jste měl den, Waltere?',
+    'Quiet. Like all of them. Is there any sugar?': 'Tichý. Jako všechny. Máte tu cukr?',
+    'You have been in prison for this! Where were you on Monday night?!': 'Vy už jste za tohle seděl! Kde jste byl v pondělí v noci?!',
+    "Not in town! At my sister's! Ask her! Ask her cats!": 'Mimo město! U sestry! Zeptejte se jí! Zeptejte se jejích koček!',
+    'Whose hair is this?': 'Čí jsou ty vlasy?',
+    'Not mine. Look at me. I wish.': 'Moje ne. Podívejte se na mě. To bych si přál.',
+    'Maybe you just forgot, Walter.': 'Možná jste jenom zapomněl, Waltere.',
+    'I forget names. I do not forget blood.': 'Zapomínám jména. Krev nezapomínám.',
+    'Liar! You are lying to me!': 'Lháři! Vy mi lžete!',
+    'Everybody shouts. Nobody asks.': 'Všichni křičí. Nikdo se neptá.',
+    'Look at it. How did it get into your basement?': 'Podívejte se na ni. Jak se dostala do vašeho sklepa?',
+    'Through the window. It came flying through the bars. First a bag, then this.': 'Oknem. Proletěla mřížemi. Nejdřív sáček, potom tohle.',
+    'I thought it was children. It is always children.': 'Myslel jsem, že to jsou děti. Vždycky to jsou děti.',
+    'There was another boy in that basement once.': 'V tom sklepě už jednou jiný kluk byl.',
+    'That one got away. Small. Very polite. He talks like a tax collector.': 'Ten utekl. Malý. Velmi slušný. Mluví jako výběrčí daní.',
+    'He knows that window better than I do. He looked at it long enough.': 'Zná to okno líp než já. Díval se na něj dost dlouho.',
+    'Last chance, grandpa!': 'Poslední šance, dědo!',
+    'My last chance was in 1987. She married a dentist.': 'Poslední šanci jsem měl v roce 1987. Vzala si zubaře.',
+    'Look at this boy.': 'Podívejte se na toho kluka.',
+    'Never seen him. He looks like trouble. I collect toys, not trouble.':
+      'Nikdy jsem ho neviděl. Vypadá na problémy. Já sbírám hračky, ne problémy.',
+    'How is business, Bruno?': 'Jak jdou obchody, Bruno?',
+    'Fine. Legal. Mostly. Next question.': 'Dobře. Legálně. Většinou. Další otázku.',
+    'You are a thief!': 'Jste zloděj!',
+    'Prove it. I will wait. I have a sandwich.': 'Dokažte to. Počkám. Mám sendvič.',
+    'This was under your counter. It belongs to a car from Oak Lane.': 'Tohle bylo pod vaším pultem. Patří k autu z Oak Lane.',
+    'That? I found it. I mean, it found me. All right. I bought it.': 'To? To jsem našel. Teda, ono našlo mě. No dobře. Koupil jsem to.',
+    'Take your time, Bruno.': 'Nespěchejte, Bruno.',
+    'Thank you. I will. A week, maybe.': 'Děkuju. Nebudu. Týden, možná.',
+    'From whom?! A NAME!': 'Od koho?! JMÉNO!',
+    'A kid! A little kid in a hood! An hour ago!': 'Od kluka! Od malého kluka v kapuci! Před hodinou!',
+    'There are ten euros missing in your till.': 'V kase vám chybí deset eur.',
+    'There is always something missing in my till. I am the one who takes it.': 'V kase mi vždycky něco chybí. Beru si to já.',
+    'What was he like, this boy?': 'Jaký byl ten kluk?',
+    'Small. Dark hair. He talks like a lawyer. He tried to cry, on command.':
+      'Malý. Tmavé vlasy. Mluví jako právník. Na povel zkoušel brečet.',
+    'I paid him ten euros and he called me a thief. Me!': 'Dal jsem mu deset eur a on mi řekl, že jsem zloděj. Mně!',
+    'You robbed a child!': 'Okradl jste dítě!',
+    'He robbed me! You did not see his eyes!': 'On okradl mě! Vy jste neviděli ty jeho oči!',
+    'Is it this one?': 'Je to tenhle?',
+    'No. That one looks like he eats converters.': 'Ne. Ten vypadá, že katalyzátory jí.',
+    'Did you see anything strange lately?': 'Všiml jste si v poslední době něčeho divného?',
+    'A white van. No plates. It has been driving around for two days. Slowly. Like it was shopping.':
+      'Bílé dodávky. Bez značek. Už dva dny tu jezdí. Pomalu. Jako na nákupu.',
+    'I told the kid to go home before dark.': 'Řekl jsem klukovi, ať jde domů, než se setmí.',
+    'TALK!': 'MLUVTE!',
+    'I am talking! This is me, talking!': 'Vždyť mluvím! Tohle jsem já, jak mluvím!',
+    'On Tuesday morning the seat in your crane was too far forward.': 'V úterý ráno byla sedačka ve vašem jeřábu moc vpředu.',
+    'I thought it was a ghost. A short one.': 'Myslel jsem, že to byl duch. Malý.',
+    'One needle, and he slept through his own kidnapping.': 'Jedna jehla a vlastní únos zaspal.',
+    'From his bed to a cube. In one night.': 'Z postele do kostky. Za jednu noc.',
+    'Oil, paint and blood. The tube was filled at the scrapyard.': 'Olej, lak a krev. Zkumavku naplnili na šrotovišti.',
+    'It flew through the window. Walter is a mailbox, not a murderer.': 'Přiletěla oknem. Walter je poštovní schránka, ne vrah.',
+    'A child with a phone. Forty-six years old.': 'Dítě s telefonem. Čtyřicet šest let.',
+    'Small fingers on a big lever.': 'Malé prsty na velké páce.',
+    'A small hand and a small foot. They live in the same person.': 'Malá ruka a malá noha. Bydlí v jednom člověku.',
+    'Five drops from the chemistry lab. Not a heart attack.': 'Pět kapek z chemické laboratoře. Žádný infarkt.',
+    'Somebody sawed the pipe, and put the saw back in its place.': 'Někdo přeřízl trubku a pilku vrátil na místo.',
+    'E. was crying here again. Frank laughed.': 'E. tu zase brečel. Frank se smál.',
+    'A candle, and an altar boy with tidy hair.': 'Svíčka a ministrant s úhlednými vlasy.',
+    'To school. Mostly to hit somebody.': 'Do školy. Většinou někoho zbít.',
+    'Laboratory, second floor. So it is one of theirs.': 'Laboratoř, druhé patro. Takže je to jeden z nich.',
+    'The last voice she heard was a wrong number.': 'Poslední hlas, který slyšela, byl omyl.',
+    'On our own tape. The same boy. The same phone.': 'Na naší vlastní pásce. Stejný kluk. Stejný telefon.',
+    'A boy in a hood. He said good morning.': 'Kluk v kapuci. Řekl dobré ráno.',
+    'Small ones.': 'Malé.',
+    'E. He cried in the boiler room. Until he stopped crying.': 'E. Brečel v kotelně. Dokud brečet nepřestal.',
+    'The same one. It is always the same one.': 'Ten samý. Vždycky je to ten samý.',
+    'Kevin? He cried louder than the mother. And he wears forty-three.': 'Kevin? Ten brečel hlasitěji než matka. A nosí třiačtyřicítky.',
+    "Walter was at his sister's. Three witnesses and nine cats.": 'Walter byl u sestry. Tři svědci a devět koček.',
+    'Bruno would have sold the cube.': 'Bruno by tu kostku prodal.',
     'Those poor parents. Gordon, turn it up.': 'Chudáci rodiče. Gordone, dej to víc nahlas.',
     "I don't feel well. I need to lie down.": 'Není mi dobře. Potřebuju si lehnout.',
     'What if somebody saw me?': 'Co když mě někdo viděl?',
@@ -9455,6 +9765,7 @@ const spdOf = (n, d) => NSP[n] || d;
 const WHO = { mom: 'Mom', dad: 'Dad', fire: 'Firefighter', dispatch: 'Fire dept', b1: 'Kevin', b2: 'Rusty', b3: 'Micky', evka: 'Eva' },
   WH = { Mom: 'mom', 'Mom downstairs': 'mom', Dad: 'dad', Firefighter: 'fire', 'Fire dept': 'dispatch' };
 function V(w, t, T, s) {
+  if (w === 'kid' && C19.on_ && !C19.ed) return 0;
   if (w === 'b3' && G.c4 >= 40 && !ADM.on) return 0;
   if ((w === 'dad' || w === 'mom' || w === 'kelk') && C18.hm && G.st === 'walk') return 0; // pestúni sú na večeri, Kelko pozerá televízor
   if (CE.sa && CE.sa === CE.id && G.st === 'film') return 0.01;
@@ -12809,6 +13120,7 @@ function goalT() {
   if (c15On()) return TX15();
   if (c17On()) return TX17();
   if (c18On()) return TX18();
+  if (c19On()) return TX19();
   if (G.c4 >= 60 && G.c4 <= 80 && TX7[G.c4] && !(FW.on && G.c4 < 80)) return TX7[G.c4];
   if (G.c4 >= 40 && TX6[G.c4] && (G.c4 < 50 ? !SH.in && !WT.on : SH.in)) return TX6[G.c4];
   const g4 = c4Goal();
@@ -13514,14 +13826,15 @@ function camera(dt) {
       G.cy,
       G.camY + PI,
       (asp < 1 ? 1.95 : 1.75) *
+        (1 + 0.22 * C19.on_) *
         (G.czm ?? 1) *
         (C1.ready && zoneOf(TR.x, TR.y) === 'cup' ? 0.66 : 1) *
         (outz(zoneOf(TR.x, TR.y)) ? 1.22 : 1) *
         (RD.on ? 1.22 : 1),
-      0.95,
+      0.95 + C19.on_ * 0.42,
       PCM.on ? 22 : 10,
     );
-    toW(G.cx - sin(G.camY) * 0.25, G.cy + cos(G.camY) * 0.25, G.fz + 0.84 + (PCM.on ? 0.06 : 0), cl);
+    toW(G.cx - sin(G.camY) * 0.25, G.cy + cos(G.camY) * 0.25, G.fz + 0.84 + C19.on_ * 0.4 + (PCM.on ? 0.06 : 0), cl);
     cf = PCM.on && asp > 1.2 ? 52 : 46;
     if (G.sp > 0.5 && G.rk > 0.6) G.fv = lerp(G.fv || 0, 5, 1 - exp(-dt * 3));
     else G.fv = lerp(G.fv || 0, 0, 1 - exp(-dt * 3));
@@ -14215,6 +14528,7 @@ function tick(dt) {
   c15Tick(dt);
   c17Tick(dt);
   c18Tick(dt);
+  c19Tick(dt);
 
   trfTick(dt);
   rigTick2(dt);
@@ -14236,6 +14550,7 @@ function tick(dt) {
   c15Late(dt);
   c17Late(dt);
   c18Late(dt);
+  c19Late(dt);
   fwTick(dt);
   rdTick(dt);
   uTick(dt);
@@ -14297,6 +14612,7 @@ function tick(dt) {
     SUNB.value = c1on(z) ? C1.sun.value : z === 'room' || outz(z) || BS.on ? 1 : 0;
     EB.value.copy(EVN[z === 'room' && bones[0].position.x < -0.55 ? 0 : zenv[z]].value);
     if (C5.dk) EB.value.multiplyScalar(C5.dk);
+    if (C19.dk) EB.value.multiplyScalar(C19.dk);
     sunTo(zoneOf(TR.x, TR.y));
     const zm = zoneOf(MT.x, MT.y),
       em = envs[zenv[zm]];
@@ -14346,7 +14662,7 @@ function tags() {
     fl = floorZ(TR.x, TR.y);
   for (const a of acts) {
     const el = a.el;
-    if (!a.z.split(' ').includes(tz) || (BS.on && !BSOK.test(a.id)) || (c6On() && !c6Act(a)) || !a.ok()) {
+    if (!a.z.split(' ').includes(tz) || (BS.on && !BSOK.test(a.id)) || !!C19.on_ !== !!a.d19 || (c6On() && !c6Act(a)) || !a.ok()) {
       el.hidden = true;
       continue;
     }
@@ -21474,6 +21790,7 @@ function schGoal() {
   if (c15On()) return TX15();
   if (c17On()) return TX17();
   if (c18On()) return TX18();
+  if (c19On()) return TX19();
   const q = G.sq;
   if (q === 1 && G.lq === 2) return "Open Rusty's locker, number 117";
   if (q === 1 && G.lq === 3) return 'The lesson goes on: back to room 102';
@@ -21653,7 +21970,7 @@ function schTick(dt) {
     }
   }
   if (G.sq > 9 && s === 'walk') {
-    if (G.clk > 835 && !WT.on) schoolLeave();
+    if (G.clk > 835 && !WT.on && !C19.on_ && !c19On()) schoolLeave();
     if (SH.ph === 'les' && !SH.day.les && G.clk > 500) SH.skip = 1;
     else SH.skip = 0;
   }
@@ -53781,6 +54098,13 @@ const admP = (x, y, yaw = 0, cy) => {
     SH.fl = f;
     G.snap = true;
   },
+  c19Ad = async (n) => {
+    await c6Ad(n, 0.6, -12.2, 0, 0);
+    Object.assign(G, { day: 13, clk: 570 });
+    C1.stay = 1;
+    C19.sn = 0;
+    C19.e = {};
+  },
   c18Ad = async (n) => {
     await c6Ad(n, 0.6, -12.2, 0, 0);
     Object.assign(G, { day: 13, clk: 570 });
@@ -54287,6 +54611,23 @@ const ADML = [
     ['c18k', 'Biela dodávka', 'Záver kapitoly', () => c6Ad(144, 0.6, -12.2, 0, 0).then(() => ((G.day = 13), void 0))],
   ],
   [
+    'Kapitola 10',
+    ['c19a', 'Obvyklí podozriví', 'Detektív Matthews, káva a prípad', () => c19Ad(145)],
+    ['c19b', 'Mokrý odtlačok', 'Dom Butterovcov, šesť stôp', () => c19Ad(146)],
+    ['c19c', 'Dobrý a zlý policajt', 'Walter Grey na výsluchu', () => c19Ad(147)],
+    ['c19d', 'Štyridsaťšesť rokov', 'Páska z linky dôvery', () => c19Ad(148)],
+    ['c19e', 'Červená kocka', 'Šrotovisko a odtlačky na páke', () => c19Ad(149)],
+    ['c19f', 'Červená niť', 'Prvá nástenka', () => c19Ad(150)],
+    ['c19g', 'Dvanásty hamburger', 'Prázdna škola, jedáleň a toalety', () => c19Ad(151)],
+    ['c19h', 'E. tu zase plakal', 'Kotolňa po výbuchu', () => c19Ad(152)],
+    ['c19i', 'Diabol so sviečkou', 'Otec Kunda volá z nemocnice', () => c19Ad(153)],
+    ['c19j', 'Zhorenisko', 'Dom pani Millerovej', () => c19Ad(154)],
+    ['c19k', 'Deväť sekúnd', 'Výpis hovorov', () => c19Ad(155)],
+    ['c19l', 'Poctivý obchodník', 'Bruno na výsluchu', () => c19Ad(156)],
+    ['c19m', 'Kto tu chýba?', 'Posledná nástenka', () => c19Ad(157)],
+    ['c19n', 'Oak Lane 6', 'Dvere, ktoré sa otvoria', () => c19Ad(158)],
+  ],
+  [
     'Mesto a miesta',
     ['town', 'Blackwood', 'Voľný pohyb po meste', () => admT()],
     ['square', 'Clock Square', 'Námestie s hodinami a kaviarňou', () => admT(-120, -38, -PI / 2)],
@@ -54356,6 +54697,7 @@ async function admGo(id) {
   c15Tick(0);
   c17Tick(0);
   c18Tick(0);
+  c19Tick(0);
   menuOff();
   music(null);
   ADM.on = 1;
@@ -54423,7 +54765,7 @@ function admShow(on) {
 {
   const st = document.createElement('style');
   st.textContent =
-    '#menu nav button{height:clamp(27px,5.1vh,50px);font-size:clamp(19px,3.6vh,34px)}#menu nav{gap:2px}#adm{position:fixed;inset:0;z-index:40;overflow:auto;overscroll-behavior:contain;background:#0d0f13;color:#f2f1ec;font:500 16px/1.35 "Barlow Condensed",sans-serif;padding:0 max(22px,3.4vw) 48px;pointer-events:auto}#adm[hidden]{display:none}#adm header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:18px;background:#0d0f13;padding:16px 0 12px}#adm h1{margin:0;flex:1;font:400 clamp(28px,4vw,44px)/1 Anton,Impact,sans-serif;text-transform:uppercase}#adm h1 small{display:block;font:500 16px/1.3 "Barlow Condensed",sans-serif;text-transform:none;color:#a9aeb8;margin-top:6px}#adm header button{height:46px;padding:0 24px;border:0;border-radius:0;background:#ffc428;color:#14130f;font:700 21px/1 "Barlow Condensed",sans-serif;cursor:pointer}#adm h2{margin:26px 0 12px;font:400 25px/1 Anton,Impact,sans-serif;color:#ffc428}#adm .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}#adm .gr button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;border:0;border-radius:6px;overflow:hidden;background:#1a1d24;color:inherit;text-align:left;cursor:pointer;font:inherit;height:auto}#adm .gr i{display:block;width:100%;aspect-ratio:16/9;background:#262a33 url(a/adm.jpg) 0 0/800% 2000%}#adm .gr strong{display:block;font-size:20px;line-height:1.15;font-weight:600;padding:10px 12px 0}#adm .gr span{display:block;padding:3px 12px 12px;color:#b9bec8}#adm button:hover,#adm button:focus-visible{outline:3px solid #ffc428;outline-offset:2px}#adm header button:hover,#adm header button:focus-visible{outline-color:#fff}@media(max-width:560px){#adm .gr{grid-template-columns:1fr 1fr;gap:10px}#adm .gr strong{font-size:17px}#adm .gr span{font-size:14px}}';
+    '#menu nav button{height:clamp(27px,5.1vh,50px);font-size:clamp(19px,3.6vh,34px)}#menu nav{gap:2px}#adm{position:fixed;inset:0;z-index:40;overflow:auto;overscroll-behavior:contain;background:#0d0f13;color:#f2f1ec;font:500 16px/1.35 "Barlow Condensed",sans-serif;padding:0 max(22px,3.4vw) 48px;pointer-events:auto}#adm[hidden]{display:none}#adm header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:18px;background:#0d0f13;padding:16px 0 12px}#adm h1{margin:0;flex:1;font:400 clamp(28px,4vw,44px)/1 Anton,Impact,sans-serif;text-transform:uppercase}#adm h1 small{display:block;font:500 16px/1.3 "Barlow Condensed",sans-serif;text-transform:none;color:#a9aeb8;margin-top:6px}#adm header button{height:46px;padding:0 24px;border:0;border-radius:0;background:#ffc428;color:#14130f;font:700 21px/1 "Barlow Condensed",sans-serif;cursor:pointer}#adm h2{margin:26px 0 12px;font:400 25px/1 Anton,Impact,sans-serif;color:#ffc428}#adm .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}#adm .gr button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;border:0;border-radius:6px;overflow:hidden;background:#1a1d24;color:inherit;text-align:left;cursor:pointer;font:inherit;height:auto}#adm .gr i{display:block;width:100%;aspect-ratio:16/9;background:#262a33 url(a/adm.jpg) 0 0/800% 2200%}#adm .gr strong{display:block;font-size:20px;line-height:1.15;font-weight:600;padding:10px 12px 0}#adm .gr span{display:block;padding:3px 12px 12px;color:#b9bec8}#adm button:hover,#adm button:focus-visible{outline:3px solid #ffc428;outline-offset:2px}#adm header button:hover,#adm header button:focus-visible{outline-color:#fff}@media(max-width:560px){#adm .gr{grid-template-columns:1fr 1fr;gap:10px}#adm .gr strong{font-size:17px}#adm .gr span{font-size:14px}}';
   document.head.append(st);
   let n = 0; // poradie fotky v spoločnom obrázku 8×8
   const e = document.createElement('div');
@@ -54435,7 +54777,7 @@ function admShow(on) {
     '<header><h1>Test misií<small>Klikni na kartu a hra sa načíta priamo tam. Uložené hry sa nezmenia.</small></h1><button id="admx">Späť</button></header>' +
     ADML.map(
       ([h, ...L]) =>
-        `<h2>${h}</h2><div class="gr">${L.map((q) => `<button data-a="${q[0]}"><i style="background-position:${((n % 8) / 7) * 100}% ${(Math.floor(n++ / 8) / 19) * 100}%"></i><strong>${q[1]}</strong><span>${q[2]}</span></button>`).join('')}</div>`,
+        `<h2>${h}</h2><div class="gr">${L.map((q) => `<button data-a="${q[0]}"><i style="background-position:${((n % 8) / 7) * 100}% ${(Math.floor(n++ / 8) / 21) * 100}%"></i><strong>${q[1]}</strong><span>${q[2]}</span></button>`).join('')}</div>`,
     ).join('');
   document.body.append(e);
   e.addEventListener('click', (v) => {
@@ -68212,7 +68554,7 @@ PLF.mic = {
         q('head', (C5.dn ?? 0.3) + 0.02 * sin(t * 1.5));
       }
     }
-    (G.c4 >= 60 ? c7Snk : c5Snk)(P, dt, s, x, y);
+    if (!C19.on_ && !c19On()) (G.c4 >= 60 ? c7Snk : c5Snk)(P, dt, s, x, y);
   },
 };
 // ---- zakrádanie: keď otec chrápe, dá sa ísť; keď stíchne, stáť
@@ -98273,7 +98615,7 @@ async function c18Van() {
     G.c4 = 145;
     c1Put(KX - 0.75, -0.6, PI);
     lifeReset();
-    newDay();
+    go('walk', 0); // kapitola 10 začína hneď, za detektíva
     save();
   });
 }
@@ -98693,7 +99035,7 @@ function c18Late(dt) {
     }
   }
 }
-const c18Gone = () => G.c4 < 146; // kým ju ďalšia kapitola nenájde
+const c18Gone = () => c19On() || G.c4 === 159 || G.c4 < 146; // kým ju ďalšia kapitola nenájde
 if (TEST)
   Object.assign(window, {
     C18,
@@ -98715,6 +99057,3543 @@ if (TEST)
     PS18,
   });
 //CH18B
+//CH19A
+// ================================================================ v0.70: KAPITOLA 10 „The Usual Suspects“
+// hrá sa za detektíva Richarda Matthewsa. Kroky G.c4: 145 káva a prípad · 146 dom Butterovcov · 147 Grey na výsluchu · 148 páska a laboratórium · 149 šrotovisko a odtlačok
+// 150 nástenka · 151 jedáleň a toalety · 152 kotolňa · 153 Kunda a nástenka · 154 zhorenisko · 155 výpis hovorov · 156 Bruno na výsluchu
+// 157 posledná nástenka · 158 dvere Edwardovho domu · 159 koniec
+var C19 = { on_: 0, e: {}, p: {}, w: {} },
+  c19On = () => G.c4 >= 145 && G.c4 < 159;
+// ---- detektív: postava, ktorá v tejto kapitole nahrádza Edwarda
+function det19() {
+  if (C19.d) return C19.d;
+  const M_ = (m) => {
+      const c = cloneM(m);
+      c.onBeforeCompile = M_ENV(EB, SUNB);
+      c.customProgramCacheKey = () => 'd19';
+      c.envRef = EB;
+      c.sunRef = SUNB;
+      c.envMap = G.envB || envs[11] || envs[2] || null;
+      BOYM.add(c);
+      return c;
+    },
+    L = [],
+    { ad } = cfMaker(W, L, M_, 2, EB, SUNB),
+    n = ad('d', { flat: 1, shirt: 0xd9d5ca, pants: 0x25272e, hair: 0x4b4038, gr: 1 }, 1.4, { vo: 'rich' }),
+    C = n.C,
+    S = [];
+  n.bl.visible = false;
+  C.g.traverse((o) => o.isSkinnedMesh && S.push(o));
+  const D = HM.dadDef,
+    bi = (k) => D.findIndex((q) => q[0] === k),
+    sh = S[4],
+    co = (C19.cm = M_(new THREE.MeshStandardMaterial({ color: 0x8d7a58, roughness: 0.92, side: 2, normalMap: T.t_shirt_n || null }))),
+    dk = M_(new THREE.MeshStandardMaterial({ color: 0x2a211a, roughness: 0.75 })),
+    sk = (ge, m) => {
+      const q = new THREE.SkinnedMesh(ge, m);
+      q.bind(C.skel, new THREE.Matrix4());
+      q.frustumCulled = false;
+      q.castShadow = q.receiveShadow = true;
+      C.g.add(q);
+      return q;
+    };
+  // vrch kabáta: košeľa nafúknutá po normálach, vpredu rozopnutá
+  {
+    const g = sh.geometry,
+      P = g.attributes.position,
+      N = g.attributes.normal,
+      p = new Float32Array(P.count * 3);
+    let zt = -9;
+    for (let i = 0; i < P.count; i++) zt = max(zt, P.getZ(i));
+    C19.zt = zt;
+    for (let i = 0; i < P.count; i++) {
+      const k = 0.013 + 0.006 * clamp((abs(P.getX(i)) - 0.2) * 6);
+      p[i * 3] = P.getX(i) + N.getX(i) * k;
+      p[i * 3 + 1] = P.getY(i) + N.getY(i) * k * 1.15;
+      p[i * 3 + 2] = P.getZ(i) + N.getZ(i) * k;
+    }
+    const o = new THREE.BufferGeometry();
+    o.setAttribute('position', new THREE.BufferAttribute(p, 3));
+    for (const a of ['normal', 'uv', 'skinIndex', 'skinWeight']) g.attributes[a] && o.setAttribute(a, g.attributes[a]);
+    const I = g.index ? g.index.array : Array.from({ length: P.count }, (_, i) => i),
+      F = [];
+    const open = (i) => {
+      const z = P.getZ(i),
+        w = lerp(0.006, 0.064, clamp((z - 0.86) / 0.26));
+      return P.getY(i) < 0 && abs(P.getX(i)) < w;
+    };
+    for (let i = 0; i < I.length; i += 3) if (!(open(I[i]) && open(I[i + 1]) && open(I[i + 2]))) F.push(I[i], I[i + 1], I[i + 2]);
+    o.setIndex(F);
+    sk(o, co);
+  }
+  // sukňa kabáta: od pása po kolená, dole nesená stehnami
+  {
+    const pa = S[5].geometry.attributes.position,
+      ul = ['L', 'R'].map((q) => D.findIndex((d) => /^(upperleg|thigh)/.test(d[0]) && d[0].endsWith('.' + q))),
+      hp = 0,
+      z0 = D[ul[0]][2][2] + 0.1,
+      z1 = z0 - 0.52,
+      nu = 72,
+      nv = 16,
+      R_ = [],
+      A = [];
+    for (let i = 0; i < pa.count; i++) {
+      const z = pa.getZ(i);
+      if (z > z0 - 0.14 && z < z0 + 0.03) A.push([pa.getX(i), pa.getY(i)]);
+    }
+    const cy = A.reduce((a, q) => a + q[1], 0) / A.length;
+    for (let i = 0; i <= nu; i++) {
+      const a = -PI / 2 + 0.1 + (i / nu) * (2 * PI - 0.2);
+      R_.push(A.reduce((m, q) => max(m, q[0] * cos(a) + (q[1] - cy) * sin(a)), 0.1));
+    }
+    const p = [],
+      u = [],
+      si = [],
+      sw = [],
+      ix = [];
+    for (let j = 0; j <= nv; j++)
+      for (let i = 0; i <= nu; i++) {
+        const v = j / nv,
+          a = -PI / 2 + 0.1 + (i / nu) * (2 * PI - 0.2),
+          f = 0.021 + 0.045 * v + 0.03 * sin(PI * min(1, v * 1.4)) + 0.009 * v * sin(a * 9 + 1),
+          r = R_[i] * (1 - 0.1 * v) + f,
+          x = r * cos(a),
+          y = cy + r * sin(a),
+          s = clamp(0.5 + x / 0.16),
+          w = 0.88 * ss(0, 0.62, v);
+        p.push(x, y, lerp(z0, z1, v));
+        u.push((i / nu) * 3, v * 1.6);
+        si.push(hp, ul[0], ul[1], 0);
+        sw.push(1 - w, w * s, w * (1 - s), 0);
+        if (i && j) {
+          const k = j * (nu + 1) + i;
+          ix.push(k - nu - 2, k - 1, k - nu - 1, k - 1, k, k - nu - 1);
+        }
+      }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2));
+    g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4));
+    g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4));
+    g.setIndex(ix);
+    g.computeVertexNormals();
+    sk(g, Object.assign(M_(new THREE.MeshStandardMaterial({ color: 0x8d7a58, roughness: 0.92, side: 2 })), {}));
+    // opasok
+    const b = [],
+      bx = [],
+      bs = [],
+      bw = [];
+    for (let i = 0; i <= nu; i++) {
+      const a = -PI / 2 + 0.1 + (i / nu) * (2 * PI - 0.2);
+      for (const [d, z] of [
+        [0.021, 0.028],
+        [0.032, 0.022],
+        [0.032, -0.022],
+        [0.021, -0.028],
+      ]) {
+        b.push((R_[i] + d) * cos(a), cy + (R_[i] + d) * sin(a), z0 + z);
+        bs.push(1, 0, 0, 0);
+        bw.push(1, 0, 0, 0);
+      }
+      if (i)
+        for (let j = 0; j < 3; j++) {
+          const k = i * 4 + j;
+          bx.push(k - 4, k, k - 3, k - 3, k, k + 1);
+        }
+    }
+    const h = new THREE.BufferGeometry();
+    h.setAttribute('position', new THREE.Float32BufferAttribute(b, 3));
+    h.setAttribute('uv', new THREE.Float32BufferAttribute(b.map((_, i) => i % 2).slice(0, (b.length / 3) * 2), 2));
+    h.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(bs, 4));
+    h.setAttribute('skinWeight', new THREE.Float32BufferAttribute(bw, 4));
+    h.setIndex(bx);
+    h.computeVertexNormals();
+    const bm = M_(new THREE.MeshStandardMaterial({ color: 0x6d5c40, roughness: 0.85, side: 2 }));
+    sk(h, bm);
+  }
+  ms7(C);
+  c7Uni(C, M_, 0, 1);
+  for (const [g] of C.at7)
+    for (const o of g.children) {
+      const h = o.material.color.getHex();
+      if (h === 0x11182a) (g.scale.setScalar(0), (o.visible = false));
+      if (h === 0xa3201c) o.material.color.set(0x24303f);
+    }
+  // klopy kabáta
+  {
+    const P = sh.geometry.attributes.position,
+      V_ = [];
+    for (let i = 0; i < P.count; i++)
+      if (P.getY(i) < 0.02 && abs(P.getX(i)) < 0.2 && P.getZ(i) > 0.8) V_.push([P.getX(i), P.getY(i), P.getZ(i)]);
+    const y_ = (x, z) => {
+      let m = 0,
+        w = 0,
+        r = 0.032;
+      for (let k = 0; k < 5 && !w; k++, r *= 1.5)
+        for (const q of V_) {
+          const d = hypot(q[0] - x, q[2] - z);
+          if (d < r) {
+            const a = (1 - d / r) ** 2;
+            m += q[1] * a;
+            w += a;
+          }
+        }
+      return w ? m / w : -0.1;
+    };
+    for (const s of [-1, 1]) {
+      const a = [],
+        ix = [],
+        n = 22,
+        c = 5;
+      for (let i = 0; i <= n; i++) {
+        const u = i / n,
+          z = lerp(1.15, 0.845, u),
+          x0 = lerp(0.056, 0.0, min(1, u * 1.06)),
+          w = 0.062 * (u < 0.16 ? lerp(0.62, 1.12, u / 0.16) : u < 0.2 ? 0.8 : lerp(1.12, 0.16, (u - 0.2) / 0.8));
+        for (let j = 0; j <= c; j++) {
+          const v = j / c,
+            x = s * (x0 + w * v);
+          a.push(x, y_(x, z) - 0.021 - 0.004 * sin(PI * v), z);
+          if (i && j) {
+            const k = i * (c + 1) + j;
+            s > 0 ? ix.push(k - c - 2, k - c - 1, k - 1, k - 1, k - c - 1, k) : ix.push(k - c - 2, k - 1, k - c - 1, k - c - 1, k - 1, k);
+          }
+        }
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(a, 3));
+      g.setIndex(ix);
+      g.computeVertexNormals();
+      const o = new THREE.Mesh(g, M_(new THREE.MeshStandardMaterial({ color: 0x84714f, roughness: 0.9, side: 2 }))),
+        q = new THREE.Group();
+      o.castShadow = true;
+      q.add(o);
+      q.matrixAutoUpdate = false;
+      C.g.add(q);
+      C.at7.push([q, BI.spine02]);
+    }
+  }
+  // klobúk a fúzy na kosti hlavy
+  {
+    const hd = bi('head'),
+      O = D[hd][2],
+      b = C.bones[hd],
+      q = S[0].geometry.attributes.position;
+    let mz = -9,
+      ym = 9,
+      yx = -9,
+      xm = 0;
+    for (const o of [S[0], S[6]]) {
+      const p = o.geometry.attributes.position;
+      for (let i = 0; i < p.count; i++) if (p.getZ(i) > O[2]) mz = max(mz, p.getZ(i));
+    }
+    for (let i = 0; i < q.count; i++)
+      if (q.getZ(i) > mz - 0.13 && q.getZ(i) < mz - 0.07) {
+        ym = min(ym, q.getY(i));
+        yx = max(yx, q.getY(i));
+        xm = max(xm, abs(q.getX(i)));
+      }
+    C19.hh = [mz, ym, yx, xm];
+    const rx = xm + 0.016,
+      ry = (yx - ym) / 2 + 0.014,
+      ft = M_(new THREE.MeshStandardMaterial({ color: 0x4a3a2a, roughness: 0.95, side: 2, normalMap: T.t_shirt_n || null })),
+      h = new THREE.Group(),
+      V2 = (L) => L.map((q) => new THREE.Vector2(...q)),
+      cr = new THREE.LatheGeometry(
+        V2([
+          [1.0, 0],
+          [0.985, 0.05],
+          [0.94, 0.085],
+          [0.86, 0.108],
+          [0.72, 0.117],
+          [0.4, 0.112],
+          [0, 0.104],
+        ]),
+        48,
+      ).rotateX(PI / 2),
+      p = cr.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      // preliačený vrch a zovretá predná časť
+      const x = p.getX(i),
+        y = p.getY(i),
+        z = p.getZ(i),
+        k = clamp(z / 0.1),
+        f = 1 - 0.17 * k * clamp(-y * 1.3);
+      p.setXYZ(
+        i,
+        x * f * rx * (1 - 0.06 * k),
+        y * ry * (1 - 0.03 * k),
+        z - 0.022 * k * exp(-((x / 0.34) ** 2)) * clamp(1.2 - abs(y)) - 0.006 * k * clamp(y),
+      );
+    }
+    cr.computeVertexNormals();
+    const br = [],
+      bi_ = [],
+      bu = [];
+    for (let j = 0; j <= 6; j++)
+      for (let i = 0; i <= 56; i++) {
+        const a = (i / 56) * 2 * PI,
+          v = j / 6,
+          r = 0.052 * v;
+        br.push(
+          (rx + r) * cos(a),
+          (ry + r * 1.1) * sin(a),
+          0.002 + 0.014 * v * v * abs(cos(a)) - 0.012 * v * v * clamp(-sin(a)) + 0.004 * v * clamp(sin(a)),
+        );
+        bu.push(i / 8, v);
+        if (i && j) {
+          const k = j * 57 + i;
+          bi_.push(k - 58, k - 57, k - 1, k - 1, k - 57, k);
+        }
+      }
+    const bg = new THREE.BufferGeometry();
+    bg.setAttribute('position', new THREE.Float32BufferAttribute(br, 3));
+    bg.setAttribute('uv', new THREE.Float32BufferAttribute(bu, 2));
+    bg.setIndex(bi_);
+    bg.computeVertexNormals();
+    const rb = new THREE.CylinderGeometry(1, 1, 0.026, 48, 1, true).rotateX(PI / 2);
+    rb.scale(rx * 1.012, ry * 1.012, 1);
+    for (const [g, m, z] of [
+      [cr, ft, 0],
+      [bg, ft, 0],
+      [rb, dk, 0.015],
+    ]) {
+      const o = new THREE.Mesh(g, m);
+      o.position.z = z;
+      o.castShadow = true;
+      h.add(o);
+    }
+    h.position.set(-O[0], (ym + yx) / 2 - O[1] + 0.004, mz - 0.083 - O[2]);
+    h.rotation.x = 0.07;
+    b.add(h);
+    C19.ht = h;
+    // fúzy: krátke pásiky pod nosom
+    let nz = 0,
+      ny = 9;
+    for (let i = 0; i < q.count; i++) if (q.getZ(i) > O[2] && q.getY(i) < ny) ((ny = q.getY(i)), (nz = q.getZ(i)));
+    const fr = (x, z) => {
+        let y = 9;
+        for (let i = 0; i < q.count; i++) if (abs(q.getX(i) - x) < 0.006 && abs(q.getZ(i) - z) < 0.006) y = min(y, q.getY(i));
+        return y;
+      },
+      mu = new THREE.Group(),
+      hm = M_(new THREE.MeshStandardMaterial({ color: 0x5a4c40, roughness: 0.9 })),
+      I = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.0007, 0.0003, 0.013, 5).translate(0, -0.006, 0).rotateX(PI / 2), hm, 420),
+      o = new THREE.Object3D();
+    for (let i = 0; i < 420; i++) {
+      const x = (Math.random() * 2 - 1) * 0.029,
+        z = nz - 0.0175 - 0.004 * (x / 0.029) ** 2 - 0.006 * Math.random(),
+        y = fr(x, z);
+      o.position.set(x - O[0], (y > 1 ? ny + 0.012 : y) - 0.0015 - 0.002 * Math.random() - O[1], z - O[2]);
+      o.rotation.set(0.35 + 0.3 * Math.random(), -x * 22 + (Math.random() - 0.5) * 0.4, 0);
+      o.updateMatrix();
+      I.setMatrixAt(i, o.matrix);
+    }
+    I.frustumCulled = false;
+    mu.add(I);
+    b.add(mu);
+  }
+  C.P ||= pose();
+  C.g.visible = false;
+  C19.n = n;
+  return (C19.d = C);
+}
+const boy19 = (h) => {
+  // Edward je počas kapitoly skrytý, ale jeho kosti ďalej držia polohu
+  if (h && C19.bh && (C19.bn = (C19.bn || 0) - 1) > 0) return;
+  if (!h && !C19.bh) return;
+  C19.bh = h;
+  C19.bn = 20;
+  const f = (o) => (h ? o.layers.disable(0) : o.layers.enable(0));
+  BOY.g.traverse(f);
+  W.traverse((o) => o.isSkinnedMesh && o.skeleton === BOY.skel && f(o));
+};
+function dt19(dt) {
+  // detektív stojí presne tam, kde by stál Edward
+  const C = det19(),
+    s = G.st,
+    T_ = C19.pp || TR,
+    sp = s === 'walk' ? G.sp || 0 : 0,
+    rk = s === 'walk' ? clamp(G.rk || 0) : 0;
+  boy19(C19.eb ? 0 : 1);
+  if (C.g.parent !== W) W.add(C.g);
+  C.g.visible = (C19.pp ? true : BOY.g.visible) && !C19.hid;
+  if (!C.g.visible) return;
+  const cl = C19.cl && clips[C19.cl] ? C19.cl : s !== 'walk' && VO.on.rich && !C19.nt ? 'd_talk' : 'd_idle';
+  C19.ct = (C19.ct || 0) + dt;
+  C19.ph = ((C19.ph || 0) + dt * lerp(1.25, 1.9, rk) * (C19.wv ?? 1)) % 100;
+  sample(cl, C19.ct % clips[cl].end, C.P, LOC);
+  if (C19.lc !== cl) {
+    if (C19.la) copyP((C19.o_ ||= pose()), C19.la);
+    C19.lc = cl;
+    C19.bt = 0.3;
+  }
+  if (C19.bt > 0 && C19.o_) {
+    C19.bt -= dt;
+    mix(C.P, C19.o_, clamp(C19.bt / 0.3));
+  }
+  const wk = C19.wk ? 1 : ss(0.05, 0.4, sp);
+  if (wk > 0) {
+    C.Q ||= pose();
+    sample('d_walk', C19.ph % clips.d_walk.end, C.Q, LOC);
+    mix(C.P, C.Q, wk);
+    if (rk > 0.02) {
+      sample('d_run', (C19.ph * 0.72) % clips.d_run.end, C.Q, LOC);
+      mix(C.P, C.Q, rk * wk);
+    }
+  }
+  copyP((C19.la ||= pose()), C.P);
+  C.P.x[2] = max(min(C.P.x[2], 0.25), mouth('rich') * 0.8);
+  applyPose(C.P, C);
+  let z = T_.z ?? floorZ(T_.x, T_.y);
+  if (C19.pl === 'rui' && WT.on) {
+    // na zhorenisku stojí na základoch domu
+    const p = wtP(T_.x, T_.y),
+      q = p[0] > BH18[0] && p[0] < BH18[2] + 1.9 && p[1] > BH18[1] && p[1] < BH18[3];
+    if (q) z = max(z, tz18(-409.4, -150) + (p[0] > BH18[2] ? 0.16 : 0.3) - WOF[WT.fr][2]);
+  }
+  C.g.position.set(T_.x, T_.y, z);
+  C.g.rotation.set(0, 0, T_.yaw);
+  if (C19.hk) c6Hd(C, ...C19.hk);
+  C.g.updateMatrixWorld(true);
+  c7UniT(C);
+}
+
+// ---- miesta: každý krok má svoje miesto, prevod súradníc a začiatok
+const LC19 = {
+    pol: (x, y, z = 0) => [POX + x, y, FZP + z],
+    mic: (x, y, z = 0) => [MX5 + x, y, z],
+    scr: (x, y, z = 0) => fL(x, y, z),
+    sch: (x, y, z = 0) => [SX + x, y, z],
+    kot: (x, y, z = 0) => [x, y, z],
+    rui: (x, y, z = 0) => h18(x, y, z),
+    str: (x, y, z = 0) => [x, y, floorZ(x, y) + z],
+  },
+  L19 = (...p) => LC19[C19.pl || 'kot'](...p),
+  // [miesto, x, y, smer, hodiny, noc]
+  ST19 = {
+    145: ['pol', -13.5, -3, -PI / 2, 312, 1],
+    146: ['mic', 0, 1.0, PI, 350, 1],
+    147: ['pol', 5.0, -2.9, 0, 1430, 1],
+    148: ['pol', -9.2, 5.2, 0, 560, 0],
+    149: ['scr', -6.0, 24.5, 0, 420, 0],
+    150: ['pol', -8.0, 3.8, PI / 2, 600, 0],
+    151: ['sch', 33.0, 0, PI / 2, 1080, 0],
+    152: ['kot', -206.8, 1.6, -PI / 2, 1105, 0],
+    153: ['pol', -9.2, 5.2, 0, 590, 0],
+    154: ['rui', -405.6, -151.4, -PI / 2, 790, 0],
+    155: ['pol', -9.2, 5.2, 0, 1195, 1],
+    156: ['pol', 5.0, -2.9, 0, 1220, 1],
+    157: ['pol', -8.0, 3.8, PI / 2, 1290, 1],
+    158: ['str', 11.0, -20.5, PI, 1335, 1],
+  },
+  TX19 = () => {
+    const n = G.c4,
+      e = EV19.filter((q) => q.n === n),
+      d = e.filter((q) => C19.e[q.k]).length;
+    if (e.length && C19.ok === n && d < e.length) return 'Search the scene: ' + d + ' of ' + e.length + ' clues';
+    return C19.tx || '';
+  },
+  xy19 = (a, b, f, s = 0.35) => (xyW(L19(...a), L19(...b), f, s), null),
+  // kamera v súradniciach miesta, pomaly sa posúva
+  sh19 =
+    (a, b, f, a2 = a, b2 = b, T_ = 7, dof = null) =>
+    (t) => {
+      const u = ss(0, 1, min(1, t / T_)),
+        m = (p, q) => p.map((v, i) => lerp(v, q[i], u));
+      xy19(m(a, a2), m(b, b2), f);
+      return dof;
+    },
+  H19 = (x, y, w) => {
+    const p = L19(x, y);
+    return [p[0], p[1], w, 'idle'];
+  },
+  cm19 = (c) => ((CE.cam = c), (CE.ct = 0)),
+  rl19 = async (t, c, ex) => {
+    if (c) cm19(c);
+    await ln4('rich', t, ex);
+  },
+  wl19 = async (w, t, c, ex) => {
+    if (c) cm19(c);
+    const n = C19.w && C19.w[w];
+    if (n) n.tk = 1;
+    if (PO.on && PO.N[w]) PO.N[w].tk = 30;
+    await ln4(w, t, ex);
+    if (n) n.tk = 0;
+    if (PO.on && PO.N[w]) PO.N[w].tk = 0;
+  },
+  // scéna: zamkne hru, prehrá skript, vráti riadenie
+  sc19 = async (f, o = {}) => {
+    C4.bz = 1;
+    C4.mn = CE.van = 1;
+    ceDom();
+    let ok = 0;
+    await ceS(async () => {
+      CE.bx = 0;
+      await f();
+      ok = 1;
+    });
+    if (!ok || !c19On()) return 0;
+    C4.bz = C4.mn = 0;
+    if (!FW.on) CE.van = 0;
+    CE.h = CE.cam = null;
+    C19.cl = null;
+    C19.hk = null;
+    C19.hid = 0;
+    if ($('ceh')) ceUI(null);
+    if (!o.keep) wk19();
+    return 1;
+  },
+  wk19 = (x, y, w) => {
+    if (x !== undefined) {
+      const p = L19(x, y);
+      Object.assign(TR, { x: p[0], y: p[1], yaw: w, sp: 0 });
+      G.camY = w + PI;
+      G.snap = true;
+    }
+    G.sp = 0;
+    G.go = null;
+    cutK = null;
+    IN.dof = null;
+    go('walk', 0.3);
+    $('fade').classList.remove('on');
+    ui();
+  };
+async function go19(n) {
+  if (C19.tw) return;
+  C19.tw = 1;
+  C4.bz = 1;
+  C10.q = 1;
+  C19.ok = 0;
+  $('fade').classList.add('on');
+  go('dett', 0);
+  C1.stay = 1;
+  hideAsk();
+  const [pl, x, y, w, clk, nt] = ST19[n];
+  try {
+    await loadC1();
+    await loadC2().catch(() => 0);
+    await c4Clp();
+    if (n === 158) await rdLoad();
+    // odchod z predošlého miesta
+    if (FW.on) mkOff(1);
+    if (C2.on) c2Off();
+    if (SH.in) {
+      SH.in = 0;
+      SH.lv = 0;
+      SH.lim = null;
+      busPark(0);
+      document.body.classList.remove('insch');
+      schMove(0);
+    }
+    if (WT.on && !/^(scr|rui|mic)$/.test(pl)) townOff();
+    if (PO.on && !WT.on) {
+      PO.on = 0;
+      if (PO.g) PO.g.visible = false;
+      cam.far = 110;
+      cam.updateProjectionMatrix();
+    }
+    if (!WT.on) {
+      // uloží sa iba krok; po načítaní sa miesto pripraví znova
+      c1Put(KX - 0.75, -0.6, PI);
+      $('fade').classList.add('on');
+      save();
+    }
+    BOY.g.visible = true;
+    det19();
+    if (pl === 'pol') {
+      await loadPol();
+      await loadPl('hos').catch(() => 0);
+      await c7Cast();
+      await poNight(nt);
+      c7PoOn();
+      c1Put(POX + x, y, w);
+    } else if (pl === 'mic') {
+      if (!WT.on) await townGo();
+      $('fade').classList.add('on');
+      const P = PLS.mic;
+      await (P.p ||= c5McMk(P).catch((e) => {
+        P.p = null;
+        throw e;
+      }));
+      await plGo('mic');
+      C4.bz = 1;
+      $('fade').classList.add('on');
+      go('dett', 0);
+    } else if (pl === 'scr' || pl === 'rui') {
+      if (!WT.on) await townGo();
+      $('fade').classList.add('on');
+      go('dett', 0);
+      if (WT.n !== nt) await wtNight(nt);
+      if (pl === 'scr') {
+        await c5At(SCC[0] + x, SCC[1] + y, w);
+        await scLoad();
+      } else await c5At(x, y, w);
+    } else if (pl === 'sch' || pl === 'kot') {
+      if (!SH.ready) await loadSchool();
+      if (!GN.m) await loadGang();
+      G.sq = max(10, G.sq || 0);
+      mkFx();
+      BU.trip = G.day;
+      await schoolArrive(1);
+      say('', 0.1);
+      go('dett', 0);
+      if (pl === 'kot') {
+        kot15();
+        C2.on = 1;
+        SH.gr.visible = false;
+        C2.g.visible = true;
+        SH.g = 'off';
+      }
+    }
+  } catch (e) {
+    console.warn('c19 miesto', e);
+  }
+  C19.tw = C10.q = 0;
+  C4.bz = 0;
+  if (G.c4 !== n || /^(menu|intro|title)$/.test(G.st)) return;
+  C19.pl = pl;
+  C19.sn = n;
+  C19.tx = '';
+  for (const q of EV19) if (q.n === n) delete C19.e[q.k];
+  c4Clk(clk);
+  G.day = n < 148 ? 9 : n < 149 ? 10 : n < 153 ? 11 : n < 154 ? 12 : 13;
+  document.body.classList.add('d19');
+  if (!$('d19s')) {
+    const q = document.createElement('style');
+    q.id = 'd19s';
+    q.textContent = '.d19 #bagb,.d19 #shb,.d19 #slb,.d19 #eq,.d19 #jmp,.d19 #mkh{display:none!important}';
+    document.head.append(q);
+  }
+  C1.stay = 0;
+  const p = L19(x, y);
+  if (pl === 'pol' || pl === 'str') c1Put(p[0], p[1], w);
+  Object.assign(TR, { x: p[0], y: p[1], yaw: w, sp: 0 });
+  G.camY = w + PI;
+  G.camP = 0.12;
+  G.snap = true;
+  cutK = null;
+  mk19(n);
+  go('dett', 0);
+  try {
+    await wait(R.compileAsync(scene, cam), 12000, 'c19');
+  } catch {}
+  $('fade').classList.add('on');
+  GO19[n]();
+}
+const F19 = (x, y, a, b) => Math.atan2(a - x, y - b), // smer z bodu do bodu
+  nx19 = (n) => {
+    // ďalší krok
+    $('fade').classList.add('on');
+    C4.bz = 1;
+    C19.ok = 0;
+    setTimeout(
+      () => {
+        C4.bz = 0;
+        G.c4 = n;
+        go19(n);
+      },
+      TEST ? 5 : 700,
+    );
+  };
+// ---- očíslované žlté stojany pri stopách
+const MT19 = {};
+function tent19(i) {
+  if (MT19[i]) return MT19[i];
+  const g = new THREE.Group(),
+    m = (o) => {
+      const q = new THREE.MeshStandardMaterial({ envMap: G.envB || envs[11] || envs[2] || null, roughness: 0.55, side: 2, ...o });
+      q.onBeforeCompile = M_ENV(EB, SUNB);
+      q.customProgramCacheKey = () => 'd19';
+      BOYM.add(q);
+      return q;
+    },
+    f = m({
+      map: tx11(128, 160, (x) => {
+        x.fillStyle = '#ffc81e';
+        x.fillRect(0, 0, 128, 160);
+        x.fillStyle = '#14130f';
+        x.font = '118px Anton,Impact,sans-serif';
+        x.textAlign = 'center';
+        x.fillText(i, 64, 128);
+      }),
+    });
+  for (const s of [1, -1]) {
+    const o = new THREE.Mesh(new THREE.PlaneGeometry(0.13, 0.165).rotateX(PI / 2), f);
+    o.position.set(0, -0.035 * s, 0.075);
+    o.rotation.set(-0.42 * s, 0, s < 0 ? PI : 0, 'ZXY');
+    if (s < 0) o.rotation.x = -0.42;
+    o.castShadow = true;
+    g.add(o);
+  }
+  W.add(g);
+  g.visible = false;
+  return (MT19[i] = g);
+}
+function mk19(n) {
+  EV19.filter((q) => q.n === n).forEach((q, i) => ((q.i = i + 1), tent19(i + 1)));
+}
+function pr19(k, f) {
+  // rekvizita: vytvorí sa raz, viditeľnosť riadi krok
+  C19.p ||= {};
+  if (!C19.p[k]) {
+    C19.p[k] = new THREE.Group();
+    f(C19.p[k]);
+  }
+  return C19.p[k];
+}
+const mt19 = (o) => {
+  const q = new THREE.MeshStandardMaterial({ envMap: G.envB || envs[11] || envs[2] || null, roughness: 0.7, ...o });
+  q.onBeforeCompile = M_ENV(EB, SUNB);
+  q.customProgramCacheKey = () => 'd19';
+  BOYM.add(q);
+  return q;
+};
+// ---- skúmanie stopy
+async function ev19(q) {
+  if (C4.bz || C19.e[q.k]) return;
+  const last = EV19.filter((e) => e.n === q.n && !C19.e[e.k]).length === 1;
+  const ok = await sc19(
+    async () => {
+      C19.hid = 1; // záber zblízka na stopu, detektív nezavadzia
+      cin(
+        H19(q.h[0], q.h[1], Math.atan2(q.p[0] - q.h[0], q.h[1] - q.p[1])),
+        sh19(
+          q.a,
+          q.b,
+          q.f || 46,
+          q.a.map((v, i) => lerp(v, q.b[i], 0.2)),
+          q.b,
+          6,
+        ),
+      );
+      snd.noise(0.05, 4200, 0.4, 0.8);
+      snd.tone(2300, 0.02, 0.3, 0.02, 'sine', 4200);
+      await slp(0.7);
+      let i = 0;
+      for (const l of q.l) {
+        if (i === 1 && q.c) ((C19.hid = 0), cm19(sh19(q.c[0], q.c[1], q.c[2] || 42)));
+        if (typeof l === 'function') await l();
+        else if (Array.isArray(l)) await wl19(l[0], l[1]);
+        else await rl19(l);
+        i++;
+      }
+      C19.hid = 0;
+      C19.e[q.k] = 1;
+      note19(q.t);
+      await slp(0.4);
+    },
+    { keep: last },
+  );
+  if (!ok) return;
+  if (last) DN19[q.n]();
+  else ui();
+}
+function note19(t) {
+  ceDom();
+  const e = $('cei');
+  e.innerHTML = '<b>Evidence</b>' + t;
+  e.hidden = false;
+  snd.tone(784, 0, 0.1, 0.05);
+  snd.tone(1175, 0.1, 0.25, 0.05);
+  clearTimeout(note19.k);
+  note19.k = setTimeout(() => (e.hidden = true), 4200);
+}
+// ---- ostatní ľudia, ktorých táto kapitola potrebuje
+const who19 = {
+  grey: { shirt: 0x6a5f4c, pants: 0x33302c, hair: 0xd8d4cc, beard: 1 },
+  brun: { shirt: 0x3a4a5c, pants: 0x24262a, hair: 0x4a4038, beard: 1 },
+};
+function po19(id) {
+  // postava na stanici (sedí na stoličke podozrivého)
+  C19.w ||= {};
+  if (C19.w[id]) return C19.w[id];
+  const M_ = (m) => {
+      const c = cloneM(m);
+      c.sunRef = C1.sun;
+      c.envMap = envs[29];
+      c.envRef = EVN[29];
+      return c;
+    },
+    n = cfMaker(PO.g, [], M_, 29, EVN[29], C1.sun).ad('d', { flat: 1, gr: 1, ...who19[id] }, id === 'brun' ? 1.42 : 1.34, { vo: id });
+  n.bl.visible = false;
+  return (C19.w[id] = n);
+}
+const ps19 = (n, id, c, x, y, w, dt) => {
+  n.t = (n.t || 0) + dt;
+  pose1(n.C, clips[c] ? c : 'po_sit', n.t, POX + x, y, w, FZP, id);
+};
+{
+  // pôsobenie: každá stopa a každé miesto kroku má svoju menovku
+  const z = {
+    get() {
+      return zoneOf(TR.x, TR.y);
+    },
+  };
+  C19.act = (o) => {
+    const a = Object.defineProperty({ toy: 1, d19: 1, ...o }, 'z', z);
+    acts.push(mkAct(a));
+    return a;
+  };
+}
+function c19Off() {
+  C19.on_ = 0;
+  C19.sn = 0;
+  C19.ok = 0;
+  C19.pp = C19.eb = C19.cl = C19.hk = C19.fx = null;
+  C19.hid = C19.ed = C19.wk = C19.dk = 0;
+  if (C19.d) C19.d.g.visible = false;
+  boy19(0);
+  document.body.classList.remove('d19');
+  for (const k in C19.p || {}) C19.p[k].visible = false;
+  for (const k in MT19) MT19[k].visible = false;
+  for (const k in C19.w || {}) C19.w[k].C.g.visible = false;
+  m19x();
+  if (PO.N && PO.N.chfp && C19.cp) Object.assign(PO.N.chfp, C19.cp);
+  if (PO.N && PO.N.exam) ((PO.N.exam.room = 'int'), (PO.N.cop2.room = PO.N.cop3.room = 'bul'));
+  c4Bar(null);
+}
+function c19Tick(dt) {
+  const s = G.st,
+    n = G.c4,
+    mn = /^(menu|intro|title)$/.test(s);
+  if (mn || !c19On()) {
+    if (C19.on_) {
+      c19Off();
+      if (mn) {
+        CE.id++;
+        if (C4.mn) CE.wt = CE.mg = CE.mr = CE.h = CE.cam = null;
+        C4.bz = C4.mn = CE.van = C19.tw = C10.q = 0;
+        if ($('ceh')) ceUI(null);
+      }
+    }
+    return;
+  }
+  if (s === 'dett') C1.stay = 1;
+  if (C4.mn && !FW.on) {
+    CE.t += dt;
+    CE.ct = (CE.ct || 0) + dt;
+    if (CE.wt && (CE.wt[0] -= dt) <= 0) {
+      const w = CE.wt;
+      CE.wt = null;
+      w[1]();
+    }
+    if (s === 'cem' && CE.mg && !PCM.pau) {
+      CE.mg.t += dt;
+      CE.mg.tick(dt);
+      CE.kp = {};
+    }
+  }
+  if (s === 'walk' && !C4.bz && !C19.tw && C19.sn !== n) {
+    C19.e ||= {};
+    go19(n);
+  }
+}
+function c19Late(dt) {
+  if (!c19On() || /^(menu|intro|title)$/.test(G.st) || !C1.ready || !HM.ready || !clips.d_idle) return;
+  if (!C19.sn) return;
+  C19.on_ = 1;
+  dt19(dt);
+  const n = G.c4;
+  // stojany pri stopách
+  for (const k in MT19) MT19[k].visible = false;
+  if (C19.ok === n)
+    for (const q of EV19)
+      if (q.n === n) {
+        const g = MT19[q.i],
+          p = L19(...(q.m || q.p));
+        if (g.parent !== W) W.add(g);
+        g.visible = !(q.up && TR.y < 6);
+        g.position.set(p[0], p[1], q.mz !== undefined ? p[2] : C19.pl === 'kot' || C19.pl === 'sch' ? (q.fz ?? 0) : floorZ(p[0], p[1]));
+        g.rotation.z = q.mw ?? 0.3;
+      }
+  // rekvizity
+  for (const k in C19.p || {}) {
+    const g = C19.p[k];
+    g.visible = !!g.n19 && g.n19.includes(n) && C19.sn === n;
+    if (g.visible) {
+      if (g.parent !== W) W.add(g);
+      if (g.at19) g.position.set(...L19(...g.at19));
+    }
+  }
+  if (C19.fx) C19.fx(dt);
+  x19Late(dt);
+  // prázdna škola po vyučovaní
+  if (SH.in && SH.nd && (C19.pl === 'sch' || C19.pl === 'kot')) {
+    for (const q of SH.N || []) if (q.id !== 'lunc') (q.C && (q.C.g.visible = false), q.bl && (q.bl.visible = false));
+    for (const q of GN.m || []) ((q.C.g.visible = false), q.bl && (q.bl.visible = false));
+  }
+  if (PO.on && PO.N.dete) {
+    // Stone sedí pri výsluchu, skúšajúci s prístrojom má voľno
+    PO.N.exam.room = 'x';
+    for (const k of ['cop2', 'cop3']) PO.N[k].room = n === 157 ? 'x' : 'bul';
+    if (PO.N.chfp.C.at7) c7UniT(PO.N.chfp.C);
+  }
+}
+// ---------------------------------------------------------------- minihry detektíva
+function m19(t, h, cls = '') {
+  // panel cez obrazovku: nadpis, pokyn a obsah
+  let e = $('m19');
+  if (!e) {
+    const s = document.createElement('style');
+    s.textContent =
+      '#m19{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;background:rgba(8,9,12,.72);color:#fff;font:500 18px/1.3 "Barlow Condensed",sans-serif;pointer-events:auto;touch-action:none}#m19[hidden]{display:none}#m19 h2{margin:0;font:400 clamp(20px,4.6vh,32px)/1.1 Anton,Impact,sans-serif;text-align:center;letter-spacing:.01em}#m19 .hn{margin:0;min-height:1.3em;color:#ffd878;font-size:clamp(15px,3vh,20px);text-align:center;max-width:760px}#m19 .hn.x{color:#ff8a6a}#m19 button{border:0;border-radius:8px;background:#ffc428;color:#14130f;font:700 18px/1.15 "Barlow Condensed",sans-serif;padding:10px 18px;min-height:44px;cursor:pointer}#m19 button:focus-visible{outline:3px solid #fff}' +
+      '#m19 canvas{background:#1c1f26;border-radius:10px;max-width:94vw;max-height:58vh;touch-action:none;cursor:crosshair}#m19 .rw{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}#m19 .p19{background:#efe9da;color:#1b1a17;padding:8px 8px 10px;border-radius:6px;width:min(270px,28vw);text-align:center;font:600 17px/1.2 "Barlow Condensed",sans-serif}#m19 .p19 canvas{display:block;margin:0 auto 6px;background:none;border-radius:0;cursor:pointer}' +
+      '#m19 .kn{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;width:min(560px,88vw)}#m19 input[type=range]{width:100%;height:34px;accent-color:#ffc428;touch-action:none}' +
+      '#m19 table{border-collapse:collapse;background:#f3efe4;color:#1c1b18;border-radius:6px;overflow:hidden;font-variant-numeric:tabular-nums;font-size:clamp(15px,3.2vh,19px)}#m19 td,#m19 th{padding:clamp(4px,1.1vh,9px) 14px;text-align:left;border-bottom:1px solid #cfc8b6}#m19 th{background:#23324a;color:#fff;font-weight:600}#m19 tr.q{cursor:pointer}#m19 tr.q:hover,#m19 tr.q:focus-visible{background:#ffe39a;outline:0}#m19 tr.ok{background:#ffc428}#m19 tr.no td{color:#9a9382;text-decoration:line-through}' +
+      '#bd19{position:relative;width:min(94vw,calc(74vh*1.75),1180px);aspect-ratio:1.75;border:clamp(8px,1.6vh,14px) solid #5b3b22;border-radius:6px;background:#b9854f radial-gradient(circle at 20% 30%,#c4925a 0 2px,transparent 3px) 0 0/17px 19px;box-shadow:inset 0 0 60px #4a2c12aa,0 14px 40px #000a}#bd19 svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(1px 3px 1px #0006)}#bd19 .cd{position:absolute;width:13.2%;transform:translate(-50%,-50%) rotate(var(--r));background:#f6f2e6;color:#1b1a17;border-radius:2px;padding:.5% .5% .3%;min-height:0;box-shadow:0 3px 8px #0007;font:600 clamp(10px,2.1vh,17px)/1.05 "Barlow Condensed",sans-serif;text-align:center;cursor:pointer}#bd19 .cd i{display:block;width:100%;aspect-ratio:1.2;background-image:url(a/bd19.jpg);background-size:600% 500%;margin-bottom:4%}#bd19 .cd:before{content:"";position:absolute;left:50%;top:-4%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a7a,#b3140e 60%);box-shadow:1px 3px 2px #0006;z-index:2}#bd19 .cd.s{outline:4px solid #ffc428}#bd19 .cd.d{opacity:.55}#bd19 .cd.k:after{content:"";position:absolute;inset:8% 6% 22%;background:linear-gradient(42deg,transparent 47%,#c0170f 47.5% 52.5%,transparent 53%),linear-gradient(-42deg,transparent 47%,#c0170f 47.5% 52.5%,transparent 53%)}' +
+      '@media(max-width:700px){#m19 td,#m19 th{padding:5px 8px}#bd19 .cd{width:14.4%}}';
+    document.head.append(s);
+    e = document.createElement('div');
+    e.id = 'm19';
+    e.hidden = true;
+    document.body.append(e);
+  }
+  C19.mt = null;
+  e.className = cls;
+  e.innerHTML = `<h2>${t}</h2><p class="hn"></p>${h}`;
+  e.hidden = false;
+  document.exitPointerLock && document.exitPointerLock();
+  unlockM();
+  return e;
+}
+function m19x() {
+  const e = $('m19');
+  if (e) {
+    e.hidden = true;
+    e.innerHTML = '';
+  }
+  C19.mt = null;
+}
+const hn19 = (t, bad) => {
+    const h = $('m19') && $('m19').querySelector('.hn');
+    if (h) ((h.textContent = t), (h.className = 'hn' + (bad ? ' x' : '')));
+  },
+  ok19 = () => {
+    snd.tone(660, 0, 0.09, 0.05);
+    snd.tone(990, 0.09, 0.16, 0.05);
+  },
+  no19 = () => {
+    snd.tone(240, 0, 0.16, 0.12, 'square', 120);
+  },
+  // čaká, kým panel dohrá; pri odchode do menu sa scéna zruší
+  wm19 = (f) => {
+    const id = CE.id;
+    return new Promise((r) => f((v) => r(v))).then((v) => {
+      m19x();
+      ceK(id);
+      return v;
+    });
+  };
+// ---- 1. káva: zrnká, voda po rysku, cukor
+function cof19() {
+  // šálka, kávovar a prúd kávy na skrinke v miestnosti pre porady
+  return pr19('cof', (g) => {
+    const wh = mt19({ color: 0xf1ede2, roughness: 0.25, side: 2 }),
+      bk = mt19({ color: 0x17181b, roughness: 0.35 }),
+      st = mt19({ color: 0xaab0b5, roughness: 0.25, metalness: 0.8 }),
+      cf = mt19({ color: 0x2a1408, roughness: 0.12 }),
+      gl = mt19({ color: 0xbfd0d6, roughness: 0.05, transparent: true, opacity: 0.25, side: 2, depthWrite: false }),
+      la = (P, m, x = 0, y = 0, z = 0) =>
+        a12(
+          g,
+          new THREE.LatheGeometry(
+            P.map((q) => new THREE.Vector2(...q)),
+            40,
+          ).rotateX(PI / 2),
+          m,
+          x,
+          y,
+          z,
+        );
+    // telo kávovaru
+    a12(g, rb17(-0.13, 0.13, 0.02, 0.2, 0, 0.36, 0.02), bk, 0, -0.02, 0);
+    a12(g, rb17(-0.13, 0.13, -0.17, 0.05, 0, 0.03, 0.01), bk, 0, -0.02, 0);
+    a12(g, rb17(-0.13, 0.13, -0.17, 0.05, 0.27, 0.36, 0.02), bk, 0, -0.02, 0);
+    a12(g, new THREE.CylinderGeometry(0.018, 0.026, 0.03, 20).rotateX(PI / 2), st, 0, -0.09, 0.255);
+    a12(g, new THREE.CylinderGeometry(0.075, 0.055, 0.1, 32, 1, true).rotateX(PI / 2), gl, 0, 0.09, 0.41);
+    for (let i = 0; i < 60; i++) {
+      const o = a12(
+        g,
+        new THREE.SphereGeometry(0.008, 8, 6),
+        cf,
+        0.05 * sin(i * 2.4) * ((i % 7) / 7),
+        0.09 + 0.05 * cos(i * 2.4) * ((i % 7) / 7),
+        0.37 + 0.02 * (i % 3),
+      );
+      o.scale.set(1, 0.7, 0.6);
+      o.rotation.z = i;
+    }
+    // šálka
+    la(
+      [
+        [0, 0.006],
+        [0.033, 0.006],
+        [0.036, 0.012],
+        [0.04, 0.085],
+        [0.043, 0.085],
+        [0.0385, 0.0],
+        [0, 0],
+      ],
+      wh,
+      0,
+      -0.09,
+      0.03,
+    );
+    a12(g, new THREE.TorusGeometry(0.024, 0.005, 10, 26, PI).rotateZ(-PI / 2).rotateX(PI / 2), wh, 0.041, -0.09, 0.075);
+    g.li = a12(g, new THREE.CylinderGeometry(0.0375, 0.0365, 0.002, 32).rotateX(PI / 2), cf, 0, -0.09, 0.045);
+    g.sr = a12(g, new THREE.CylinderGeometry(0.0035, 0.0028, 1, 10).rotateX(PI / 2), cf, 0, -0.09, 0.2);
+    // ryska na šálke
+    a12(g, new THREE.TorusGeometry(0.0412, 0.0008, 6, 48), mt19({ color: 0xc0261c }), 0, -0.09, 0.098);
+    g.sr.visible = g.li.visible = false;
+    g.n19 = [145];
+    g.rotation.z = PI;
+    g.at19 = [-11.0, -10.55, 0.9];
+  });
+}
+async function mCof19() {
+  const g = cof19(),
+    H = H19(-11.05, -9.55, 0),
+    A = [-11.0, -10.46, 1.0],
+    CM = sh19([-10.86, -9.98, 1.17], A, 40),
+    CG = sh19([-10.72, -9.98, 1.5], [-11.0, -10.6, 1.27], 40),
+    lv = (k) => {
+      g.li.visible = k > 0;
+      g.li.position.z = 0.04 + 0.07 * min(k, 1.05);
+    },
+    w = { k: 0, t: 0, p: 0 };
+  lv(0);
+  C19.hid = 1;
+  await mini({
+    title: 'Coffee, step one: grind the beans',
+    btn: [['Turn (tap E)', 'a']],
+    h: H,
+    cam: CG,
+    tick(dt) {
+      if (CE.kp.a) {
+        w.k += 0.075;
+        snd.noise(0.16, 900 + 500 * Math.random(), 0.35, 1.6);
+        G.jolt = 0.05;
+      }
+      w.k = max(0, w.k - dt * 0.05);
+      $('cep').style.width = min(1, w.k) * 100 + '%';
+      if (w.k >= 1) mEnd('ok');
+    },
+  });
+  for (;;) {
+    w.k = 0;
+    w.d = 0;
+    const r = await mini({
+      title: 'Step two: hold to pour, stop at the red line',
+      btn: [['Pour (hold E)', 'a']],
+      h: H,
+      cam: CM,
+      tick(dt) {
+        const on = CE.k.a;
+        g.sr.visible = !!on;
+        if (on) {
+          w.k += dt * (0.22 + 0.2 * w.k);
+          w.on = 1;
+          w.d = 0;
+          const z0 = g.li.position.z;
+          g.sr.scale.z = 0.25 - z0;
+          g.sr.position.z = (0.25 + z0) / 2;
+          if ((w.t -= dt) < 0) {
+            w.t = 0.09;
+            snd.noise(0.12, 1400 + 900 * w.k, 0.12, 2);
+          }
+        } else if (w.on) {
+          w.d += dt;
+          if (w.d > 0.6) return mEnd(w.k > 0.86 && w.k < 1.03 ? 'ok' : w.k >= 1.03 ? 'hi' : 'lo');
+        }
+        lv(w.k);
+        $('cep').style.width = min(1, w.k) * 100 + '%';
+        if (w.k > 1.12) mEnd('hi');
+      },
+    });
+    g.sr.visible = false;
+    w.on = 0;
+    if (r === 'ok') break;
+    C19.hid = 0;
+    cin(H, sh19([-10.35, -9.05, 1.6], [-11.05, -9.6, 1.55], 40));
+    await rl19(r === 'hi' ? 'Too much. The carpet has had more coffee than I have.' : 'Half a cup is for half a detective.');
+    C19.hid = 1;
+    lv(0);
+  }
+  w.k = 0;
+  w.n = 0;
+  w.p = 0;
+  await mini({
+    title: 'Step three: two sugars. Press in the middle',
+    btn: [['Sugar (E)', 'a']],
+    h: H,
+    cam: CM,
+    tick(dt) {
+      w.p += dt * (1.1 + 0.35 * w.n);
+      const v = 0.5 + 0.5 * sin(w.p * 2.2);
+      $('cep').style.width = v * 100 + '%';
+      if (CE.kp.a) {
+        if (abs(v - 0.5) < 0.17) {
+          w.n++;
+          ok19();
+          snd.noise(0.08, 2600, 0.2, 2);
+          if (w.n >= 2) mEnd('ok');
+        } else {
+          w.m = (w.m || 0) + 1;
+          no19();
+        }
+      }
+    },
+  });
+  C19.hid = 0;
+  C19.cq = w.m || 0;
+}
+// ---- 2. odtlačok: naniesť prášok, potom porovnať
+function fp19(x, cx, cy, r, seed, ar = 1.3, rot = 0) {
+  // papilárne línie jedného prsta
+  const R_ = (
+    (s) => () =>
+      (s = (s * 16807) % 2147483647) / 2147483647
+  )(seed * 7919 + 13);
+  x.save();
+  x.translate(cx, cy);
+  x.rotate(rot);
+  x.beginPath();
+  x.ellipse(0, 0, r, r * ar, 0, 0, 7);
+  x.clip();
+  x.lineWidth = r * 0.055;
+  x.lineCap = 'round';
+  const ox = (R_() - 0.5) * r * 0.3,
+    oy = r * (0.15 + 0.2 * R_()),
+    tw = 0.5 + R_();
+  for (let i = 1; i < 22; i++) {
+    const q = i * r * 0.105;
+    x.beginPath();
+    for (let a = 0; a <= 64; a++) {
+      const t = (a / 64) * 2 * PI,
+        k = q * (1 + 0.1 * sin(t * 2 + tw * 3) + 0.03 * sin(t * 5 + i)),
+        X = ox + k * cos(t),
+        Y = -oy + k * sin(t) * (1.15 + 0.35 * (sin(t) > 0 ? 1 : 0));
+      if (R_() < 0.045) x.moveTo(X, Y);
+      else x[a ? 'lineTo' : 'moveTo'](X, Y);
+    }
+    x.stroke();
+  }
+  x.restore();
+}
+const hand19 = (x, w, h, k, seed, c) => {
+  // štyri prsty; k je veľkosť ruky
+  x.strokeStyle = c;
+  [
+    [-1.5, 0.35, 0.8, -0.16],
+    [-0.5, -0.1, 0.9, -0.05],
+    [0.5, -0.02, 0.86, 0.05],
+    [1.5, 0.45, 0.7, 0.18],
+  ].forEach(([a, b, r, q], i) => fp19(x, w / 2 + a * k * 1.95, h / 2 + b * k * 1.6, r * k, seed + i, 1.32, q));
+};
+const mDst19 = () =>
+  wm19((done) => {
+    const e = m19('Dust the lever for prints', '<canvas width="640" height="360"></canvas>'),
+      c = e.querySelector('canvas'),
+      x = c.getContext('2d'),
+      cv = () => Object.assign(document.createElement('canvas'), { width: 640, height: 360 }),
+      P = cv(),
+      M_ = cv(),
+      px = P.getContext('2d'),
+      mx = M_.getContext('2d'),
+      G_ = new Set(),
+      need = [];
+    hand19(px, 640, 360, 62, 5, 'rgba(238,240,244,.95)');
+    for (let i = 0; i < 32; i++)
+      for (let j = 0; j < 18; j++) {
+        const X = i * 20 + 10,
+          Y = j * 20 + 10;
+        if (px.getImageData(X - 10, Y - 10, 20, 20).data.some((v, k) => k % 4 === 3 && v > 40)) need.push(i + '_' + j);
+      }
+    const B = { x: 320, y: 330, k: {} },
+      br = (X, Y) => {
+        const g = mx.createRadialGradient(X, Y, 4, X, Y, 34);
+        g.addColorStop(0, 'rgba(0,0,0,.5)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        mx.fillStyle = g;
+        mx.fillRect(X - 34, Y - 34, 68, 68);
+        for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) G_.add((((X + i * 20) / 20) | 0) + '_' + (((Y + j * 20) / 20) | 0));
+        if ((B.s = (B.s || 0) + 1) % 7 === 0) snd.noise(0.09, 5200, 0.05, 0.8);
+      },
+      dr = () => {
+        const g = x.createLinearGradient(0, 0, 0, 360);
+        g.addColorStop(0, '#31353d');
+        g.addColorStop(0.45, '#15171b');
+        g.addColorStop(1, '#2a2d34');
+        x.globalCompositeOperation = 'source-over';
+        x.fillStyle = g;
+        x.fillRect(0, 0, 640, 360);
+        x.fillStyle = 'rgba(255,255,255,.05)';
+        for (let i = 0; i < 9; i++) x.fillRect(0, 30 + i * 40, 640, 2);
+        const t = cv(),
+          q = t.getContext('2d');
+        q.drawImage(P, 0, 0);
+        q.globalCompositeOperation = 'destination-in';
+        q.drawImage(M_, 0, 0);
+        x.drawImage(t, 0, 0);
+        x.globalAlpha = 0.14;
+        x.drawImage(M_, 0, 0);
+        x.globalAlpha = 1;
+        // štetec
+        x.strokeStyle = '#ffc428';
+        x.lineWidth = 3;
+        x.beginPath();
+        x.arc(B.x, B.y, 24, 0, 7);
+        x.stroke();
+      },
+      at_ = (v) => {
+        const r = c.getBoundingClientRect();
+        B.x = ((v.clientX - r.left) / r.width) * 640;
+        B.y = ((v.clientY - r.top) / r.height) * 360;
+        br(B.x, B.y);
+      },
+      kd = (v) => {
+        const m = { KeyA: 'l', ArrowLeft: 'l', KeyD: 'r', ArrowRight: 'r', KeyW: 'u', ArrowUp: 'u', KeyS: 'd', ArrowDown: 'd' }[v.code];
+        if (m) ((B.k[m] = v.type === 'keydown'), v.preventDefault());
+      };
+    hn19('Move the brush over the lever (finger, mouse or W A S D).');
+    c.onpointermove = at_;
+    c.onpointerdown = at_;
+    addEventListener('keydown', kd);
+    addEventListener('keyup', kd);
+    let l = performance.now();
+    const st2 = () => {
+      // porovnanie
+      removeEventListener('keydown', kd);
+      removeEventListener('keyup', kd);
+      const L = [
+        ['The worker (Bruno)', 86, 40, 0],
+        ["The father's house, front door", 44, 5, 1],
+        ['Walter Grey', 74, 71, 0],
+      ];
+      m19('Whose print is it?', '<div class="p19"></div><div class="rw"></div>');
+      hn19('Compare size and lines. Pick the one that matches.');
+      const top = $('m19').querySelector('.p19'),
+        rw = $('m19').querySelector('.rw'),
+        mk = (k, s) => {
+          const q = Object.assign(document.createElement('canvas'), { width: 240, height: 130 });
+          q.style.width = 'min(240px,25vw)';
+          hand19(q.getContext('2d'), 240, 130, k * 0.35, s, '#2a2622');
+          return q;
+        };
+      top.append(mk(62 * 1.15, 5), 'The crane lever');
+      for (const [t, k, s, ok] of L) {
+        const b = document.createElement('button');
+        b.className = 'p19';
+        b.append(mk(ok ? 62 * 1.15 : k * 1.35, s), t);
+        b.onclick = () => {
+          if (ok) {
+            ok19();
+            done('ok');
+          } else {
+            no19();
+            b.style.opacity = 0.35;
+            hn19(s === 40 ? 'No. These fingers could strangle a tractor.' : 'No. Too long, and the lines go the other way.', 1);
+          }
+        };
+        rw.append(b);
+      }
+      if (TEST && C19.au) rw.children[1].click();
+    };
+    C19.mt = (t) => {
+      const d = min(0.05, (t - l) / 1000);
+      l = t;
+      const vx = (B.k.r ? 1 : 0) - (B.k.l ? 1 : 0),
+        vy = (B.k.d ? 1 : 0) - (B.k.u ? 1 : 0);
+      if (vx || vy) {
+        B.x = clamp(B.x + vx * d * 330, 0, 640);
+        B.y = clamp(B.y + vy * d * 330, 0, 360);
+        br(B.x, B.y);
+      }
+      dr();
+      const f = need.filter((q) => G_.has(q)).length / need.length;
+      hn19(f < 0.05 ? 'Move the brush over the lever (finger, mouse or W A S D).' : 'Powder: ' + Math.round(f * 100) + ' %');
+      if (f > 0.93 || (TEST && C19.au)) {
+        C19.mt = null;
+        ok19();
+        setTimeout(st2, TEST ? 5 : 900);
+      }
+    };
+    rf19();
+  });
+const rf19 = () =>
+  requestAnimationFrame((t) => {
+    if (!C19.mt) return;
+    C19.mt(t);
+    rf19();
+  });
+// ---- 3. páska: tri filtre, z hluku vystúpi hlas
+const mTap19 = () =>
+  wm19((done) => {
+    const T_ = [0.68, 0.27, 0.52],
+      e = m19(
+        'Clean the tape',
+        '<canvas width="720" height="200"></canvas><div class="kn"><label for="t0">Rain</label><input id="t0" type="range" min="0" max="100" value="12"><label for="t1">Hiss</label><input id="t1" type="range" min="0" max="100" value="88"><label for="t2">Speed</label><input id="t2" type="range" min="0" max="100" value="5"></div>',
+      ),
+      c = e.querySelector('canvas'),
+      x = c.getContext('2d'),
+      I = [...e.querySelectorAll('input')];
+    let hold = 0,
+      l = performance.now(),
+      sn = 0;
+    I[0].focus();
+    C19.mt = (t) => {
+      const d = min(0.05, (t - l) / 1000);
+      l = t;
+      if (TEST && C19.au) I.forEach((q, i) => (q.value = T_[i] * 100));
+      const er = I.map((q, i) => abs(q.value / 100 - T_[i])),
+        k = er.map((v) => clamp(1 - max(0, v - 0.035) * 2.6)),
+        cl_ = k[0] * k[1] * k[2];
+      x.fillStyle = '#10141a';
+      x.fillRect(0, 0, 720, 200);
+      x.strokeStyle = 'rgba(255,255,255,.08)';
+      for (let i = 0; i < 9; i++) x.strokeRect(i * 80, 0, 80, 200);
+      x.lineWidth = 2;
+      x.strokeStyle = `rgb(${lerp(255, 120, cl_) | 0},${lerp(110, 235, cl_) | 0},${lerp(80, 150, cl_) | 0})`;
+      x.beginPath();
+      for (let i = 0; i < 720; i += 2) {
+        const u = i / 720,
+          v = max(0, sin(u * 21 + 0.6)) * (0.35 + 0.65 * abs(sin(u * 8.3))) * sin(i * 0.55 * (1 + (0.5 - k[2] * 0.5)) + t * 0.004),
+          n = (1 - k[0]) * 0.75 * sin(i * 0.07 + t * 0.006 + sin(i * 0.031) * 3) + (1 - k[1]) * 0.9 * (Math.random() - 0.5);
+        x[i ? 'lineTo' : 'moveTo'](i, 100 + 78 * (v * (0.35 + 0.65 * cl_) + n));
+      }
+      x.stroke();
+      if ((sn -= d) < 0) {
+        sn = 0.16;
+        snd.noise(0.2, 3600, 0.1 * (1 - k[1]), 0.6);
+        snd.noise(0.24, 500, 0.12 * (1 - k[0]), 0.8);
+        if (cl_ > 0.25) snd.tone(280 + 140 * Math.random(), 0, 0.12, 0.03 * cl_, 'triangle');
+      }
+      hold = cl_ > 0.93 ? hold + d : 0;
+      hn19(
+        cl_ > 0.93 ? 'Hold it. There is somebody.' : 'Voice: ' + Math.round(cl_ * 100) + ' %. Move the sliders until the voice is clear.',
+      );
+      if (hold > (TEST ? 0.01 : 1.1)) {
+        C19.mt = null;
+        ok19();
+        done('ok');
+      }
+    };
+    rf19();
+  });
+// ---- 4. výpis hovorov
+const CL19 = [
+    ['08:12', 'Blackwood School', '4 min 10 s', "The principal. She works there. I'd expect him."],
+    ['09:55', 'Dog shelter', '0 min 40 s', 'The shelter. Somebody there hung up on her.'],
+    ['10:31', 'Bus company', '11 min 02 s', 'Eleven minutes about a bus. She was a lonely woman.'],
+    ['11:05', '067 459 011', '0 min 09 s', ''],
+  ],
+  TP19 = [
+    ['Mon 23:40', '067 118 204', '"I saw a UFO"'],
+    ['Tue 09:15', '067 902 377', '"Is there a reward?"'],
+    ['Tue 23:31', '067 459 011', '"The missing boy"'],
+    ['Wed 07:02', '067 455 911', '"My husband snores"'],
+    ['Wed 12:48', '067 495 011', '"Wrong number"'],
+  ];
+const mTel19 = () =>
+  wm19((done) => {
+    const row = (L, ok, bad, next) => {
+        const b = $('m19').querySelector('tbody');
+        L.forEach((r, i) => {
+          const t = document.createElement('tr');
+          t.className = 'q';
+          t.tabIndex = 0;
+          t.innerHTML = r
+            .slice(0, 3)
+            .map((q) => `<td>${q}</td>`)
+            .join('');
+          const f = () => {
+            if (i === ok) {
+              t.className = 'ok';
+              ok19();
+              setTimeout(next, TEST ? 5 : 900);
+            } else if (t.className === 'q') {
+              t.className = 'no';
+              no19();
+              hn19(bad(r, i), 1);
+            }
+          };
+          t.onclick = f;
+          t.onkeydown = (v) => (v.code === 'Enter' || v.code === 'Space') && (v.preventDefault(), f());
+          b.append(t);
+        });
+        if (TEST && C19.au) b.children[ok].click();
+      },
+      s2 = () => {
+        m19(
+          'The police tip line. This week',
+          '<table><thead><tr><th>Time</th><th>From</th><th>What they said</th></tr></thead><tbody></tbody></table>',
+        );
+        hn19('The last call came from 067 459 011. Did this number ever call us?');
+        row(
+          TP19,
+          2,
+          (r, i) => (i === 4 ? 'Close. Read it again, digit by digit.' : 'No. Another number.'),
+          () => done('ok'),
+        );
+      };
+    m19('Mrs Miller. Calls on Saturday', '<table><thead><tr><th>Time</th><th>From</th><th>Length</th></tr></thead><tbody></tbody></table>');
+    hn19('The house exploded at five past eleven. Which call was the last one?');
+    row(CL19, 3, (r) => r[3], s2);
+  });
+// ---- 5. výsluch: dobrý policajt, zlý policajt alebo dôkaz
+const mInt19 = async (D) => {
+  // každé kolo: [čo vidíš, tri možnosti [text, kto, veta, odpoveď], ktorá platí]
+  let tr = 0.55,
+    n = 0;
+  const kd = (d, f) => ((C19.kd = d), f),
+    cS = () => kd([-0.75, 0.5, 0.62], sh19([5.95, 1.95, 1.3], [7.9, 1.2, 1.12], 40, [6.1, 1.9, 1.28], [7.9, 1.2, 1.14], 9)),
+    cB = () => kd([0.75, 0.55, 0.62], sh19([7.35, 2.35, 1.3], [5.8, 1.2, 1.16], 42, [7.25, 2.25, 1.28], [5.8, 1.2, 1.18], 9)),
+    cR = () => kd([0.45, -0.75, 0.62], sh19([7.55, 1.15, 1.45], [6.55, 3.05, 1.62], 42, [7.45, 1.3, 1.45], [6.55, 3.05, 1.64], 9)),
+    cW = () => kd([-0.6, -0.6, 0.8], sh19([5.0, -1.2, 1.9], [7.0, 1.6, 0.9], 58, [5.2, -1.0, 1.85], [7.0, 1.6, 0.9], 12));
+  C19.ic = { cS, cB, cR, cW };
+  if (D.in) await D.in();
+  for (const [see, L, ok] of D.r) {
+    const O = L.map((l, i) => i);
+    for (;;) {
+      cm19(cS());
+      c4Bar(D.n + ' is talking to you', tr);
+      const r = await pk(
+        see,
+        O.map((i) => [L[i][0], i]),
+      );
+      const [, w, t, a] = L[r];
+      if (w === 'rich') await rl19(t, cR());
+      else {
+        PO.N.dete.fx = 'po_slam';
+        PO.N.dete.ft = 0;
+        snd.thud(1.2);
+        G.jolt = 0.5;
+        await wl19(w, t, cB());
+      }
+      tr = clamp(tr + (r === ok ? 0.13 : -0.17), 0.05, 1);
+      c4Bar(D.n + (r === ok ? ' opens up' : ' closes up'), tr, r !== ok);
+      r === ok ? ok19() : no19();
+      for (const q of [].concat(a)) await wl19(D.w, q, cS());
+      if (r === ok) break;
+      n++;
+      O.splice(O.indexOf(r), 1);
+    }
+  }
+  c4Bar(null);
+  return n;
+};
+// ---- 6. nástenka: červená niť medzi fotkami
+const BC19 = {
+    // [popis, obrázok v mriežke 6 × 5]
+    micky: ['Micky', 0],
+    trev: ['Trevor', 1],
+    frank: ['Frank', 2],
+    kunda: ['Father Kunda', 3],
+    mill: ['Mrs Miller', 4],
+    grey: ['Walter Grey', 5],
+    kevin: ['Kevin', 6],
+    brun: ['Bruno', 7],
+    edw: ['Edward', 8],
+    somn: ['Needle cap', 9],
+    foot: ['Footprint, 36', 10],
+    cube: ['The red cube', 11],
+    tube: ['Blood tube', 12],
+    tape: ['The tip line', 13],
+    prin: ['Small prints', 14],
+    drop: ['Dropper', 15],
+    saw: ['Sawn pipe', 16],
+    note: ["Frank's notebook", 17],
+    cand: ['The candle', 18],
+    schl: ['Blackwood School', 19],
+    cane: ['The cane', 20],
+    num: ['067 459 011', 21],
+    hood: ['Boy in a hood', 22],
+    van: ['White van', 23],
+    who: ['?', 24],
+  },
+  mBrd19 = (t, C, Q, V0 = []) =>
+    wm19((done) => {
+      // C: [id, x %, y %, natočenie], Q: [otázka, a, b, veta], V0: nite z minula
+      const e = m19(t, '<div id="bd19"><svg viewBox="0 0 1000 571" preserveAspectRatio="none"></svg></div>'),
+        b = $('bd19'),
+        v = b.querySelector('svg'),
+        P = {},
+        E_ = {};
+      let q = 0,
+        sel = null,
+        busy = 0;
+      for (const [id, x, y, r] of C) {
+        const [n, k] = BC19[id],
+          d = document.createElement('button');
+        d.className = 'cd';
+        d.dataset.id = id;
+        d.style.cssText = `left:${x}%;top:${y}%;--r:${r}deg`;
+        d.innerHTML = `<i style="background-position:${((k % 6) / 5) * 100}% ${(Math.floor(k / 6) / 4) * 100}%"></i>${n}`;
+        d.onclick = () => pick(id);
+        b.append(d);
+        P[id] = [x * 10, y * 5.71 - 48];
+        E_[id] = d;
+      }
+      const ln_ = (a, c, an) => {
+          const [x0, y0] = P[a],
+            [x1, y1] = P[c],
+            s = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          s.setAttribute('d', `M${x0} ${y0} Q${(x0 + x1) / 2} ${(y0 + y1) / 2 + 26} ${x1} ${y1}`);
+          s.setAttribute('fill', 'none');
+          s.setAttribute('stroke', '#c81a12');
+          s.setAttribute('stroke-width', '4');
+          s.setAttribute('vector-effect', 'non-scaling-stroke');
+          if (an) {
+            s.setAttribute('pathLength', '1');
+            s.style.cssText = 'stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .55s ease-out';
+            requestAnimationFrame(() => requestAnimationFrame(() => (s.style.strokeDashoffset = 0)));
+          }
+          v.append(s);
+        },
+        nx = () => {
+          sel = null;
+          for (const k in E_) E_[k].classList.remove('s');
+          if (q >= Q.length) return done('ok');
+          hn19(Q[q][0]);
+          if (TEST && C19.au) setTimeout(() => (pick(Q[q][1]), pick(Q[q][2])), 5);
+        },
+        pick = (id) => {
+          if (busy) return;
+          snd.tone(1400, 0, 0.04, 0.05, 'square');
+          if (sel === id) return ((sel = null), E_[id].classList.remove('s'));
+          E_[id].classList.add('s');
+          if (!sel) return void (sel = id);
+          const [, a, c, l] = Q[q];
+          if ((sel === a && id === c) || (sel === c && id === a)) {
+            ln_(a, c, 1);
+            ok19();
+            snd.noise(0.12, 2600, 0.2, 1.6);
+            busy = 1;
+            hn19(l);
+            q++;
+            const d = V('rich', l, null);
+            setTimeout(() => ((busy = 0), $('bd19') === b && nx()), TEST ? 5 : (d || 2) * 1000 + 350);
+          } else {
+            no19();
+            for (const k in E_) E_[k].classList.remove('s');
+            sel = null;
+            hn19(
+              ['No. That string goes nowhere. ', 'No. I have seen better theories in the toilet. ', 'No. Start with the question. '][
+                (C19.bq = ((C19.bq || 0) + 1) % 3)
+              ] + Q[q][0],
+              1,
+            );
+          }
+        };
+      for (const [a, c] of V0) ln_(a, c);
+      nx();
+    });
+// ---------------------------------------------------------------- stopy na miestach činu
+// n krok, k kľúč, t názov v spise, x text na menovke, p miesto [x, y, výška], h kde stojí detektív, a/b kamera a cieľ, l repliky
+const EV19 = [
+  // ---- dom Butterovcov
+  {
+    n: 146,
+    k: 'lock',
+    t: 'The lock was picked from outside',
+    x: 'Look at the lock',
+    p: [0.42, 0.12, 1.02],
+    m: [0.62, 0.32, 0],
+    h: [0.25, 0.72, PI],
+    a: [0.02, 0.75, 1.35],
+    b: [0.42, 0.06, 1.0],
+    f: 40,
+    l: [
+      'Not broken. Picked. Fresh scratches, and all of them on the outside.',
+      'And three broken picks on the mat. A professional needs one. This one was only stubborn.',
+    ],
+  },
+  {
+    n: 146,
+    k: 'hook',
+    t: 'The car key is gone',
+    x: 'Look at the key shelf',
+    p: [1.12, 1.5, 1.05],
+    m: [1.0, 1.75, 0],
+    h: [0.45, 1.5, PI / 2],
+    a: [0.35, 1.95, 1.5],
+    b: [1.15, 1.5, 1.02],
+    f: 40,
+    l: ['House key. Shed key. A coupon for a pizza. No car key.', 'He took the car, and he left the wallet. So this is not about money.'],
+  },
+  {
+    n: 146,
+    k: 'cans',
+    t: 'Beer cans, kicked aside',
+    x: 'Look at the cans',
+    low: 1,
+    p: [-4.45, 3.6, 0.15],
+    m: [-4.1, 3.75, 0],
+    h: [-3.75, 3.15, -PI / 2 - 0.5],
+    a: [-3.3, 3.95, 1.05],
+    b: [-4.5, 3.5, 0.05],
+    f: 46,
+    l: [
+      'Somebody walked through here in the dark. Small steps, one at a time.',
+      'Two metres from a sleeping man. That is not courage. That is practice.',
+    ],
+  },
+  {
+    n: 146,
+    k: 'foot',
+    t: 'Wet footprint, size 36',
+    x: 'Look at the footprint',
+    low: 1,
+    up0: 1,
+    p: [-0.35, 3.35, 0.1],
+    m: [-0.62, 3.6, 0],
+    h: [0.25, 3.2, -PI / 2 - 0.2],
+    a: [0.25, 3.75, 0.85],
+    b: [-0.36, 3.3, 0],
+    f: 38,
+    l: [
+      'Mud. Size thirty-six. Micky wears forty-one, and his father has feet like a bus.',
+      'It points to the door, and it is deep. Somebody small was carrying something heavy.',
+    ],
+  },
+  {
+    n: 146,
+    k: 'bed',
+    t: 'Pulled out of bed, no shoes',
+    x: 'Look at the bed',
+    up: 1,
+    p: [2.4, 8.6, 1.7 + 0.6],
+    m: [1.62, 9.62, 1.7],
+    mz: 1,
+    h: [1.75, 8.4, PI / 2],
+    a: [1.0, 8.0, 1.7 + 1.65],
+    b: [2.5, 8.9, 1.7 + 0.5],
+    f: 50,
+    l: [
+      'The blanket is on the floor. He did not get up. Somebody got him up.',
+      'And his shoes are still here. Nobody runs away from home barefoot, in the rain.',
+    ],
+  },
+  {
+    n: 146,
+    k: 'cap',
+    t: 'Cap of a needle: Somnofol',
+    x: 'Look under the bed',
+    up: 1,
+    low: 1,
+    p: [1.72, 7.75, 1.7 + 0.15],
+    m: [1.45, 7.55, 1.7],
+    mz: 1,
+    h: [1.1, 7.95, PI / 2],
+    a: [1.25, 7.5, 1.7 + 0.55],
+    b: [1.8, 7.8, 1.7 + 0.02],
+    f: 34,
+    l: [
+      'A plastic cap. From a needle.',
+      'The hospital reported a stolen bottle of Somnofol last week. One little shot, and an elephant sleeps.',
+      'So. Somebody small and patient, with a needle. I do not like this sentence.',
+    ],
+  },
+  // ---- šrotovisko
+  {
+    n: 149,
+    k: 'trk',
+    t: 'Tyre tracks: a very short driver',
+    x: 'Look at the tracks',
+    low: 1,
+    p: [-9.6, 12.2, 0.2],
+    m: [-8.9, 12.6, 0],
+    h: [-9.0, 13.3, 0],
+    a: [-7.6, 14.6, 1.6],
+    b: [-10.0, 10.4, 0],
+    f: 52,
+    l: [
+      "The Butters family car. Same tyres. Look at this line. He drove like a man who can't see over the wheel.",
+      'Left, right, two bins and a fence. And then straight to the crane.',
+    ],
+  },
+  {
+    n: 149,
+    k: 'seat',
+    t: 'Crane seat pushed all the way forward',
+    x: 'Look into the crane',
+    p: [-1.9, 2.5, 1.6],
+    m: [-2.6, 3.2, 0],
+    h: [-2.6, 3.9, PI * 0.8],
+    a: [-3.9, 4.6, 2.2],
+    b: [-1.4, 1.6, 2.6],
+    f: 30,
+    l: [
+      'The seat is pushed all the way forward. In this position my knees would be in my ears.',
+      'And there is a phone book on it. Somebody needed ten more centimetres.',
+    ],
+  },
+  {
+    n: 149,
+    k: 'lev',
+    t: 'Prints on the lever: small fingers',
+    x: 'Dust the lever for prints',
+    p: [-0.9, 3.2, 1.6],
+    m: [-1.1, 4.0, 0],
+    h: [-1.5, 4.3, PI * 0.85],
+    a: [-2.9, 4.9, 1.9],
+    b: [-1.2, 1.8, 2.3],
+    f: 27,
+    l: [
+      'The lever is clean. Everything else here has never been clean.',
+      () => mDst19(),
+      'The same hand. The front door of that house, and this crane.',
+      'Four fingers. Short ones. My daughter had fingers like that. In the fourth grade.',
+    ],
+  },
+  {
+    n: 149,
+    k: 'thr',
+    t: 'A strip of a yellow raincoat',
+    x: 'Look at the press',
+    p: [-8.0, -1.6, 1.2],
+    m: [-7.0, -1.3, 0],
+    h: [-6.4, -2.3, -PI / 2],
+    a: [-6.0, -3.6, 1.7],
+    b: [-8.2, -2.2, 1.0],
+    f: 46,
+    l: ['A strip of yellow plastic. From a raincoat.', 'It rained on Monday night. Nobody who works here owns a raincoat. They own beer.'],
+  },
+  {
+    n: 149,
+    k: 'cub',
+    t: 'The red cube. We found Micky',
+    x: 'Look at the red cube',
+    p: [-10.2, -6.9, 0.9],
+    m: [-9.2, -7.4, 0],
+    h: [-9.35, -8.1, PI - 0.4],
+    a: [-7.4, -9.6, 1.7],
+    b: [-10.0, -6.8, 0.8],
+    f: 46,
+    c: [[-8.9, -6.95, 1.3], [-9.35, -8.1, 1.56], 40],
+    l: [
+      'Oil, red paint, and something I am not going to name. Here is my drop.',
+      'The licence plate is still readable. The rest I am not going to read.',
+      'Hayes. Close the yard. And call the family. No. I will do it.',
+    ],
+  },
+  // ---- jedáleň a toalety
+  {
+    n: 151,
+    k: 'try',
+    t: 'Eleven burgers, and one that was a present',
+    x: 'Look at the tray',
+    p: [46.57, -0.4, 0.85],
+    m: [46.55, -0.76, 0.765],
+    mw: 0,
+    fz: 0.765,
+    h: [46.4, -1.75, PI],
+    a: [46.9, -1.2, 1.45],
+    b: [46.57, -0.4, 0.78],
+    f: 36,
+    l: [
+      'Nobody has cleaned this table. Respect, or laziness. In this school it is hard to say.',
+      'Under this bun is something that is not ketchup. Five drops. Maybe six.',
+    ],
+  },
+  {
+    n: 151,
+    k: 'stl',
+    t: 'The last cubicle',
+    x: 'Look into the cubicle',
+    p: [-9.35, 6.9, 1.1],
+    m: [-9.0, 5.6, 0],
+    h: [-9.35, 5.2, PI],
+    a: [-8.2, 4.1, 1.75],
+    b: [-9.35, 7.2, 0.9],
+    f: 54,
+    l: [
+      'He locked the door, and nobody missed him until the evening.',
+      'The report says heart attack. The report was written by a man who wanted to go home.',
+    ],
+  },
+  {
+    n: 151,
+    k: 'drp',
+    t: 'A dropper from the chemistry lab',
+    x: 'Look into the bin',
+    low: 1,
+    p: [-6.3, 5.3, 0.4],
+    m: [-6.75, 4.9, 0],
+    h: [-7.0, 4.4, PI - 0.7],
+    a: [-7.3, 5.6, 1.15],
+    b: [-6.3, 5.3, 0.3],
+    f: 40,
+    l: ['A glass dropper. There is a number on it. C, two, zero, one.', 'That is not a toilet number. That is the chemistry lab.'],
+  },
+  {
+    n: 151,
+    k: 'ntc',
+    t: 'Five bottles are missing from the lab',
+    x: 'Read the notice',
+    p: [-4.6, 1.72, 1.5],
+    m: [-4.6, 1.35, 0],
+    h: [-4.6, 0.75, PI],
+    a: [-4.05, 0.35, 1.6],
+    b: [-4.6, 1.75, 1.5],
+    f: 38,
+    l: ['"To the person who took five bottles from my lab. Bring them back. No questions asked."', 'I have questions.'],
+  },
+  // ---- kotolňa po výbuchu
+  {
+    n: 152,
+    k: 'pip',
+    t: 'The pipe was sawn through',
+    x: 'Look at the pipe',
+    p: [-213.4, -0.45, 1.0],
+    m: [-212.7, -0.7, 0],
+    h: [-212.55, -0.4, -PI / 2],
+    a: [-212.3, 0.45, 1.45],
+    b: [-213.5, -0.45, 0.98],
+    f: 38,
+    l: ['The firemen say it burst. Pipes burst like this: ugly.', 'This one is straight. This one was sawn. Twenty strokes, maybe less.'],
+  },
+  {
+    n: 152,
+    k: 'sw',
+    t: 'A clean hacksaw',
+    x: 'Look at the hacksaw',
+    p: [-207.5, -0.4, 0.95],
+    m: [-207.75, -0.95, 0],
+    h: [-208.3, -0.5, PI],
+    a: [-208.0, -0.8, 1.35],
+    b: [-207.46, -0.45, 0.76],
+    f: 38,
+    l: [
+      'A hacksaw. Back in its place, wiped clean. Everything else in this room is covered in soot.',
+      'Whoever did this was brought up well. Or was afraid of being shouted at.',
+    ],
+  },
+  {
+    n: 152,
+    k: 'cp',
+    t: "Frank's cap",
+    x: 'Look at the cap',
+    low: 1,
+    p: [-209.6, 1.7, 0.2],
+    m: [-209.15, 1.95, 0],
+    h: [-208.8, 1.5, -PI / 2],
+    a: [-208.5, 2.4, 0.95],
+    b: [-209.65, 1.7, 0.05],
+    f: 40,
+    l: [
+      'His cap. Twenty years he cleaned up after other people.',
+      'They sent a boy with a brush. Then they sent him down here to see why the radiators were cold.',
+    ],
+  },
+  {
+    n: 152,
+    k: 'nb',
+    t: 'Notebook: "E. was crying here again"',
+    x: "Read Frank's notebook",
+    p: [-206.97, -0.66, 0.9],
+    m: [-206.75, -0.72, 0.742],
+    fz: 0.742,
+    h: [-206.9, -1.4, 0],
+    a: [-206.97, -1.12, 1.25],
+    b: [-206.97, -0.64, 0.75],
+    f: 36,
+    l: [
+      "Frank's notebook. Toilet paper. Bulbs. Toilet paper.",
+      '"Monday. E. was crying in the boiler room again. Told him to grow up. Told the principal. We laughed."',
+      'E.',
+      'It is amazing what people write down when they think nobody will read it.',
+    ],
+  },
+  // ---- zhorenisko
+  {
+    n: 154,
+    k: 'stv',
+    t: 'The gas was turned fully on',
+    x: 'Look at the stove',
+    p: [-413.2, -152.9, 0.9],
+    m: [-412.7, -153.6, 0.3],
+    h: [-412.6, -152.4, -PI / 2 - 0.4],
+    a: [-411.9, -153.7, 1.75],
+    b: [-413.3, -152.9, 0.75],
+    f: 42,
+    l: [
+      'The stove. Four knobs are off, and the fifth is turned all the way.',
+      'The kettle was still in the cupboard. She was not making tea.',
+    ],
+  },
+  {
+    n: 154,
+    k: 'tel',
+    t: 'She was answering the phone',
+    x: 'Look at the telephone',
+    low: 1,
+    p: [-414.6, -148.6, 0.5],
+    m: [-414.1, -148.3, 0.3],
+    h: [-413.7, -148.9, -PI / 2 + 0.2],
+    a: [-413.6, -147.9, 1.15],
+    b: [-414.65, -148.6, 0.4],
+    f: 40,
+    l: [
+      'The receiver is off the hook. She was answering when it happened.',
+      'An old telephone makes a small spark when it rings. One is enough.',
+    ],
+  },
+  {
+    n: 154,
+    k: 'dvd',
+    t: 'Half a page: how to use a DVD player',
+    x: 'Look at the paper',
+    low: 1,
+    p: [-411.5, -147.3, 0.4],
+    m: [-411.1, -147.6, 0.3],
+    h: [-411.2, -148.4, PI],
+    a: [-411.25, -148.3, 1.5],
+    b: [-411.5, -147.32, 0.36],
+    f: 32,
+    l: [
+      'Half a page. "To eject the disc, press the button marked eject."',
+      'Instructions for a DVD player. She did not have a DVD player. Somebody brought her this.',
+    ],
+  },
+  {
+    n: 154,
+    k: 'tin',
+    t: 'Rat poison and broken glass',
+    x: 'Look into the tin',
+    low: 1,
+    p: [-415.8, -153.6, 0.5],
+    m: [-415.3, -153.9, 0.3],
+    h: [-414.9, -153.2, -PI / 2 - 0.3],
+    a: [-414.8, -154.2, 1.2],
+    b: [-415.85, -153.6, 0.4],
+    f: 40,
+    l: [
+      'A biscuit tin. Rat poison, pink. And a jar of broken glass.',
+      'Nine dogs died at the shelter since spring. She went there every Saturday. With sausages.',
+      'So the school hired her to repair children.',
+    ],
+  },
+  {
+    n: 154,
+    k: 'can',
+    t: 'Somebody stood here and watched',
+    x: 'Look at the cane',
+    p: [-405.65, -108.75, 0.9],
+    m: [-405.1, -109.3, 0],
+    h: [-404.75, -108.2, -PI / 2 - 0.6],
+    a: [-404.0, -109.4, 1.7],
+    b: [-405.6, -108.7, 0.45],
+    f: 44,
+    c: [[-403.9, -107.0, 1.7], [-408, -128, 1.4], 52],
+    l: [
+      'Her cane. Forty metres from the house.',
+      'And next to it two footprints. Side by side. Thirty-six.',
+      'Somebody stood here, with the best view in the street. And waited.',
+    ],
+  },
+  // ---- pred domom na Oak Lane
+  {
+    n: 158,
+    k: 'van',
+    t: 'Tyres of a van, two days parked',
+    x: 'Look at the road',
+    low: 1,
+    p: [12.6, -22.0, 0.15],
+    m: [12.1, -21.4, 0],
+    h: [11.9, -22.4, PI / 2],
+    a: [11.9, -21.3, 0.95],
+    b: [12.8, -22.3, 0.02],
+    f: 42,
+    l: [
+      'A van stood here. A long time. There is a circle of cigarette ends, like around a tent.',
+      'Two days he watched this house. And I was looking at gas stoves.',
+    ],
+  },
+  {
+    n: 158,
+    k: 'bik',
+    t: 'A red bicycle, grass on the tyres',
+    x: 'Look at the bicycle',
+    p: [6.0, -9.7, 0.6],
+    m: [6.75, -10.3, 0],
+    h: [7.2, -9.9, 0],
+    a: [8.0, -10.6, 1.3],
+    b: [6.0, -9.65, 0.42],
+    f: 46,
+    l: ['A red bicycle. Grass on the tyres. Ash on the saddle.', 'Many children have a red bicycle.'],
+  },
+];
+// ---- dialógy a scény
+const pc19 = (x, y, w, c = 'd_idle', tc = 'd_talk') => {
+    // náčelník vstane od stola
+    const n = PO.N.chfp;
+    C19.cp ||= { x: n.x, y: n.y, yaw: n.yaw, clip: n.clip, room: n.room, tc: n.tc };
+    Object.assign(n, { x: POX + x, y, yaw: w, clip: c, tc, room: poRm(POX + x, y) });
+  },
+  ch19 = () => C19.cp && Object.assign(PO.N.chfp, C19.cp),
+  FC19A = [
+    {
+      d: 7.6,
+      say: [[2.2, 'rich', 'My name is Richard Matthews. Detective. Twenty-two years in the same coat.']],
+      on() {
+        $('fade').classList.remove('on');
+        title_('Chapter 10', 'The Usual Suspects');
+        music(null);
+        c1Put(POX + 2.6, -24.6, PI);
+      },
+      run(t) {
+        him7(2.6, lerp(-26.4, -22.6, t / 7.6), PI, t);
+        C19.wk = 1;
+      },
+      cam: (t, u) => (FPX([-7.5 + 0.8 * u, -31.0, 1.7], [0.4, -20.0, 2.3], 50, 0.5), null),
+    },
+    {
+      d: 8.8,
+      say: [[0.5, 'rich', 'In this town I have found four bicycles, one cow, and a mayor who did not want to be found.']],
+      on: () => snd.latch(),
+      run(t) {
+        him7(lerp(-3.4, -11.3, t / 8.8), -2.9, -PI / 2, t);
+        C19.wk = 1;
+      },
+      cam: (t, u) => (FPO([-13.6, -3.1, 1.55], [lerp(-3.4, -11.3, u), -2.9, 1.35], 40, 0.5), null),
+    },
+    {
+      d: 9.4,
+      say: [[0.6, 'rich', 'My brother James signs papers at the Town Hall. I read them. Guess which of us has the bigger office.']],
+      run(t) {
+        him7(-13.5, -3.0, -PI / 2, t);
+        C19.wk = 0;
+      },
+      cam: (t, u) => (FPO([-14.35, -2.45, 1.62], [-13.5, -3.0, 1.6], 40 - 8 * u, 0.3), [0.95, 1.2]),
+    },
+  ];
+const GO19 = {
+  // ---- 145: úvod a káva
+  145() {
+    cof19();
+    C4.bz = 1;
+    C19.e ||= {};
+    film(FC19A, () => {
+      C19.wk = 0;
+      C4.bz = 0;
+      C19.ok = 145;
+      C19.tx = 'Make a coffee in the briefing room';
+      wk19(-13.5, -3.0, -PI / 2);
+      c12Task('Make yourself a coffee. The briefing room is right here.');
+      V('rich', 'Five in the morning. It is raining. And I still have not had a coffee.', null);
+    });
+  },
+  // ---- 146: dom Butterovcov
+  146() {
+    pr19('mic', (g) => {
+      // stopy v dome: polámané paklíče, topánky, viečko od ihly a mokrý odtlačok
+      const st = mt19({ color: 0xaeb4b8, roughness: 0.3, metalness: 0.8 }),
+        sh = mt19({ color: 0xc8c4ba, roughness: 0.8 }),
+        so = mt19({ color: 0xf0eee6, roughness: 0.6 }),
+        or = mt19({ color: 0xff7a1c, roughness: 0.3 }),
+        mu = mt19({ color: 0x1d130c, roughness: 0.25, transparent: true, opacity: 0.8, depthWrite: false });
+      for (let i = 0; i < 5; i++) {
+        const o = a12(g, bxG(-0.03, 0.03, -0.0015, 0.0015, 0, 0.002), st, 0.2 + 0.09 * (i % 3), 0.45 + 0.08 * (i % 2), 0.018);
+        o.rotation.z = i * 1.3;
+      }
+      for (const [i, s] of [-1, 1].entries()) {
+        const q = new THREE.Group(),
+          e = new THREE.SphereGeometry(1, 24, 16);
+        a12(q, e, sh, 0, 0, 0.055).scale.set(0.047, 0.14, 0.05);
+        a12(q, e, so, 0, 0, 0.018).scale.set(0.052, 0.148, 0.02);
+        a12(q, new THREE.TorusGeometry(0.036, 0.011, 8, 20), sh, 0, 0.06, 0.095);
+        q.position.set(1.25 + 0.14 * s, 9.35 + 0.05 * i, UP5);
+        q.rotation.z = 0.2 * s + 2.8;
+        g.add(q);
+      }
+      const c = a12(g, new THREE.CylinderGeometry(0.005, 0.0035, 0.05, 12).rotateZ(PI / 2), or, 1.8, 7.8, UP5 + 0.006);
+      c.rotation.z = 0.6;
+      for (const [x, y, w] of [
+        [-0.38, 3.28, 0.25],
+        [-0.15, 2.72, 0.15],
+        [-0.33, 2.2, 0.2],
+        [-0.12, 1.65, 0.1],
+      ]) {
+        const q = new THREE.Group();
+        a12(q, new THREE.CircleGeometry(1, 20), mu, 0, -0.05, 0.004).scale.set(0.038, 0.06, 1);
+        a12(q, new THREE.CircleGeometry(1, 20), mu, 0, 0.065, 0.004).scale.set(0.029, 0.034, 1);
+        q.position.set(x, y, 0);
+        q.rotation.z = w;
+        g.add(q);
+      }
+      g.traverse((o) => o.isMesh && o.material === mu && (o.castShadow = false));
+      g.n19 = [146];
+      g.at19 = [0, 0, 0];
+    });
+    const P = PLS.mic;
+    c7Par();
+    P.ky && (P.ky.visible = false);
+    C5.o2 = 1;
+    C5.lm = 4.2;
+    sc19(async () => {
+      cin(H19(-1.0, 2.2, -PI / 2), sh19([-2.0, 3.9, 1.7], [-4.6, 1.5, 0.85], 54, [-2.3, 3.6, 1.6], [-4.6, 1.5, 0.85], 9));
+      $('fade').classList.add('on');
+      await slp(0.2);
+      await blk(0, 700);
+      title_('5:50 AM, Tuesday', 'The house of the Butters family');
+      const cM = () => sh19([-3.9, 1.55, 1.05], [-5.4, 1.6, 0.86], 46),
+        cR = () => sh19([-2.6, 1.55, 1.3], [-1.0, 2.2, 1.58], 40, [-2.5, 1.6, 1.32], [-1.0, 2.2, 1.6], 8);
+      await rl19('Mrs Butters. Mr Butters. Richard Matthews, police. When did you see him last?', cR());
+      await wl19('mmom', 'At ten. I turned off his lamp. He hates it when I do that.', cM());
+      await wl19('mdad', 'I was here all night. In my chair. I did not hear a thing.');
+      await rl19('Not a thing?', cR());
+      await wl19('mdad', 'I had a beer.', cM());
+      await rl19('I can count them from here, sir.', cR());
+      await wl19('mmom', 'Please, find him. He is a good boy.', cM());
+      await rl19('They always are. Until you ask the neighbours.', cR());
+    }).then((k) => {
+      if (!k) return;
+      C19.ok = 146;
+      wk19(-0.6, 2.2, PI / 2);
+      c12Task('Search the house: the hall, the living room and the room upstairs.');
+    });
+  },
+  // ---- 147: Walter Grey, dobrý a zlý policajt
+  147() {
+    po19('grey');
+    const D = {
+      n: 'Walter Grey',
+      w: 'grey',
+      async in() {
+        cin(H19(6.55, 3.05, 0.66), C19.ic.cW());
+        await blk(0, 700);
+        title_('11:50 PM, Tuesday', 'The interrogation room');
+        await slp(1.0);
+        await wl19('dete', 'I will be the bad one.', C19.ic.cB());
+        await rl19('You always are. That is not a role, Stone. That is your face.', C19.ic.cR());
+        await rl19('Walter Grey. Toy maker. We found a piece of a sweatshirt in your basement, red hair, and a tube of blood.');
+        await wl19('grey', 'I want to go home.', C19.ic.cS());
+      },
+      r: [
+        [
+          'His hands are shaking. If anybody shouts now, he will close like a shell.',
+          [
+            [
+              'Good cop: offer him tea',
+              'rich',
+              'Sit down, Walter. Would you like some tea?',
+              ['Tea? Yes. Nobody has offered me tea since 1994.'],
+            ],
+            ['Bad cop: Where is the boy?!', 'dete', 'Where is the boy?! WHERE IS HE?!', ['I want a lawyer. A louder one than you.']],
+            ['Evidence: the sweatshirt', 'rich', 'Is this his sweatshirt?', ['I have never seen it! You people put it there!']],
+          ],
+          0,
+        ],
+        [
+          'The tea made him brave. He smiles at the door and says nothing.',
+          [
+            ['Good cop: ask about his day', 'rich', 'How was your day, Walter?', ['Quiet. Like all of them. Is there any sugar?']],
+            [
+              'Bad cop: Where were you on Monday?!',
+              'dete',
+              'You have been in prison for this! Where were you on Monday night?!',
+              ["Not in town! At my sister's! Ask her! Ask her cats!"],
+            ],
+            ['Evidence: the red hair', 'rich', 'Whose hair is this?', ['Not mine. Look at me. I wish.']],
+          ],
+          1,
+        ],
+        [
+          'He says he does not know the tube. He looks everywhere, only not at the table.',
+          [
+            ['Good cop: maybe you forgot', 'rich', 'Maybe you just forgot, Walter.', ['I forget names. I do not forget blood.']],
+            ['Bad cop: Liar!', 'dete', 'Liar! You are lying to me!', ['Everybody shouts. Nobody asks.']],
+            [
+              'Evidence: put the tube in front of him',
+              'rich',
+              'Look at it. How did it get into your basement?',
+              [
+                'Through the window. It came flying through the bars. First a bag, then this.',
+                'I thought it was children. It is always children.',
+              ],
+            ],
+          ],
+          2,
+        ],
+        [
+          'He is tired, and he wants to tell you something. Do not scare him.',
+          [
+            [
+              'Good cop: the other boy',
+              'rich',
+              'There was another boy in that basement once.',
+              [
+                'That one got away. Small. Very polite. He talks like a tax collector.',
+                'He knows that window better than I do. He looked at it long enough.',
+              ],
+            ],
+            ['Bad cop: Last chance!', 'dete', 'Last chance, grandpa!', ['My last chance was in 1987. She married a dentist.']],
+            [
+              'Evidence: the photo of Micky',
+              'rich',
+              'Look at this boy.',
+              ['Never seen him. He looks like trouble. I collect toys, not trouble.'],
+            ],
+          ],
+          0,
+        ],
+      ],
+    };
+    C19.fx = (dt) => {
+      if (C19.sn !== 147) return;
+      ps19(po19('grey'), 'grey', C19.w.grey.tk ? 'po_ask' : 'po_sit', 7.95, 1.25, -PI / 2, dt);
+      key(0xffe6c4, 7.5, ...(C19.kd || [-0.12, 0.05, 1]));
+      keyLight();
+    };
+    sc19(
+      async () => {
+        cin(H19(6.55, 3.05, 0.66));
+        await mInt19(D);
+        await rl19('He is guilty of many things. But not of this one.', C19.ic.cR());
+        await wl19('dete', 'The chief has already told the television.', C19.ic.cB());
+        await rl19('Then the television can arrest him.', C19.ic.cR());
+        await blk(1, 700);
+      },
+      { keep: 1 },
+    ).then((k) => {
+      C19.fx = null;
+      if (C19.w && C19.w.grey) C19.w.grey.C.g.visible = false;
+      c4Bar(null);
+      k && nx19(148);
+    });
+  },
+  // ---- 148: páska a laboratórium
+  148() {
+    C19.ok = 148;
+    C19.tx = 'Listen to the tip line tape at your desk';
+    wk19(-9.2, 5.2, 0);
+    title_('9:20 AM, Wednesday', 'Blackwood Police');
+    c12Task('Listen to the tape. Your desk is the one with the red cup.');
+    V('rich', 'One phone call, and we had a killer in twenty minutes. Nobody is that lucky.', null);
+  },
+  // ---- 149: šrotovisko
+  149() {
+    pr19('scr', (g) => {
+      // koľaje, telefónny zoznam v žeriave a pásik z pršiplášťa
+      const tr = mt19({ color: 0x2a1d12, roughness: 1, transparent: true, opacity: 0.62, depthWrite: false }),
+        ye = mt19({ color: 0xf2c21a, roughness: 0.35, side: 2 });
+      const P = [];
+      for (let i = 0; i <= 60; i++) P.push([-6.5 - 4.4 * (i / 60) + 0.9 * sin(i * 0.33), 24 - 25 * (i / 60)]);
+      for (const s of [-0.72, 0.72]) {
+        const a = [],
+          ix = [];
+        P.forEach(([x, y], i) => {
+          const q = P[min(60, i + 1)],
+            w = P[max(0, i - 1)],
+            d = [q[0] - w[0], q[1] - w[1]],
+            l = hypot(...d) || 1,
+            n = [-d[1] / l, d[0] / l];
+          for (const k of [-0.1, 0.1]) {
+            const X = x + n[0] * (s + k),
+              Y = y + n[1] * (s + k);
+            a.push(X, Y, twHt(WT.hh, X + SCC[0], Y + SCC[1]) + 0.035);
+          }
+          if (i) ix.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i, 2 * i - 1, 2 * i + 1);
+        });
+        const e = new THREE.BufferGeometry();
+        e.setAttribute('position', new THREE.Float32BufferAttribute(a, 3));
+        e.setIndex(ix);
+        e.computeVertexNormals();
+        const o = new THREE.Mesh(e, Object.assign(tr, { side: 2 }));
+        o.renderOrder = 2;
+        g.add(o);
+      }
+      const r = new THREE.PlaneGeometry(0.09, 0.34, 3, 10).rotateX(PI / 2),
+        p = r.attributes.position;
+      for (let i = 0; i < p.count; i++) p.setY(i, 0.03 * sin(p.getZ(i) * 22 + p.getX(i) * 14));
+      r.computeVertexNormals();
+      const o = a12(g, r, ye, ...TH19);
+      o.rotation.z = PI / 2;
+      g.n19 = [149];
+      g.at19 = [0, 0, 0];
+    });
+    try {
+      const b = SCR.Y.mkb(C5R, BL7[0], BL7[1], 0.49, 0.1);
+      SCR.Y.hold(b);
+      b.g.position.set(BL7[0], BL7[1], 0.49);
+      b.g.rotation.set(0, 0, 0.1);
+      SCR.Y.shade(b);
+      b.g.children[0].material.color.set(C5R).multiplyScalar(1.6);
+      C19.cb = b;
+    } catch (e) {
+      console.warn('c19 kocka', e);
+    }
+    C19.fx = () => {
+      if (C19.sn === 149 && WT.on) bP18(G.time || 0, C19.bv ? 'd_talk' : 'd_idle', { w: -2.02 });
+    };
+    sc19(async () => {
+      const cB = () => sh19([-4.7, 22.9, 1.6], [-2.4, 21.6, 1.5], 34),
+        cR = () => sh19([-3.2, 21.0, 1.5], [-5.3, 23.0, 1.62], 34);
+      cin(H19(-5.3, 23.0, 1.12), sh19([-9.5, 27.5, 2.4], [-3.0, 19.0, 1.2], 56, [-8.6, 26.4, 2.1], [-3.0, 19.0, 1.2], 9));
+      $('fade').classList.add('on');
+      await slp(0.2);
+      await blk(0, 700);
+      title_('7:00 AM, Thursday', 'The scrapyard');
+      const br = async (t, c) => {
+        C19.bv = 1;
+        await wl19('brun', t, c);
+        C19.bv = 0;
+      };
+      await br('We are closed. Unless you want to sell something.', cB());
+      await rl19('I want to look at your crane.', cR());
+      await br('The crane is broken.', cB());
+      await rl19('On Monday night it was not. Your neighbours heard it at two in the morning.', cR());
+      await br('On Monday night I was asleep. I have a certificate for that.', cB());
+      await rl19('Go and have a smoke, Bruno. A long one.', cR());
+    }).then((k) => {
+      if (!k) return;
+      C19.ok = 149;
+      wk19(-5.6, 22.0, 0.1);
+      c12Task('Search the scrapyard: the tracks, the crane, the press.');
+    });
+  },
+  // ---- 150: prvá nástenka
+  150() {
+    C19.ok = 150;
+    C19.tx = 'Go to the board and connect the clues';
+    wk19(-8.6, 5.2, PI / 2);
+    title_('10:15 AM, Thursday', 'Blackwood Police');
+    c12Task('Pin the photos on the board and pull the red string between them.');
+  },
+  // ---- 151: prázdna škola
+  151() {
+    pr19('sch', (g) => {
+      const re = mt19({ color: 0xb3240f, roughness: 0.2 }),
+        gl = mt19({ color: 0xdff0f4, roughness: 0.04, transparent: true, opacity: 0.55 }),
+        rb = mt19({ color: 0x7a1d16, roughness: 0.7 }),
+        bn = mt19({ color: 0x4b5358, roughness: 0.6, side: 2 }),
+        pa = mt19({ color: 0xf4f1e6, roughness: 0.8 }),
+        ty = mt19({ color: 0x2e8b86, roughness: 0.5 }),
+        bu = mt19({ color: 0xc98a45, roughness: 0.75 }),
+        me = mt19({ color: 0x4a2a1a, roughness: 0.9 });
+      const tg = new THREE.Group(),
+        t2 = new THREE.Group();
+      t2.position.set(46.57, -0.4, 0);
+      t2.rotation.z = PI / 2;
+      tg.position.set(-44.6, 1.0, 0);
+      t2.add(tg);
+      g.add(t2);
+      // podnos s jedenástimi papiermi a posledným hryzom
+      a12(tg, rb17(44.36, 44.84, -1.17, -0.83, 0.765, 0.785, 0.02), ty);
+      for (let i = 0; i < 11; i++) {
+        const o = a12(tg, new THREE.IcosahedronGeometry(0.026, 1), pa, 44.42 + 0.075 * (i % 5), -1.12 + 0.06 * Math.floor(i / 5), 0.8);
+        o.scale.set(1.2, 1, 0.55);
+        o.rotation.z = i;
+      }
+      const s = new THREE.SphereGeometry(0.05, 28, 14, 0, PI * 1.45, 0, PI / 2).rotateX(PI / 2);
+      a12(tg, s, bu, 44.72, -0.92, 0.806).scale.z = 0.8;
+      a12(tg, new THREE.CylinderGeometry(0.052, 0.052, 0.016, 28, 1, false, 0, PI * 1.45).rotateX(PI / 2), me, 44.72, -0.92, 0.797);
+      for (let i = 0; i < 6; i++)
+        a12(tg, new THREE.SphereGeometry(0.006, 10, 8), re, 44.68 + 0.02 * (i % 3), -0.965 + 0.012 * (i % 2), 0.788).scale.z = 0.3;
+      // kôš s kvapkadlom
+      a12(g, new THREE.CylinderGeometry(0.15, 0.12, 0.34, 32, 1, true).rotateX(PI / 2), bn, -6.3, 5.3, 0.17);
+      a12(g, new THREE.CircleGeometry(0.125, 28), bn, -6.3, 5.3, 0.02);
+      for (let i = 0; i < 9; i++)
+        a12(
+          g,
+          new THREE.IcosahedronGeometry(0.045, 1),
+          pa,
+          -6.3 + 0.07 * sin(i * 2.4),
+          5.3 + 0.07 * cos(i * 2.4),
+          0.24 + 0.02 * (i % 3),
+        ).rotation.x = i;
+      const d = new THREE.Group();
+      a12(d, new THREE.CylinderGeometry(0.005, 0.005, 0.09, 14).rotateZ(PI / 2), gl);
+      a12(d, new THREE.CylinderGeometry(0.005, 0.0012, 0.03, 14).rotateZ(PI / 2), gl, 0.06, 0, 0);
+      a12(d, new THREE.SphereGeometry(0.011, 16, 12), rb, -0.055, 0, 0).scale.x = 1.7;
+      d.position.set(-6.3, 5.28, 0.325);
+      d.rotation.z = 0.8;
+      g.add(d);
+      // oznam
+      const o = a12(
+        g,
+        new THREE.PlaneGeometry(0.3, 0.4).rotateX(PI / 2),
+        mt19({
+          roughness: 0.85,
+          map: tx11(384, 512, (x) => {
+            x.fillStyle = '#f6f2e2';
+            x.fillRect(0, 0, 384, 512);
+            x.fillStyle = '#1d1b17';
+            x.textAlign = 'center';
+            x.font = '54px Anton,Impact,sans-serif';
+            x.fillText('WHO TOOK THEM?', 192, 84);
+            x.font = '600 32px "Barlow Condensed",sans-serif';
+            [
+              'To the person who took',
+              'FIVE BOTTLES',
+              'from my chemistry lab:',
+              'bring them back.',
+              'No questions asked.',
+              '',
+              'Science department, C 201',
+            ].forEach((t, i) => x.fillText(t, 192, 160 + i * 46));
+          }),
+        }),
+        -4.6,
+        1.735,
+        1.5,
+      );
+      o.castShadow = false;
+      g.n19 = [151];
+      g.at19 = [0, 0, 0];
+    });
+    const n = nd('lunc'),
+      lp = [39.4, 3.0];
+    C19.fx = () => {
+      if (C19.sn !== 151 || !n) return;
+      put_(n, [36.6, 1.6, -0.86, 0, n.tk > 0 ? 'talk' : 'idle']);
+      n.C.g.visible = true;
+    };
+    sc19(async () => {
+      cin(H19(35.2, 0.4, PI * 0.72), sh19([33.0, -1.6, 1.9], [38.0, 1.6, 1.0], 58, [33.4, -1.2, 1.8], [38.0, 1.6, 1.0], 9));
+      $('fade').classList.add('on');
+      await slp(0.2);
+      await blk(0, 700);
+      title_('6:00 PM, Thursday', 'Blackwood School. Closed until further notice');
+      const cL = () => sh19([35.5, 0.95, 1.5], [36.6, 1.6, 1.32], 44),
+        cR = () => sh19([36.4, 1.2, 1.5], [35.2, 0.4, 1.58], 42),
+        lu = async (t, c) => {
+          n.tk = 5;
+          await wl19('lunc', t, c);
+          n.tk = 0;
+        };
+      await rl19('Trevor on Wednesday. Frank today. Two funerals in one school, in one week.', cR());
+      await lu('He ate eleven burgers, sweetie. I counted. I always count.', cL());
+      await rl19('And the twelfth?', cR());
+      await lu('I did not give him a twelfth. Some boy did. He got up and gave him his own. For free!', cL());
+      await lu('In this school! Somebody giving food away! I nearly cried.');
+      await rl19('Which boy?', cR());
+      await lu('I look at trays, sweetie. Not at faces.', cL());
+    }).then((k) => {
+      if (!k) return;
+      C19.ok = 151;
+      wk19(35.6, -0.6, PI / 2);
+      c12Task("Look at his table, then at the corridor and the boys' toilets.");
+    });
+  },
+  // ---- 152: kotolňa
+  152() {
+    pr19('kot', (g) => {
+      // sadze na podlahe a stenách, Frankova čiapka, pílka a zápisník
+      const so = mt19({
+          transparent: true,
+          depthWrite: false,
+          roughness: 1,
+          map: tx11(256, 256, (x) => {
+            x.clearRect(0, 0, 256, 256);
+            const q = x.createRadialGradient(128, 128, 10, 128, 128, 126);
+            q.addColorStop(0, 'rgba(8,7,6,.95)');
+            q.addColorStop(0.7, 'rgba(10,8,7,.88)');
+            q.addColorStop(1, 'rgba(10,8,7,0)');
+            x.fillStyle = q;
+            x.fillRect(0, 0, 256, 256);
+          }),
+        }),
+        ca = mt19({ color: 0x39506b, roughness: 0.9, side: 2 }),
+        wo = mt19({ color: 0x6a4a2c, roughness: 0.7 }),
+        st = mt19({ color: 0xb8bec2, roughness: 0.25, metalness: 0.8 }),
+        rd = mt19({ color: 0xb52a1c, roughness: 0.45 }),
+        ch = mt19({ color: 0x0f0d0c, roughness: 1 });
+      const pl = (w, h, x, y, z, rx, ry) => {
+        const o = a12(g, new THREE.PlaneGeometry(w, h), so, x, y, z);
+        o.rotation.set(rx, ry, 0);
+        o.castShadow = false;
+        o.renderOrder = 2;
+      };
+      pl(5.4, 5.0, -212.2, 0.9, 0.012, 0, 0);
+      pl(3.4, 3.0, -208.8, 1.4, 0.014, 0, 0);
+      for (let i = 0; i < 46; i++) {
+        const o = a12(
+          g,
+          bxG(-0.02 - 0.05 * Math.random(), 0.04, -0.03, 0.03, 0, 0.02 + 0.04 * Math.random()),
+          i % 4 ? ch : rd,
+          -211.6 + 4.2 * Math.random(),
+          -1.6 + 4.4 * Math.random(),
+          0.01,
+        );
+        o.rotation.set(Math.random(), 0, Math.random() * 6);
+      }
+      const c = new THREE.Group();
+      a12(c, new THREE.SphereGeometry(0.105, 30, 14, 0, 7, 0, PI / 2).rotateX(PI / 2), ca).scale.z = 0.75;
+      const k = a12(c, new THREE.CircleGeometry(0.085, 28), ca, 0, -0.1, 0.012);
+      k.scale.y = 0.8;
+      c.position.set(-209.65, 1.7, 0.012);
+      c.rotation.z = 0.7;
+      g.add(c);
+      const sa = new THREE.Group();
+      a12(sa, bxG(-0.17, 0.17, -0.0015, 0.0015, 0, 0.012), st);
+      a12(sa, bxG(-0.175, -0.165, -0.004, 0.004, 0, 0.09), st);
+      a12(sa, bxG(-0.175, 0.17, -0.004, 0.004, 0.08, 0.09), st);
+      a12(sa, rb17(0.165, 0.2, -0.012, 0.012, -0.01, 0.11, 0.008), rd);
+      sa.position.set(-207.42, -0.46, 0.748);
+      sa.rotation.set(-PI / 2, 0, PI / 2 + 0.1, 'ZXY');
+      g.add(sa);
+      const nb = a12(
+        g,
+        bxG(-0.11, 0.11, -0.075, 0.075, 0, 0.008),
+        mt19({
+          roughness: 0.9,
+          map: tx11(440, 300, (x) => {
+            x.fillStyle = '#efe6c8';
+            x.fillRect(0, 0, 440, 300);
+            x.strokeStyle = '#9fb3c8';
+            for (let i = 1; i < 11; i++) x.strokeRect(-5, i * 27, 460, 0);
+            x.fillStyle = '#23407a';
+            x.font = 'italic 25px "Segoe Print","Comic Sans MS",cursive';
+            [
+              'toilet paper',
+              'bulbs',
+              'toilet paper',
+              'Mo: E. was crying in',
+              'the boiler room again.',
+              'Told him to grow up.',
+              'Told the principal.',
+              'We laughed.',
+            ].forEach((t, i) => x.fillText(t, 20 + (i % 2) * 3, 50 + i * 27));
+          }),
+        }),
+        -206.97,
+        -0.67,
+        0.744,
+      );
+      nb.rotation.z = 0.12;
+      g.n19 = [152];
+      g.at19 = [0, 0, 0];
+    });
+    C19.ok = 152;
+    wk19(-206.8, 1.6, -PI / 2);
+    title_('6:25 PM, Thursday', 'The boiler room');
+    c12Task('Search the boiler room.');
+    V('rich', 'The firemen wrote "old boiler". They write that every time. It saves ink.', null);
+  },
+  // ---- 153: telefonát s otcom Kundom a druhá nástenka
+  153() {
+    C19.ok = 153;
+    C19.f1 = 0;
+    C19.tx = 'Answer the phone on your desk';
+    wk19(-9.2, 5.2, 0);
+    title_('9:50 AM, Friday', 'Blackwood Police');
+    c12Task('The phone on your desk is ringing. Father Kunda is calling from the hospital.');
+    C19.rg = 0;
+  },
+  // ---- 154: zhorenisko
+  154() {
+    pr19('rui', (g) => {
+      const z = tz18(-409.4, -150) + 0.3,
+        wh = mt19({ color: 0xcfcabf, roughness: 0.4 }),
+        bk = mt19({ color: 0x15130f, roughness: 0.8 }),
+        st = mt19({ color: 0x9aa0a4, roughness: 0.35, metalness: 0.7 }),
+        pk = mt19({ color: 0xff6fae, roughness: 0.8 }),
+        gl = mt19({ color: 0xd9f2f6, roughness: 0.03, transparent: true, opacity: 0.7 }),
+        ti = mt19({ color: 0x9c3b2e, roughness: 0.4, metalness: 0.4, side: 2 }),
+        mu = mt19({ color: 0x2b2013, roughness: 1, transparent: true, opacity: 0.75, depthWrite: false });
+      // sporák
+      const s = new THREE.Group();
+      a12(s, rb17(-0.3, 0.3, -0.3, 0.3, 0, 0.86, 0.02), wh);
+      a12(s, bxG(-0.29, 0.29, -0.29, 0.29, 0.86, 0.875), bk);
+      for (const [x, y] of [
+        [-0.14, -0.13],
+        [0.14, -0.13],
+        [-0.14, 0.14],
+        [0.14, 0.14],
+      ])
+        a12(s, new THREE.TorusGeometry(0.075, 0.01, 8, 26), bk, x, y, 0.885);
+      a12(s, bxG(0.301, 0.306, -0.22, 0.22, 0.12, 0.56), bk);
+      for (let i = 0; i < 5; i++) {
+        const o = a12(s, new THREE.CylinderGeometry(0.026, 0.03, 0.03, 22).rotateZ(PI / 2), bk, 0.315, -0.22 + 0.11 * i, 0.74);
+        a12(
+          s,
+          bxG(0.33, 0.334, -0.003, 0.003, 0, 0.026),
+          i === 4 ? mt19({ color: 0xff3a1c, emissive: 0x7a1206 }) : st,
+          0,
+          -0.22 + 0.11 * i,
+          0.74,
+        ).rotation.x = i === 4 ? 1.6 : 0;
+        void o;
+      }
+      s.position.set(-413.3, -152.9, z);
+      s.rotation.set(0.05, -0.06, -0.1);
+      g.add(s);
+      // telefón so zveseným slúchadlom
+      const t = new THREE.Group();
+      a12(t, rb17(-0.1, 0.1, -0.11, 0.11, 0, 0.07, 0.03), bk);
+      a12(t, new THREE.CylinderGeometry(0.06, 0.065, 0.02, 30).rotateX(PI / 2), wh, 0, -0.02, 0.08);
+      for (let i = 0; i < 10; i++)
+        a12(
+          t,
+          new THREE.CylinderGeometry(0.0085, 0.0085, 0.004, 12).rotateX(PI / 2),
+          bk,
+          0.043 * cos(i * 0.56),
+          -0.02 + 0.043 * sin(i * 0.56),
+          0.0915,
+        );
+      const h = new THREE.Group();
+      a12(h, rb17(-0.1, 0.1, -0.014, 0.014, 0.015, 0.04, 0.01), bk);
+      for (const x of [-0.09, 0.09]) a12(h, new THREE.CylinderGeometry(0.03, 0.026, 0.03, 22).rotateX(PI / 2), bk, x, 0, 0.012);
+      h.position.set(0.24, 0.12, 0);
+      h.rotation.z = 0.7;
+      t.add(h);
+      a12(
+        t,
+        new THREE.TubeGeometry(
+          new THREE.CatmullRomCurve3(
+            Array.from(
+              { length: 40 },
+              (_, i) =>
+                new THREE.Vector3(0.09 + 0.15 * (i / 39) + 0.008 * sin(i * 1.6), 0.02 + 0.06 * (i / 39), 0.015 + 0.008 * cos(i * 1.6)),
+            ),
+          ),
+          160,
+          0.0025,
+          6,
+        ),
+        bk,
+      );
+      t.position.set(-414.7, -148.65, z + 0.02);
+      t.rotation.z = 1.9;
+      g.add(t);
+      // návod na DVD
+      const p = a12(
+        g,
+        new THREE.PlaneGeometry(0.21, 0.24, 6, 6),
+        mt19({
+          side: 2,
+          roughness: 0.9,
+          alphaTest: 0.5,
+          map: tx11(420, 480, (x) => {
+            x.clearRect(0, 0, 420, 480);
+            x.fillStyle = '#e8dfc8';
+            x.beginPath();
+            x.moveTo(0, 0);
+            x.lineTo(420, 0);
+            for (let i = 0; i <= 20; i++) x.lineTo(420 - i * 21, 380 + 34 * sin(i * 1.7) + 26 * sin(i * 0.6));
+            x.closePath();
+            x.fill();
+            x.strokeStyle = '#1b0f06';
+            x.lineWidth = 26;
+            x.stroke();
+            x.fillStyle = '#1b1a17';
+            x.font = '46px Anton,Impact,sans-serif';
+            x.fillText('DVD PLAYER', 40, 82);
+            x.font = '600 25px "Barlow Condensed",sans-serif';
+            [
+              'User manual, page 14',
+              '',
+              'To eject the disc, press the',
+              'button marked EJECT.',
+              'Do not put your finger inside.',
+              'Do not put a sandwich inside.',
+            ].forEach((q, i) => x.fillText(q, 40, 128 + i * 34));
+          }),
+        }),
+        -411.5,
+        -147.3,
+        z + 0.045,
+      );
+      p.rotation.set(0.05, 0.04, 0.2);
+      // plechovka
+      const b = new THREE.Group();
+      a12(b, new THREE.CylinderGeometry(0.11, 0.11, 0.08, 36, 1, true).rotateX(PI / 2), ti, 0, 0, 0.04);
+      a12(b, new THREE.CircleGeometry(0.108, 30), ti, 0, 0, 0.004);
+      for (let i = 0; i < 70; i++)
+        a12(
+          b,
+          new THREE.SphereGeometry(0.008, 7, 6),
+          pk,
+          0.08 * sin(i * 2.4) * Math.sqrt((i % 23) / 23),
+          0.08 * cos(i * 2.4) * Math.sqrt((i % 23) / 23),
+          0.03 + 0.012 * (i % 3),
+        );
+      a12(
+        b,
+        new THREE.CylinderGeometry(0.045, 0.045, 0.11, 28, 1, true).rotateX(PI / 2),
+        Object.assign(gl.clone(), { onBeforeCompile: gl.onBeforeCompile, side: 2 }),
+        0.19,
+        0.05,
+        0.055,
+      );
+      for (let i = 0; i < 22; i++) {
+        const o = a12(
+          b,
+          new THREE.ConeGeometry(0.009, 0.03, 3),
+          gl,
+          0.19 + 0.028 * sin(i * 2.4),
+          0.05 + 0.028 * cos(i * 2.4),
+          0.02 + 0.003 * i,
+        );
+        o.rotation.set(i, i * 2, i * 3);
+      }
+      b.position.set(-415.85, -153.6, z + 0.03);
+      g.add(b);
+      // dva odtlačky pri palici
+      for (const s_ of [-1, 1]) {
+        const x = CL18[0] + 0.1 * s_,
+          y = CL18[1];
+        for (const [dy, a, c] of [
+          [0.05, 0.042, 0.066],
+          [-0.075, 0.032, 0.038],
+        ]) {
+          const o = a12(g, new THREE.CircleGeometry(1, 22), mu, x, y - dy, tz18(x, y) + 0.045);
+          o.scale.set(a, c, 1);
+          o.castShadow = false;
+          o.renderOrder = 2;
+        }
+      }
+      g.t19 = 1;
+      g.n19 = [154];
+    });
+    C10.ca || gr10(1);
+    C19.fx = () => {
+      if (C19.sn !== 154 || !WT.on) return;
+      const o = WOF[WT.fr],
+        g = C19.p.rui;
+      if (g.parent !== WT.g) WT.g.add(g);
+      g.position.set(0, 0, 0);
+      void o;
+      C18.k = 1;
+      cn18(9);
+      if (C7.K && C7.K.hay) hy19(G.time || 0);
+    };
+    (async () => {
+      try {
+        await c7Cast();
+      } catch (e) {
+        console.warn('c19 hayes', e);
+      }
+      const k = await sc19(async () => {
+        const cH = () => sh19([-406.3, -150.5, 1.55], [-407.6, -151.9, 1.36], 42),
+          cR = () => sh19([-407.4, -151.0, 1.5], [-405.9, -151.2, 1.6], 42);
+        cin(H19(-405.9, -151.2, -1.18), sh19([-399.8, -146.6, 2.5], [-414, -151, 1.6], 58, [-400.9, -147.2, 2.2], [-414, -151, 1.6], 10));
+        $('fade').classList.add('on');
+        await slp(0.2);
+        await blk(0, 700);
+        title_('1:10 PM, Saturday', 'Fourteen Church Street');
+        await wl19('hay', 'Agatha Miller. The new school psychologist. The neighbours say gas.', cH());
+        await rl19('The neighbours always say gas.', cR());
+        await wl19('hay', 'One of them saw a boy at her door. In a hood. He said good morning. Very polite.', cH());
+        await rl19('Everybody in this case is so polite, Hayes. It makes my skin crawl.', cR());
+      });
+      if (!k) return;
+      C19.ok = 154;
+      wk19(-407.0, -150.4, -PI / 2);
+      c12Task('Search what is left of the house. And look around the street.');
+    })();
+  },
+  // ---- 155: výpis hovorov
+  155() {
+    C19.ok = 155;
+    C19.tx = 'Go through the phone records at your desk';
+    wk19(-9.2, 5.2, 0);
+    title_('7:55 PM, Saturday', 'Blackwood Police');
+    c12Task('Find out who called Mrs Miller. The phone records are on your desk.');
+    V('rich', 'She was answering the phone. So somebody was calling.', null);
+  },
+  // ---- 156: Bruno
+  156() {
+    po19('brun');
+    const D = {
+      n: 'Bruno',
+      w: 'brun',
+      async in() {
+        cin(H19(6.55, 3.05, 0.66), C19.ic.cW());
+        await blk(0, 700);
+        title_('8:20 PM, Saturday', 'The interrogation room');
+        await slp(0.8);
+        await wl19('dete', 'We caught him with a stolen catalytic converter. He was hugging it.', C19.ic.cB());
+        await wl19('brun', 'I am a businessman.', C19.ic.cS());
+      },
+      r: [
+        [
+          'He denies everything before you even ask. Put the thing in front of him.',
+          [
+            ['Good cop: how is business?', 'rich', 'How is business, Bruno?', ['Fine. Legal. Mostly. Next question.']],
+            ['Bad cop: You are a thief!', 'dete', 'You are a thief!', ['Prove it. I will wait. I have a sandwich.']],
+            [
+              'Evidence: the catalytic converter',
+              'rich',
+              'This was under your counter. It belongs to a car from Oak Lane.',
+              ['That? I found it. I mean, it found me. All right. I bought it.'],
+            ],
+          ],
+          2,
+        ],
+        [
+          'He is sweating. One push, and he falls over.',
+          [
+            ['Good cop: take your time', 'rich', 'Take your time, Bruno.', ['Thank you. I will. A week, maybe.']],
+            ['Bad cop: From whom?!', 'dete', 'From whom?! A NAME!', ['A kid! A little kid in a hood! An hour ago!']],
+            [
+              'Evidence: ten euros',
+              'rich',
+              'There are ten euros missing in your till.',
+              ['There is always something missing in my till. I am the one who takes it.'],
+            ],
+          ],
+          1,
+        ],
+        [
+          'Now he feels sorry for himself. Be nice, and he will describe the boy.',
+          [
+            [
+              'Good cop: what was he like?',
+              'rich',
+              'What was he like, this boy?',
+              [
+                'Small. Dark hair. He talks like a lawyer. He tried to cry, on command.',
+                'I paid him ten euros and he called me a thief. Me!',
+              ],
+            ],
+            ['Bad cop: You robbed a child!', 'dete', 'You robbed a child!', ['He robbed me! You did not see his eyes!']],
+            ['Evidence: the photo of Kevin', 'rich', 'Is it this one?', ['No. That one looks like he eats converters.']],
+          ],
+          0,
+        ],
+        [
+          'He looks at the clock. There is something else, and he does not know if it matters.',
+          [
+            [
+              'Good cop: anything strange lately?',
+              'rich',
+              'Did you see anything strange lately?',
+              [
+                'A white van. No plates. It has been driving around for two days. Slowly. Like it was shopping.',
+                'I told the kid to go home before dark.',
+              ],
+            ],
+            ['Bad cop: Talk!', 'dete', 'TALK!', ['I am talking! This is me, talking!']],
+            [
+              'Evidence: the crane seat',
+              'rich',
+              'On Tuesday morning the seat in your crane was too far forward.',
+              ['I thought it was a ghost. A short one.'],
+            ],
+          ],
+          0,
+        ],
+      ],
+    };
+    C19.fx = (dt) => {
+      if (C19.sn !== 156) return;
+      ps19(po19('brun'), 'brun', C19.w.brun.tk ? 'po_ask' : 'po_sit', 7.95, 1.25, -PI / 2, dt);
+      key(0xffe6c4, 7.5, ...(C19.kd || [-0.12, 0.05, 1]));
+      keyLight();
+    };
+    sc19(
+      async () => {
+        cin(H19(6.55, 3.05, 0.66));
+        await mInt19(D);
+        await wl19('dete', 'A kid in a hood. Again. You are not going to say it, are you?', C19.ic.cB());
+        await rl19('No. I am going to look at my board.', C19.ic.cR());
+        await blk(1, 700);
+      },
+      { keep: 1 },
+    ).then((k) => {
+      C19.fx = null;
+      if (C19.w && C19.w.brun) C19.w.brun.C.g.visible = false;
+      c4Bar(null);
+      k && nx19(157);
+    });
+  },
+  // ---- 157: posledná nástenka
+  157() {
+    C19.ok = 157;
+    C19.tx = 'Finish the board';
+    wk19(-8.6, 5.2, PI / 2);
+    title_('9:30 PM, Saturday', 'Everybody else went home');
+    c12Task('Go back to the board. One photo is still missing.');
+  },
+  158() {
+    fin19();
+  },
+};
+const TH19 = [-7.72, -2.1, 1.05];
+const hy19 = (t) => {
+  // strážniczka Hayesová pred zhoreniskom
+  const C = C7.K.hay,
+    p = h18(-407.6, -151.9);
+  if (C.g.parent !== W) W.add(C.g);
+  if (C19.hv !== WT.e) {
+    C19.hv = WT.e;
+    C.g.traverse((o) => {
+      if (o.isMesh)
+        for (const m of [].concat(o.material)) Object.assign(m, { envMap: envs[30], envRef: WT.e, sunRef: WT.sun, needsUpdate: true });
+    });
+  }
+  const c = VO.on.hay ? 'm_talk' : 'm_idle';
+  pose1(C, clips[c] ? c : 'm_idle', t, p[0], p[1], PI / 2 + 0.55, p[2], 'hay');
+  c7UniT(C);
+};
+// ---- keď sú všetky stopy kroku nájdené
+const DN19 = {
+  146: () =>
+    sc19(
+      async () => {
+        cin(H19(1.0, 8.2, 1.1), sh19([2.4, 7.5, UP5 + 1.6], [1.0, 8.2, UP5 + 1.55], 42, [2.2, 7.6, UP5 + 1.6], [1.0, 8.2, UP5 + 1.57], 8));
+        await rl19('No runaway. No ransom note. No broken window. Somebody came for him, and only for him.');
+        await rl19('This was not a madman. This was a plan.');
+        await blk(1, 800);
+        title_('11:31 PM, Tuesday', 'The tip line');
+        await wl19('oper', 'Detective? Somebody called about the boy. He says: look in the basement of Walter Grey.');
+        await rl19('Who says?');
+        await wl19('oper', 'He hung up. He said he was forty-six.');
+      },
+      { keep: 1 },
+    ).then((k) => k && nx19(147)),
+  149: () => {
+    C19.fx = null;
+    sc19(
+      async () => {
+        cin(H19(-7.4, -10.4, -0.84), sh19([-9.2, -12.0, 1.6], [-7.4, -10.4, 1.56], 42, [-9.0, -11.8, 1.6], [-7.4, -10.4, 1.58], 8));
+        await rl19('I have done this for twenty-two years. The worst part is always the same. It is the doorbell.');
+        await blk(1, 900);
+      },
+      { keep: 1 },
+    ).then((k) => {
+      if (C19.pt) C19.pt.off();
+      if (C19.cb && SCR.Y) SCR.Y.wipe((q) => q === C19.cb);
+      C19.pt = C19.cb = null;
+      if (C18.br) C18.br.g.visible = false;
+      k && nx19(150);
+    });
+  },
+  151: () => {
+    C19.fx = null;
+    sc19(
+      async () => {
+        cin(H19(-4.2, -0.4, PI / 2), sh19([-2.4, -1.0, 1.65], [-4.2, -0.4, 1.58], 42));
+        await rl19('A boy steals from the lab. A boy gives away his lunch. A boy dies on a toilet.');
+        await rl19('And the boiler room is right under my feet.');
+        await blk(1, 700);
+      },
+      { keep: 1 },
+    ).then((k) => k && nx19(152));
+  },
+  152: () =>
+    sc19(
+      async () => {
+        cin(H19(-207.4, 0.2, 0.94), sh19([-205.9, -0.9, 1.6], [-207.4, 0.2, 1.56], 42, [-206.1, -0.8, 1.6], [-207.4, 0.2, 1.58], 8));
+        await rl19('Micky. Trevor. Frank. Three accidents would be bad luck.');
+        await rl19('Three accidents in four days is somebody with a list.');
+        await blk(1, 700);
+      },
+      { keep: 1 },
+    ).then((k) => k && nx19(153)),
+  154: () => {
+    C19.fx = null;
+    sc19(
+      async () => {
+        cin(H19(-404.4, -107.6, 0.71), sh19([-403.2, -109.0, 1.6], [-404.4, -107.6, 1.58], 42));
+        await rl19(
+          'He turned on the gas, walked forty metres and made a phone call. And then he said something. They always say something.',
+        );
+        await rl19('A phone call leaves a number.');
+        await blk(1, 700);
+      },
+      { keep: 1 },
+    ).then((k) => {
+      if (C7.K && C7.K.hay) C7.K.hay.g.visible = false;
+      if (C10.ca) C10.ca.visible = false;
+      k && nx19(155);
+    });
+  },
+  158: () => {
+    C19.ok = 0;
+    C19.kn = 1;
+    C19.tx = 'Knock on the door';
+    c12Task('Knock on the door.');
+    wk19();
+  },
+};
+// ---- stôl a nástenka na stanici
+const DK19 = [-9.2, 4.55], // kde stojí pri stole
+  BR19 = [-7.05, 6.4, PI / 2],
+  ds19 = () => sh19([-8.1, 4.3, 1.55], [-9.2, 4.9, 1.5], 44, [-8.2, 4.35, 1.53], [-9.2, 4.9, 1.52], 9),
+  dt_ = () => sh19([-9.75, 4.1, 1.45], [-9.2, 2.5, 0.85], 46);
+async function dsk19() {
+  const n = G.c4;
+  if (n === 148) {
+    if (
+      await sc19(
+        async () => {
+          cin(H19(-9.78, 3.2, 0.35), sh19([-11.0, 4.1, 1.75], [-9.5, 2.8, 1.15], 50));
+          await rl19('Tuesday, eleven thirty-one in the evening. Tape forty.');
+          await mTap19();
+          cm19(sh19([-8.5, 1.55, 1.75], [-9.78, 3.2, 1.55], 44, [-8.6, 1.65, 1.72], [-9.78, 3.2, 1.57], 12));
+          C19.ed = 1;
+          await wl19('oper', 'Blackwood police, tip line.');
+          await ln4('kid', 'The missing boy. Look in the basement of Walter Grey.');
+          await wl19('oper', 'How old are you, sweetheart?');
+          await ln4('kid', 'Forty-six.');
+          C19.ed = 0;
+          await slp(0.8);
+          await rl19('Forty-six. With that voice I would sue my doctor.');
+          await rl19('That is a child. And he knew what was in that basement before we did.');
+          note19('A child called the tip line');
+          await wl19('hay', 'Detective? The lab called. The tube. It is not only blood. There is engine oil in it, and red car paint.');
+          await rl19('Where do you get blood, oil and paint in one drop?');
+          await wl19('hay', 'In a car?');
+          await rl19('In a very small car. Get me the scrapyard.');
+          await blk(1, 700);
+        },
+        { keep: 1 },
+      )
+    )
+      nx19(149);
+  } else if (n === 153) {
+    if (
+      await sc19(async () => {
+        C19.rg = null;
+        snd.latch();
+        const cR = () => sh19([-10.9, 1.7, 1.7], [-9.78, 3.2, 1.56], 42, [-10.8, 1.8, 1.7], [-9.78, 3.2, 1.58], 14);
+        cin(H19(-9.78, 3.2, -0.6), cR());
+        C19.tl = 1;
+        await rl19('Matthews.');
+        await wl19('prst', 'Detective. This is Father Kunda. I am calling from the hospital. I can only move one arm.');
+        await rl19('I heard about the fire, Father. A candle, they say.');
+        await wl19('prst', 'It was no candle. It was the devil. The devil was holding a candle!');
+        await rl19('Does the devil have a name?');
+        await wl19('prst', 'Edward. He was my altar boy for eleven minutes. He has very tidy hair.');
+        await rl19('Two hundred people saw it, Father. They all say it was an accident.');
+        await wl19('prst', 'He looked at me and said: he went first. What does that mean, detective? Who goes second?');
+        await rl19('Get well soon, Father.');
+        C19.tl = 0;
+        snd.latch();
+        note19('Father Kunda blames his altar boy, Edward');
+        await rl19(
+          'A priest who sees the devil. I would laugh, if it was the only thing on fire this week.',
+          sh19([-11.2, 2.4, 1.65], [-9.78, 3.2, 1.57], 40),
+        );
+      })
+    ) {
+      C19.f1 = 1;
+      C19.tx = 'Add the new clues to the board';
+      c12Task('Add the new clues to the board.');
+      ui();
+    }
+  } else if (n === 155) {
+    if (
+      await sc19(
+        async () => {
+          cin(H19(-9.78, 3.2, 0.35), sh19([-11.0, 4.1, 1.75], [-9.5, 2.8, 1.15], 50));
+          await rl19('Nine seconds. That is how long she had.');
+          await mTel19();
+          cm19(sh19([-8.5, 1.55, 1.75], [-9.78, 3.2, 1.55], 44, [-8.6, 1.65, 1.72], [-9.78, 3.2, 1.57], 12));
+          await rl19('The same number.');
+          await rl19('On Tuesday he gave us Walter Grey. On Saturday he called an old lady, and her house flew over the street.');
+          note19('The same phone: the tip line and Mrs Miller');
+          await rl19('Prepaid. No name. Of course.');
+          await wl19('dete', 'Matthews! Leave the paper. We have Bruno from the scrapyard. You are going to love this.');
+          await blk(1, 700);
+        },
+        { keep: 1 },
+      )
+    )
+      nx19(156);
+  }
+}
+async function brd19() {
+  const n = G.c4,
+    H = () => H19(...BR19),
+    C_ = () => sh19([-8.9, 5.2, 1.7], [-6.2, 6.5, 1.55], 50),
+    R_ = () => sh19([-6.35, 5.3, 1.55], [-7.05, 6.4, 1.58], 44, [-6.4, 5.45, 1.56], [-7.05, 6.4, 1.59], 9);
+  if (n === 150) {
+    if (
+      await sc19(
+        async () => {
+          cin(H(), C_());
+          await rl19('Photos. String. And a person who still believes that things make sense.');
+          await mBrd19('The case of Micky Butters', B1C19, B1Q19);
+          cm19(R_());
+          await rl19('A child on the phone. A child on the crane. A child on the carpet.');
+          await wl19('dete', 'A kid? Go home, Matthews. Sleep. Eat something green.');
+          await rl19('I hope you are right, Stone. I really do.', R_());
+          await wl19('hay', 'Detective! It is the school. There was an explosion. Everybody is out. Almost everybody.');
+          await blk(1, 700);
+        },
+        { keep: 1 },
+      )
+    )
+      nx19(151);
+  } else if (n === 153) {
+    if (
+      await sc19(
+        async () => {
+          cin(H(), C_());
+          await mBrd19('Three accidents in one school', B2C19, B2Q19);
+          cm19(R_());
+          await rl19('They all knew the same school. And somebody in that school knew all of them.');
+          pc19(-8.2, 7.6, 2.4);
+          await wl19(
+            'chfp',
+            'Richard. The boiler was old. The boy ate too much. The boy with the car is a tragedy. Close it.',
+            sh19([-7.2, 6.4, 1.55], [-8.2, 7.6, 1.5], 42),
+          );
+          await rl19('Give me until Sunday.', R_());
+          await wl19('chfp', 'What happens on Sunday?', sh19([-7.2, 6.4, 1.55], [-8.2, 7.6, 1.5], 42));
+          await rl19('Nothing, I hope. But he does not like to wait.', R_());
+          await blk(1, 700);
+          ch19();
+        },
+        { keep: 1 },
+      )
+    )
+      nx19(154);
+  } else if (n === 157) {
+    if (
+      await sc19(
+        async () => {
+          cin(H(), C_());
+          await rl19('Everybody is up here. The dead ones, the loud ones and the stupid ones. So who is missing?');
+          await mBrd19('Who is missing?', B3C19, B3Q19, B3V19);
+          cm19(sh19([-8.6, 5.4, 1.65], [-6.2, 6.5, 1.55], 46, [-7.6, 6.0, 1.6], [-6.2, 6.45, 1.55], 8));
+          await rl19('One boy. Every line goes to one boy. Now give him a face.');
+          await mSus19();
+          cm19(R_());
+          await rl19(
+            'Micky beat him. Trevor stole his lunch. Frank laughed at him. The priest burned. The old lady tripped him in the street.',
+          );
+          await rl19('He is small. He is polite. He wears thirty-six.');
+          await slp(0.9);
+          await rl19('No. He is a child, Richard. Go home.');
+          for (const q of [0, 1.6]) for (let i = 0; i < 8; i++) snd.tone(i % 2 ? 1450 : 1180, q + i * 0.09, 0.09, 0.07, 'triangle');
+          await slp(1.8);
+          await wl19(
+            'oper',
+            'Detective? A girl is missing. Somebody pulled her into a white van. Her brother ran after it.',
+            sh19([-10.3, 7.2, 1.6], [-7.05, 6.4, 1.5], 46, [-9.6, 7.0, 1.6], [-7.05, 6.4, 1.55], 10),
+          );
+          await rl19('The address.');
+          await wl19('oper', 'Six Oak Lane. The girl is called Maya. The brother is Edward.');
+          await slp(0.6);
+          cm19(sh19([-6.25, 6.0, 1.62], [-7.05, 6.4, 1.62], 38, [-6.45, 6.1, 1.62], [-7.05, 6.4, 1.63], 7));
+          await rl19('Of course he is.');
+          await blk(1, 900);
+        },
+        { keep: 1 },
+      )
+    )
+      nx19(158);
+  }
+}
+const B1C19 = [
+    ['micky', 50, 30, -2],
+    ['somn', 18, 28, 3],
+    ['cube', 82, 26, 2],
+    ['tube', 86, 70, -3],
+    ['grey', 62, 78, 2],
+    ['tape', 35, 80, -2],
+    ['foot', 12, 72, 2],
+    ['prin', 34, 48, -4],
+  ],
+  B1Q19 = [
+    ['How did they get him out of the bed?', 'micky', 'somn', 'One needle, and he slept through his own kidnapping.'],
+    ['Where did the family car take him?', 'micky', 'cube', 'From his bed to a cube. In one night.'],
+    ['What came out of the cube?', 'cube', 'tube', 'Oil, paint and blood. The tube was filled at the scrapyard.'],
+    ['Where did we find the tube?', 'tube', 'grey', 'It flew through the window. Walter is a mailbox, not a murderer.'],
+    ['Who told us to look there?', 'grey', 'tape', 'A child with a phone. Forty-six years old.'],
+    ['Who drove the crane?', 'prin', 'cube', 'Small fingers on a big lever.'],
+    ['Whose hand is that? Look at the shoes.', 'prin', 'foot', 'A small hand and a small foot. They live in the same person.'],
+  ],
+  B2C19 = [
+    ['schl', 50, 52, 1],
+    ['micky', 14, 27, -3],
+    ['trev', 38, 22, 2],
+    ['frank', 66, 22, -2],
+    ['kunda', 88, 32, 3],
+    ['drop', 14, 76, 2],
+    ['saw', 40, 82, -2],
+    ['note', 66, 80, 3],
+    ['cand', 88, 78, -2],
+  ],
+  B2Q19 = [
+    ['What was on the hamburger, and how did it get there?', 'trev', 'drop', 'Five drops from the chemistry lab. Not a heart attack.'],
+    ['Why did the boiler explode?', 'frank', 'saw', 'Somebody sawed the pipe, and put the saw back in its place.'],
+    ['Who was in the boiler room before?', 'frank', 'note', 'E. was crying here again. Frank laughed.'],
+    ['What burned the priest?', 'kunda', 'cand', 'A candle, and an altar boy with tidy hair.'],
+    ['Where did Micky go every morning?', 'micky', 'schl', 'To school. Mostly to hit somebody.'],
+    ['Where does the dropper come from?', 'drop', 'schl', 'Laboratory, second floor. So it is one of theirs.'],
+  ],
+  B3C19 = [
+    ['who', 50, 50, 0],
+    ['micky', 12, 24, -3],
+    ['trev', 31, 19, 2],
+    ['frank', 69, 19, -2],
+    ['kunda', 88, 25, 3],
+    ['mill', 88, 60, -2],
+    ['num', 71, 84, 2],
+    ['tape', 50, 86, -2],
+    ['hood', 29, 84, 3],
+    ['prin', 12, 78, -3],
+    ['note', 12, 51, 2],
+  ],
+  B3V19 = [],
+  B3Q19 = [
+    ['Who called Mrs Miller at five past eleven?', 'mill', 'num', 'The last voice she heard was a wrong number.'],
+    ['Where have we seen this number before?', 'num', 'tape', 'On our own tape. The same boy. The same phone.'],
+    ['Who was at her door that morning?', 'mill', 'hood', 'A boy in a hood. He said good morning.'],
+    ['Whose hands were on the crane?', 'micky', 'prin', 'Small ones.'],
+    ['Who is E.? Pull it to the empty frame.', 'note', 'who', 'E. He cried in the boiler room. Until he stopped crying.'],
+    ['And the boy in the hood?', 'hood', 'who', 'The same one. It is always the same one.'],
+  ],
+  // ktorá fotka patrí do prázdneho rámu
+  mSus19 = () =>
+    wm19((done) => {
+      const e = m19('Whose photo goes in the middle?', '<div id="bd19"></div>'),
+        b = $('bd19');
+      hn19('Four usual suspects. One empty frame.');
+      [
+        ['kevin', 15, -3, 'Kevin? He cried louder than the mother. And he wears forty-three.'],
+        ['grey', 38, 2, "Walter was at his sister's. Three witnesses and nine cats."],
+        ['brun', 62, -2, 'Bruno would have sold the cube.'],
+        ['edw', 85, 3, ''],
+      ].forEach(([id, x, r, t]) => {
+        const [n, k] = BC19[id],
+          d = document.createElement('button');
+        d.className = 'cd';
+        d.style.cssText = `left:${x}%;top:50%;width:20%;--r:${r}deg`;
+        d.innerHTML = `<i style="background-position:${((k % 6) / 5) * 100}% ${(Math.floor(k / 6) / 4) * 100}%"></i>${n}`;
+        d.onclick = () => {
+          if (id === 'edw') {
+            ok19();
+            d.classList.add('s');
+            hn19('Edward.');
+            setTimeout(() => done('ok'), TEST ? 5 : 1500);
+          } else if (!d.classList.contains('d')) {
+            no19();
+            d.classList.add('d', 'k');
+            hn19(t, 1);
+            V('rich', t, null);
+          }
+        };
+        b.append(d);
+        if (TEST && C19.au && id === 'edw') setTimeout(() => d.click(), 5);
+      });
+      void e;
+    });
+// ---- 158: Oak Lane, večer
+const DO19 = [4.46, -12.38], // vchodové dvere
+  e19 = (x, y, yaw, t, c = 'idle') => {
+    // Edward vo filme; detektív má vlastné miesto
+    C19.eb = 1;
+    him6(x, y, yaw, t, c);
+  };
+function dor19() {
+  // bicykel pri stene a ohorky na ceste
+  pr19('bik', (g) => {
+    const b = RD.m.bike.g.clone();
+    b.visible = true;
+    b.position.set(0, 0, 0);
+    b.rotation.set(0, 0.16, 0);
+    g.add(b);
+    g.n19 = [158];
+  });
+  pr19('cig', (g) => {
+    const w = mt19({ color: 0xe8e2d4 }),
+      o = mt19({ color: 0xc07a36 });
+    for (let i = 0; i < 14; i++) {
+      const q = new THREE.Group(),
+        a = (i / 14) * 2 * PI,
+        x = 12.8 + 0.5 * cos(a) * (0.7 + 0.5 * Math.random()),
+        y = -22.3 + 0.7 * sin(a) * (0.7 + 0.5 * Math.random());
+      a12(q, new THREE.CylinderGeometry(0.006, 0.006, 0.03, 8).rotateZ(PI / 2), w);
+      a12(q, new THREE.CylinderGeometry(0.0062, 0.0062, 0.022, 8).rotateZ(PI / 2), o, 0.026, 0, 0);
+      q.position.set(x, y, floorZ(x, y) + 0.05);
+      q.scale.setScalar(1.7);
+      q.rotation.z = Math.random() * 6;
+      g.add(q);
+    }
+    g.n19 = [158];
+  });
+}
+const st19 = () => {
+    key(0xffb070, 4.6, 0.75, -0.35, 0.35);
+    keyLight();
+  },
+  dp19 = (x, y, yaw) => (C19.pp = { x, y, yaw, z: FZ - 0.03 }),
+  FC19Z = [
+    {
+      // klope
+      d: 6.4,
+      say: [[0.7, 'rich', 'I have knocked on a thousand doors. I have never hoped that nobody was home.']],
+      on() {
+        C19.k = 0;
+        C19.dk = 1.8;
+        $('fade').classList.remove('on');
+        music(null);
+      },
+      run(t) {
+        e19(6.6, DO19[1], PI / 2, t);
+        hidB();
+        dp19(DO19[0] + 0.85, DO19[1], -PI / 2);
+        st19();
+        for (const [i, q] of [4.9, 5.25, 5.6].entries())
+          if (t > q && C19.k === i) {
+            C19.k++;
+            snd.thud(1);
+            snd.noise(0.05, 700, 0.3, 1.2);
+          }
+      },
+      cam(t, u) {
+        const z = FZ;
+        xyW([DO19[0] + 3.2 - 0.4 * u, DO19[1] - 1.1, z + 1.5], [DO19[0] + 0.7, DO19[1], z + 1.45], 46, 0.4);
+        return null;
+      },
+    },
+    {
+      // ticho, kroky, zámok
+      d: 5.2,
+      on() {
+        C19.k = 0;
+      },
+      run(t) {
+        e19(6.6, DO19[1], PI / 2, t);
+        hidB();
+        dp19(DO19[0] + 0.85, DO19[1], -PI / 2);
+        st19();
+        for (const [i, q] of [1.0, 1.7, 2.4, 3.1].entries()) if (t > q && C19.k === i) ((C19.k = i + 1), snd.thud(0.25 + 0.08 * i));
+        if (t > 4.1 && C19.k === 4) ((C19.k = 5), snd.latch());
+      },
+      cam(t, u) {
+        const z = FZ;
+        xyW([DO19[0] + 0.12, DO19[1] + 0.22, z + 1.6], [DO19[0] + 0.85, DO19[1], z + 1.6], 42 - 5 * u, 0.25);
+        return [0.8, 1.2];
+      },
+    },
+    {
+      // dvere sa otvoria
+      d: 5.6,
+      on() {
+        C19.op = 0;
+        snd.tone(160, 0, 1.4, 0.05, 'sawtooth', 210);
+      },
+      run(t) {
+        DR.front.t = 1;
+        e19(DO19[0] - 0.68, DO19[1], PI / 2, t);
+        dp19(DO19[0] + 0.85, DO19[1], -PI / 2);
+        st19();
+      },
+      cam(t, u) {
+        const z = FZ;
+        xyW([DO19[0] + 1.55, DO19[1] + 0.42 - 0.08 * u, z + 1.85], [DO19[0] - 0.55, DO19[1], z + 1.0], 46 - 4 * u, 0.4);
+        return null;
+      },
+    },
+    {
+      d: 5.4,
+      say: [[0.5, 'rich', 'Good evening, son. Richard Matthews, police. I am here because of your sister.']],
+      run(t) {
+        e19(DO19[0] - 0.68, DO19[1], PI / 2, t);
+        dp19(DO19[0] + 0.85, DO19[1], -PI / 2);
+        st19();
+      },
+      cam(t, u) {
+        const z = FZ;
+        xyW([DO19[0] - 1.05, DO19[1] + 0.3, z + 1.25], [DO19[0] + 0.85, DO19[1], z + 1.62], 44 - 4 * u, 0.35);
+        return null;
+      },
+    },
+    {
+      d: 5.0,
+      say: [[0.4, 'rich', 'You ran after the van. I would like to know everything you saw.']],
+      run(t) {
+        e19(DO19[0] - 0.68, DO19[1], PI / 2, t);
+        dp19(DO19[0] + 0.85, DO19[1], -PI / 2);
+        st19();
+      },
+      cam(t, u) {
+        const z = FZ;
+        xyW([DO19[0] + 0.32, DO19[1] - 0.4, z + 1.3], [DO19[0] - 0.62, DO19[1], z + 1.14], 40 - 5 * u, 0.3);
+        return ['b', 1.0];
+      },
+    },
+    {
+      // topánky: 36
+      d: 4.4,
+      on: () => snd.heart(4),
+      run(t) {
+        e19(DO19[0] - 0.68, DO19[1], PI / 2, t);
+        dp19(DO19[0] + 0.85, DO19[1], -PI / 2);
+        st19();
+      },
+      cam(t, u) {
+        const z = FZ;
+        xyW([DO19[0] + 0.5, DO19[1] - 0.2, z + 1.35 - 0.25 * u], [DO19[0] - 0.55, DO19[1], z + 0.1], 34, 0.25);
+        return null;
+      },
+    },
+    {
+      d: 4.2,
+      say: [[0.8, 'rich', 'Thirty-six.']],
+      run(t) {
+        e19(DO19[0] - 0.68, DO19[1], PI / 2, t);
+        dp19(DO19[0] + 0.85, DO19[1], -PI / 2);
+        C19.hk = [0, 0.28];
+        st19();
+      },
+      cam(t, u) {
+        const z = FZ;
+        xyW([DO19[0] + 0.05, DO19[1] - 0.34, z + 1.5], [DO19[0] + 0.85, DO19[1], z + 1.62], 38 - 5 * u, 0.25);
+        return [0.8, 1.4];
+      },
+    },
+    {
+      d: 7.2,
+      say: [[1.0, 'kid', 'I saw everything, sir. Please, come in. Mind your hat.']],
+      md: ['irony', 1],
+      on() {
+        C19.ed = 1;
+        C19.hk = null;
+      },
+      run(t) {
+        e19(DO19[0] - 0.68, DO19[1], PI / 2, t);
+        dp19(DO19[0] + 0.85, DO19[1], -PI / 2);
+        st19();
+      },
+      cam(t, u) {
+        const z = FZ;
+        xyW([DO19[0] + 0.12, DO19[1] - 0.22, z + 1.2], [DO19[0] - 0.62, DO19[1], z + 1.13], 38 - 10 * u, 0.2);
+        return ['b', 0.8];
+      },
+    },
+  ];
+function fin19() {
+  dor19();
+  C19.kn = 0;
+  DR.front.t = 0;
+  C19.ok = 158;
+  wk19(11.0, -21.2, PI);
+  title_('10:15 PM, Saturday', 'Six Oak Lane');
+  c12Task('Look around, then knock on the door.');
+  V('rich', 'A missing girl. So I have a reason to ring this bell. I wish I had only one.', null);
+}
+function knk19() {
+  if (C4.bz) return;
+  C4.bz = 1;
+  film(FC19Z, () => {
+    $('fade').classList.add('on');
+    C19.dk = 0;
+    C19.ed = 0;
+    C19.eb = 0;
+    C19.pp = null;
+    snd.thud(1.2);
+    title_('To be continued', 'The Usual Suspects');
+    c19Off();
+    C4.bz = 0;
+    C1.stay = 0;
+    G.c4 = 159;
+    DR.front.t = DR.front.a = 0;
+    if (G.day < 14) G.day = 13;
+    c1Put(KX - 0.75, -0.6, PI);
+    lifeReset();
+    newDay();
+    save();
+    setTimeout(
+      () => {
+        $('fade').classList.remove('on');
+        go('walk', 0.3);
+        ui();
+      },
+      TEST ? 5 : 2600,
+    );
+  });
+}
+// ---- menovky
+for (const q of EV19)
+  C19.act({
+    id: 'e19' + q.n + q.k,
+    text: () => q.x,
+    ok: () => {
+      if (!C19.on_ || C19.ok !== q.n || G.c4 !== q.n || C4.bz || (C19.e || {})[q.k]) return false;
+      if (q.up !== undefined ? TR.y < 7.2 : q.n === 146 && TR.y > 7.2) return false;
+      const p = L19(...q.p);
+      return hypot(p[0] - TR.x, p[1] - TR.y) < (q.r || 2.4);
+    },
+    pos: () => {
+      const p = L19(...q.p);
+      return C19.pl === 'rui' || C19.pl === 'str' || C19.pl === 'scr' ? [p[0], p[1], floorZ(p[0], p[1]) + q.p[2]] : p;
+    },
+    run: () => ev19(q),
+  });
+C19.act({
+  id: 'k19cof',
+  text: () => 'Make a coffee',
+  ok: () => C19.on_ && C19.ok === 145 && G.c4 === 145 && !C4.bz && hypot(TR.x - POX + 11.05, TR.y + 9.9) < 2.6,
+  pos: () => L19(-11.0, -10.4, 1.2),
+  run: async () => {
+    const k = await sc19(
+      async () => {
+        cin(H19(-11.05, -9.55, 0));
+        await mCof19();
+        cin(H19(-11.05, -9.2, -2.55), sh19([-12.4, -8.0, 1.65], [-11.05, -9.2, 1.58], 42));
+        await rl19(C19.cq ? 'It tastes like a wet newspaper. Perfect.' : 'It tastes like coffee. In this building that is suspicious.');
+        snd.latch();
+        pc19(-12.6, -6.9, 0.59);
+        const cC = () => sh19([-11.6, -8.3, 1.55], [-12.6, -6.9, 1.5], 42),
+          cR = () => sh19([-12.1, -7.7, 1.55], [-11.05, -9.2, 1.58], 42);
+        await wl19('chfp', 'Put the coffee down, Richard. A boy is missing.', cC());
+        await rl19('Boys go missing every week. They come back when they are hungry.', cR());
+        await wl19('chfp', 'Micky Butters. He went to bed at ten. At five his bed was empty. And so was the garage.', cC());
+        await rl19('A boy who steals a car, but leaves before breakfast. That does not happen.', cR());
+        await wl19('chfp', 'Find him. Before the television does.', cC());
+        await rl19('I had one sip. It was the best part of the week.', cR());
+        await blk(1, 700);
+        ch19();
+      },
+      { keep: 1 },
+    );
+    k && nx19(146);
+  },
+});
+C19.act({
+  id: 'k19dsk',
+  text: () => (G.c4 === 148 ? 'Listen to the tape' : G.c4 === 153 ? 'Answer the phone' : 'Go through the phone records'),
+  ok: () =>
+    C19.on_ &&
+    C19.ok === G.c4 &&
+    (G.c4 === 148 || G.c4 === 155 || (G.c4 === 153 && !C19.f1)) &&
+    !C4.bz &&
+    hypot(TR.x - POX + 9.2, TR.y - 3.2) < 2.4,
+  pos: () => L19(-9.2, 2.6, 1.15),
+  run: () => dsk19(),
+});
+C19.act({
+  id: 'k19brd',
+  text: () => (G.c4 === 157 ? 'Finish the board' : 'Connect the clues'),
+  ok: () =>
+    C19.on_ &&
+    C19.ok === G.c4 &&
+    (G.c4 === 150 || G.c4 === 157 || (G.c4 === 153 && !!C19.f1)) &&
+    !C4.bz &&
+    hypot(TR.x - POX + 6.6, TR.y - 6.4) < 2.6,
+  pos: () => L19(-6.15, 6.4, 1.55),
+  run: () => brd19(),
+});
+C19.act({
+  id: 'k19knk',
+  text: () => 'Knock',
+  ok: () => C19.on_ && G.c4 === 158 && !!C19.kn && !C4.bz && hypot(TR.x - DO19[0] - 1.2, TR.y - DO19[1]) < 2.4,
+  pos: () => [DO19[0], DO19[1], FZ + 1.35],
+  run: () => knk19(),
+});
+// zvoniaci telefón a dvere v poslednej scéne
+function x19Late(dt) {
+  if (C19.sn === 153 && C19.ok === 153 && !C19.f1 && C19.rg !== null && G.st === 'walk') {
+    if ((C19.rg -= dt) < 0) {
+      C19.rg = 2.8;
+      for (const q of [0, 0.45]) for (let i = 0; i < 6; i++) snd.tone(i % 2 ? 1450 : 1180, q + i * 0.05, 0.05, 0.05, 'triangle');
+    }
+  }
+  const g = C19.p && C19.p.bik;
+  if (g && C19.sn === 158) g.position.set(6.0, -9.7, floorZ(6.3, -9.7));
+}
+//CH19B
 if (TEST)
   Object.assign(window, {
     POX,
@@ -98898,6 +102777,7 @@ Object.assign(WHO, {
   maya: 'Maya',
   gran: 'Old lady',
   mill: 'Mrs Miller',
+  rich: 'Matthews',
   brun: 'Bruno',
   boyd: 'Mr Boyd',
   gm1: 'Garbage man',
