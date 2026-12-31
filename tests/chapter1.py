@@ -21,7 +21,7 @@ with sync_playwright() as p:
     r=pg.evaluate("RUN([[10,-120],[9.6,-134.2],[.2,-134.2],[.2,-130,'gg']],150,()=>G.c1===7)")
     ok('cesta pešo do záhrady',pg.evaluate("G.c1===7&&zoneOf(TR.x,TR.y)==='gg'"),r)
     pg.evaluate("async()=>{await RUN([[-100,-3.6]],20,()=>0);acts.find(a=>a.id==='c1ter').run();await D(1);await RUN([[-100,-1.2],[-102.2,.6]],20,()=>0)}")
-    pg.evaluate("async()=>{acts.find(a=>a.id==='c1clk').run();for(let i=0;i<60&&G.c1!==8;i++)await D(.5)}");ok('hodiny',pg.evaluate("G.c1===8&&G.st==='walk'"))
+    pg.evaluate("async()=>{acts.find(a=>a.id==='c1clk').run();for(let i=0;i<60&&G.c1!==8;i++){await D(.5);await W8(150)}}");ok('hodiny',pg.evaluate("G.c1===8&&G.st==='walk'"),pg.evaluate("[G.c1,G.st]"))
     r=pg.evaluate("RUN([[-98.05,1.6],[-98.05,3.2],[-98,8.2],[-98,9.95],[-99.6,9.9],[-100.4,9.0]],70,()=>0,1)")
     ok('schody hore',pg.evaluate("TR.y>7.8&&floorZ(TR.x,TR.y)>2.6"),r)
     pg.evaluate("async()=>{acts.find(a=>a.id==='c1ej').run();for(let i=0;i<60&&G.c1!==9;i++)await D(.5);await D(.5)}");ok('kazeta',pg.evaluate("G.c1===9&&!XT.win"))
