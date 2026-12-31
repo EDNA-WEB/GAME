@@ -57,7 +57,7 @@ const lastSlot = Number(store('mr_slot'));
 if (lastSlot === 2 || lastSlot === 3) slot = lastSlot;
 // Ak hra naposledy skončila pádom (telefónu došla pamäť), spustí sa v najľahšom režime.
 // Vo Windows verzii až po dvoch pádoch za sebou; málo pamäte tam znamená len menšie textúry (SMALL), nie starú grafiku.
-const VER = '0.67',
+const VER = '0.68',
   APP = !!window.MR_APP || Q.has('app'),
   CRASH = store('mr_run') === '1' ? +(store('mr_cr') || 0) + 1 : 0,
   SAFE = Q.has('safe') || CRASH >= (APP ? 2 : 1),
@@ -654,6 +654,7 @@ const zenv = {
     kuch: 8,
     vest: 61,
     kelk: 62,
+    trie: 63,
     gard: 9,
     lab: 10,
     strt: 11,
@@ -20382,6 +20383,34 @@ const NAMES = [
   ['Ben', 'k1', 0x9a9aa8, 0x1c1a18, ''],
   ['Ruby', 'g1', 0xe08080, 0x2a1a14, ''],
 ];
+// ---- nová trieda v štýle domu (?oldtri = stará): objekt trie nahrádza scC vo všetkých ôsmich miestnostiach
+async function mkTri() {
+  if (!HM.kit || !HM.vest || Q.has('oldtri')) return null;
+  const X = {},
+    F = ['tr_brd.jpg', 'tr_pap.jpg', 'tr_crk.jpg', 'ke_flr.jpg', 'ke_flr_n.jpg', 'ke_flr_r.jpg'];
+  const [{ h, g1, tx }, pb] = await Promise.all([
+    loadPack('trie', 2710068, ['lm_trie']),
+    binary('probetr.json', 137468),
+    ...F.map(async (n) => (X[n] = await tex(n, !/_[nr]\.jpg$/.test(n)))),
+  ]);
+  Object.assign(T, tx);
+  envs[63] = mkEnv(pb, 0);
+  X['tr_pap.jpg'].anisotropy = X['tr_brd.jpg'].anisotropy = 8;
+  Object.assign(defs, {
+    tr_flr: { map: X['ke_flr.jpg'], normalMap: X['ke_flr_n.jpg'], roughnessMap: X['ke_flr_r.jpg'], roughness: 1, color: 0xa08a74 },
+    tr_brd: { map: X['tr_brd.jpg'], roughness: 0.8 },
+    tr_pap: { map: X['tr_pap.jpg'], roughness: 0.8, side: 2 },
+    tr_crk: { map: X['tr_crk.jpg'], roughness: 0.95 },
+    tr_chk: { color: 0xece8dc, roughness: 0.95 },
+    tr_gre: { color: 0x3f6a3a, roughness: 0.6 },
+    tr_oak: { ...defs.kt_wop, color: 0xc99a66, roughness: 0.5, roughnessMap: null },
+  });
+  const g0 = get;
+  get = g1;
+  const b = build(h.mesh[0], 'trie');
+  get = g0;
+  return b;
+}
 function loadSchool() {
   return (SH.p ||= (async () => {
     await loadBus();
@@ -20426,6 +20455,7 @@ function loadSchool() {
       await breath();
     }
     get = g0;
+    const TRI = await mkTri();
     const g = (SH.gr = new THREE.Group());
     g.visible = false;
     W.add(g);
@@ -20454,6 +20484,10 @@ function loadSchool() {
     SD.cls.forEach((c, i) => {
       for (const f of [0, 1]) {
         const o = add('scC', c[0] + 15, f * S1);
+        if (TRI) {
+          o.geometry = TRI[0];
+          o.material = TRI[1];
+        }
         o.k = (f ? 'c20' : 'c10') + (i + 1);
         M_.C.push(o);
       }
