@@ -22,7 +22,7 @@ with sync_playwright() as p:
     print('bus',pg.evaluate("async()=>{const o=[];for(let k=0;k<BST.length;k++){busGo_(k);for(let i=0;i<300&&G.st!=='dett';i++)await W8(20);for(let i=0;i<1500&&G.st!=='walk';i++)await W8(40);D(.2);const P=wtP();o.push(BST[k][0]+' '+Math.hypot(P[0]-BST[k][1],P[1]-BST[k][2]).toFixed(1)+' '+WT.fr+' '+G.st)}return o.join(', ')}"))
     print('noc',pg.evaluate("async()=>{await wtNight(1);D(.5);const a=[WT.n,CP.n,PO.n,G.clk];await wtNight(0);return a+' > '+[WT.n,CP.n,PO.n,G.clk]}"))
     print('auta/chodci',pg.evaluate("async()=>{wtFrame('twn',-60,-90);for(let i=0;i<90;i++){D(.5)}return WT.car.filter(c=>c.on).length+' '+WT.car.map(c=>c.v&&c.v.toFixed(1))+' | '+WT.ped.filter(c=>c.on).length}"))
-    print('mapa',pg.evaluate("()=>{mapOpen(1);const a=!document.getElementById('bmap').hidden;mapOpen(0);return a+' '+wtRoute([-280,-190],[0,10]).length}"))
+    print('mapa',pg.evaluate("()=>{mapOpen(1);const a=MAPA.on();mapOpen(0);return a+' '+wtRoute([-280,-190],[0,10]).length}"))
     pg.evaluate("toMenu_()") if pg.evaluate("typeof toMenu_!=='undefined'") else pg.evaluate("townOff();document.getElementById('menu').hidden||0");pg.evaluate("D(.5)")
     print('po odchode',pg.evaluate("[WT.on,CP.on,PO.on,WT.fr,WT.root.visible,cam_.far,JSON.parse(localStorage.getItem('mr_save')).euro]"))
     pg.evaluate("document.getElementById('mload').disabled=false;document.getElementById('mload').click();D(1)");print('load',pg.evaluate("[G.st,G.euro,G.c1,zoneOf(TR.x,TR.y)]"),'chybne hlasy',pg.evaluate("[...(window.VMISS||[])].slice(0,9)"))

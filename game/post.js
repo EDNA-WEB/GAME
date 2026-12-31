@@ -57,7 +57,7 @@ void main(){ vec3 c = P(u); float z = -c.z; if (z > 60.) { gl_FragColor = vec4(1
     { blending: THREE.AdditiveBlending, transparent: true },
   );
   const mF = M(
-    `uniform sampler2D t, ta, tb, td, tr, tv; uniform vec4 look; uniform vec3 hi, lo; uniform float kv; uniform vec2 px; uniform float ka, kb, f, r, gr, tm; uniform vec3 tint; void main(){ vec3 c = texture2D(t, u).rgb; vec3 n = min(texture2D(t, u + vec2(px.x, 0.)).rgb, vec3(8.)) + min(texture2D(t, u - vec2(px.x, 0.)).rgb, vec3(8.)) + min(texture2D(t, u + vec2(0., px.y)).rgb, vec3(8.)) + min(texture2D(t, u - vec2(0., px.y)).rgb, vec3(8.)); vec3 cc = min(c, vec3(8.)); c = max(c + clamp((cc - n * .25) * .22, -.18 * cc, .18 * cc), 0.);
+    `uniform sampler2D t, ta, tb, td, tr, tv; uniform vec4 look; uniform vec3 hi, lo; uniform float kv; uniform vec2 px; uniform float ka, kb, f, r, gr, tm; uniform vec3 tint; uniform float hz; vec2 hu(){ if (hz <= 0.) return u; float z = smoothstep(.7, 3.2, texture2D(ta, u).g), y = u.y * 31. - tm * 5.2, x = u.x * 17.; return clamp(u + hz * z * .006 * vec2(sin(y + 1.7 * sin(x * .7 + tm * 1.3)) + .6 * sin(y * 2.3 + x + tm * 2.1), .55 * sin(x + y * .6 + tm * 1.9)), 0., 1.); } void main(){ vec2 u = hu(); vec3 c = texture2D(t, u).rgb; vec3 n = min(texture2D(t, u + vec2(px.x, 0.)).rgb, vec3(8.)) + min(texture2D(t, u - vec2(px.x, 0.)).rgb, vec3(8.)) + min(texture2D(t, u + vec2(0., px.y)).rgb, vec3(8.)) + min(texture2D(t, u - vec2(0., px.y)).rgb, vec3(8.)); vec3 cc = min(c, vec3(8.)); c = max(c + clamp((cc - n * .25) * .22, -.18 * cc, .18 * cc), 0.);
  float a = texture2D(ta, u).r, l = dot(c, vec3(.3, .6, .1)); a = mix(a, 1., smoothstep(1.5, 6., l)); c *= mix(vec3(1.), vec3(a, a * .985 + .015 * a * a, a), ka); { vec4 q = texture2D(tr, u); c = c * (1. - q.a) + q.rgb; } if (r > 0.) { float zz = texture2D(ta, u).g, cc2 = abs((zz - f) / max(zz, .05) * r); vec3 d1 = texture2D(td, u).rgb; c = mix(c, d1, smoothstep(.04, .16, cc2)); vec4 zn = vec4(texture2D(ta, u + px * 9.).g, texture2D(ta, u - px * 9.).g, texture2D(ta, u + vec2(px.x, -px.y) * 9.).g, texture2D(ta, u + vec2(-px.x, px.y) * 9.).g); float nz = min(min(zn.x, zn.y), min(zn.z, zn.w)); if (nz < f * .8) c = mix(c, d1, smoothstep(.06, .3, (f - nz) / max(nz, .05) * r)); } c += texture2D(tv, u).rgb * kv; c += texture2D(tb, u).rgb * kb; { float l2 = dot(c, vec3(.3, .6, .1)); c *= mix(vec3(1.), mix(vec3(.80, .97, 1.16), vec3(1.10, 1., .86), smoothstep(.02, .55, l2)), tint.x); } gl_FragColor = vec4(c, 1.);\n#include <tonemapping_fragment>\n{ vec3 q = gl_FragColor.rgb; float l3 = dot(q, vec3(.2126, .7152, .0722)); q = mix(vec3(l3), q, look.y); q *= mix(lo, hi, smoothstep(.02, .6, l3)); q = mix(q, q * q * (3. - 2. * q), look.z); q = q * look.x + look.w; vec2 vg = u - .5; q *= 1. - .55 * dot(vg, vg); gl_FragColor.rgb = clamp(q, 0., 1.); }\n#include <colorspace_fragment>\n gl_FragColor.rgb += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255.; if (gr > 0.) { float g1 = fract(sin(dot(floor(gl_FragCoord.xy / 1.5) + tm * 61.7, vec2(12.9898, 78.233))) * 43758.5453) - .5; gl_FragColor.rgb += g1 * gr * (1. - .6 * gl_FragColor.g); } }`,
     {
       t: { value: null },
@@ -76,6 +76,7 @@ void main(){ vec3 c = P(u); float z = -c.z; if (z > 60.) { gl_FragColor = vec4(1
       f: { value: 2 },
       r: { value: 0 },
       gr: { value: 0 },
+      hz: { value: 0 },
       tm: { value: 0 },
       tint: { value: new THREE.Vector3() },
     },
@@ -202,6 +203,7 @@ uniform sampler2D ta, sm; uniform mat4 pi, vi, sM; uniform vec3 cp, sd, sc; unif
       }
       const L = window.SUNL;
       mF.uniforms.kv.value = 0;
+      mF.uniforms.hz.value = X.hz || 0;
       if (X.vol && L && L.shadow.map) {
         const g = mV.uniforms;
         g.ta.value = ao.texture;
