@@ -20,6 +20,7 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 - [x] Kapitola 8. Kapitola 7 „Who Is Crazy Here" je hotová (0.62 až 0.64). Hotové v 0.66 (kroky G.c4 119 až 130), záver v 0.67 (130 až 133). Nová trieda (objekt trie) v 0.68.
 - [x] Kapitola 9 „Suspicion“ v 0.69 (kroky G.c4 133 až 145): autobus č. 9, útulok, dom pani Millerovej (`PLS.mil`), výbuch, šrotovisko, biela dodávka. Frank a Trevor sa po kapitole 8 neobjavia, Maya je od kroku 145 preč.
 - [x] Kapitola 10 „The Usual Suspects“ v 0.70 (kroky G.c4 145 až 158, `ST19`/`GO19`): hrá sa za detektíva Richarda Matthewsa. Stopy `EV19`, výsluchy, nástenka, odtlačky, páska, výpis hovorov. Kapitola 11 začína krokom 159 (Edward otvoril dvere).
+- [x] Kapitola 11 „Cat and Mouse“ v 0.71 (kroky G.c4 159 až 168, `C20`, budova s celami `PLS.cel20`): bez vtipov, vážny tón. Kapitola 12 začína krokom 169 (nedeľa ráno, Maya je zachránená).
 - [ ] [Claude] Kapitola 10 „Obvyklí podozriví“ (detektív Richard Matthews, 20+ minút), začína na G.c4 = 145.
 - [x] [Claude] Nová mapa (M): v hre od 0.66 (tmavá), podklad `game/a/map_dark.jpg`, vyrába ho `tools/build/mapimg2.py`
 - [ ] Android verzia.
