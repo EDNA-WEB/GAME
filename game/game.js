@@ -57,7 +57,7 @@ const lastSlot = Number(store('mr_slot'));
 if (lastSlot === 2 || lastSlot === 3) slot = lastSlot;
 // Ak hra naposledy skončila pádom (telefónu došla pamäť), spustí sa v najľahšom režime.
 // Vo Windows verzii až po dvoch pádoch za sebou; málo pamäte tam znamená len menšie textúry (SMALL), nie starú grafiku.
-const VER = '0.71',
+const VER = '0.72',
   APP = !!window.MR_APP || Q.has('app'),
   CRASH = store('mr_run') === '1' ? +(store('mr_cr') || 0) + 1 : 0,
   SAFE = Q.has('safe') || CRASH >= (APP ? 2 : 1),
@@ -656,6 +656,8 @@ const zenv = {
     kelk: 62,
     trie: 63,
     mil: 64,
+    shod: 65,
+    shou: 65,
     gard: 9,
     lab: 10,
     strt: 11,
@@ -20944,6 +20946,84 @@ async function mkTri() {
   get = g0;
   return b;
 }
+// ---- nová chodba, hala a schodisko v štýle domu (?oldchod = staré): zo scA a scB sa vyreže pôvodná chodba
+function cutG(g, drop) {
+  const P = g.attributes.position.array,
+    I = g.index.array,
+    N = [],
+    R = [];
+  for (const { start, count, materialIndex } of g.groups) {
+    const s0 = N.length;
+    for (let i = start; i < start + count; i += 3) {
+      const a = I[i] * 3,
+        b = I[i + 1] * 3,
+        c = I[i + 2] * 3,
+        q = [0, 1, 2].map((k) => [min(P[a + k], P[b + k], P[c + k]), max(P[a + k], P[b + k], P[c + k])]);
+      if (!drop(q[0], q[1], q[2])) N.push(I[i], I[i + 1], I[i + 2]);
+    }
+    R.push([s0, N.length - s0, materialIndex]);
+  }
+  g.setIndex(new THREE.BufferAttribute(new Uint32Array(N), 1));
+  g.clearGroups();
+  for (const e of R) g.addGroup(...e);
+}
+async function mkChod(E) {
+  if (!HM.kit || !HM.vest || Q.has('oldchod')) return null;
+  const X = {},
+    F = ['ch_lkr.jpg', 'ch_lkr_n.jpg', 'ch_sgn.jpg', 'ht_mat.jpg'];
+  const [{ h, g1, tx }, pb] = await Promise.all([
+    loadPack('chod', 4114788, ['lm_shod', 'lm_shou']),
+    binary('probech.json', 133304),
+    ...F.map(async (n) => (X[n] = await tex(n, !/_[nr]\.jpg$/.test(n)))),
+  ]);
+  Object.assign(T, tx);
+  envs[65] = mkEnv(pb, 0);
+  X['ch_sgn.jpg'].anisotropy = X['ch_lkr.jpg'].anisotropy = 8;
+  const C = (c, r) => ({ color: c, roughness: r });
+  Object.assign(defs, {
+    ch_flr: { ...defs.kt_flr },
+    ch_lkr: { map: X['ch_lkr.jpg'], normalMap: X['ch_lkr_n.jpg'], roughness: 0.42 },
+    ch_sgn: { map: X['ch_sgn.jpg'], roughness: 0.5, side: 2 },
+    ht_mat: defs.ht_mat || { map: X['ht_mat.jpg'], roughness: 1 },
+    ch_lka: C(0x3f625f, 0.45),
+    ch_lkb: C(0x6f3027, 0.45),
+    ch_hol: C(0x0e1212, 0.9),
+    ch_fro: C(0x9a9c84, 0.4),
+    ch_ext: C(0x9a261c, 0.3),
+    ch_gol: C(0xb98a34, 0.28),
+  });
+  const g0 = get,
+    o = {};
+  get = g1;
+  for (const e of h.mesh) {
+    for (const q of e.g)
+      if (!defs[q[2]]) {
+        console.warn('mat', q[2]);
+        defs[q[2]] = C(0x999999, 0.7);
+      }
+    o[e.n] = build(e, { chod: 'shod', chou: 'shou' }[e.n] || null);
+  }
+  get = g0;
+  const cor = (x, y, z, h) =>
+      z[0] > h - 0.02 &&
+      z[1] < h + 3.24 &&
+      x[0] > -30.35 &&
+      x[1] < 30.35 &&
+      y[0] > -2.41 &&
+      y[1] < 2.41 &&
+      y[1] > -2.39 &&
+      y[0] < 2.39 &&
+      x[1] > -30.19 &&
+      x[0] < 30.19,
+    st = (x, y, z) => x[0] > -3.06 && x[1] < 3.06 && y[0] > 2.1 && y[1] < 9.15;
+  cutG(E.scA[0], (x, y, z) => cor(x, y, z, 0) || st(x, y, z) || (x[0] > -5.9 && x[1] < 5.9 && y[0] > -11.75 && y[1] < -2.1));
+  cutG(E.scB[0], (x, y, z) => cor(x, y, z, S1) || (st(x, y, z) && y[1] < 2.9));
+  E.scd = o.chd;
+  E.scdd = o.chdd;
+  E.scdg = o.chdg;
+  E.sclk = o.chlk;
+  return o;
+}
 function loadSchool() {
   return (SH.p ||= (async () => {
     await loadBus();
@@ -20988,7 +21068,8 @@ function loadSchool() {
       await breath();
     }
     get = g0;
-    const TRI = await mkTri();
+    const TRI = await mkTri(),
+      CHO = await mkChod(E);
     const g = (SH.gr = new THREE.Group());
     g.visible = false;
     W.add(g);
@@ -21013,6 +21094,19 @@ function loadSchool() {
         return o;
       };
     const M_ = (SH.m = { A: add('scA'), B: add('scB'), G: add('scG'), K: add('scK'), X: add('scX'), C: [] });
+    if (CHO) {
+      const t = new THREE.Mesh(new THREE.BoxGeometry(6, 0.06, 0.16), new THREE.MeshBasicMaterial({ color: 0x1d0f0a }));
+      t.position.set(0, 2.21, 6.75); // medzera medzi stropom chodby a schodiska
+      M_.B.add(t);
+      SD.sol[1].push([-0.95, -2.2, 0.95, -1.72, 0.45]);
+      for (const [k, n] of [
+        ['A', 'chod'],
+        ['B', 'chou'],
+      ]) {
+        const o = new THREE.Mesh(CHO[n][0], CHO[n][1]);
+        M_[k].add(o);
+      }
+    }
     M_.X.receiveShadow = true;
     SD.cls.forEach((c, i) => {
       for (const f of [0, 1]) {
@@ -21047,7 +21141,7 @@ function loadSchool() {
       for (let i = 0; i < (two ? 2 : 1); i++) {
         const o = dy(n, 14, SUN0, EVN[14]);
         o.position.set(d.ax === 'x' ? SX + (i ? d.b : d.a) : SX + d.p, d.ax === 'x' ? d.p : i ? d.b : d.a, z);
-        if (two) o.scale.x = L / 2 / (d.w === 'g' ? 1.02 : 1);
+        if (two) o.scale.x = L / 2 / (d.w === 'g' ? 1.02 : CHO ? 0.997 : 1);
         o.b0 = (d.ax === 'x' ? 0 : PI / 2) + (i ? PI : 0);
         o.sg = (d.ax === 'x' ? d.s : -d.s) * (i ? -1 : 1);
         o.rotation.z = o.b0;
@@ -21058,6 +21152,7 @@ function loadSchool() {
       const q = SD.sk[0];
       const o = (SH.lk = dy('sclk', 14, SUN0, EVN[14]));
       o.position.set(SX + q[0] + 0.368, q[1] - 0.02, 0);
+      if (CHO) for (const m of o.material) m.color.multiply(new THREE.Color(0.62, 0.52, 0.4));
       o.rotation.z = PI;
     }
     // ľudia

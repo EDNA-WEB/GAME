@@ -34,6 +34,7 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 - Android nie je otestovaný.
 
 ## Hotovo
+- [x] Školská chodba, vstupná hala a schodisko v štýle Edwardovho domu v 0.72 (`mkChod`, `chod*.py`, `?oldchod` = staré). Ďalej: jedáleň, kotolňa.
 - [Codex] Edward – vzhľad, pohyb, mimika a hlas. [Obrázky](docs/edward/README.md) a [ukážky hlasu](docs/hlas/README.md).
 - [Codex] Ukladanie hry do troch pozícií, Continue a podpora starých uložených hier.
 - [Claude] 0.34: film na šrotovisku (`FSCR`, `sfStart`): spustí sa raz, keď hrdina príde na dvor vlastným autom. Nočná búrka (`sfWeather`), pršiplášť (`sfCoat`), červená farba z kocky (`Y.paint` v `crane.js`). Nové vety hrdinu nahovorí `tools/build/edward_voice_x.py`.
