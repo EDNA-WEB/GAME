@@ -57,7 +57,7 @@ const lastSlot = Number(store('mr_slot'));
 if (lastSlot === 2 || lastSlot === 3) slot = lastSlot;
 // Ak hra naposledy skončila pádom (telefónu došla pamäť), spustí sa v najľahšom režime.
 // Vo Windows verzii až po dvoch pádoch za sebou; málo pamäte tam znamená len menšie textúry (SMALL), nie starú grafiku.
-const VER = '0.72',
+const VER = '0.73',
   APP = !!window.MR_APP || Q.has('app'),
   CRASH = store('mr_run') === '1' ? +(store('mr_cr') || 0) + 1 : 0,
   SAFE = Q.has('safe') || CRASH >= (APP ? 2 : 1),
@@ -658,6 +658,8 @@ const zenv = {
     mil: 64,
     shod: 65,
     shou: 65,
+    shok: 66,
+    shof: 66,
     gard: 9,
     lab: 10,
     strt: 11,
@@ -838,7 +840,7 @@ function mat(n, lm, extra = '') {
             THREE.ShaderChunk.lights_fragment_maps
               .replace(
                 'vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapIntensity;',
-                `vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapTexel.rgb * uDay; ${ntx ? 'float nt = texture2D( lmN, vLightMapUv ).r; lightMapIrradiance += nt * nt * uLamp * vec3( 1., .74, .47 );' : ''} lightMapIrradiance *= ${LMAX.toFixed(1)} * lightMapIntensity; lightMapIrradiance = max(lightMapIrradiance, vec3(${lm === 'kelk' ? '.14' : /^(liv|cupn|kuch|vest)$/.test(lm) ? '.05' : '.22'}) * max(uDay, vec3(.05, .06, .09))); float occl = ${n === 'metal' ? '.85 * clamp(dot(lightMapIrradiance, vec3(.8)), .05, 1.)' : 'clamp(dot(lightMapIrradiance, vec3(.33)) * .55, .012, 1.)'};`,
+                `vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapTexel.rgb * uDay; ${ntx ? 'float nt = texture2D( lmN, vLightMapUv ).r; lightMapIrradiance += nt * nt * uLamp * vec3( 1., .74, .47 );' : ''} lightMapIrradiance *= ${LMAX.toFixed(1)} * lightMapIntensity; lightMapIrradiance = max(lightMapIrradiance, vec3(${lm === 'kelk' ? '.14' : /^(liv|cupn|kuch|vest|shof)$/.test(lm) ? '.05' : '.22'}) * max(uDay, vec3(.05, .06, .09))); float occl = ${n === 'metal' ? '.85 * clamp(dot(lightMapIrradiance, vec3(.8)), .05, 1.)' : 'clamp(dot(lightMapIrradiance, vec3(.33)) * .55, .012, 1.)'};`,
               )
               .replace('iblIrradiance += getIBLIrradiance( geometryNormal );', ''),
           )
@@ -21024,6 +21026,232 @@ async function mkChod(E) {
   E.sclk = o.chlk;
   return o;
 }
+// ---- nová jedáleň v štýle domu (?oldcaf = stará): miestnosť, jedlo na stoloch a na pulte, para
+// para: zvislé závoje otočené ku kamere, jedna inštancovaná sieť; riadok = [x, y, z, šírka, výška, sila, druh 0 pult/hrnce, 1 stoly]
+function steamM(L) {
+  const g = new THREE.InstancedBufferGeometry(),
+    n = 96,
+    d = new Uint8Array(n * n * 4),
+    R = (x, y, k) => {
+      const v = sin((((x % k) + k) % k) * 127.1 + (((y % k) + k) % k) * 311.7 + k * 7.3) * 43758.5453;
+      return v - Math.floor(v);
+    },
+    V = (x, y, k) => {
+      const a = Math.floor(x),
+        b = Math.floor(y),
+        e = (t) => t * t * (3 - 2 * t),
+        u = e(x - a),
+        v = e(y - b);
+      return lerp(lerp(R(a, b, k), R(a + 1, b, k), u), lerp(R(a, b + 1, k), R(a + 1, b + 1, k), u), v);
+    };
+  for (let j = 0; j < n; j++)
+    for (let i = 0; i < n; i++) {
+      let v = 0;
+      for (const [k, w] of [
+        [4, 0.52],
+        [8, 0.28],
+        [16, 0.2],
+      ])
+        v += w * V((i / n) * k, (j / n) * k, k);
+      d.set([v * 255, v * 255, v * 255, 255], (j * n + i) * 4);
+    }
+  const t = new THREE.DataTexture(d, n, n);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.magFilter = t.minFilter = THREE.LinearFilter;
+  t.needsUpdate = true;
+  g.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3));
+  g.setIndex([0, 1, 2, 0, 2, 3]);
+  g.setAttribute('a', new THREE.InstancedBufferAttribute(new Float32Array(L.flatMap((q) => q.slice(0, 4))), 4));
+  g.setAttribute('b', new THREE.InstancedBufferAttribute(new Float32Array(L.flatMap((q, i) => [q[4], q[5], (i * 0.618) % 1, q[6]])), 4));
+  g.instanceCount = L.length;
+  const o = new THREE.Mesh(
+    g,
+    new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      side: 2,
+      uniforms: { n: { value: t }, t: { value: 0 }, l: { value: new THREE.Vector3(1, 1, 1) } },
+      vertexShader: `attribute vec4 a, b; uniform float t; varying vec2 u; varying vec2 f; void main(){ float v = position.y; u = vec2(position.x, v); vec4 c = modelViewMatrix * vec4(a.xyz, 1.);
+ vec3 up = normalize((modelViewMatrix * vec4(0., 0., 1., 0.)).xyz), r = normalize(cross(up, -normalize(c.xyz)));
+ float s = sin(t * .7 + b.z * 40. + v * 3.) * v * v * .10;
+ c.xyz += up * (v * b.x) + r * (position.x * a.w * (.62 + .55 * v) + s * b.x);
+ f = vec2(b.z, b.y * smoothstep(.15, .6, -c.z)); gl_Position = projectionMatrix * c; }`,
+      fragmentShader: `uniform sampler2D n; uniform float t; uniform vec3 l; varying vec2 u; varying vec2 f; void main(){ float v = u.y, p = f.x * 17.;
+ vec2 w = vec2(texture2D(n, vec2(u.x * .22 + p, v * .35 - t * .05)).r - .5, 0.) * (.25 + v);
+ float a = texture2D(n, vec2(u.x * .20 + p * 1.7, v * .42 - t * .115) + w * .5).r, b = texture2D(n, vec2(u.x * .42 - p, v * .8 - t * .19) + w).r;
+ float q = smoothstep(.36, .74, a * .62 + b * .46); q *= pow(max(0., 1. - u.x * u.x), 1.5) * smoothstep(0., .16, v) * pow(1. - v, 1.25);
+ gl_FragColor = vec4(l, min(.85, q * f.y * 2.1));
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`,
+    }),
+  );
+  o.frustumCulled = false;
+  o.renderOrder = 4;
+  return o;
+}
+async function mkCaf() {
+  if (!HM.kit || !HM.vest || Q.has('oldcaf')) return null;
+  const X = {},
+    F = ['cf_fd.jpg', 'cf_fd_n.jpg', 'cf_sgn.jpg'];
+  const [{ h, g1, tx }, pb, mb] = await Promise.all([
+    loadPack('cafn', 5851600, ['lm_shok', 'lm_shof']),
+    binary('probecf.json', 135056),
+    fetch('a/cafn_m.json').then((q) => q.json()),
+    ...F.map(async (n) => (X[n] = await tex(n, !/_n\.jpg$/.test(n)))),
+  ]);
+  Object.assign(T, tx);
+  envs[66] = mkEnv(pb, 0);
+  for (const k in X) X[k].anisotropy = 8;
+  const C = (c, r) => ({ color: c, roughness: r }),
+    fd = { map: X['cf_fd.jpg'], normalMap: X['cf_fd_n.jpg'] };
+  Object.assign(defs, {
+    cf_fd: { ...fd, roughness: 0.55 },
+    cf_fg: { ...fd, roughness: 0.2 },
+    cf_sgn: { map: X['cf_sgn.jpg'], roughness: 0.6, side: 2 },
+    cf_sg2: { map: X['cf_sgn.jpg'], roughness: 0.5 },
+    cf_stl: C(0xa2a4a4, 0.25),
+    cf_stk: C(0x8a8c8c, 0.35),
+    cf_ta: C(0x2f6b60, 0.38),
+    cf_tb: C(0x9a4a26, 0.38),
+    cf_tc: C(0x34506a, 0.38),
+    cf_por: C(0xe6e0d0, 0.18),
+    cf_cop: C(0x9a4f2a, 0.28),
+    cf_ppr: C(0xefe6d2, 0.9),
+    cf_prd: C(0xa33424, 0.6),
+    cf_jui: C(0xc8641e, 0.12),
+    cf_cup: C(0xcfd8d6, 0.16),
+    cf_ses: C(0xefdcae, 0.5),
+  });
+  const g0 = get,
+    E = {},
+    tr = [];
+  for (const e of h.mesh) {
+    for (const q of e.g)
+      if (!defs[q[2]]) {
+        console.warn('mat', q[2]);
+        defs[q[2]] = C(0x999999, 0.7);
+      }
+    get = g1;
+    E[e.n] = build(e, e.n === 'cafn' ? 'shok' : 'shof');
+    if (/^cf[0-3]$/.test(e.n)) tr[+e.n[2]] = build({ ...e, lm: null }, null);
+    get = g0;
+    await breath();
+  }
+  // všetko jedlo do jednej siete; uv1 = [zatienenie, riadok svetla]
+  const ML = mb.filter((q, i) => ((q[5] = i), !LITE || q[0][1] !== 'f' || i % 3 !== 2)),
+    nv = ML.reduce((a, q) => a + E[q[0]][0].attributes.position.count, 0),
+    P = new Float32Array(nv * 3),
+    N = new Int8Array(nv * 4),
+    U = new Float32Array(nv * 2),
+    K = new Float32Array(nv * 2),
+    ms = [],
+    ix = [];
+  let n0 = 0;
+  for (const [t, x, y, z, a, i] of ML) {
+    const [g, m] = E[t],
+      A = g.attributes,
+      c = cos(a),
+      s = sin(a),
+      v = 1 - (i * 8 + 4) / 512,
+      I = g.index.array,
+      p = A.position.array,
+      r = A.normal.array;
+    for (let j = 0, k = n0; j < A.position.count; j++, k++) {
+      P[k * 3] = c * p[j * 3] - s * p[j * 3 + 1] + x;
+      P[k * 3 + 1] = s * p[j * 3] + c * p[j * 3 + 1] + y;
+      P[k * 3 + 2] = p[j * 3 + 2] + z;
+      N[k * 4] = c * r[j * 4] - s * r[j * 4 + 1];
+      N[k * 4 + 1] = s * r[j * 4] + c * r[j * 4 + 1];
+      N[k * 4 + 2] = r[j * 4 + 2];
+      U[k * 2] = A.uv.array[j * 2];
+      U[k * 2 + 1] = A.uv.array[j * 2 + 1];
+      K[k * 2] = A.uv1.getX(j);
+      K[k * 2 + 1] = v;
+    }
+    for (const q of g.groups) {
+      let k = ms.indexOf(m[q.materialIndex]);
+      if (k < 0) {
+        k = ms.push(m[q.materialIndex]) - 1;
+        ix.push([]);
+      }
+      for (let j = q.start; j < q.start + q.count; j++) ix[k].push(I[j] + n0);
+    }
+    n0 += A.position.count;
+  }
+  const G_ = new THREE.BufferGeometry(),
+    gr = new THREE.Group(),
+    all = new Uint32Array(ix.reduce((a, q) => a + q.length, 0));
+  G_.setAttribute('position', new THREE.BufferAttribute(P, 3));
+  G_.setAttribute('normal', new THREE.BufferAttribute(N, 4, true));
+  G_.setAttribute('uv', new THREE.BufferAttribute(U, 2));
+  G_.setAttribute('uv1', new THREE.BufferAttribute(K, 2));
+  let o0 = 0;
+  ix.forEach((q, i) => {
+    all.set(q, o0);
+    G_.addGroup(o0, q.length, i);
+    o0 += q.length;
+  });
+  G_.setIndex(new THREE.BufferAttribute(all, 1));
+  gr.add(new THREE.Mesh(E.cafn[0], E.cafn[1]), new THREE.Mesh(G_, ms));
+  const HT = {
+      cf1: 0.45,
+      cf2: 0.8,
+      cf3: 1,
+      cp_bur: 0.55,
+      cp_fry: 0.5,
+      cp_chi: 0.75,
+      cp_spg: 0.9,
+      cp_mbl: 1,
+      cp_stw: 1,
+      cp_msh: 0.85,
+      cp_pea: 0.7,
+    },
+    L = [];
+  for (const [t, x, y, z, a] of ML) {
+    const k = HT[t];
+    if (!k) continue;
+    if (t[1] === 'f') L.push([x - 0.045 * cos(a), y - 0.045 * sin(a), z + 0.05, 0.09, 0.42, 0.85 * k, 1]);
+    else
+      for (const [q, w] of [
+        [-0.14, 0.1],
+        [0.13, -0.1],
+        [0, 0.02],
+      ])
+        L.push([x + q, y + w, z + 0.01, 0.22, 0.8 + 0.16 * sin(x * 9 + q * 40), 0.4 * k, 0]);
+  }
+  for (const [x, y, z, r] of [
+    [37.16, 8.64, 1.16, 0.2],
+    [37.68, 8.66, 1.11, 0.17],
+    [38.16, 8.64, 1.19, 0.2],
+    [38.62, 8.64, 1.05, 0.16],
+  ])
+    for (const q of [-0.3, 0.3]) L.push([x + q * r, y, z, r * 1.15, 1.0, 0.62, 0]);
+  const st = steamM(L),
+    s1 = steamM([
+      [-0.045, 0, 0.05, 0.085, 0.3, 0.42, 1],
+      [-0.02, 0.01, 0.05, 0.06, 0.24, 0.3, 1],
+    ]);
+  gr.add(st);
+  s1.visible = gr.visible = false;
+  return { g: gr, st, s1, tr };
+}
+// para ide len počas obeda; jas podľa denného svetla
+function cafTick(dt) {
+  const c = SH.caf;
+  if (!c) return;
+  const on = C2.m.K.visible && SH.ph === 'lun' && !c19On(),
+    u = c.st.material.uniforms,
+    o = C2.d.tr.find((q, i) => i && q.visible);
+  c.st.visible = on;
+  c.s1.visible = !!o && abs(o.rotation.x) < 0.3;
+  if (!on && !o) return;
+  u.t.value = (u.t.value + dt) % 2000;
+  u.l.value.copy(DAY.value).multiplyScalar(1.5);
+  c.s1.material.uniforms.t.value = u.t.value + 50;
+  c.s1.material.uniforms.l.value.copy(u.l.value);
+  if (o) c.s1.position.copy(o.position);
+}
 function loadSchool() {
   return (SH.p ||= (async () => {
     await loadBus();
@@ -21070,6 +21298,7 @@ function loadSchool() {
     get = g0;
     const TRI = await mkTri(),
       CHO = await mkChod(E);
+    SH.caf = await mkCaf();
     const g = (SH.gr = new THREE.Group());
     g.visible = false;
     W.add(g);
@@ -29178,7 +29407,7 @@ function loadC2() {
       g.add(o);
     }
     {
-      const o = (C2.m.K = new THREE.Mesh(...E.c2K));
+      const o = (C2.m.K = SH.caf ? SH.caf.g : new THREE.Mesh(...E.c2K));
       o.position.x = SX;
       o.visible = false;
       SH.gr.add(o);
@@ -29201,6 +29430,10 @@ function loadC2() {
     });
     C2.d.wc = dy('c2wc');
     C2.d.cap = dy('c2cp');
+    if (SH.caf) {
+      SH.caf.tr.forEach((q, i) => (E['c2t' + i] = q));
+      SH.gr.add(SH.caf.s1);
+    }
     C2.d.tr = [0, 1, 2, 3].map((i) => dy('c2t' + i));
     C2.d.clk = C1.dy('c1cl', 14, SH.gr, SH.sun);
     C2.d.clk.visible = false;
@@ -31967,6 +32200,7 @@ function c2Tick(dt) {
   K.visible = false;
   crowdTick();
   c2Tray();
+  cafTick(dt);
   {
     const n = nd('Patrick'),
       o = C2.d.wc;

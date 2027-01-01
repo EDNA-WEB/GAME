@@ -34,6 +34,7 @@ Kto si úlohu berie, napíše k nej meno: `[Codex]` alebo `[Claude]`.
 - Android nie je otestovaný.
 
 ## Hotovo
+- [x] Jedáleň v štýle Edwardovho domu v 0.73 (`mkCaf`, `cafn*.py`, `cafood.py`, `?oldcaf` = stará), jedlo na podnosoch a pulte, para (`steamM`). Ďalej: kotolňa, potom nový model Edwarda (najprv návrh).
 - [x] Školská chodba, vstupná hala a schodisko v štýle Edwardovho domu v 0.72 (`mkChod`, `chod*.py`, `?oldchod` = staré). Ďalej: jedáleň, kotolňa.
 - [Codex] Edward – vzhľad, pohyb, mimika a hlas. [Obrázky](docs/edward/README.md) a [ukážky hlasu](docs/hlas/README.md).
 - [Codex] Ukladanie hry do troch pozícií, Continue a podpora starých uložených hier.
