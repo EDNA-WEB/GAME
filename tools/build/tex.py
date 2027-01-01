@@ -1,5 +1,5 @@
 import bpy,numpy as np,cv2,json,ctypes,math,os
-WHO=os.environ.get('WHO','char');MOM=WHO=='mom';BU=WHO if WHO in('b1','b2','b3','f1','dad','g1','g2','k1','drv','kk','my','gr') else None;PX='m_' if MOM else BU+'_' if BU else 't_';K0=.826 if MOM else 1
+WHO=os.environ.get('WHO','char');MOM=WHO=='mom';BU=WHO if WHO in('b1','b2','b3','f1','dad','g1','g2','k1','drv','kk','my','gr','co','by','pr') else None;PX='m_' if MOM else BU+'_' if BU else 't_';K0=.826 if MOM else 1
 from PIL import Image,ImageDraw
 bpy.ops.wm.open_mainfile(filepath=WHO+'.blend');C=json.load(open(WHO+'.json'))
 lib=ctypes.CDLL('./rast.so');fp=ctypes.POINTER(ctypes.c_float)
@@ -55,7 +55,7 @@ if MOM or BU: # zmenši mierky tváre okolo očí
 lips=cv2.GaussianBlur(mask('lips'),(0,0),3);nail=np.maximum(mask('fingernails'),mask('toenails'));inm=mask('inside-mouth');lid=cv2.GaussianBlur(mask('eyelids'),(0,0),6)
 x,y,zz=p[...,0],p[...,1],p[...,2];ax=np.abs(x);ez=C['eyez'];fr=C['front']
 G=lambda cx,cy,cz,r:np.exp(-(((ax-cx)**2+(y-cy)**2+(zz-cz)**2)/r**2))
-SKT={'k1':(126,84,62),'g2':(226,186,152),'g1':(236,198,178),'drv':(214,166,142),'kk':(238,196,176),'my':(240,204,184),'gr':(226,190,170),'dad':(222,178,154)}.get(WHO,(230,189,167));col=np.ones((N,N,3),np.float32)*np.array(SKT,np.float32)
+SKT={'k1':(126,84,62),'g2':(226,186,152),'g1':(236,198,178),'drv':(214,166,142),'kk':(238,196,176),'my':(240,204,184),'gr':(226,190,170),'dad':(222,178,154),'co':(226,156,128),'by':(214,176,158),'pr':(226,198,182)}.get(WHO,(230,189,167));col=np.ones((N,N,3),np.float32)*np.array(SKT,np.float32)
 n1=noise3(p,60,1);n2=noise3(p,350,2,2);n3=noise3(p,18,3)
 col+=((n1-.5)*16+(n2-.5)*14)[...,None]*np.array([.6,1,1])
 col+=((n3-.5)*18)[...,None]*np.array([.2,-1,-.6])
@@ -75,7 +75,7 @@ col=col*(1-inm[...,None])+np.array([120,45,45])*inm[...,None]
 col=col*(1-nail[...,None]*.55)+np.array([240,200,188])*nail[...,None]*.55
 # freckles
 fm=np.exp(-((ax/.05)**2+((zz-ez+.028)/.018)**2))*(y<fr+.045)
-f=noise3(p,430,9,1);col-=0 if (MOM or WHO in('k1','g2','drv','dad','gr','my')) else (ss(.80,.92,f)*fm)[...,None]*np.array([28,38,38])
+f=noise3(p,430,9,1);col-=0 if (MOM or WHO in('k1','g2','drv','dad','gr','my','co','by','pr')) else (ss(.80,.92,f)*fm)[...,None]*np.array([28,38,38])
 # brows: planar strokes
 BS=1600;im=Image.new('L',(BS,BS),0);d=ImageDraw.Draw(im) # x 0..0.08 , z ez..ez+.05
 for i in range(750 if MOM else 1300):
@@ -86,17 +86,29 @@ for i in range(750 if MOM else 1300):
     d.line((x0,z0,x1,z1),fill=int(90+110*rng.random()),width=int(rng.integers(3,7)))
 bi=cv2.GaussianBlur(np.array(im).astype(np.float32)/255,(0,0),3)
 br=cv2.remap(bi,(ax/.08*BS).astype(np.float32),(BS-(zz-ez)/.05*BS).astype(np.float32),cv2.INTER_LINEAR,borderValue=0)*(y<fr+.05)*(nr[...,1]<.2)
-hairc=np.array({'k1':(26,18,14),'g2':(24,18,16),'g1':(150,112,66),'drv':(130,126,120),'kk':(176,136,74),'my':(96,58,34),'gr':(196,192,186)}.get(WHO,(74,48,31)),np.float32)
+hairc=np.array({'k1':(26,18,14),'g2':(24,18,16),'g1':(150,112,66),'drv':(130,126,120),'kk':(176,136,74),'my':(96,58,34),'gr':(196,192,186),'co':(122,74,40),'by':(30,24,22),'pr':(168,166,160)}.get(WHO,(74,48,31)),np.float32)
 col=col*(1-br[...,None]*.85)+hairc*br[...,None]*.85
 # scalp shade
 a=(y-fr)/(C['back']-fr);hx=ax/C['headw']
 line=ez+np.where(a<.32,(.053 if MOM else .061)-.026*np.clip((hx-.45)/.55,0,None),np.where(a<.42,.03,np.where(a<.52,.012,-.006-.022*np.clip((a-.52)/.4,0,1))))
 line=cv2.GaussianBlur(line.astype(np.float32),(0,0),9)
 sc=ss(-.004,.008,zz-line+(n1-.5)*.008)*face*(zz>ez-.05)
+if WHO=='co':sc=sc*ss(ez+.045,ez+.028,zz)*ss(C['hcen'][1]-.005,C['hcen'][1]+.02,y)
 col=col*(1-sc[...,None]*.85)+hairc*.8*sc[...,None]*.85
-if WHO in('dad','drv'): # strnisko
+if WHO=='by': # tetovanie na krku a jazva cez obočie
+    im=Image.new('L',(1200,700),0);d=ImageDraw.Draw(im)
+    for i in range(9):
+        cx=70+i*132;d.polygon([(cx,120),(cx+46,330),(cx+10,300),(cx-6,600),(cx-24,290),(cx-52,320)],fill=235);d.line([(cx+66,90),(cx+66,560)],fill=200,width=9);d.ellipse((cx+52,560,cx+80,588),fill=230)
+    a4=cv2.GaussianBlur(np.array(im).astype(np.float32)/255,(0,0),2.5);an=np.arctan2(x,-(y-.01));tv=(neckz_+.045-zz)/.085;k=cv2.remap(a4,((an/math.pi*.5+.5)*1200).astype(np.float32),(tv*700).astype(np.float32),cv2.INTER_LINEAR,borderValue=0)*(zz>neckz_-.06)*(zz<neckz_+.045)
+    col=col*(1-k[...,None]*.78)+np.array([38,48,58])*k[...,None]*.78
+    sc_=np.exp(-((x-.030-(zz-ez)*.25)/.0022)**2)*ss(.030,.024,zz-ez)*ss(-.022,-.014,zz-ez)*(y<fr+.05);col=col*(1-sc_[...,None]*.7)+np.array([236,178,164])*sc_[...,None]*.7
+if WHO=='co':
+    rd_=np.exp(-((ax/.030)**2+((zz-ez+.030)/.020)**2))*(y<fr+.05)+.5*G(.045,fr+.03,ez-.036,.030);col+=rd_[...,None]*np.array([6,-34,-30])
+if WHO=='pr':
+    wr_=np.abs(np.sin((zz-ez)*520+noise3(p,30,77,2)*9))**10*ss(.018,.03,zz-ez)*(y<fr+.05);col*=(1-.16*wr_)[...,None];bg=np.exp(-(((ax-.031)/.018)**2+((zz-ez+.018)/.010)**2))*(y<fr+.05);col=col*(1-bg[...,None]*.35)+np.array([150,104,110])*bg[...,None]*.35
+if WHO in('dad','drv','co','by'): # strnisko
     st=ss(-.030,-.052,zz-ez)*ss(neckz_-.03,neckz_+.01,zz)*(y<fr+.075)*(1-lips)*np.clip(1-G(.043,fr+.025,ez-.036,.030)*1.2,0,1);g_=.55+.9*(noise3(p,700,21,1)-.3)
-    col=col*(1-(st*g_*.30)[...,None])+np.array([92,84,82] if WHO=='dad' else [170,166,160])*(st*g_*.30)[...,None]
+    col=col*(1-(st*g_*.30)[...,None])+np.array([92,84,82] if WHO in('dad','co','by') else [170,166,160])*(st*g_*.30)[...,None]
 # jemné škvrnky a cievky, aby pleť nebola voskovo hladká
 v3=noise3(p,150,31,2);v4=noise3(p,1100,32,1);col*=(1+.07*(v3-.5)+.10*(v4-.5))[...,None]
 save('t_skin.jpg',col,91)
@@ -167,6 +179,28 @@ def cloth(name,N,style=None,out=None):
         if 'pocket' in style: # klokanie vrecko a zips
             k=front&(ax_<.085)&(Z_<.80)&(Z_>.70);e_=ss(.0022,.0008,np.minimum(np.abs(ax_-.085+np.clip(Z_-.735,0,1)*.45),np.abs(Z_-.80)))*front*(ax_<.09)*(Z_<.802)*(Z_>.69);c*=(1-.40*e_)[...,None]
             for x_ in(-.018,.018):dr=ss(.0024,.0016,np.abs(p[...,0]-x_-.002*np.sin(Z_*90)))*front*(Z_>.90);c=c*(1-dr[...,None])+np.array([226,222,212])*dr[...,None]
+        if style.get('track'): # teplákovka: zips, golier, dva biele pásy po rukávoch a cez ramená
+            arm=ax_>.16;up=nr[...,2];W_=np.array([238,234,224])
+            an=np.arctan2(p[...,1]-.0,Z_-(1.03-(ax_-.14)*.75));
+            for o_ in(-.30,.30):k=ss(.10,.075,np.abs(an-o_))*ss(.115,.125,ax_);c=c*(1-k[...,None])+W_*k[...,None]
+            z_=ss(.0042,.0030,ax_)*front*(~arm);c=c*(1-z_[...,None])+np.array([196,198,200])*z_[...,None];e_=ss(.0016,.0006,np.abs(ax_-.006))*front*(~arm);c*=(1-.5*e_)[...,None]
+            im=Image.new('L',(1400,360),0);from PIL import ImageFont;ImageDraw.Draw(im).text((700,180),'COACH',font=ImageFont.truetype('/home/claude/g/fnt/anton.ttf',300),fill=255,anchor='mm');a5=np.array(im).astype(np.float32)/255
+            k=cv2.remap(a5,((-p[...,0]/.25+.5)*1400).astype(np.float32),((.5-(Z_-.96)/.064)*360).astype(np.float32),cv2.INTER_LINEAR,borderValue=0)*(nr[...,1]>.05)*(~arm);c=c*(1-k[...,None])+W_*k[...,None]
+            k=cv2.remap(a5,(((p[...,0]+.062)/.085+.5)*1400).astype(np.float32),((.5-(Z_-.965)/.022)*360).astype(np.float32),cv2.INTER_LINEAR,borderValue=0)*front*(~arm);c=c*(1-k[...,None])+W_*k[...,None]
+        if style.get('side'): # pásy po bokoch nohavíc
+            for o_ in(-.010,.010):k=ss(.0062,.0048,np.abs(p[...,1]-hd_y(Z_)-o_))*(np.abs(nr[...,0])>.55)*(p[...,0]*nr[...,0]>0);c=c*(1-k[...,None])+np.array([238,234,224])*k[...,None]
+        if style.get('jacket'): # kožená bunda s klopami, pod ňou tričko
+            arm=ax_>.165;L_=.018+np.clip(Z_-.80,0,1)*.30;tee=(ax_<np.minimum(L_,.052))*front*(~arm)*(Z_>.74);k=tee.astype(np.float32);k=cv2.GaussianBlur(k,(0,0),1.2);c=c*(1-k[...,None])+np.array([168,164,158])*(.9+.16*n)[...,None]*k[...,None]
+            for o_,v_ in((0,.35),(.024,.55)):e_=ss(.0022,.0009,np.abs(ax_-np.minimum(L_,.052)-o_*np.clip((Z_-.84)*9,0,1)))*front*(~arm)*(Z_>.74);c=c*(1-e_[...,None]*v_)+np.array([8,8,8])*e_[...,None]*v_
+            zp=ss(.0026,.0016,np.abs(ax_-np.minimum(L_,.052)-.004))*front*(~arm)*(Z_>.74)*(Z_<.90);c=c*(1-zp[...,None])+np.array([176,178,180])*zp[...,None]
+            g_=noise3(p,260,51,3);c*=(.80+.45*g_)[...,None];w1=np.clip(noise3(p*[1,1,.6],60,52,2)-.62,0,1)*3;c+=w1[...,None]*np.array([26,24,22])
+            for z0_ in(.79,):pk=ss(.0024,.0012,np.abs(Z_-z0_-(ax_-.10)*.9))*(ax_>.065)*(ax_<.125)*front*(~arm);c=c*(1-pk[...,None])+np.array([170,172,174])*pk[...,None]
+        if style.get('suit'): # oblek: sako, biela košeľa, kravata
+            arm=ax_>.16;L_=np.clip((Z_-.80)*.27,0,.060);op=(ax_<L_)*front*(~arm);k=cv2.GaussianBlur(op.astype(np.float32),(0,0),1.2);c=c*(1-k[...,None])+np.array([232,230,222])*(.94+.1*n)[...,None]*k[...,None]
+            tw=.011+.006*np.clip((1.02-Z_)/.18,0,1);tw=np.where(Z_>1.005,.012-.3*(1.03-Z_)*0,tw);k=ss(.0012,-.0004,ax_-tw)*op;st_=(np.sin((Z_*1.+p[...,0]*.8)*420)>.55);tc=np.where(st_[...,None],np.array([196,160,92]),np.array([104,24,30]));c=c*(1-k[...,None])+tc*k[...,None]
+            lp=(ax_>L_)*(ax_<L_+.030*np.clip((Z_-.80)*6,0,1))*front*(~arm);c*=(1+.16*lp)[...,None];e_=ss(.0020,.0008,np.minimum(np.abs(ax_-L_),np.abs(ax_-L_-.030*np.clip((Z_-.80)*6,0,1))))*front*(~arm)*(Z_>.70);c*=(1-.5*e_)[...,None]
+            for z0_ in(.785,.735):b_=ss(.0060,.0048,np.sqrt((p[...,0]-.006)**2+(Z_-z0_)**2))*front;c=c*(1-b_[...,None])+np.array([20,20,22])*b_[...,None]
+            k=(np.abs(ax_-.085)<.022)*(np.abs(Z_-.915)<.0045)*front*(p[...,0]>0);c=c*(1-k[...,None]*.9)+np.array([222,220,212])*k[...,None]*.9;c*=(1+.05*np.sign(np.sin(p[...,0]*900)))[...,None]
         if style.get('fire'):
             zz=p[...,2];ax_=np.abs(p[...,0]);arm=ax_>.2
             def band(q,c0,w):
@@ -194,7 +228,8 @@ def cloth(name,N,style=None,out=None):
 if MOM:
     cloth('shirt',2048,dict(c=(156,66,68),t=(134,50,56),knit=1));cloth('pants',1024,dict(c=(70,72,80),t=(62,64,72)))
 elif BU:
-    s_,p_={'kk':(dict(c=(226,120,44),t=(240,236,226),stripe=(240,236,226)),dict(c=(96,104,84),t=(80,88,70))),'my':(dict(c=(240,168,192),t=(250,240,244),print='star',sleeve=(250,232,238)),dict(c=(214,120,156),t=(190,96,134))),'gr':(dict(c=(146,130,168),t=(120,104,144),knit=1),dict(c=(92,84,98),t=(80,72,86))),'g1':(dict(c=(196,176,214),t=(150,120,176),print='star',sleeve=(150,120,176)),dict(c=(72,92,130),t=(60,78,112),jean=1)),'g2':(dict(c=(226,176,66),t=(196,146,44),pocket=1),dict(c=(58,60,74),t=(48,50,62))),'k1':(dict(c=(178,54,44),t=(236,232,222),print='23'),dict(c=(74,80,92),t=(60,66,78),jean=1)),'drv':(dict(c=(158,182,206),t=(120,146,174),plaid=((158,182,206),(150,174,200),(128,152,182))),dict(c=(44,48,60),t=(38,42,54))),'dad':(dict(c=(74,98,88),t=(120,40,34),plaid=((172,60,48),(44,52,74),(222,206,172))),dict(c=(92,82,66),t=(72,64,52))),'f1':(dict(c=(38,44,62),t=(212,206,60),fire=1),dict(c=(38,44,62),t=(212,206,60),fire=2)),'b1':(dict(c=(44,46,54),t=(34,36,42),print='band',pocket=1),dict(c=(52,62,84),t=(44,52,72),jean=1)),'b2':(dict(c=(112,58,46),t=(92,46,38),stripe=(48,44,48)),dict(c=(104,106,110),t=(92,94,98))),'b3':(dict(c=(92,104,66),t=(74,84,52),sleeve=(58,62,50),print='7'),dict(c=(62,84,118),t=(50,70,102),jean=1))}[BU]
+    _hy=float(C['ankle']);hd_y=lambda z_:np.interp(z_,[C['ankle'],C['hipz']],[.030,-.005]).astype(np.float32)
+    s_,p_={'co':(dict(c=(178,38,32),t=(240,236,226),track=1),dict(c=(30,38,58),t=(26,32,50),side=1)),'by':(dict(c=(138,24,20),t=(34,14,13),jacket=1),dict(c=(44,46,52),t=(36,38,44),jean=1)),'pr':(dict(c=(52,56,68),t=(232,230,222),suit=1),dict(c=(50,54,64),t=(44,48,58))),'kk':(dict(c=(226,120,44),t=(240,236,226),stripe=(240,236,226)),dict(c=(96,104,84),t=(80,88,70))),'my':(dict(c=(240,168,192),t=(250,240,244),print='star',sleeve=(250,232,238)),dict(c=(214,120,156),t=(190,96,134))),'gr':(dict(c=(146,130,168),t=(120,104,144),knit=1),dict(c=(92,84,98),t=(80,72,86))),'g1':(dict(c=(196,176,214),t=(150,120,176),print='star',sleeve=(150,120,176)),dict(c=(72,92,130),t=(60,78,112),jean=1)),'g2':(dict(c=(226,176,66),t=(196,146,44),pocket=1),dict(c=(58,60,74),t=(48,50,62))),'k1':(dict(c=(178,54,44),t=(236,232,222),print='23'),dict(c=(74,80,92),t=(60,66,78),jean=1)),'drv':(dict(c=(158,182,206),t=(120,146,174),plaid=((158,182,206),(150,174,200),(128,152,182))),dict(c=(44,48,60),t=(38,42,54))),'dad':(dict(c=(74,98,88),t=(120,40,34),plaid=((172,60,48),(44,52,74),(222,206,172))),dict(c=(92,82,66),t=(72,64,52))),'f1':(dict(c=(38,44,62),t=(212,206,60),fire=1),dict(c=(38,44,62),t=(212,206,60),fire=2)),'b1':(dict(c=(44,46,54),t=(34,36,42),print='band',pocket=1),dict(c=(52,62,84),t=(44,52,72),jean=1)),'b2':(dict(c=(112,58,46),t=(92,46,38),stripe=(48,44,48)),dict(c=(104,106,110),t=(92,94,98))),'b3':(dict(c=(92,104,66),t=(74,84,52),sleeve=(58,62,50),print='7'),dict(c=(62,84,118),t=(50,70,102),jean=1))}[BU]
     cloth('shirt',2048,s_);cloth('pants',1024,p_)
 else:
     cloth('shirt',1024);cloth('pants',1024);cloth('shirt',2048,dict(c=(226,221,208),t=(38,86,100),sleeve=(42,92,106),print='rocket'),'tee');cloth('pants',1024,dict(c=(62,84,118),t=(50,70,102),jean=1),'jeans')

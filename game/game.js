@@ -57,7 +57,7 @@ const lastSlot = Number(store('mr_slot'));
 if (lastSlot === 2 || lastSlot === 3) slot = lastSlot;
 // Ak hra naposledy skončila pádom (telefónu došla pamäť), spustí sa v najľahšom režime.
 // Vo Windows verzii až po dvoch pádoch za sebou; málo pamäte tam znamená len menšie textúry (SMALL), nie starú grafiku.
-const VER = '0.77',
+const VER = '0.78',
   APP = !!window.MR_APP || Q.has('app'),
   CRASH = store('mr_run') === '1' ? +(store('mr_cr') || 0) + 1 : 0,
   SAFE = Q.has('safe') || CRASH >= (APP ? 2 : 1),
@@ -236,6 +236,29 @@ const PFL = [
     ['b3_pants_n.jpg', 29300],
     ['fight.json', 627588],
     ['bus.json', 5729856],
+    ['crew.json', 3613312],
+    ['co_skin.jpg', 227818],
+    ['co_skin_n.jpg', 43769],
+    ['co_shirt.jpg', 209242],
+    ['co_shirt_n.jpg', 49166],
+    ['co_pants.jpg', 17841],
+    ['co_pants_n.jpg', 29170],
+    ['by_skin.jpg', 238331],
+    ['by_skin_n.jpg', 47853],
+    ['by_shirt.jpg', 235613],
+    ['by_shirt_n.jpg', 45971],
+    ['by_pants.jpg', 21199],
+    ['by_pants_n.jpg', 28054],
+    ['pr_skin.jpg', 236177],
+    ['pr_skin_n.jpg', 46121],
+    ['pr_shirt.jpg', 240026],
+    ['pr_shirt_n.jpg', 45444],
+    ['pr_pants.jpg', 8412],
+    ['pr_pants_n.jpg', 28034],
+    ['bus2.json', 586116],
+    ['lm_bus2.jpg', 642717],
+    ['by_sgn.jpg', 535724],
+    ['by_vin.jpg', 29074],
     ['probes4.json', 110992],
     ['busfl.jpg', 84780],
     ['buslab.jpg', 38362],
@@ -668,6 +691,7 @@ const zenv = {
     strtM: 11,
     shed: 12,
     busi: 13,
+    bus2: 13,
     ride: 11,
     scA: 14,
     scB: 14,
@@ -2598,6 +2622,48 @@ const CSD = {
     'Can I sit here, or is your bag expecting someone?': 'Můžu si sednout, nebo tvoje taška na někoho čeká?',
     'Wow. Popular as always. Back to the driver, then.': 'Páni. Oblíbenej jako vždy. Tak zpátky k řidiči.',
     'Come up front, sit with me.': 'Pojď sem dopředu, sedni si ke mně.',
+    'So. Back with me. Nobody wants you back there, huh?': 'Tak. Zpátky u mě. Tam vzadu tě nikdo nechce, co?',
+    'Looks like it. Thanks for the seat, sir.': 'Vypadá to tak. Děkuju za místo, pane.',
+    "I'd rather ride in the exhaust pipe than sit next to you.": 'Radši bych jel ve výfuku než vedle vás.',
+    'Sir! Thirty-two years on this bus, and you are the first one to say sir. Sit. This seat is yours now.':
+      'Pane! Třicet dva let v tomhle autobuse a jsi první, kdo mi řekl pane. Sedni si. Tohle místo je teď tvoje.',
+    'Easy to say from a seat with a horn.': 'To se lehko řekne ze sedadla s klaksonem.',
+    'Ha! True. So use yours. You have a mouth. I can hear it.': 'Ha! Pravda. Tak použij ten svůj. Pusu máš. Slyším ji.',
+    "Then I'll be loud.": 'Tak budu hlasitý.',
+    'Great. My only friend is a man in a clip-on tie.': 'Super. Můj jediný kamarád je chlap s kravatou na klipsu.',
+    'And there it goes. Ten seconds of manners. A new record for this bus.':
+      'A je to pryč. Deset sekund slušnosti. Nový rekord tohohle autobusu.',
+    'Sorry. Bad week.': 'Promiňte. Blbej týden.',
+    'It was a joke. Like your driving.': 'Byl to vtip. Jako vaše řízení.',
+    'Oops. A pothole.': 'Jejda. Výmol.',
+    'Ouch. Message received.': 'Au. Zpráva přijata.',
+    'Forget it. You bark at the one who does not bite. Sit. The seat is still yours.':
+      'Zapomeň na to. Štěkáš na toho, kdo nekouše. Sedni si. Místo je pořád tvoje.',
+    'Thanks. Really.': 'Děkuju. Vážně.',
+    'There is room in there. You are small enough. Should I stop, or will you jump?':
+      'Místo tam je. Malej jsi na to dost. Mám zastavit, nebo vyskočíš?',
+    'Wow. Thirty years of driving in circles, and you still got nowhere.': 'Páni. Třicet let jezdíte v kruhu a pořád jste nikam nedojel.',
+    'I got somewhere. Somebody waits for me at home with dinner. Who is waiting for you, boss?':
+      'Dojel. Doma na mě někdo čeká s večeří. Kdo čeká na tebe, šéfe?',
+    'That was low.': 'To bylo pod pás.',
+    'So was yours. You throw a stone, you get a stone back. Same size.': 'To tvoje taky. Hodíš kamenem, kámen se ti vrátí. Stejně velkej.',
+    'Fair. Sorry.': 'Spravedlivé. Promiňte.',
+    'Then watch the road, grandpa.': 'Tak sledujte silnici, dědo.',
+    'Watch the road, grandpa.': 'Sledujte silnici, dědo.',
+    'I am watching it. It never talks back. Three seats, three times no. Now I see why.':
+      'Sleduju. Ta aspoň neodmlouvá. Tři sedadla, třikrát ne. Už vidím proč.',
+    'Okay. I deserved that.': 'Dobře. To jsem si zasloužil.',
+    'At least they let me finish school some day. You never got out.': 'Mě aspoň jednou ze školy pustí. Vy jste se odsud nikdy nedostal.',
+    'Sorry. That was meant for them, not for you.': 'Promiňte. To patřilo jim, ne vám.',
+    'Hello, rocket. Now hide it, before he wakes up.': 'Ahoj, raketo. A teď to schovat, než se probudí.',
+    'Jackpot. Now hide it, before he wakes up.': 'Trefa do černého. A teď to schovat, než se probudí.',
+    'EDWARD! Somebody was in my wallet! Get over here, rat!': 'EDWARDE! Někdo mi byl v peněžence! Pojď sem, kryso!',
+    'Good night, money. Sleep well.': 'Dobrou noc, peníze. Spinkejte.',
+    "He never looks under the mattress. Now let's see what rocket fuel costs.":
+      'Pod matraci se nikdy nepodívá. A teď se podíváme, co stojí raketové palivo.',
+    'My money! Falling out of a rat! What a miracle!': 'Moje peníze! Padají z krysy! Jaký zázrak!',
+    'Three coins. Where is it, rat? Where is my money?': 'Tři mince. Kde to je, kryso? Kde mám peníze?',
+    'Maybe you drank it. You do that.': 'Možná jste je propil. To vy umíte.',
     "In the basement. Bring snacks and I'll show you.": 'Ve sklepě. Přines svačinu a ukážu ti ji.',
     "We're at school. Hang in there, boss!": 'Jsme u školy. Drž se, šéfe!',
     'Why does everyone treat me like a disease?': 'Proč se ke mně všichni chovají jak k nemoci?',
@@ -5915,20 +5981,26 @@ function closeWallet() {
   const e = HO.wl.total(),
     c = HO.wl.card();
   if (XT.wl) {
-    // kapitola 1: berie sa len stovka
+    // kapitola 1: vezme si, koľko chce; potom má chvíľu na to, aby peniaze schoval
     XT.wl = 0;
     HO.wl.reset();
     go('walk', 0.3);
-    if (e < 100) return void kid('No money, no rocket. I have to do it.');
-    G.euro += 100;
-    C1.got = 1;
-    C1.gt = 0;
-    XT.gx = 0;
+    if (!e) return void kid('No money, no rocket. I have to do it.');
+    G.euro += e;
+    C1.got = e;
+    C1.hidn = 0;
+    C1.ht = 50;
     snd.cloth(0.2, 0.3);
     snd.tone(1047, 0, 0.12, 0.06);
     snd.tone(1319, 0.12, 0.12, 0.06);
-    kid('A hundred euros. Hello, rocket.');
-    resp(3, 'you took 100 €');
+    kid(
+      e === 100
+        ? 'A hundred euros. Hello, rocket.'
+        : e < 100
+          ? 'Hello, rocket. Now hide it, before he wakes up.'
+          : 'Jackpot. Now hide it, before he wakes up.',
+    );
+    resp(3, 'you took ' + e + ' €');
     ui();
     return;
   }
@@ -6046,7 +6118,7 @@ const inTallH = (x, y) => {
       ? hypot(x - 6.95, y + 26.72) < 0.42 || y < -27.2
       : z === 'str'
         ? (x > 14.1 && x < 16.2 && ((y > -19.8 && y < -15.2) || (y > -12.1 && y < -7.5) || (y > -28.8 && y < -24.2))) ||
-          (BU.out && BU.out.visible && BU.st !== 'off' && x > 10.6 && x < 13.3 && abs(y - BU.out.position.y) < 4.5) ||
+          (BU.out && BU.out.visible && BU.st !== 'off' && x > 10.6 && x < 13.3 && abs(y - BU.out.position.y + 0.8) < 5.3) ||
           (x < 6.35 && y > -11 && y < -0.5) ||
           (abs(x - 8.86) < 0.14 && ((y > -17.1 && y < -12.95) || (y > -11.8 && y < 0.3)))
         : z === 'bed'
@@ -9934,8 +10006,17 @@ function turnStep(dt) {
 const spdOf = (n, d) => NSP[n] || d;
 const WHO = { mom: 'Mom', dad: 'Dad', fire: 'Firefighter', dispatch: 'Fire dept', b1: 'Kevin', b2: 'Rusty', b3: 'Micky', evka: 'Eva' },
   WH = { Mom: 'mom', 'Mom downstairs': 'mom', Dad: 'dad', Firefighter: 'fire', 'Fire dept': 'dispatch' };
+// reč patrí k miestu: z kaviarne sa nesmie ozývať v pivnici a cez steny pivnice nepočuť ulicu, dom ani školu
+function vHere(w, t) {
+  VO.cf ||= new Set(Object.values(CFL).map((q) => q[1]));
+  if (VO.cf.has(t) && !(FW.on && FW.cf)) return false;
+  if (!CE.on || FW.on || PO.on || WT.on || G.st === 'film' || !/^ce[lo]$/.test(zoneOf(TR.x, TR.y))) return true;
+  VO.ce ||= new Set(Object.values(C3L).map((q) => q[1]));
+  return VO.ce.has(t) || /^(kid|grey|dete|cop)$/.test(w);
+}
 function V(w, t, T, s) {
   if (w === 'kid' && C19.on_ && !C19.ed) return 0;
+  if (!vHere(w, t)) return 0;
   if (w === 'b3' && G.c4 >= 40 && !ADM.on) return 0;
   // kapitola 11 je vážna: žiadne vtipné poznámky pri chôdzi
   if (c20On() && w === 'kid' && !/^(film|cem)$/.test(G.st) && !/^(Keep walking|Petrol|Alright)/.test(t)) return 0;
@@ -10781,6 +10862,7 @@ async function loadLife() {
       for (let i = 0; i < p.count; i++) {
         const x = p.getX(i) - 0.02,
           y = p.getY(i),
+          hw = 1 + 0.72 * ss(-0.18, -0.5, y),
           ed = min(1, (0.93 - abs(p.getX(i))) / 0.1, (0.71 - y) / 0.08);
         let s = 0;
         for (const [on, cx, wd, hh] of [
@@ -10789,7 +10871,7 @@ async function loadLife() {
         ])
           if (on) {
             const v = ss(0.71, 0.35, y) * 0.1 + 1.0,
-              d = (x - cx + 0.02 * sin(y * 5)) / (wd * (1 - 0.18 * ss(-0.2, 0.7, y)));
+              d = (x - cx + 0.02 * sin(y * 5)) / (wd * hw * (1 - 0.18 * ss(-0.2, 0.7, y)));
             s = max(s, hh * v * exp(-d * d * d * d * 0.8) * (1 - 0.12 * ss(0, 0.5, y) * exp(-d * d * 30)));
           }
         a[i] = 0.565 + s + 0.01 * sin(x * 13 + y * 7) + 0.008 * sin(y * 17 - x * 5) - 0.26 * (1 - ed) ** 1.5;
@@ -10801,6 +10883,8 @@ async function loadLife() {
     m.envMap = envs[4];
     m.side = 2;
     const o = new THREE.Mesh(g, m);
+    // pri hlave siaha až po bradu
+    for (let i = 0; i < p.count; i++) if (p.getY(i) < -0.2) p.setY(i, -0.2 + (p.getY(i) + 0.2) * 1.46);
     o.position.set(-0.75, -6.79, 0);
     o.visible = false;
     W.add(o);
@@ -10902,7 +10986,7 @@ function lifeVis() {
   if (!LF.strt) return;
   const z = zoneOf(TR.x, TR.y),
     cz = !!G.cz,
-    o = !cz && (outz(z) || z === 'she' || (z === 'ves' && DR.front.a > 0.01) || G.st === 'tree' || z === 'kit' || z === 'liv'),
+    o = !cz && (outz(z) || z === 'she' || z === 'ves' || G.st === 'tree' || z === 'kit' || z === 'liv'),
     b = !cz && (z === 'bst' || z === 'lab' || (z === 'liv' && DR.bsm.a > 0.02));
   LF.strt.visible = LF.folis.visible = LF.tufs.visible = o;
   LF.mower.visible = !cz && isDown(z) && z !== 'ves';
@@ -10911,14 +10995,14 @@ function lifeVis() {
   LF.sleaf.visible = !cz && (z === 'gar' || z === 'she');
   LF.bleaf.visible = !cz && (z === 'liv' || z === 'bst' || z === 'lab');
   LF.lab.visible = LF.labg.visible = LF.labq.visible = b;
-  if (z === 'str' || (z === 'ves' && DR.front.a > 0.01)) HM.gard.visible = HM.foliage.visible = HM.sky.visible = !cz;
+  if (z === 'str' || z === 'ves') HM.gard.visible = HM.foliage.visible = HM.sky.visible = !cz;
   if (z === 'lab' || (z === 'bst' && TR.x < -2.6)) {
     HM.down.visible = false;
     for (const q of [HM.gard, HM.foliage, HM.tufts, HM.sky, ...HM.dnD]) q.visible = false;
   }
   const sl =
     (MUM.job && MUM.job.lie && MUM.st !== 'go' && MUM.u > 0.4 ? 1 : 0) | (DAD.job && DAD.job.lie && DAD.st !== 'go' && DAD.u > 0.4 ? 2 : 0);
-  LF.cover.visible = sl > 0 && z === 'bed';
+  LF.cover.visible = sl > 0 && !cz && (z === 'bed' || lvl(z) === 0); // aj keď sa do spálne pozerá z chodby
   if (LF.csl !== sl) {
     LF.csl = sl;
     const p = LF.cover.geometry.attributes.position,
@@ -11291,6 +11375,7 @@ const GN = { st: 'off', t: 0, m: null, p: null, seen: 0 },
 async function loadGang() {
   return (GN.p ||= (async () => {
     await loadOutside();
+    for (const w of ['b1', 'b2', 'b3']) if (clips[w + '_walk']) clips[w + '_walk'] = clips.walk; // prirodzená chôdza všade
     GN.m = ['a', 'b', 'c'].map((k, i) => {
       const C = OUTR(k),
         M_ = [];
@@ -11560,7 +11645,12 @@ function gPose(g, dt) {
   if (T.sp > 0.02 && !g.fx) {
     const run = g.v > 1.5,
       c = clips[w + (run ? '_run' : '_walk')];
-    sample(w + (run ? '_run' : '_walk'), T.ph % c.end, g.q, LOC);
+    if (run) sample(w + '_run', T.ph % c.end, g.q, LOC);
+    else {
+      // pokojná chôdza nasnímaná zo skutočného človeka, každý z partie kráča v inej fáze
+      const e = clips.walk.end;
+      sample('walk', (((T.ph / 0.98) * e + g.i * 0.37 * e) % e) + 0, g.q, LOC);
+    }
     if (run && clips.f_flee) {
       ARMB ||= H.bones
         .map(([n], i) => (/arm|shoulder|clav|hand|finger|thumb|index|middle|ring|pinky/i.test(n) ? i * 4 : -1))
@@ -12277,9 +12367,45 @@ function loadBus() {
       else E[e.n] = build(e, /^(busi|ride)$/.test(e.n) ? e.n : null);
     }
     get = g0;
-    E.busi[1] = []
-      .concat(E.busi[1])
-      .map((m) => (m.color && m.color.getHex() === 0xe8e2d2 ? Object.assign(new THREE.MeshBasicMaterial(), { visible: false }) : m));
+    // nový žltý školský autobus (vlastný model z Blenderu, svetlo vypočítané v Cycles)
+    {
+      const [{ h: h2, g1: g2, tx: t2 }, sg, vi] = await Promise.all([
+        loadPack('bus2', 586116, ['lm_bus2']),
+        tex('by_sgn.jpg'),
+        tex('by_vin.jpg'),
+      ]);
+      Object.assign(T, t2);
+      sg.anisotropy = 8;
+      vi.wrapS = vi.wrapT = THREE.RepeatWrapping;
+      const C = (c, r, o) => ({ color: c, roughness: r, ...o }),
+        D = {
+          by_yel: C(0xf2a60c, 0.34),
+          by_blk: C(0x131313, 0.45),
+          by_wal: C(0xaeb8a4, 0.45),
+          by_cei: C(0xe6e3d6, 0.5),
+          by_rub: C(0x26282a, 0.85),
+          by_alu: C(0xa8acac, 0.35),
+          by_chr: C(0xc8caca, 0.18),
+          by_lmp: C(0xfff2d8, 0.3, { emissive: 0xfff2d8, emissiveIntensity: 0.55 }),
+          by_red: C(0xb0160e, 0.3),
+          by_amb: C(0xe07a08, 0.3),
+          by_hl: C(0xe8ecec, 0.12),
+          by_drk: C(0x0c0d0e, 0.6),
+          by_gls: C(0x9fb4b4, 0.06, { transparent: true, opacity: 0.2, depthWrite: false }),
+          by_ylw: C(0xd8a020, 0.4),
+          by_rim: C(0xd8d6cc, 0.4),
+          by_tir: C(0x17181a, 0.9),
+          by_dsh: C(0x202326, 0.6),
+          by_sgn: { map: sg, roughness: 0.55 },
+          by_vin: { map: vi, roughness: 0.55 },
+        };
+      for (const k in D) defs[k] ||= D[k];
+      const old = get;
+      get = g2;
+      for (const e of h2.mesh) E[e.n] = build(e, e.n === 'busi2' ? 'bus2' : null);
+      get = old;
+      Object.assign(E, { busi: E.busi2, busg: E.busg2, busw2: E.bsw2, busx: E.busx2, busxg: E.busxg2, busw: E.busw3, busd: E.busd2 });
+    }
     await breath();
     const dy = (n, env, sr = SUN0, er) => {
       const o = new THREE.Mesh(
@@ -12338,8 +12464,8 @@ function loadBus() {
     {
       const g = dy('busxg', 11, S1, EX);
       for (const m of g.material) {
-        m.color.set(0x8aa0a8);
-        m.opacity = 0.26;
+        m.color.set(0x5c6e74);
+        m.opacity = 0.3;
         m.envMapIntensity = 1.4;
       }
       g.renderOrder = 4;
@@ -12350,14 +12476,14 @@ function loadBus() {
       X.add(i);
     }
     BU.wh = [
-      [-1.08, -2.55, 1],
-      [1.08, -2.55, -1],
-      [-1.08, 2.45, 1],
-      [1.08, 2.45, -1],
+      [-1.06, -4.98, 1],
+      [1.06, -4.98, -1],
+      [-1.06, 2.45, 1],
+      [1.06, 2.45, -1],
     ].map(([x, y, s]) => {
       const o = dy('busw', 11, S1, EX);
       o.position.set(x, y, 0.5);
-      o.scale.x = -s;
+      o.scale.x = s;
       for (const m of o.material) m.side = 2;
       o.castShadow = true;
       X.add(o);
@@ -12673,17 +12799,18 @@ function busTick(dt) {
 }
 function busBlocked() {
   if (G.st === 'busx' || !outz(zoneOf(TR.x, TR.y)) || TR.x < 10.6) return false;
-  const p = bpAt(BU.s + 4.6),
-    q = bpAt(BU.s + 8);
+  const p = bpAt(BU.s + 6.2),
+    q = bpAt(BU.s + 9);
   return [p, q].some((o) => hypot(TR.x - o[0], TR.y - o[1]) < 2.0);
 }
 const busBox = () => {
-  const o = BU.out.position,
-    y = BU.out.rotation.z,
+  // kapota siaha 5,95 m pred stred, zadok 4,3 m za stred
+  const y = BU.out.rotation.z,
+    o = { x: BU.out.position.x + 0.82 * sin(y), y: BU.out.position.y - 0.82 * cos(y) },
     c = abs(cos(y)),
     n = abs(sin(y)),
-    a = 1.22 * c + 4.35 * n,
-    b = 4.35 * c + 1.22 * n;
+    a = 1.24 * c + 5.14 * n,
+    b = 5.14 * c + 1.24 * n;
   return [o.x - a, o.y - b, o.x + a, o.y + b, 0, 2];
 };
 function roomHide(i) {
@@ -12822,7 +12949,29 @@ function busPeople(dt, ex) {
   copyP((BU.dp ||= pose()), D.P);
   D.P.x[2] = dm * 0.8;
   applyPose(D.P, D);
-  if (BU.sw) BU.sw.rotation.z = 0.12 * sin(t * 1.05);
+  if (BU.sw) BU.sw.rotation.z = BU.v > 0.3 || BU.st === 'ride' ? 0.12 * sin(t * 1.05) : 0;
+  drvHands(D, ex);
+}
+// šofér drží volant oboma rukami; keď hovorí, pravou občas mávne
+function drvHands(D, ex) {
+  const a0 = BU.sw ? BU.sw.rotation.z : 0,
+    g = BU.kg,
+    v = new THREE.Vector3(),
+    yw = ex ? BU.out.rotation.z : 0,
+    rt = (q) => [q[0] * cos(yw) - q[1] * sin(yw), q[0] * sin(yw) + q[1] * cos(yw), q[2]];
+  g.updateWorldMatrix(true, false);
+  for (const [sd, s] of [
+    ['R', -1],
+    ['L', 1],
+  ]) {
+    const a = (s < 0 ? PI + 0.35 : -0.35) + a0,
+      x = 0.235 * cos(a),
+      y = 0.235 * sin(a);
+    v.set(0.61 + x + s * 0.02, -2.8 + 0.582 * y + 0.075, 0.97 - 0.813 * y + 0.005);
+    g.localToWorld(v);
+    W.worldToLocal(v);
+    grHand(D, sd, [v.x, v.y, v.z], rt([-s * 0.45, -0.8, 0.1]), rt([s * 0.35, 0.25, 0.9]), 1);
+  }
 }
 // ---- nástup, hľadanie miesta, jazda
 function board() {
@@ -13056,52 +13205,115 @@ function busrTick(dt) {
     setTimeout(schoolArrive, TEST ? 20 : 900);
   }
 }
+// šofér vracia presne to, čo dostane: kto je milý, má u neho miesto, kto je uštipačný, dostane to naspäť
 DLG.drv = () => {
   G.dtalk ||= {};
   const first = !G.dtalk.drv;
   G.dtalk.drv = 1;
-  const Q_ = [
-    [
-      'Why does everyone treat me like a disease?',
-      () => ({
-        t: "The kids are scared of the gang. Whoever sits with you is next. Show them you're not afraid, and it'll change.",
-        o: [
-          [
-            'And how do I do that?',
-            () => ({
-              t: "Don't let them catch you alone. Learn to defend yourself. And finish that rocket. The whole school will talk about it.",
-              o: [
-                [
-                  "Oh, I'll finish it. And they'll all see.",
-                  () => {
-                    resp(first ? 3 : 0, 'keep your head up');
-                    return null;
-                  },
-                ],
+  const good = (d, t) => () => {
+      rel('drv', d);
+      resp(first ? 3 : 0, t);
+      return null;
+    },
+    // prudké pribrzdenie ako bodka za hádkou
+    brake = () => {
+      rel('drv', -8);
+      resp(-2, 'the driver will remember that');
+      G.jolt = 0.9;
+      snd.noise(0.8, 2400, 0.3, 2);
+      snd.thud(0.8);
+      return { t: 'Oops. A pothole.', o: [['Ouch. Message received.', () => null]] };
+    },
+    sorry = () => ({
+      t: 'Forget it. You bark at the one who does not bite. Sit. The seat is still yours.',
+      o: [['Thanks. Really.', good(5, 'you said sorry')]],
+    }),
+    nice = () => ({
+      t: 'Sir! Thirty-two years on this bus, and you are the first one to say sir. Sit. This seat is yours now.',
+      o: [
+        [
+          'Why does everyone treat me like a disease?',
+          () => ({
+            t: "The kids are scared of the gang. Whoever sits with you is next. Show them you're not afraid, and it'll change.",
+            o: [
+              [
+                'And how do I do that?',
+                () => ({
+                  t: "Don't let them catch you alone. Learn to defend yourself. And finish that rocket. The whole school will talk about it.",
+                  o: [["Oh, I'll finish it. And they'll all see.", good(6, 'keep your head up')]],
+                }),
               ],
-            }),
-          ],
+              [
+                'Easy to say from a seat with a horn.',
+                () => ({
+                  t: 'Ha! True. So use yours. You have a mouth. I can hear it.',
+                  o: [["Then I'll be loud.", good(4, 'a good talk')]],
+                }),
+              ],
+            ],
+          }),
         ],
-      }),
-    ],
-    [
-      'How long have you been driving?',
-      () => ({
-        t: 'Thirty-two years. I once drove a boy nobody wanted to sit with. Today he builds airplanes.',
-        o: [
-          [
-            "Huh. So there's hope for me.",
-            () => {
-              resp(first ? 2 : 0, 'a good talk');
-              return null;
-            },
-          ],
+        [
+          'How long have you been driving?',
+          () => ({
+            t: 'Thirty-two years. I once drove a boy nobody wanted to sit with. Today he builds airplanes.',
+            o: [["Huh. So there's hope for me.", good(5, 'a good talk')]],
+          }),
         ],
-      }),
+        [
+          'Great. My only friend is a man in a clip-on tie.',
+          () => ({
+            t: 'And there it goes. Ten seconds of manners. A new record for this bus.',
+            o: [
+              ['Sorry. Bad week.', sorry],
+              ['It was a joke. Like your driving.', brake],
+            ],
+          }),
+        ],
+      ],
+    }),
+    nasty = () => ({
+      t: 'There is room in there. You are small enough. Should I stop, or will you jump?',
+      o: [
+        [
+          'Wow. Thirty years of driving in circles, and you still got nowhere.',
+          () => ({
+            t: 'I got somewhere. Somebody waits for me at home with dinner. Who is waiting for you, boss?',
+            o: [
+              [
+                'That was low.',
+                () => ({
+                  t: 'So was yours. You throw a stone, you get a stone back. Same size.',
+                  o: [
+                    ['Fair. Sorry.', sorry],
+                    ['Then watch the road, grandpa.', brake],
+                  ],
+                }),
+              ],
+              [
+                'Watch the road, grandpa.',
+                () => ({
+                  t: 'I am watching it. It never talks back. Three seats, three times no. Now I see why.',
+                  o: [
+                    ['Okay. I deserved that.', sorry],
+                    ['At least they let me finish school some day. You never got out.', brake],
+                  ],
+                }),
+              ],
+            ],
+          }),
+        ],
+        ['Sorry. That was meant for them, not for you.', sorry],
+      ],
+    });
+  return {
+    t: 'So. Back with me. Nobody wants you back there, huh?',
+    o: [
+      ['Looks like it. Thanks for the seat, sir.', nice],
+      ["I'd rather ride in the exhaust pipe than sit next to you.", nasty],
+      ["I'd rather stay quiet.", () => null],
     ],
-    ["I'd rather stay quiet.", () => null],
-  ];
-  return { t: 'No luck again? Chin up. The best view is up here anyway.', o: Q_ };
+  };
 };
 // ---- škola: zatiaľ rozhodnutie pred bránou, samotná škola príde v ďalšom balíku
 function schoolCard() {
@@ -13193,7 +13405,8 @@ function backTick() {
   const z = zoneOf(TR.x, TR.y),
     v =
       (G.sch || (school() && G.clk > 425 && G.clk < 505 && BU.trip !== G.day && G.dressed)) &&
-      /^(ves|str|bus|liv|kit|sch|sco)$/.test(z) &&
+      // doma ju na chrbte nemá, berie si ju až vonku
+      /^(str|bus|sch|sco)$/.test(z) &&
       !G.cz &&
       !/tree|climb|lab|busx|school|title|wake/.test(G.st) &&
       !BU.sit &&
@@ -13429,18 +13642,15 @@ const up = (e) => {
       const v = HO.wl.tap((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2);
       if (v && XT.wl) {
         snd.noise(0.16, 3200, 0.12, 0.8, 0, 0.3);
-        if (v === 100) {
-          $('wsum').textContent = 'You took 100 €';
-          setTimeout(() => G.st === 'wallet' && XT.wl && closeWallet(), TEST ? 5 : 1100);
-        } else {
+        if (v === 'card') {
           HO.wl.tap((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2);
-          kid(v === 'card' ? 'Not the card. He counts that one twice a day.' : 'Only the big one. The hundred.');
-        }
+          kid('Not the card. He counts that one twice a day.');
+        } else $('wsum').textContent = HO.wl.total() ? 'You took ' + HO.wl.total() + ' €' : 'Take as much as you dare';
       } else if (v) {
         snd.noise(0.16, 3200, 0.12, 0.8, 0, 0.3);
         const e = HO.wl.total(),
           c = HO.wl.card();
-        $('wsum').textContent = 'You took ' + (c ? 'kartu' + (e ? ' and ' + e + ' €' : '') : e + ' €');
+        $('wsum').textContent = 'You took ' + (c ? 'the card' + (e ? ' and ' + e + ' €' : '') : e + ' €');
       }
     }
   }
@@ -14665,6 +14875,7 @@ function tick(dt) {
   firePose();
   bM.visible = MOM.g.visible;
   c1Boy();
+  stairLegs(dt);
   if (SF.ik || SF.hd) sfBody();
   if (XT.two && G.st === 'film') {
     grHand(BOY, 'L', XT.two[0], [0, -0.35, 1], [-1, 0, 0], 1, 0);
@@ -19468,7 +19679,7 @@ for (const k of ['mom', 'dad']) {
   const f = DLG.drv;
   DLG.drv = () => {
     const n = f();
-    n.o.splice(2, 1, [
+    n.o.splice(2, 0, [
       'My grandma drives faster than you.',
       () => {
         const h = relv('drv') >= 45;
@@ -19485,7 +19696,7 @@ for (const k of ['mom', 'dad']) {
 for (const w of ['vg1', 'vg2', 'vk1', 'vb3']) NO[w] = LN['no_' + w];
 const thrK = (k) => ((G.chap || 0) < 5 ? 1e9 : k.thr + (30 - relv('kids')) * 0.45);
 // ---- minimapa
-const MP = { k: 10, x0: -14, y1: 18, w: 62, h: 82 };
+const MP = { k: 10, x0: -14, y1: 18, w: 62, h: 172 };
 const RM_ = (r) => {
   const z = zoneOf((r[0] + r[2]) / 2, (r[1] + r[3]) / 2);
   return z === 'gar' || z === 'str' || z === 'bus' ? null : z === 'lab' || z === 'bst' ? 'b' : z === 'she' ? null : isDown(z) ? 'd' : 'u';
@@ -19547,6 +19758,22 @@ function mkMap() {
   C_(-4.6, -23.3, 1.9, '#5d8a48');
   C_(1.2, -23.6, 0.9, '#5d8a48');
   for (const y of [-26, -16, -6, 4]) C_(9.4, y + 1.4, 0.8, '#5d8a48');
+  // predĺžená ulica k domu starej panej
+  R_(8.6, -142, 18, -61.9, '#90938f');
+  R_(10.5, -142, 16.3, -61.9, '#4b4f55');
+  L_(13.3, -142, 13.3, -62, '#c9c4ae', 2, [14, 14]);
+  for (const k of [-47, -88])
+    for (const [a, b, d, e] of [
+      [29.2, -30, 36, -22.5],
+      [29.6, -21.3, 36, -13.2],
+      [29.2, -38.5, 36, -31.5],
+    ])
+      R_(a - (k < -60 ? -1 : 0), b + k, d, e + k, '#6d5d54', '#3f3732');
+  for (let y = -66; y > -140; y -= 12) C_(y % 24 ? 19.8 : 7.2, y, 0.9, '#5d8a48');
+  R_(-9, -135, 7.7, -98, '#456038');
+  L_(7.75, -132.6, 7.75, -100, '#d8d5cb', 2);
+  R_(GX_ + XD[0] - 3.3, XD[1] - 2.6, GX_ + XD[0] + 3.3, XD[1] + 12.35, '#a8957a', '#4b4033');
+  R_(-1.2, -134.9, 8.6, -133.4, '#b9b5aa');
   L_(8.6, -31, 8.6, -13, '#d8d5cb', 2);
   L_(8.6, -11.6, 8.6, 2.2, '#d8d5cb', 2);
   MP.f = {};
@@ -21062,7 +21289,7 @@ function cutG(g, drop) {
 async function mkChod(E) {
   if (!HM.kit || !HM.vest || Q.has('oldchod')) return null;
   const X = {},
-    F = ['ch_lkr.jpg', 'ch_lkr_n.jpg', 'ch_sgn.jpg', 'ht_mat.jpg'];
+    F = ['ch_lkr.jpg', 'ch_lkr_n.jpg', 'ch_sgn.jpg', 'sc_mat.jpg'];
   const [{ h, g1, tx }, pb] = await Promise.all([
     loadPack('chod', 4114788, ['lm_shod', 'lm_shou']),
     binary('probech.json', 133304),
@@ -21070,13 +21297,15 @@ async function mkChod(E) {
   ]);
   Object.assign(T, tx);
   envs[65] = mkEnv(pb, 0);
-  X['ch_sgn.jpg'].anisotropy = X['ch_lkr.jpg'].anisotropy = 8;
+  X['ch_sgn.jpg'].anisotropy = X['ch_lkr.jpg'].anisotropy = X['sc_mat.jpg'].anisotropy = 8;
+  X['sc_mat.jpg'].wrapS = THREE.RepeatWrapping;
+  X['sc_mat.jpg'].repeat.x = 0.5;
   const C = (c, r) => ({ color: c, roughness: r });
   Object.assign(defs, {
     ch_flr: { ...defs.kt_flr },
     ch_lkr: { map: X['ch_lkr.jpg'], normalMap: X['ch_lkr_n.jpg'], roughness: 0.42 },
     ch_sgn: { map: X['ch_sgn.jpg'], roughness: 0.5, side: 2 },
-    ht_mat: defs.ht_mat || { map: X['ht_mat.jpg'], roughness: 1 },
+    sc_mat: { map: X['sc_mat.jpg'], roughness: 1 },
     ch_lka: C(0x3f625f, 0.45),
     ch_lkb: C(0x6f3027, 0.45),
     ch_hol: C(0x0e1212, 0.9),
@@ -21088,11 +21317,13 @@ async function mkChod(E) {
     o = {};
   get = g1;
   for (const e of h.mesh) {
-    for (const q of e.g)
+    for (const q of e.g) {
+      if (q[2] === 'ht_mat') q[2] = 'sc_mat'; // škola má vlastnú rohožku, nie tú z domu
       if (!defs[q[2]]) {
         console.warn('mat', q[2]);
         defs[q[2]] = C(0x999999, 0.7);
       }
+    }
     o[e.n] = build(e, { chod: 'shod', chou: 'shou' }[e.n] || null);
   }
   get = g0;
@@ -21399,6 +21630,67 @@ function cafTick(dt) {
   c.s1.material.uniforms.l.value.copy(u.l.value);
   if (o) c.s1.position.copy(o.position);
 }
+// ---- dospelí s vlastným modelom: tréner (co), kupec (by), riaditeľ (pr)
+const CREW = { m: {}, h: null, p: null };
+function loadCrew() {
+  return (CREW.p ||= (async () => {
+    const ws = ['co', 'by', 'pr'],
+      { h, g1, tx } = await loadPack(
+        'crew',
+        3613312,
+        ws.flatMap((w) => ['skin', 'skin_n', 'shirt', 'shirt_n', 'pants', 'pants_n'].map((n) => w + '_' + n)),
+      ),
+      g0 = get;
+    Object.assign(T, tx);
+    get = g1;
+    for (const e of h.mesh) CREW.m[e.m + e.n] = build(e, null)[0];
+    get = g0;
+    CREW.h = h.ch;
+  })().catch((e) => {
+    CREW.p = null;
+    throw e;
+  }));
+}
+function crew(w, sc, gr) {
+  const C = makeChar(CREW.h[w]),
+    HC = { co: 0x6b4424, by: 0x1a1412, pr: 0xa8a69e }[w],
+    SC = { co: 0xe8e6e0, by: 0x241a14, pr: 0x16130f }[w];
+  W.remove(C.g);
+  C.ms = [];
+  for (const n of ['skin', 'teeth', 'lashes', 'eyes', 'shirt', 'pants', 'hair', 'socks']) {
+    const c = cloneM(mat(n));
+    c.sunRef = SH.sun;
+    c.envRef = SH.er;
+    c.envMap = envs[14];
+    if (T[w + '_' + n]) {
+      c.map = T[w + '_' + n];
+      c.normalMap = T[w + '_' + n + '_n'];
+    }
+    if (n === 'shirt' && w === 'by') c.roughness = 0.5;
+    if (n === 'hair') {
+      c.color.set(HC).multiplyScalar(4);
+      c.roughness = 0.85;
+      c.envMapIntensity = 0.5;
+    }
+    if (n === 'socks') c.color.set(SC);
+    C.ms.push(c);
+    const o = new THREE.SkinnedMesh(CREW.m[w + n], n === 'shirt' || n === 'pants' ? [c, c] : [c]);
+    o.bind(C.skel, new THREE.Matrix4());
+    o.frustumCulled = false;
+    o.castShadow = true;
+    if (o.geometry.morphAttributes.position) {
+      o.updateMorphTargets();
+      C.faces.push(o);
+    }
+    if (n === 'lashes') o.renderOrder = 2;
+    C.g.add(o);
+  }
+  C.P = pose();
+  C.Q = pose();
+  C.g.scale.setScalar(sc);
+  gr.add(C.g);
+  return C;
+}
 function loadSchool() {
   return (SH.p ||= (async () => {
     await loadBus();
@@ -21634,16 +21926,9 @@ function loadSchool() {
       1.27,
     );
     N_({ id: 'lunc', nm: 'Lunch lady', w: 'mom', v: 'lunc' }, clone(mm, { shirt: 0xf4f4f0, pants: 0x8a9aa8, hair: 0xb8b4ae }, 1.17), 1.17);
-    N_(
-      { id: 'prin', nm: 'Principal Crane', w: 'dad', v: 'prin' },
-      clone(dd, { shirt: 0x8c96b8, pants: 0x4a5060, hair: 0xb4b4b0 }, 1.36),
-      1.36,
-    );
-    N_(
-      { id: 'coach', nm: 'Coach Brick', w: 'dad', v: 'coach' },
-      clone(dd, { shirt: 0xd04a34, pants: 0x3a3f52, hair: 0x2a2420 }, 1.33),
-      1.33,
-    );
+    await loadCrew();
+    N_({ id: 'prin', nm: 'Principal Crane', w: 'dad', v: 'prin' }, crew('pr', 1.38, g), 1.38);
+    N_({ id: 'coach', nm: 'Coach Brick', w: 'dad', v: 'coach' }, crew('co', 1.33, g), 1.33);
     N_({ id: 'jani', nm: 'Frank', w: 'drv', v: 'jani' }, mk('drv', 0x7f98a8, 0x8a8680, 1.27), 1.27);
     // mop, obloha, značka úlohy, papierové gule, tabuľa
     {
@@ -22125,7 +22410,11 @@ function gangHide() {
       const s = SEATS(GSEAT[i]);
       Object.assign(g.T, { x: SX + s[0], y: s[1], yaw: s[2], sp: 0 });
       g.fx = ['bor', 'bor', 'wrt'][i];
-    } else g.fx = null;
+    } else {
+      g.fx = null;
+      g.T.sp = 0;
+      g.hx = g.T.x + g.T.y; // kým ich nikto nepostaví inam, vo filme ich nevidno
+    }
     g.P = null;
   });
   if (MUS.m === 'chase') music(null);
@@ -22721,6 +23010,19 @@ function gsGo(g, x, y, v, dt) {
   SH.fq = undefined;
 }
 function gsTick(dt) {
+  // cez hodinu partia vždy sedí v lavici, nikdy sa netúla po triede ani po chodbe
+  if (SH.ph === 'les' && G.st !== 'film' && G.st !== 'fight') {
+    if (SH.g === 'roam' || SH.g === 'stop') gangHide();
+    else if (SH.g === 'off')
+      GN.m.forEach((g, i) => {
+        const q = SEATS(GSEAT[i]);
+        if (!g.fx || hypot(g.T.x - SX - q[0], g.T.y - q[1]) > 0.05) {
+          Object.assign(g.T, { x: SX + q[0], y: q[1], yaw: q[2], sp: 0 });
+          g.fx = ['bor', 'bor', 'wrt'][i];
+          g.P = null;
+        }
+      });
+  }
   const s = G.st,
     z = SH.g,
     L = GN.m,
@@ -22833,6 +23135,7 @@ function gsTick(dt) {
     g.f = 0;
     const v = on && same && dTo(TR, g.T.x, g.T.y) < 30 && vis_({ T: g.T, f: 0 });
     g.C.g.visible = v || s === 'fight' || s === 'film';
+    if (z === 'off' && s === 'film' && !g.fx && !(g.T.sp > 0) && SH.ph !== 'les' && g.hx === g.T.x + g.T.y) g.C.g.visible = false;
     if (g.C.g.visible) {
       SH.fq = SH.fl;
       if ((z === 'off' && SH.ph === 'les') || s !== 'walk' || g.T.sp > 0.02 || true) gPose(g, dt);
@@ -26241,10 +26544,8 @@ function c1Fz(x, y) {
   if (x > -85 || y < 4) return 0;
   if (x <= -98.75 || y >= 7.55) return UPZ;
   {
-    // skutočné stupne (12 × 30 cm), noha je vždy na doske, nie v nej
-    const k = clamp((y - 3.86) / 0.3, 0, 12),
-      n = Math.floor(k);
-    return 0.225 * min(12, n + ss(0, 0.42, k - n));
+    // telo stúpa plynulo, chodidlá kladie na stupne stairLegs()
+    return 0.225 * clamp((y - 4.0) / 0.3, 0, 12);
   }
 }
 const C1B_ = {
@@ -26423,6 +26724,220 @@ async function loadKom() {
     return null;
   }
 }
+// ---- čierne vrece na odpad a kolieskový kôš (vlastné modely)
+function trMat(c, rough, env, sun, o = {}) {
+  const m = cloneM(mat('dark'));
+  m.color.set(c);
+  m.roughness = rough;
+  m.metalness = 0;
+  m.map = m.normalMap = m.roughnessMap = null;
+  m.envMap = envs[env];
+  m.envRef = EVN[env];
+  m.sunRef = sun;
+  return Object.assign(m, o);
+}
+// plocha z prierezov: f(u 0..1 dookola, v 0..1 zdola nahor) → [x, y, z]
+function loftG(f, n, m, cap) {
+  const P = [],
+    U = [],
+    I = [];
+  for (let j = 0; j <= m; j++)
+    for (let i = 0; i <= n; i++) {
+      P.push(...f((i % n) / n, j / m));
+      U.push(i / n, j / m);
+    }
+  for (let j = 0; j < m; j++)
+    for (let i = 0; i < n; i++) {
+      const a = j * (n + 1) + i,
+        b = a + n + 1;
+      I.push(a, a + 1, b, a + 1, b + 1, b);
+    }
+  if (cap)
+    for (const [j, d] of [
+      [0, 1],
+      [m, 0],
+    ]) {
+      const c = P.length / 3,
+        o = j * (n + 1);
+      let x = 0,
+        y = 0;
+      for (let i = 0; i < n; i++) ((x += P[(o + i) * 3]), (y += P[(o + i) * 3 + 1]));
+      P.push(x / n, y / n, P[o * 3 + 2]);
+      U.push(0.5, 0.5);
+      for (let i = 0; i < n; i++) I.push(...(d ? [c, o + i + 1, o + i] : [c, o + i, o + i + 1]));
+    }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2));
+  g.setIndex(I);
+  g.computeVertexNormals();
+  return g;
+}
+function mkTrBag(sun) {
+  const g = new THREE.Group(),
+    H_ = 0.5,
+    rad = [
+      [0, 0.02],
+      [0.02, 0.11],
+      [0.07, 0.158],
+      [0.2, 0.176],
+      [0.4, 0.17],
+      [0.56, 0.145],
+      [0.7, 0.1],
+      [0.8, 0.052],
+      [0.86, 0.024],
+      [0.9, 0.03],
+      [0.95, 0.055],
+      [1, 0.075],
+    ],
+    rr = (v) => {
+      let i = 0;
+      while (i < rad.length - 2 && rad[i + 1][0] < v) i++;
+      const [a, p] = rad[i],
+        [b, q] = rad[i + 1];
+      return lerp(p, q, ss(0, 1, clamp((v - a) / (b - a))));
+    };
+  const ge = loftG(
+    (u, v) => {
+      const a = u * 2 * PI,
+        up = ss(0.45, 0.85, v),
+        // záhyby sa zbiehajú k uzlu, dole vypukliny od obsahu
+        fo = up * 0.15 * (sin(a * 11 + 2 * sin(v * 5)) + 0.5 * sin(a * 23 + 4 * v)),
+        lu =
+          (1 - up) *
+          (0.07 * sin(a * 2 + 1 + v * 4) + 0.05 * sin(a * 3 - v * 9 + 2) + 0.035 * sin(a * 7 + v * 13) + 0.022 * sin(a * 15 - v * 31)),
+        cr = 0.016 * sin(v * 47 + 3 * sin(a * 3)) * (1 - up),
+        q = rr(v) * (1 + fo + lu + cr);
+      return [q * cos(a) * 1.04, q * sin(a) * 0.92, H_ * v + (v > 0.94 ? 0.016 * sin(a * 7) : 0) + 0.004];
+    },
+    132,
+    88,
+  );
+  const a = new THREE.Mesh(ge, trMat(0x15171a, 0.3, 8, sun, { side: 2 })),
+    b = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.006, 8, 22), trMat(0xc43a22, 0.5, 8, sun));
+  b.position.z = H_ * 0.862;
+  a.castShadow = b.castShadow = true;
+  g.add(a, b);
+  for (const k of [-1, 1]) {
+    const c = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.004, 8, 18, 5), b.material);
+    c.position.set(k * 0.045, 0.012, H_ * 0.85);
+    c.rotation.set(1.1, 0.3 * k, k > 0 ? 2.6 : -0.6);
+    g.add(c);
+  }
+  W.add(g);
+  return g;
+}
+function mkTrBin(sun) {
+  // počiatok je na zemi v strede koša, držadlo a kolesá sú na strane +y
+  const g = new THREE.Group(),
+    K = trMat(0x17191b, 0.52, 11, sun),
+    L_ = trMat(0x1d2022, 0.46, 11, sun),
+    B_ = trMat(0x0c0d0e, 0.9, 11, sun),
+    S_ = trMat(0x9a9fa2, 0.35, 11, sun),
+    rct = (u, w, d, r) => {
+      // obdĺžnik so zaoblenými rohmi
+      const a = u * 2 * PI,
+        c = cos(a),
+        t = sin(a),
+        e = 2 / r;
+      return [(w / 2) * Math.sign(c) * Math.pow(abs(c), e), (d / 2) * Math.sign(t) * Math.pow(abs(t), e)];
+    },
+    add = (ge, m, x = 0, y = 0, z = 0) => {
+      const o = new THREE.Mesh(ge, m);
+      o.position.set(x, y, z);
+      o.castShadow = o.receiveShadow = true;
+      g.add(o);
+      return o;
+    };
+  // telo: zužuje sa nadol, na bokoch a vpredu sú vylisované priehlbiny
+  add(
+    loftG(
+      (u, v) => {
+        const w = lerp(0.37, 0.47, v),
+          d = lerp(0.4, 0.52, v),
+          [x, y] = rct(u, w, d, 9),
+          z = 0.05 + 0.8 * v,
+          pz = ss(0.12, 0.17, v) * ss(0.86, 0.81, v),
+          fx = ss(0.36, 0.31, abs(x) / w),
+          fy = ss(0.36, 0.31, abs(y) / d),
+          ins = 0.013 * pz,
+          rb = 0.005 * pz * (abs(((v * 9) % 1) - 0.5) < 0.2 ? 1 : 0);
+        return [x - (abs(x) > w * 0.44 ? Math.sign(x) * (ins - rb) * fy : 0), y + (y < -d * 0.44 ? ins * fx : 0), z];
+      },
+      176,
+      84,
+      1,
+    ),
+    K,
+  );
+  // lem a veko s presahom
+  add(
+    loftG((u, v) => [...rct(u, 0.5 + 0.02 * sin(PI * v), 0.55 + 0.02 * sin(PI * v), 9), 0.835 + 0.045 * v], 120, 6, 1),
+    K,
+  );
+  add(
+    loftG(
+      (u, v) => {
+        const k = v < 0.35 ? 1 : 1 - 0.94 * ((v - 0.35) / 0.65) ** 1.1,
+          [x, y] = rct(u, 0.53 * k, 0.6 * k, 9 - 4 * (1 - k));
+        return [
+          x,
+          y - 0.012,
+          0.868 + (v < 0.35 ? 0.05 * (v / 0.35) : 0.05 + 0.032 * (1 - k * k) - 0.008 * ss(0.5, 0.42, k) * ss(0.1, 0.2, k)),
+        ];
+      },
+      120,
+      26,
+      1,
+    ),
+    L_,
+  );
+  add(new THREE.BoxGeometry(0.2, 0.05, 0.022), L_, 0, -0.325, 0.89);
+  // držadlo, pánty
+  add(new THREE.CylinderGeometry(0.013, 0.013, 0.44, 16).rotateZ(PI / 2), K, 0, 0.345, 0.875);
+  for (const x of [-0.2, -0.07, 0.07, 0.2]) add(new THREE.BoxGeometry(0.026, 0.1, 0.04), K, x, 0.305, 0.872);
+  // os a kolesá
+  add(new THREE.CylinderGeometry(0.01, 0.01, 0.46, 12).rotateZ(PI / 2), S_, 0, 0.2, 0.1);
+  for (const x of [-0.225, 0.225]) {
+    add(new THREE.TorusGeometry(0.078, 0.022, 14, 36).rotateY(PI / 2), B_, x, 0.2, 0.1);
+    add(new THREE.CylinderGeometry(0.064, 0.064, 0.03, 30).rotateZ(PI / 2), L_, x, 0.2, 0.1);
+    add(new THREE.CylinderGeometry(0.02, 0.02, 0.046, 16).rotateZ(PI / 2), S_, x, 0.2, 0.1);
+  }
+  add(new THREE.BoxGeometry(0.34, 0.1, 0.06), K, 0, 0.19, 0.11);
+  // nálepka
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 400;
+  const x = c.getContext('2d');
+  x.fillStyle = '#d9d4c2';
+  x.fillRect(0, 0, 512, 400);
+  x.strokeStyle = '#1a1a1a';
+  x.lineWidth = 10;
+  x.strokeRect(14, 14, 484, 372);
+  x.fillStyle = '#1a1a1a';
+  x.textAlign = 'center';
+  x.font = '800 118px sans-serif';
+  x.fillText('No. 13', 256, 140);
+  x.font = '800 42px sans-serif';
+  x.fillText('BLACKWOOD WASTE', 256, 215);
+  x.font = '700 33px sans-serif';
+  x.fillText('NO HOT ASHES', 256, 285);
+  x.fillText('NO CHILDREN', 256, 335);
+  x.globalAlpha = 0.16;
+  for (let i = 0; i < 260; i++) {
+    x.fillStyle = i % 2 ? '#4a4030' : '#fff';
+    x.fillRect((i * 97) % 512, (i * 61) % 400, 3 + (i % 23), 1 + (i % 3));
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  const q = trMat(0xffffff, 0.7, 11, sun);
+  q.map = t;
+  const o = add(new THREE.PlaneGeometry(0.2, 0.156).rotateX(PI / 2), q, 0, -0.2295, 0.56);
+  o.rotation.x = 0.075;
+  W.add(g);
+  return g;
+}
 function loadC1() {
   return (C1.p ||= (async () => {
     const txn = [
@@ -26533,8 +27048,8 @@ function loadC1() {
     }
     // koše, vrece, autá, hodiny...
     const S1 = { value: 1 };
-    C1.d.bin = C1.dy('c1bn', 11, W, S1);
-    C1.d.bag = C1.dy('c1tb', 8, W, S1);
+    C1.d.bin = mkTrBin(S1);
+    C1.d.bag = mkTrBag(S1);
     C1.d.trk = C1.dy('c1gt', 11, W, S1);
     C1.d.trk.visible = false;
     C1.d.pol = C1.dy('c1pc', 19);
@@ -27420,6 +27935,7 @@ const c1Goal = () => {
   const s = G.c1,
     z = zoneOf(TR.x, TR.y);
   if (tourOn()) return tourGoal();
+  if (s === 0 && !G.dressed) return 'Get dressed: open the wardrobe in your closet';
   if (s === 0)
     return C1.sub === 0
       ? C1.bgp
@@ -27434,9 +27950,9 @@ const c1Goal = () => {
     [
       '',
       C1.got
-        ? XT.gx
-          ? 'Go back inside, to the living room'
-          : 'Get out of the house with the money'
+        ? C1.hidn
+          ? 'Act normal. Gordon is counting his money'
+          : 'Hide the money under the mattress in your closet, before Gordon wakes up'
         : "Get to Gordon's wallet. Don't wake him up!",
       'Use the computer in the study: find rocket fuel',
       "Look through the telescope in Kelko's room",
@@ -27473,6 +27989,8 @@ const c1Mk = () => {
     out = z === 'cup',
     ck = [KX - 0.8, -0.95, 1.2];
   const h = (x, y, dz = 1.2) => [x, y, floorZ(x, y) + dz];
+  if (s === 0 && !G.dressed && !tourOn()) return out ? [...WLKR, 1.5] : h(KDX, -11.2, 1.1);
+  if (s === 1 && C1.got) return out ? [KX - 1.5, 0.6, 0.8] : C1.hidn ? null : h(KDX, -11.2, 1.1);
   if (out && s !== 5 && s !== 11 && !(s === 4)) return ck;
   if (tourOn() && z !== 'maya') return tourMk(h);
   if (z === 'maya') return [-74.0, -1.6, 1.3];
@@ -27530,7 +28048,7 @@ const c1Rate = () => {
   if (CP.on || PO.on || WT.on || CE.on || FW.on || BS.on || c6On()) return 0;
   if (!inC1()) return c2Day() && !SH.in && G.clk > 452 && G.clk < 800 ? 0 : null;
   const s = G.c1;
-  return s === 0 ? (C1.sub < 3 && G.clk < 430 && !c1Out() && !tourOn() ? 0.07 : 0) : s < 4 ? 0.22 : s === 4 ? 1 : 0.05;
+  return s === 0 ? (C1.sub < 3 && G.clk < 430 && !c1Out() && !tourOn() && G.dressed ? 0.07 : 0) : s < 4 ? 0.22 : s === 4 ? 1 : 0.05;
 };
 const cupRoot = (s) => C1.bedOn && /^(wake|bedsit|stand)$/.test(s);
 function c1Begin() {
@@ -27558,7 +28076,7 @@ function c1Up() {
   cutK = null;
   if (!inC1()) return;
   title_('Chapter 1', 'The closet under the stairs');
-  dress(true);
+  dress(false); // z postele vstáva v pyžame, oblečie sa sám v skrini
   c1Clean();
   G.tour = { s: 0, r: {} };
   TOR.a = 0;
@@ -27809,63 +28327,133 @@ function c1Wallet() {
       HO.wl.reset();
       XT.wl = 1;
       go('wallet', 0.2);
-      $('wsum').textContent = 'Take the 100 € note';
+      $('wsum').textContent = 'Take as much as you dare';
     },
   });
 }
 function c1Ear() {
-  C1.got = 0;
-  XT.gx = 0;
-  const b = [TR.x, TR.y, TR.yaw];
+  const hid = C1.hidn || 0,
+    fnd = hid ? 0 : C1.got;
+  C1.got = C1.hidn = 0;
   const end = () => {
     C1.fd = null;
     C1.hang = null;
-    C1.d.note && (C1.d.note.visible = false);
-    G.euro = max(0, G.euro - 100);
+    for (const o of C1.d.nt || []) o.visible = false;
+    G.euro = max(0, G.euro - fnd) + hid;
     BOY.g.rotation.set(0, 0, 0);
     BOY.g.position.set(0, 0, 0);
     c1Put(0.6, -12.7, PI);
     go('walk', 0.2);
-    resp(-3, 'Gordon took it all back');
-    c1Step(2, "Okay. Plan B. The computer. Let's see what rocket fuel costs.", 1200);
+    if (hid) resp(4, 'he never found your ' + hid + ' €');
+    else resp(-3, 'Gordon took it all back');
+    c1Step(2, hid ? null : "Okay. Plan B. The computer. Let's see what rocket fuel costs.", 1200);
+    if (hid)
+      setTimeout(() => G.st === 'walk' && kid("He never looks under the mattress. Now let's see what rocket fuel costs."), TEST ? 5 : 1200);
   };
   music(null);
   if (C1.nof) return end();
   c1Move(0);
-  film(FC1ear, end);
+  film(FC1ear(fnd), end);
 }
-function mkNotes() {
-  if (C1.d.nt) return;
-  const c = document.createElement('canvas');
-  c.width = 128;
-  c.height = 64;
-  const x = c.getContext('2d');
-  x.fillStyle = '#7fb08a';
-  x.fillRect(0, 0, 128, 64);
-  x.fillStyle = '#dff0da';
-  x.fillRect(6, 6, 116, 52);
-  x.fillStyle = '#3f7a50';
-  x.font = '700 34px sans-serif';
-  x.textAlign = 'center';
-  x.fillText('50', 64, 45);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  C1.d.nt = [0, 1].map(() => {
-    const o = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.15, 0.075, 6, 1),
-      new THREE.MeshStandardMaterial({ map: t, roughness: 0.8, side: 2, envMap: envs[7] }),
-    );
-    o.visible = false;
-    W.add(o);
-    return o;
+// bankovky a mince, ktoré z neho vypadnú: každá letí svojou dráhou a ostane ležať na kope
+function mkNotes(n) {
+  if (!C1.d.nt) {
+    const M_ = [
+      [10, '#c98a80', '#94443c'],
+      [20, '#7f9fc4', '#34598c'],
+      [50, '#d9a35c', '#a4601c'],
+    ].map(([v, a, b]) => {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 128;
+      const x = c.getContext('2d');
+      x.fillStyle = a;
+      x.fillRect(0, 0, 256, 128);
+      x.strokeStyle = b;
+      x.lineWidth = 7;
+      x.strokeRect(9, 9, 238, 110);
+      x.fillStyle = b;
+      x.font = '800 70px sans-serif';
+      x.textAlign = 'center';
+      x.fillText(v, 92, 89);
+      x.beginPath();
+      x.arc(190, 64, 30, 0, 7);
+      x.fill();
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return new THREE.MeshStandardMaterial({ map: t, roughness: 0.8, side: 2, envMap: envs[7] });
+    });
+    const G_ = new THREE.PlaneGeometry(0.17, 0.085, 8, 2),
+      p = G_.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setZ(i, 0.012 * sin(p.getX(i) * 34));
+    G_.computeVertexNormals();
+    const K = new THREE.CylinderGeometry(0.017, 0.017, 0.004, 18).rotateX(PI / 2),
+      km = [0xd0a03c, 0xb9bcc0, 0xa8622e].map(
+        (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.3, metalness: 0.5, envMap: envs[7] }),
+      );
+    C1.d.nt = Array.from({ length: 30 }, (_, i) => {
+      const o = i < 18 ? new THREE.Mesh(G_, M_[i % 3]) : new THREE.Mesh(K, km[i % 3]);
+      o.castShadow = o.receiveShadow = true;
+      o.nt = i < 18;
+      const q = (k) => {
+        const v = sin(i * 127.1 + k * 311.7) * 43758.5;
+        return v - Math.floor(v);
+      };
+      o.q = [q(1), q(2), q(3), q(4)];
+      W.add(o);
+      return o;
+    });
+  }
+  C1.d.nt.forEach((o, i) => ((o.use = o.nt ? i < n : n > 0 || i < 21), (o.visible = false), (o.hit = 0)));
+}
+function ntTick(T) {
+  C1.d.nt.forEach((o, i) => {
+    const t = T - 0.55 - (o.nt ? i * 0.2 : (i - 18) * 0.27 + 0.1),
+      [a, b, c, d] = o.q;
+    o.visible = !!o.use && t > 0;
+    if (!o.visible) return;
+    const D_ = o.nt ? 1.15 + 0.35 * a : 0.5,
+      k = min(1, t / D_),
+      r = 0.16 + 0.46 * Math.sqrt(b),
+      w = 2 * PI * c,
+      x1 = 0.46 + r * cos(w),
+      y1 = -14.02 + r * sin(w) * 0.8,
+      x0 = 0.46 + (a > 0.5 ? 0.13 : -0.13),
+      fl = o.nt ? (1 - k) * 0.11 * sin(t * 7 + i) : 0,
+      z1 = 0.008 + (o.nt ? 0.0016 * i : 0.004);
+    o.position.set(lerp(x0, x1, k) + fl, lerp(-13.84, y1, k), FZ + lerp(1.14, z1, o.nt ? k * (0.4 + 0.6 * k) : k * k));
+    if (o.nt) o.rotation.set((1 - k) * 1.3 * sin(t * 6 + i), (1 - k) * 1.2 * cos(t * 5 + i), d * 6 + (1 - k) * 4);
+    else {
+      const e = t - D_;
+      if (e > 0 && e < 0.3) o.position.z += 0.5 * e * (0.3 - e) * 4;
+      o.rotation.set(e < 0.3 ? t * 19 : 0, 0, d * 6);
+      if (e > 0 && !o.hit) {
+        o.hit = 1;
+        snd.tone(2600 + 900 * a, 0, 0.09, 0.05);
+        snd.tone(3900 + 900 * b, 0.03, 0.12, 0.03);
+      }
+    }
   });
 }
-const FC1ear = [
+// Gordon ho drží za oba členky a trasie ním; telo sa kýve od členkov, ruky visia
+function earHang(t, k, D) {
+  const q = sin((2 * PI * t) / 0.62);
+  sample('c_hang', (t * 0.8) % 1.6, P1, Object.assign(TR, { x: 0.46, y: -13.62, yaw: PI }));
+  C1.hang = {
+    x: 0.46,
+    y: -13.6,
+    z: FZ + 1.84 + 0.055 * k * q,
+    rx: 0.1 * k * sin((2 * PI * t) / 1.24),
+    ry: 0.13 * k * sin((2 * PI * t) / 0.93),
+  };
+  C1.fd = { x: 0.46, y: -13.02, yaw: 0, c: 'd_lift', t: D, hk: 1 };
+}
+const FC1ear = (fnd) => [
   {
     d: 4.6,
     say: [[1.2, 'dad', "Where do you think you're going? I counted my money."]],
     on() {
-      mkNotes();
+      mkNotes(fnd ? clamp(Math.ceil(fnd / 9), 4, 18) : 0);
     },
     run(t, u, dt) {
       const k = min(1, t / 1.1);
@@ -27886,46 +28474,46 @@ const FC1ear = [
     },
   },
   {
-    d: 5.4,
-    say: [[1.5, 'dad', 'A hundred euros! Falling out of a rat! What a miracle!']],
+    d: fnd ? 7.2 : 6.2,
+    say: [
+      [
+        fnd ? 2.4 : 2.6,
+        'dad',
+        fnd === 100
+          ? 'A hundred euros! Falling out of a rat! What a miracle!'
+          : fnd
+            ? 'My money! Falling out of a rat! What a miracle!'
+            : 'Three coins. Where is it, rat? Where is my money?',
+      ],
+    ],
     on() {
       C1.e1 = 0;
       snd.cloth(0.6, 0.3);
-      for (const o of C1.d.nt) o.visible = true;
     },
-    run(t, u, dt) {
-      const q = sin((2 * PI * t) / 0.8);
-      C1.fd = { x: 0.46, y: -13.0, yaw: 0, c: 'd_lift', t };
-      Object.assign(TR, { x: 0.46, y: -13.62, yaw: PI });
-      sample('c_hang', t % 1.6, P1, TR);
-      C1.hang = { x: 0.46, y: -13.62, z: FZ + 1.86 + 0.05 * q };
-      C1.d.nt.forEach((o, i) => {
-        const k = clamp((t - 0.7 - i * 0.55) / 1.5),
-          a = t * 5 + i * 2;
-        o.position.set(0.46 + 0.12 * sin(a) + (i ? 0.12 : -0.1), -13.7 + 0.1 * cos(a), FZ + lerp(1.25, 0.012, k * k));
-        o.rotation.set(k < 1 ? 0.6 * sin(a) : 0, k < 1 ? 0.5 * cos(a) : 0, a * 0.3 * (k < 1));
-      });
-      if (t > 0.4 && (C1.e2 = (C1.e2 || 0) - dt) < 0) {
-        C1.e2 = 0.4;
+    run(t) {
+      earHang(t, 1, t);
+      ntTick(t);
+      if (t > 0.3 && (C1.e2 = (C1.e2 || 0) - 1 / 60) < 0) {
+        C1.e2 = 0.31;
         snd.cloth(0.2, 0.18);
       }
     },
     cam(t, u) {
-      xyW([1.75 - 0.2 * u, -15.7, FZ + 1.05], [0.46, -13.4, FZ + 1.08], 46, 1.1);
-      return [2.6, 0.7];
+      if (t < 3.9) xyW([0.25, -15.02 + 0.08 * u, FZ + 0.8], [0.46, -13.6, FZ + 0.86], 72, 0.9);
+      else xyW([-0.92 + 0.1 * u, -14.4, FZ + 1.3 - 0.2 * u], [0.5, -13.62, FZ + 0.78], 64, 0.9);
+      return [2.8, 0.7];
     },
   },
   {
-    d: 3.0,
-    say: [[0.3, 'kid', 'I was... keeping it warm for you.']],
+    d: 3.2,
+    say: [[0.3, 'kid', fnd ? 'I was... keeping it warm for you.' : 'Maybe you drank it. You do that.']],
     run(t) {
-      sample('c_hang', t % 1.6, P1, Object.assign(TR, { x: 0.46, y: -13.62, yaw: PI }));
-      C1.hang = { x: 0.46, y: -13.62, z: FZ + 1.86 + 0.02 * sin(t * 6) };
-      C1.fd = { x: 0.46, y: -13.0, yaw: 0, c: 'd_lift', t: t * 0.3 };
+      earHang(t, 0.22, t * 0.3);
+      ntTick(7.2 + t);
     },
     cam(t, u) {
-      xyW([0.3, -14.75, FZ + 0.62], [0.47, -13.62, FZ + 0.62], 36, 0.6);
-      return [1.1, 1.4];
+      xyW([0.2 + 0.1 * u, -15.0, FZ + 0.34], [0.47, -13.7, FZ + 0.55], 40, 0.6);
+      return [1.4, 1.2];
     },
   },
   {
@@ -27935,10 +28523,10 @@ const FC1ear = [
       C1.hang = null;
       snd.thud(0.9);
       G.jolt = 0.4;
-      for (const o of C1.d.nt) o.visible = false;
     },
     run(t) {
       him1(0.6, -13.75, PI, t, 'f_cower');
+      ntTick(11 + t);
       C1.fd = { x: 0.46, y: -12.85, yaw: 0, c: 'd_yell', t };
     },
     cam(t, u) {
@@ -28856,10 +29444,12 @@ function c1Timer(dt) {
   const e = $('c1t'),
     s = G.c1;
   let t = '';
-  if (s === 0 && C1.sub < 3 && !C1.bedOn && inC1() && !tourOn()) {
+  if (s === 0 && C1.sub < 3 && !C1.bedOn && inC1() && !tourOn() && G.dressed) {
     const l = max(0, 430 - G.clk);
     t = c1Out() ? 'Trash truck is on its way' : 'Trash truck in ' + Math.floor(l) + ':' + String(Math.floor((l % 1) * 60)).padStart(2, '0');
     if (!c1Out() && G.clk >= 429.95 && !FW.on && !FW.ld && /^(walk|act)$/.test(G.st) && !C1.mv) truckFail();
+  } else if (s === 1 && C1.got && !C1.hidn) {
+    t = 'Gordon wakes up in 0:' + String(Math.ceil(max(0, C1.ht))).padStart(2, '0');
   } else if (s === 9 && XT.win) {
     if (G.st === 'walk' && !C1.mv) C1.tm -= dt;
     const l = max(0, C1.tm);
@@ -28974,6 +29564,8 @@ function c1Tick(dt) {
     o.position.set(q[0], q[1], floorZ(q[0], q[1]));
     o.rotation.set(q[3] ? -0.28 : C1.push ? -0.24 : 0, 0, q[2]);
     o.rotation.order = 'ZXY';
+    // pri tlačení stojí na kolieskach
+    o.position.z += 0.2 * sin(-o.rotation.x);
   }
   {
     const o = C1.d.bag,
@@ -28982,12 +29574,12 @@ function c1Tick(dt) {
       const q = C1.bgp || [4.05, -16.35];
       o.visible = true;
       o.position.set(q[0], q[1], floorZ(q[0], q[1]));
-      o.rotation.z = 0.4;
+      o.rotation.set(0, 0, 0.4);
     } else if (a && C1.sub === 1) {
       at('hand.R');
       o.visible = true;
       o.position.set(vB.x, -vB.z, vB.y - 0.47);
-      o.rotation.z = TR.yaw;
+      o.rotation.set(0.07 * G.sp * sin((G.ph / 0.98) * 2 * PI), 0, TR.yaw);
     } else o.visible = false;
   }
   if (C1.bedOn && s === 'bedsit' && G.c1 === 0 && !C1.yl) {
@@ -29040,13 +29632,13 @@ function c1Tick(dt) {
     )
       c1Slap(1);
     if (C1.got) {
-      // Gordon ho chytí, až keď sa zvonka vráti do obývačky
-      if (outz(z) && !XT.gx) {
-        XT.gx = 1;
-        if (s === 'walk') kid('Nobody saw me. Now act normal and go back in.');
-        ui();
+      // Gordon sa zobudí a prepočíta si peniaze; čo je dovtedy schované, to nenájde
+      if (s === 'walk') {
+        const a = C1.ht;
+        C1.ht -= dt;
+        if (a > 7 && C1.ht <= 7) V('dad', 'EDWARD! Somebody was in my wallet! Get over here, rat!', null);
+        if (C1.ht <= 0 || C1.nof) c1Ear();
       }
-      if (s === 'walk' && z === 'liv' && (XT.gx || C1.nof)) c1Ear();
     }
     if (g === 4) c1Late();
     if (g === 9 && z === 'gh' && !XT.win && TR.y < -0.7 && TR.x < GX_ + 1.5 && s === 'walk' && !C1.mv) xtWin();
@@ -29091,12 +29683,89 @@ function c1Walk(dt) {
     mix(P1, P2, G.rk > 0.5 && G.sp > 0.3 ? 0.5 : 0.85);
   }
 }
+// výška dosky schodu pod bodom; null = tu schody nie sú
+function stairTop(x, y) {
+  if (x > -98.75 && x < -97 && y > 3.6 && y < 8.0) return 0.225 * clamp(Math.floor((y - 4.15) / 0.3) + 1, 0, 12);
+  if (x > 0.69 && x < 2.2 && y > -11.6 && y < -6.9) return -0.18 * clamp(Math.ceil((-7.2 - y) / 0.27), 0, 14);
+  return null;
+}
+const STL = { z: [0, 0], d: 0, on: 0 };
+// chodidlá presne na schodoch: členok sa posunie na dosku, koleno sa dopočíta, panva klesne, ak noha nedočiahne
+function stairLegs(dt) {
+  const s0 = stairTop(TR.x, TR.y);
+  if (s0 === null || !/^(walk|act|film)$/.test(G.st) || C1.hang || BOY.g.position.lengthSq() > 1e-6) return void (STL.on = 0);
+  const fz = floorZ(TR.x, TR.y),
+    Y = new THREE.Vector3(0, 1, 0),
+    g = BOY.g,
+    f = new THREE.Vector3(sin(TR.yaw), 0, cos(TR.yaw)),
+    T = [],
+    pw = (o) => o.getWorldPosition(new THREE.Vector3());
+  g.updateMatrixWorld(true);
+  const B = (n, sd) => BOY.bones[BI[n + '.' + sd]];
+  ['L', 'R'].forEach((sd, i) => {
+    const a = pw(B('foot', sd)),
+      y = -a.z,
+      top = max(stairTop(a.x, y) ?? fz, stairTop(a.x + f.x * 0.1, y - cos(TR.yaw) * 0.1) ?? fz);
+    STL.z[i] = STL.on ? lerp(STL.z[i], top, 1 - exp(-dt * 18)) : top;
+    a.y = STL.z[i] + max(0.06, a.y - fz);
+    T.push(a);
+  });
+  // panva
+  let d = 0;
+  const L = ['L', 'R'].map((sd) => {
+    const h = pw(B('thigh', sd)),
+      k = pw(B('shin', sd)),
+      a = pw(B('foot', sd));
+    return [h, h.distanceTo(k), k.distanceTo(a)];
+  });
+  L.forEach(([h, a, b], i) => {
+    const R_ = (a + b) * 0.992,
+      q = hypot(h.x - T[i].x, h.z - T[i].z),
+      z = T[i].y + Math.sqrt(max(0.01, R_ * R_ - q * q));
+    d = max(d, h.y - z);
+  });
+  STL.d = STL.on ? lerp(STL.d, d, 1 - exp(-dt * 14)) : d;
+  STL.on = 1;
+  BOY.bones[0].position.z -= STL.d;
+  g.updateMatrixWorld(true);
+  const qi = new THREE.Quaternion(),
+    pq = new THREE.Quaternion(),
+    turn = (o, a, b) => {
+      qi.setFromUnitVectors(a.normalize(), b.normalize());
+      o.parent.getWorldQuaternion(pq);
+      o.quaternion.premultiply(pq.clone().invert().multiply(qi).multiply(pq));
+      o.updateMatrixWorld(true);
+    };
+  ['L', 'R'].forEach((sd, i) => {
+    const t = B('thigh', sd),
+      n = B('shin', sd),
+      o = B('foot', sd),
+      fq = o.getWorldQuaternion(new THREE.Quaternion()),
+      h = pw(t),
+      [, a, b] = L[i],
+      v = T[i].clone().sub(h),
+      D_ = min(v.length(), (a + b) * 0.998);
+    v.normalize();
+    const c = clamp((a * a + D_ * D_ - b * b) / (2 * a * D_), -1, 1),
+      kn = f.clone().addScaledVector(v, -f.dot(v)).normalize(),
+      K = h
+        .clone()
+        .addScaledVector(v, a * c)
+        .addScaledVector(kn, a * Math.sqrt(1 - c * c));
+    turn(t, pw(n).sub(h), K.clone().sub(h));
+    const k2 = pw(n);
+    turn(n, pw(o).sub(k2), T[i].clone().sub(k2));
+    o.parent.getWorldQuaternion(pq);
+    o.quaternion.copy(pq.invert().multiply(fq));
+    o.updateMatrixWorld(true);
+  });
+}
 function c1Boy() {
   const h = C1.hang;
   if (h && G.st === 'film') {
     BOY.g.rotation.order = 'ZXY';
     BOY.g.position.set(h.x + 0, h.y, h.z);
-    BOY.g.rotation.set(PI, 0, 0);
+    BOY.g.rotation.set(PI + (h.rx || 0), h.ry || 0, 0);
     bones[0].position.set(0, 0, bones[0].position.z - floorZ(TR.x, TR.y));
   } else if (C1.hng) {
     BOY.g.position.set(0, 0, 0);
@@ -29158,6 +29827,7 @@ function c1Camera(dt) {
 // rodičia vo filmoch
 function c1Actor(N, C, f) {
   const P = N.p;
+  if (!/sleep/.test(f.c)) legs_(C, 1); // po spánku pod dekou treba nohy znova ukázať
   sample(f.c, f.t % clips[f.c].end, P, LOC);
   P.x[2] = max(min(P.x[2], 0.3), mouth(N.w) * 0.8);
   applyPose(P, C);
@@ -29166,6 +29836,26 @@ function c1Actor(N, C, f) {
   C.g.visible = true;
   N.pos = [f.x, f.y, floorZ(f.x, f.y)];
   C.g.updateMatrixWorld(true);
+  if (f.hk && C1.hang) {
+    // ruky presne na členkoch
+    for (const [sd, k] of [
+      ['R', 'foot.R'],
+      ['L', 'foot.L'],
+    ]) {
+      at(k);
+      const x = vB.x,
+        y = -vB.z,
+        z = vB.y;
+      grHand(
+        C,
+        sd,
+        [x + (sd === 'R' ? -0.03 : 0.03), y + 0.1, z - 0.02],
+        [sd === 'R' ? 0.45 : -0.45, -0.85, 0.1],
+        [sd === 'R' ? -0.8 : 0.8, -0.3, 0.3],
+        1,
+      );
+    }
+  }
   const z = zoneOf(f.x, f.y);
   if (N === DAD) {
     const e = envs[zenv[z]] || envs[7];
@@ -29340,6 +30030,29 @@ const CAC = [
     () => walkTo(0.36, -7.36, 0, c1Wallet, 1),
   ),
   C1A_(
+    'c1hid',
+    'cup',
+    () => 'Hide the money under the mattress',
+    () => st1(1) && C1.got > 0 && !C1.hidn,
+    () => [KX - 1.5, 0.6, 0.7],
+    () =>
+      doAct({
+        clip: 'drawer',
+        dur: 1.7,
+        fol: 1,
+        on: [[0.3, () => snd.cloth(0.5, 0.25)]],
+        end: () => {
+          C1.hidn = C1.got;
+          G.euro = max(0, G.euro - C1.got);
+          C1.ht = min(C1.ht, 9);
+          go('walk', 0.3);
+          kid('Good night, money. Sleep well.');
+          resp(2, C1.hidn + ' € is under the mattress');
+          ui();
+        },
+      }),
+  ),
+  C1A_(
     'c1pc',
     'stu',
     () => 'Turn on the computer',
@@ -29374,7 +30087,18 @@ const CAC = [
   C1A_(
     'c1wrd',
     'cup',
-    () => (st1(5) ? 'Put on black clothes' : inC1() || !G.ronp ? 'Open the wardrobe' : G.dressed ? 'Put on pyjamas' : 'Get dressed'),
+    () =>
+      st1(5)
+        ? 'Put on black clothes'
+        : inC1() && G.c1 < 5
+          ? G.dressed
+            ? 'Put on pyjamas'
+            : 'Get dressed'
+          : inC1() || !G.ronp
+            ? 'Open the wardrobe'
+            : G.dressed
+              ? 'Put on pyjamas'
+              : 'Get dressed',
     () => (!tourOn() || true) && !(G.c4 >= 94 && G.c4 <= 100),
     () => [...WLKR, 1.25],
     () =>
@@ -29385,7 +30109,7 @@ const CAC = [
         snd.cloth(0.7, 0.15);
         setTimeout(
           () => {
-            if (inC1()) {
+            if (inC1() && G.c1 >= 5) {
               dress(true);
               c1Black(1);
             } else dress(!G.dressed);
@@ -29750,46 +30474,10 @@ function loadC2() {
     throw e;
   }));
 }
-// ---- kupec: Kevinov starší brat (rovnaká postava, vyšší)
+// ---- kupec hodín: Kevinov starší brat, vlastný model (červená kožená bunda, briadka, tetovanie na krku, vlasy v uzle)
 function derk_() {
-  const src = GN.m[0].C,
-    C = makeChar(src.def);
-  W.remove(C.g);
-  C.ms = [];
-  for (const [oi, o] of src.g.children.filter((o) => o.isSkinnedMesh).entries()) {
-    const f = (m) => {
-        const c = cloneM(m),
-          k = ['skin', 'teeth', 'lashes', 'eyes', '_shirt', '_pants', 'hair', 'socks'][oi];
-        c.sunRef = SH.sun;
-        c.envRef = SH.er;
-        c.envMap = envs[14];
-        if (/_shirt$/.test(k)) {
-          c.map = WHT();
-          c.color.set(0xc4201a);
-        }
-        if (/_pants$/.test(k)) c.color.multiplyScalar(0.7);
-        C.ms.push(c);
-        return c;
-      },
-      q = new THREE.SkinnedMesh(o.geometry, Array.isArray(o.material) ? o.material.map(f) : f(o.material));
-    q.bind(C.skel, new THREE.Matrix4());
-    q.frustumCulled = false;
-    q.castShadow = true;
-    if (o.geometry.morphAttributes.position) {
-      q.updateMorphTargets();
-      C.faces.push(q);
-    }
-    C.g.add(q);
-    const l = LODC.find((q) => q.C === src);
-    if (l && l.b.includes(o)) ((C.lb ||= []).push(q), (q.visible = false));
-    else if (l && l.a.includes(o)) (C.la ||= []).push(q);
-  }
-  if (C.lb) LODC.push({ C, a: C.la || [], b: C.lb });
-  C.P = pose();
-  C.Q = pose();
-  const K = src.g.scale.x * 1.13;
-  C.g.scale.setScalar(K);
-  SH.gr.add(C.g);
+  const K = 1.27,
+    C = crew('by', K, SH.gr);
   const n = {
     T: { x: SX, y: -90, yaw: 0, sp: 0, ph: 0 },
     f: 1,
@@ -30127,9 +30815,9 @@ const capM = new THREE.Matrix4(),
     capHair(1);
     C.g.updateMatrixWorld(true);
     capL.compose(
-      new THREE.Vector3(0, -0.026, 1.318),
+      new THREE.Vector3(0, -0.034, 1.326),
       new THREE.Quaternion().setFromEuler(new THREE.Euler(0.06, 0, 0)),
-      new THREE.Vector3(0.79, 0.85, 0.66),
+      new THREE.Vector3(0.68, 0.74, 0.6),
     );
     capM.copy(o.parent.matrixWorld).invert().multiply(b.matrixWorld).multiply(C.skel.boneInverses[BI.head]).multiply(capL);
     capM.decompose(o.position, o.quaternion, o.scale);
@@ -32467,6 +33155,12 @@ function c2Tick(dt) {
   if (q === 7) {
     const n = DK();
     if (n.f || abs(n.T.x - SX - GX2) > 2) put_(n, [GX2, 0.5, PI / 2, 0, 'idle']);
+    // pri kupcovi nesmie stáť žiadny učiteľ ani spolužiak
+    for (const q of SH.N)
+      if (q !== n && hypot(q.T.x - SX - GX2, q.T.y) < 14 && q.T.x < SX - 28) {
+        put_(q, [0, -90, 0, 1, 'idle']);
+        q.C.g.visible = false;
+      }
     if (s === 'walk' && SH.sec === 'gym' && hypot(TR.x - n.T.x, TR.y - n.T.y) < 3.2) c2Sell();
   }
   if (q > 8 && !C2.sold && s !== 'film') {
@@ -40083,6 +40777,12 @@ async function celGo(at_, story, checkpoint) {
     return;
   }
   say('', 0.1);
+  CE.id++; // rozbehnuté rozhovory z predošlého miesta sa nedokončia
+  for (const k in VO.on)
+    try {
+      VO.on[k] && VO.on[k].s && VO.on[k].s.stop();
+    } catch {}
+  if (FW.on) mkOff();
   if (WT.on) townOff();
   if (CP.on) cpOff?.();
   if (PO.on) poOff();
@@ -52357,8 +53057,8 @@ function xtBuild() {
         [8.5, 10.38, 10.38, 10.58],
         [16.42, 17.9, 16.22, 16.42],
       ]) {
-        pl(UL.X ? UL.X['u_pave.jpg'] : T.slab, UL.X ? 0xd0d0d0 : 0x84827d, x0, x1, a, b, -2.652, 0.16, UL.X ? 2 : 1.88);
-        pl(UL.X ? UL.X['u_conc.jpg'] : T.concr, UL.X ? 0xc0beb8 : 0x7d7b76, y0, y1, a, b, -2.651, 0.16, 1);
+        pl(UL.X ? UL.X['u_pave.jpg'] : T.slab, UL.X ? 0x8c8c8c : 0x84827d, x0, x1, a, b, -2.652, 0.16, UL.X ? 2 : 1.88);
+        pl(UL.X ? UL.X['u_conc.jpg'] : T.concr, UL.X ? 0x85837e : 0x7d7b76, y0, y1, a, b, -2.651, 0.16, 1);
       }
     }
   }
@@ -54516,21 +55216,21 @@ function letTick() {
 // ---- hluk plnej jedálne (zmiešané hlasy, príbory, ozvena)
 function bblTick(dt) {
   if (!AC || !AM) return;
+  // keď niekto hovorí, hluk v pozadí ustúpi
+  C2.talk = Object.values(VO.on).some((o) => o) ? 0.6 : max(0, (C2.talk || 0) - dt);
   const s = SH.in && SH.ready && !C2.on && !/^(menu|title|intro)$/.test(G.st) ? SH.sec : '',
     lun = SH.ph === 'lun',
     q = (C2.hush && G.st === 'film') || C13.qt ? 0.1 : 1,
     v = !s
       ? 0
       : s === 'caf'
-        ? lun
-          ? 0.5 * q
-          : 0.18
+        ? (lun ? 0.15 * q : 0.07) * (C2.talk > 0 ? 0.3 : 1)
         : /^(cor0|hall0)$/.test(s)
           ? lun
-            ? 0.2
+            ? 0.07
             : /^(brk|pre|end)$/.test(SH.ph)
-              ? 0.16
-              : 0.03
+              ? 0.06
+              : 0.015
           : 0;
   if (v && !BBL.b && !BBL.ld) {
     BBL.ld = 1;

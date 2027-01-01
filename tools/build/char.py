@@ -1,5 +1,5 @@
 import bpy,json,numpy as np,math,random,os
-WHO=os.environ.get('WHO','char');MOM=WHO=='mom';BU=WHO if WHO in('b1','b2','b3','f1','dad','g1','g2','k1','drv','kk','my','gr') else None;HS=int(os.environ.get('HS','0'))
+WHO=os.environ.get('WHO','char');MOM=WHO=='mom';BU=WHO if WHO in('b1','b2','b3','f1','dad','g1','g2','k1','drv','kk','my','gr','co','by','pr') else None;HS=int(os.environ.get('HS','0'))
 from mathutils import Vector,Matrix
 from mathutils.bvhtree import BVHTree
 rnd=random.Random(4);np.random.seed(4)
@@ -30,6 +30,9 @@ elif BU=='kk':
     V=V+.72*(tgt(M+'caucasian-male-child')+tgt(M+'universal-male-child-averagemuscle-maxweight'))+.28*(tgt(M+'caucasian-male-young')+tgt(M+'universal-male-young-averagemuscle-maxweight'))+.6*tgt('head/head-fat-incr')+.5*tgt('head/head-square')
 elif BU=='k1':V=V+.85*(tgt(M+'african-male-child')+tgt(M+'universal-male-child-averagemuscle-averageweight'))+.15*(tgt(M+'african-male-young')+tgt(M+'universal-male-young-averagemuscle-averageweight'))
 elif BU=='drv':V=V+.8*(tgt(M+'caucasian-male-old')+tgt(M+'universal-male-old-averagemuscle-maxweight'))+.2*(tgt(M+'caucasian-male-young')+tgt(M+'universal-male-young-averagemuscle-maxweight'))+.5*tgt('head/head-round')
+elif BU=='co':V=V+.55*(tgt(M+'caucasian-male-young')+tgt(M+'universal-male-young-maxmuscle-maxweight'))+.45*(tgt(M+'caucasian-male-old')+tgt(M+'universal-male-old-maxmuscle-maxweight'))+.9*tgt('head/head-square')+.8*tgt('chin/chin-width-incr')+.5*tgt('head/head-fat-incr')
+elif BU=='by':V=V+.94*(tgt(M+'caucasian-male-young')+tgt(M+'universal-male-young-maxmuscle-averageweight'))+.06*(tgt(M+'caucasian-male-old')+tgt(M+'universal-male-old-averagemuscle-averageweight'))+.8*tgt('head/head-rectangular')+.7*tgt('chin/chin-prominent-incr')
+elif BU=='pr':V=V+.80*(tgt(M+'caucasian-male-old')+tgt(M+'universal-male-old-minmuscle-minweight'))+.20*(tgt(M+'caucasian-male-young')+tgt(M+'universal-male-young-minmuscle-averageweight'))+.9*tgt('head/head-invertedtriangular')+.5*tgt('chin/chin-prominent-incr')
 elif BU=='dad':V=V+.65*(tgt(M+'caucasian-male-young')+tgt(M+'universal-male-young-averagemuscle-maxweight'))+.35*(tgt(M+'caucasian-male-old')+tgt(M+'universal-male-old-averagemuscle-averageweight'))+.5*tgt('head/head-square')+.4*tgt('chin/chin-width-incr')
 elif BU:
     A_,W_={'b1':(.42,'maxmuscle-averageweight'),'b2':(.12,'averagemuscle-maxweight'),'b3':(.28,'minmuscle-minweight')}[BU]
@@ -222,6 +225,7 @@ sf=[k for k in tf if all(inshirt(i) for i in F[k])]
 pf=[k for k in tf if all(inpants(i) for i in F[k])]
 import bmesh
 from mathutils import noise
+bvb=BVHTree.FromPolygons([Vector(p) for p in P],[f for f,g in zip(F,G) if g=='body'])
 def garment(name,ks,offs,cuts,mt,trim):
     o=mk(name,[F[k] for k in ks],None,P,mt);o.data.materials.append(trim)
     me=o.data;bm=bmesh.new();bm.from_mesh(me)
@@ -243,8 +247,17 @@ def garment(name,ks,offs,cuts,mt,trim):
             if test(c) and (c-Vector(co)).dot(Vector(no))>-tw:f.material_index=1;f.smooth=True
     bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
     bm.normal_update()
+    if name=='shirt' and WHO in('co','by','pr'): # stojatý golier, aby okolo krku nebola diera
+        be=[e for e in bm.edges if e.is_boundary and all(abs(v.co.x)<.10 and v.co.z>neckz-.06 for v in e.verts)];H_={'co':.020,'by':.026,'pr':.024}[WHO]
+        for st,(up,gap) in enumerate([(H_*.5,.55),(H_*.5,0.)]):
+            x_=bmesh.ops.extrude_edge_only(bm,edges=be)['geom'];vs=[v for v in x_ if isinstance(v,bmesh.types.BMVert)];be=[e for e in x_ if isinstance(e,bmesh.types.BMEdge)]
+            for v in vs:
+                q=bvb.find_nearest(v.co+Vector((0,0,up)))[0];d_=v.co+Vector((0,0,up));t_=q+(d_-q).normalized()*.0045;v.co=t_.lerp(d_,gap)
+            for f in x_:
+                if isinstance(f,bmesh.types.BMFace):f.material_index=1;f.smooth=True
+        bm.normal_update()
     for v in bm.verts:
-        c=v.co;wv=folds(c,name)
+        c=v.co;wv=folds(c,name) if not(WHO in('co','by','pr') and name=='shirt' and abs(c.x)<.10 and c.z>neckz-.03) else 0
         v.co+=v.normal*wv
     bm.to_mesh(me);bm.free();return o
 el_=Vector(el);wr_=Vector(wr);sh_=Vector(hd('upperarm01.L'));kn=Vector(hd('lowerleg01.L'))
@@ -307,7 +320,7 @@ front=min(P[i][1] for i in body if P[i][2]>eyez+.03)
 back=max(P[i][1] for i in body if P[i][2]>eyez)
 print('head',top,eyez,hcen,headw,front,back)
 KH=.826 if MOM else headw/.0842
-HL={'b1':.42,'b2':.30,'b3':1.15,'f1':.35,'dad':.42,'k1':.22,'drv':.30,'kk':.62}.get(BU,1.)
+HL={'b1':.42,'b2':.30,'b3':1.15,'f1':.35,'dad':.42,'k1':.22,'drv':.30,'kk':.62,'co':.10,'by':1.,'pr':.5}.get(BU,1.)
 def scalp(p):
     a=(p.y-front)/(back-front) # 0 front 1 back
     x=abs(p.x)/headw
@@ -344,7 +357,7 @@ def strand(root,n,L,w,lift):
         ww=w*(1-.45*(k/seg)**2)
         hv.append(q-s*ww/2);hv.append(q+s*ww/2);hu.append((u+.005,k/seg));hu.append((u+.245,k/seg))
     for k in range(seg):hf.append((b+2*k,b+2*k+1,b+2*k+3,b+2*k+2))
-BUN=MOM or WHO in('g2','gr');NH=(2600 if BUN or WHO in('g1','my') else 2300) if BU else 3600 if HS else 3300
+BUN=MOM or WHO in('g2','gr');NH=420 if WHO=='co' else 2100 if WHO=='by' else (2600 if BUN or WHO in('g1','my') else 2300) if BU else 3600 if HS else 3300
 def ribbon(pts,w,cen):
     b=len(hv);u=rnd.randrange(4)/4;sg=len(pts)-1
     for k,q in enumerate(pts):
@@ -373,6 +386,16 @@ for i in np.random.choice(len(tris),NH,p=ar):
             pts.append(p.copy())
         if len(pts)>4:ribbon(pts,.0115*(.7+.6*rnd.random()),Vector((hcen.x,hcen.y,min(p.z+.05,hcen.z))) if 0 else hcen)
         continue
+    if WHO=='co' and (r0.z>eyez+.032 or r0.y<hcen.y+.022):continue
+    if WHO=='by':
+        if abs(r0.x)>.034 or r0.z<eyez+.045:
+            continue
+        p=r0-n*.002;pts=[p.copy()];lay=.004+.012*rnd.random();tie=Vector((0,back+.004,eyez+.062));L=min((tie-r0).length*1.1,.16)
+        for k in range(8):
+            d=(tie-p).normalized()+Vector((0,0,.55*(1-k/5) if k<5 else 0))+Vector((rnd.gauss(0,.04),rnd.gauss(0,.04),rnd.gauss(0,.03)));p=p+d.normalized()*L/8;q,nn,_,ds=bv.find_nearest(p);rad=(q-hcen).normalized();l2=lay*min(1,(k+1)/3)+.002
+            if (p-q).dot(rad)<l2 or (p-q).dot(rad)<.02:p=q+rad*l2
+            pts.append(p.copy())
+        ribbon(pts,.011*(.7+.6*rnd.random()),hcen);continue
     if BUN: # vlasy stiahnuté do drdola
         p=r0-n*.002;pts=[p.copy()];lay=.0015+.007*rnd.random();D=(bun-r0).length;L=min(D*1.15,.10+.05*rnd.random());sw=Vector((0,0,.35+.2*rnd.random()))*min(1,max(0,(hcen.y+.02-r0.y)/.05))
         for k in range(6):
@@ -409,6 +432,28 @@ if BUN: # pár voľných pramienkov pri spánkoch
             if (p-q).dot(rad)<.004:p=q+rad*.004
             pts.append(p.copy())
         ribbon(pts,.006,hcen)
+def beard(n_,zone,L0,w_=.006,dn=(0,-.25,-1.)):
+    cand=[]
+    for f in sm.polygons:
+        c=f.center
+        if zone(c) and f.normal.y<.35:cand.append(([sm.vertices[i].co for i in f.vertices],f.normal.copy(),f.area))
+    a_=np.array([c[2] for c in cand]);a_/=a_.sum()
+    for i in np.random.choice(len(cand),n_,p=a_):
+        vs,n,_=cand[i];ws=np.random.dirichlet([1]*len(vs));p=sum((v*float(a) for v,a in zip(vs,ws)),Vector())-n*.001;pts=[p.copy()];sg=1 if p.x>0 else -1;L=L0*rnd.uniform(.6,1.15);D_=(Vector(dn)+Vector((sg*.25+rnd.gauss(0,.15),rnd.gauss(0,.1),0))+n*.55).normalized()
+        for k in range(4):
+            p=p+D_*L/4;D_=(D_+Vector((0,.04,-.22))).normalized();q,nn,_,ds=bv.find_nearest(p)
+            if (p-q).dot(nn)<.0025:p=q+nn*.0025
+            pts.append(p.copy())
+        ribbon(pts,w_,Vector((0,hcen.y,p.z)))
+mz_=float(np.mean([P[i][2] for k in teeth for i in F[k]]))
+if WHO=='co':beard(620,lambda c:mz_+.008*KH<c.z<mz_+.026*KH and abs(c.x)<.034*KH and c.y<hcen.y-.06,.020,.007,(0,-.35,-.9))
+if WHO=='by':
+    beard(900,lambda c:mz_-.060*KH<c.z<mz_-.014*KH and abs(c.x)<.021*KH and c.y<hcen.y-.045,.026,.006);beard(260,lambda c:mz_+.010*KH<c.z<mz_+.022*KH and abs(c.x)<.027*KH and c.y<hcen.y-.06,.011,.005,(0,-.2,-.9))
+    for _ in range(420):
+        a=rnd.random()*6.283;z0=rnd.uniform(-1,1)*.85;r_=.022*(.82+.25*rnd.random());sp=rnd.uniform(-.35,.35);pts=[];bn=Vector((0,back+.016,eyez+.066))
+        for k in range(6):
+            t=a+k*.28;zz_=max(-.97,min(.97,z0+sp*k/6));rr=math.sqrt(1-zz_*zz_);pts.append(bn+Vector((math.cos(t)*rr*r_*1.1,zz_*r_*.9,math.sin(t)*rr*r_*1.1)))
+        ribbon(pts,.008,bn)
 if WHO=='g2': # vrkoč
     for _ in range(520):
         a=rnd.random()*6.283;r=.017*math.sqrt(rnd.random());p=bun+Vector((math.cos(a)*r,-.006,math.sin(a)*r));pts=[p.copy()];w_=rnd.uniform(.8,1.1);L=.19*rnd.uniform(.75,1.05)

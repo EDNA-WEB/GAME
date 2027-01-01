@@ -2,6 +2,7 @@
 
 - three.js r170 (MIT), fflate (MIT), cannon-es (MIT, text v `docs/LICENCIE.txt`), Electron (MIT) a Chromium
 - Postavy: MakeHuman (export CC0)
+- Skolsky autobus, trener, kupec, riaditel, kos, vrece a rohozka (0.78): vlastne modely a textury, postavy na zaklade MakeHuman (CC0)
 - Pohyby: mocap.cs.cmu.edu – "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
 - Hlasy: staršie Piper sk_SK-lili a cs_CZ-jirka (dátové sady CC0), anglické hlasy Kokoro (Apache 2.0)
 - Edward: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), [ONNX v1.0](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0). Syntetická kombinácia am_puck, af_sky a af_bella s upravenou výškou tónu. Bez klonovania hlasu.
