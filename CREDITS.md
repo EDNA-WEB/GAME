@@ -15,3 +15,4 @@ Pred vydaním treba zoznam ešte raz skontrolovať.
 
 ## Mapa sveta na dejepise (0.66)
 - Obrysy štátov: Natural Earth (voľné dielo) cez world-atlas 2.0.2 a us-atlas (ISC, Michael Bostock)
+- Male dieta, pivnica a rekvizity kapitoly 13 (0.79, 0.80): vlastne modely, postavy na zaklade MakeHuman (CC0)
