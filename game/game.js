@@ -57,7 +57,7 @@ const lastSlot = Number(store('mr_slot'));
 if (lastSlot === 2 || lastSlot === 3) slot = lastSlot;
 // Ak hra naposledy skončila pádom (telefónu došla pamäť), spustí sa v najľahšom režime.
 // Vo Windows verzii až po dvoch pádoch za sebou; málo pamäte tam znamená len menšie textúry (SMALL), nie starú grafiku.
-const VER = '0.76',
+const VER = '0.77',
   APP = !!window.MR_APP || Q.has('app'),
   CRASH = store('mr_run') === '1' ? +(store('mr_cr') || 0) + 1 : 0,
   SAFE = Q.has('safe') || CRASH >= (APP ? 2 : 1),
@@ -9456,6 +9456,7 @@ const SK = [
   'hl21',
   'dp21',
   'ru21',
+  'ro21',
 ];
 const once = (k, d, w) => {
   G.rday ||= {};
@@ -14009,7 +14010,7 @@ function camera(dt) {
         (G.czm ?? 1) *
         (C1.ready && zoneOf(TR.x, TR.y) === 'cup' ? 0.66 : 1) *
         (outz(zoneOf(TR.x, TR.y)) ? 1.22 : 1) *
-        (RD.on ? 1.22 : 1),
+        (RD.on ? (C21.on_ && (G.c4 === 182 || G.c4 === 183) ? 2.05 : 1.22) : 1),
       0.95 + C19.on_ * 0.42,
       PCM.on ? 22 : 10,
     );
@@ -15900,6 +15901,7 @@ const fresh = () => {
     hl21: 0,
     dp21: 0,
     ru21: 0,
+    ro21: 0,
     kk: 0,
     rel: null,
     tray: 0,
@@ -44349,7 +44351,7 @@ const RDAC = ['bike', 'scoot'].map((k) => ({
   z: 'str twn gar pol kmp sch',
   text: () => 'Ride the ' + RDN[k],
   ok: () => {
-    if (!RD.ready || !RD.own[k] || RD.on || !rdOut()) return false;
+    if (!RD.ready || !RD.own[k] || RD.on || !rdOut() || (G.c4 === 181 && !WT.on)) return false;
     const [x, y] = rdLoc(k);
     return hypot(x - TR.x, y - TR.y) < 1.9;
   },
@@ -54827,7 +54829,14 @@ const admP = (x, y, yaw = 0, cy) => {
   c21Ad = async (n) => {
     // kapitola 12 v zadanom kroku
     await c6Ad(n, 0.6, -12.2, 0, 0);
-    Object.assign(G, { day: 18, clk: n > 175 ? 640 : 440, euro: max(G.euro || 0, 560), dp21: 0, hl21: n > 174 ? 1 : 0 });
+    Object.assign(G, {
+      day: 18,
+      clk: n > 180 ? 800 : n > 175 ? 640 : 440,
+      euro: max(G.euro || 0, 560),
+      dp21: 0,
+      hl21: n > 180 ? 2 : n > 174 ? 1 : 0,
+      ro21: n > 185 ? 6 : 0,
+    });
     give('myph', has('myph') ? 0 : 1);
     C21.sn = C21.op = C21.sp = C21.pd = 0;
     C21.tx = null;
@@ -55394,6 +55403,12 @@ const ADML = [
     ['c21g', 'Medvedík', 'Skrinka 117', () => c21Ad(177)],
     ['c21h', 'Jeden na jedného', 'Klopanie, útek a bitka', () => c21Ad(178)],
     ['c21i', 'Školský odpad', 'Vrece, vozík a jama', () => c21Ad(180)],
+    ['c22a', 'Späť k Fredovi', 'Na bicykli cez mesto', () => c21Ad(182)],
+    ['c22b', 'Štyristo eur', 'Fred drží slovo', () => c21Ad(182).then(() => c21Paw(182, 2))],
+    ['c22c', 'Skladanie rakety', 'Šesť etáp na záhrade', () => c21Ad(185).then(() => c1Put(RS22[0] - 1, RS22[1] - 0.2, PI / 2))],
+    ['c22d', 'Dvanásť voltov', 'Gordonovo auto a batéria', () => c21Ad(187).then(() => c1Put(9.4, -19.6, 0))],
+    ['c22e', 'Batéria do rakety', 'Prečo to neštartuje?!', () => c21Ad(188).then(() => c1Put(RS22[0] - 1, RS22[1] - 0.2, PI / 2))],
+    ['c22f', 'Za stromom', 'Ukryť raketu', () => c21Ad(189).then(() => c1Put(RS22[0] + 1, RS22[1] + 0.3, -PI / 2))],
   ],
   [
     'Mesto a miesta',
@@ -55542,7 +55557,7 @@ function admShow(on) {
 {
   const st = document.createElement('style');
   st.textContent =
-    '#menu nav button{height:clamp(27px,5.1vh,50px);font-size:clamp(19px,3.6vh,34px)}#menu nav{gap:2px}#adm{position:fixed;inset:0;z-index:40;overflow:auto;overscroll-behavior:contain;background:#0d0f13;color:#f2f1ec;font:500 16px/1.35 "Barlow Condensed",sans-serif;padding:0 max(22px,3.4vw) 48px;pointer-events:auto}#adm[hidden]{display:none}#adm header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:18px;background:#0d0f13;padding:16px 0 12px}#adm h1{margin:0;flex:1;font:400 clamp(28px,4vw,44px)/1 Anton,Impact,sans-serif;text-transform:uppercase}#adm h1 small{display:block;font:500 16px/1.3 "Barlow Condensed",sans-serif;text-transform:none;color:#a9aeb8;margin-top:6px}#adm header button{height:46px;padding:0 24px;border:0;border-radius:0;background:#ffc428;color:#14130f;font:700 21px/1 "Barlow Condensed",sans-serif;cursor:pointer}#adm h2{margin:26px 0 12px;font:400 25px/1 Anton,Impact,sans-serif;color:#ffc428}#adm .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}#adm .gr button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;border:0;border-radius:6px;overflow:hidden;background:#1a1d24;color:inherit;text-align:left;cursor:pointer;font:inherit;height:auto}#adm .gr i{display:block;width:100%;aspect-ratio:16/9;background:#262a33 url(a/adm.jpg) 0 0/800% 2100%}#adm .gr strong{display:block;font-size:20px;line-height:1.15;font-weight:600;padding:10px 12px 0}#adm .gr span{display:block;padding:3px 12px 12px;color:#b9bec8}#adm button:hover,#adm button:focus-visible{outline:3px solid #ffc428;outline-offset:2px}#adm header button:hover,#adm header button:focus-visible{outline-color:#fff}@media(max-width:560px){#adm .gr{grid-template-columns:1fr 1fr;gap:10px}#adm .gr strong{font-size:17px}#adm .gr span{font-size:14px}}';
+    '#menu nav button{height:clamp(27px,5.1vh,50px);font-size:clamp(19px,3.6vh,34px)}#menu nav{gap:2px}#adm{position:fixed;inset:0;z-index:40;overflow:auto;overscroll-behavior:contain;background:#0d0f13;color:#f2f1ec;font:500 16px/1.35 "Barlow Condensed",sans-serif;padding:0 max(22px,3.4vw) 48px;pointer-events:auto}#adm[hidden]{display:none}#adm header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:18px;background:#0d0f13;padding:16px 0 12px}#adm h1{margin:0;flex:1;font:400 clamp(28px,4vw,44px)/1 Anton,Impact,sans-serif;text-transform:uppercase}#adm h1 small{display:block;font:500 16px/1.3 "Barlow Condensed",sans-serif;text-transform:none;color:#a9aeb8;margin-top:6px}#adm header button{height:46px;padding:0 24px;border:0;border-radius:0;background:#ffc428;color:#14130f;font:700 21px/1 "Barlow Condensed",sans-serif;cursor:pointer}#adm h2{margin:26px 0 12px;font:400 25px/1 Anton,Impact,sans-serif;color:#ffc428}#adm .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}#adm .gr button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;border:0;border-radius:6px;overflow:hidden;background:#1a1d24;color:inherit;text-align:left;cursor:pointer;font:inherit;height:auto}#adm .gr i{display:block;width:100%;aspect-ratio:16/9;background:#262a33 url(a/adm.jpg) 0 0/800% 2200%}#adm .gr strong{display:block;font-size:20px;line-height:1.15;font-weight:600;padding:10px 12px 0}#adm .gr span{display:block;padding:3px 12px 12px;color:#b9bec8}#adm button:hover,#adm button:focus-visible{outline:3px solid #ffc428;outline-offset:2px}#adm header button:hover,#adm header button:focus-visible{outline-color:#fff}@media(max-width:560px){#adm .gr{grid-template-columns:1fr 1fr;gap:10px}#adm .gr strong{font-size:17px}#adm .gr span{font-size:14px}}';
   document.head.append(st);
   let n = 0; // poradie fotky v spoločnom obrázku 8×8
   const e = document.createElement('div');
@@ -55554,7 +55569,7 @@ function admShow(on) {
     '<header><h1>Test misií<small>Klikni na kartu a hra sa načíta priamo tam. Uložené hry sa nezmenia.</small></h1><button id="admx">Späť</button></header>' +
     ADML.map(
       ([h, ...L]) =>
-        `<h2>${h}</h2><div class="gr">${L.map((q) => `<button data-a="${q[0]}"><i style="background-position:${((n % 8) / 7) * 100}% ${(Math.floor(n++ / 8) / 20) * 100}%"></i><strong>${q[1]}</strong><span>${q[2]}</span></button>`).join('')}</div>`,
+        `<h2>${h}</h2><div class="gr">${L.map((q) => `<button data-a="${q[0]}"><i style="background-position:${((n % 8) / 7) * 100}% ${(Math.floor(n++ / 8) / 21) * 100}%"></i><strong>${q[1]}</strong><span>${q[2]}</span></button>`).join('')}</div>`,
     ).join('');
   document.body.append(e);
   e.addEventListener('click', (v) => {
@@ -106780,8 +106795,9 @@ const TX21 = () => {
         178: 'Knock on the window of room 102',
         179: 'Run to the boys’ toilet!',
         180: '',
-        181: 'End of part one. Chapter 12 will continue',
-      }[G.c4] || ''
+      }[G.c4] ||
+      (G.c4 > 180 ? TX22() : '') ||
+      ''
     );
   },
   hms21 = (t) => (t = max(0, Math.ceil(t))) && Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'),
@@ -106853,7 +106869,7 @@ const SV21 = {
     ['con', 'Contacts', '', 'One contact: Goodies Taxi.'],
   ],
   // kam sa teraz ide: krok -> [kde, kam]
-  DS21 = { 170: 'End of the town', 173: 'Home, Oak Lane', 175: 'Blackwood School', 181: 'End of the town' },
+  DS21 = { 170: 'End of the town', 173: 'Home, Oak Lane', 175: 'Blackwood School' },
   ph21Ok = () => c21On() && !!DS21[G.c4] && G.st === 'walk' && !C4.bz && !C21.tx && !SH.in && !FW.on;
 function ph21(on = 1) {
   ph21Dom();
@@ -107091,7 +107107,7 @@ const MG21 = (t, x, y, yaw, c = 'my_idle') => c6P('may', c, t, x, y, yaw, FZ - 0
       },
       run(t) {
         him6(...E21, t);
-        fb21(t, { dad: { c: t < 5 ? 'd_talk' : 'd_idle' }, mh: [0.4 * ss(5.2, 5.8, t), 0] });
+        fb21(t, { dad: { c: t < 5 ? 'd_stalk' : 'd_idle' }, mh: [0.4 * ss(5.2, 5.8, t), 0] });
       },
       cam(t, u) {
         zC6();
@@ -107323,7 +107339,6 @@ async function c21Ride() {
   if (n === 170) film(FC21T(0, 'To the end of the town.'), () => c21Twn(171, 1));
   else if (n === 175) film(FC21T(0, 'To the school. Stop on the road next to it.'), () => c21Sch(176, 1));
   else if (n === 173) c21Home(174);
-  else if (n === 181) film(FC21T(0, 'To the end of the town.'), () => c21Twn(182, 1));
 }
 // ---- mesto: sklad pri rieke so zadným vchodom
 const WH21 = [343.9, -118.4, 361.7, -88.6],
@@ -107503,7 +107518,7 @@ function c21Pas() {
     z = h18(q.x, q.y)[2],
     sh = (a, b, f) => shot([X(a[0]), Yy(a[1]), z + a[2]], [X(b[0]), Yy(b[1]), z + b[2]], f);
   sc21(async () => {
-    const D = sh([q.x + 1.75, q.y - 0.75, 1.3], [q.x, q.y, 1.3], 40),
+    const D = sh([q.x + 1.75, q.y - 0.75, 1.3], [q.x, q.y, 1.46], 40),
       K = sh([q.x + 0.25, q.y + 0.7, 1.55], [q.x + 1.35, q.y - 0.15, 0.72], 46);
     cin(E, D);
     C21.dt_ = 1;
@@ -107740,6 +107755,7 @@ async function c21Paw(n, part = 0) {
   C4.bz = 0;
   if (!plIn('paw') || !c21On()) return;
   C21.sn = n;
+  if (part === 2) return c22Deal();
   if (part) return c21Deal(1);
   $('fade').classList.remove('on');
   lfree(0, 0.9, PI);
@@ -107817,7 +107833,7 @@ PLA_(
   0.0,
   1.1,
   () => c21Out(),
-  () => G.c4 === 172 || G.c4 === 173,
+  () => G.c4 === 172 || G.c4 === 173 || G.c4 === 183,
   1.3,
 );
 async function c21Out() {
@@ -107827,6 +107843,7 @@ async function c21Out() {
   await wtl(450);
   mkOff(1);
   C4.bz = 0;
+  if (G.c4 === 183) return void (await c22Rid(183));
   await c21Twn(173, 0);
 }
 // ---- Rusty ubližuje vnukovi (rozpráva predavač)
@@ -109175,6 +109192,7 @@ const sck21 = () => {
       W.add(g);
     }
     const p = h18(x, y);
+    if (g.parent !== W) W.add(g);
     g.visible = true;
     g.position.set(...p);
     g.rotation.z = yaw;
@@ -109428,23 +109446,1918 @@ async function c21Sck() {
   if (bad21(n)) return;
   for (const k of ['sk', 'sh']) if (C21[k]) C21[k].visible = false;
   G.hl21 = 2;
-  title_('End of part one', 'Now You See Me?');
   C4.bz = 0;
   C1.stay = 0;
   G.c4 = 181;
   G.day = 18;
   c21Park();
 }
-// kým nepríde druhá časť: hra pokračuje voľne doma
+// ďalej na bicykli k Fredovi
 function c21Park() {
   wk20(HO21[0] + 1.9, HO21[1] - 0.6, PI / 2);
   music(null);
-  say('To be continued. Chapter 12, part two.', 7);
+  c12Task('Take the bike in front of the house. Fred is waiting.');
   save();
   ui();
 }
+//CH21G
+// ================================================================ v0.77: KAPITOLA 12, druhá časť
+// 181 bicykel pred domom · 182 cesta do záložne · 183 so súčiastkami domov · 184 rozbaliť · 185 skladanie rakety
+// 186 čakanie na Gordona · 187 batéria z auta · 188 batéria do rakety · 189 ukryť raketu · 190 koniec kapitoly
+const RS22 = [-0.6, -23.5], // tu sa raketa skladá
+  TB22 = [1.35, -24.1], // plastový stolík
+  HI22 = [-6.55, -24.75], // úkryt za stromom
+  CA22 = [11.75, -18.2], // Gordonovo auto pri chodníku
+  BK22 = [9.55, -11.2], // bicykel pred domom
+  gz22 = (x, y) => floorZ(x, y),
+  m22 = (o) => {
+    const m = new THREE.MeshStandardMaterial({ envMap: envs[2], ...o });
+    m.envRef = EVN[2];
+    m.sunRef = SUN1;
+    return m;
+  },
+  lat22 = (P, n = 56) =>
+    new THREE.LatheGeometry(
+      P.map((p) => new THREE.Vector2(...p)),
+      n,
+    ).rotateX(PI / 2),
+  // kanister na palivo: stred dna v počiatku
+  can22 = (M, c) => {
+    const g = new THREE.Group(),
+      b = M({ color: c, roughness: 0.42 }),
+      k = M({ color: 0x17181a, roughness: 0.5 }),
+      s = new THREE.Shape();
+    s.moveTo(-0.12, 0.02);
+    s.quadraticCurveTo(-0.12, 0, -0.1, 0);
+    s.lineTo(0.1, 0);
+    s.quadraticCurveTo(0.12, 0, 0.12, 0.02);
+    s.lineTo(0.12, 0.27);
+    s.lineTo(0.07, 0.33);
+    s.lineTo(-0.1, 0.33);
+    s.quadraticCurveTo(-0.12, 0.33, -0.12, 0.31);
+    const ge = new THREE.ExtrudeGeometry(s, {
+      depth: 0.12,
+      bevelEnabled: true,
+      bevelThickness: 0.015,
+      bevelSize: 0.012,
+      bevelSegments: 4,
+      curveSegments: 10,
+    })
+      .translate(0, 0, -0.06)
+      .rotateX(PI / 2);
+    a12(g, ge, b);
+    a12(g, new THREE.CylinderGeometry(0.026, 0.026, 0.05, 20).rotateX(PI / 2).rotateY(0.7), k, 0.105, 0, 0.325);
+    const h = a12(g, new THREE.TorusGeometry(0.055, 0.012, 10, 24, PI).rotateX(PI / 2), b, -0.03, 0, 0.335);
+    h.scale.z = 0.75;
+    for (const q of [-1, 1])
+      for (const r of [-0.7, 0.7]) {
+        const o = a12(g, new THREE.BoxGeometry(0.3, 0.006, 0.016), b, 0, q * 0.077, 0.16);
+        o.rotation.y = r;
+      }
+    return g;
+  },
+  nos22 = () => {
+    const P = [[0.001, 0]];
+    for (let i = 0; i <= 26; i++) {
+      const u = i / 26;
+      P.push([0.262 * Math.sqrt(Math.max(0, 1 - u ** 1.75)) * (1 - 0.12 * u), 0.56 * u]);
+    }
+    return lat22(P);
+  },
+  fin22 = () => {
+    const s = new THREE.Shape();
+    s.moveTo(0, 0.05);
+    s.lineTo(0.23, -0.07);
+    s.lineTo(0.25, 0.1);
+    s.quadraticCurveTo(0.2, 0.26, 0, 0.46);
+    return new THREE.ExtrudeGeometry(s, {
+      depth: 0.014,
+      bevelEnabled: true,
+      bevelThickness: 0.004,
+      bevelSize: 0.005,
+      bevelSegments: 2,
+      curveSegments: 12,
+    })
+      .translate(0, 0, -0.007)
+      .rotateX(PI / 2);
+  },
+  box22 = (M, w = 0.42, d = 0.32, h = 0.28) => {
+    const g = new THREE.Group(),
+      t = tx11(256, 160, (x) => {
+        x.fillStyle = '#a67c4e';
+        x.fillRect(0, 0, 256, 160);
+        x.fillStyle = 'rgba(70,45,20,.25)';
+        for (let i = 0; i < 64; i++) x.fillRect(i * 4, 0, 1, 160);
+        x.fillStyle = '#c9a877';
+        x.fillRect(0, 66, 256, 26);
+        x.fillStyle = '#2a1d10';
+        x.font = '30px Anton,Impact,sans-serif';
+        x.fillText('NO REFUNDS', 22, 48);
+      });
+    a12(g, bxG(-w / 2, w / 2, -d / 2, d / 2, 0, h), M({ map: t, roughness: 0.9 }));
+    return g;
+  };
+// ---- raketa: diely sa ukazujú podľa G.ro21
+const TXR22 = () =>
+    tx11(1024, 512, (x) => {
+      // plášť: biely plech, červený pás, nity, ručne maľované meno
+      x.fillStyle = '#d9d6cc';
+      x.fillRect(0, 0, 1024, 512);
+      let r = 5;
+      const R_ = () => (r = (r * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 260; i++) {
+        x.fillStyle = `rgba(${R_() > 0.5 ? '90,80,66' : '250,248,240'},${0.03 + 0.08 * R_()})`;
+        x.fillRect(R_() * 1024, R_() * 512, 2 + 60 * R_(), 1 + 3 * R_());
+      }
+      x.fillStyle = '#b3241c';
+      x.fillRect(0, 36, 1024, 64);
+      x.fillRect(0, 430, 1024, 30);
+      x.fillStyle = '#17191c';
+      for (let i = 0; i < 16; i++) if (i % 2) x.fillRect(i * 64, 462, 64, 34);
+      x.font = '118px Anton,Impact,sans-serif';
+      x.fillStyle = '#1d3f78';
+      for (const q of [0, 512, 1024]) {
+        x.save();
+        x.translate(q, 308);
+        x.rotate(-0.03);
+        x.textAlign = 'center';
+        x.fillText('EDWARD', 0, 0);
+        x.restore();
+      }
+      x.fillStyle = '#8c8980';
+      for (const y of [14, 120, 412, 502]) for (let i = 0; i < 64; i++) (x.beginPath(), x.arc(i * 16 + 8, y, 2.6, 0, 7), x.fill());
+    }),
+  rk22 = () => {
+    if (C21.rk) return C21.rk;
+    const g = (C21.rk = new THREE.Group()),
+      st = m22({ color: 0x9aa0a3, roughness: 0.35, metalness: 0.75 }),
+      dk = m22({ color: 0x1b1d20, roughness: 0.55, metalness: 0.3 }),
+      rd = m22({ color: 0xb3241c, roughness: 0.35 }),
+      wh = m22({ map: TXR22(), roughness: 0.42, metalness: 0.1 }),
+      add = (...a) => {
+        const q = new THREE.Group();
+        for (const [ge, m, x = 0, y = 0, z = 0] of a) a12(q, ge, m, x, y, z);
+        g.add(q);
+        return q;
+      },
+      cyl = (r, a, b) =>
+        new THREE.CylinderGeometry(r, r, b - a, 64, 1, true)
+          .rotateX(PI / 2)
+          .rotateZ(PI)
+          .translate(0, 0, (a + b) / 2),
+      ring = (z, r = 0.262, w = 0.012) => new THREE.TorusGeometry(r, w, 12, 64).translate(0, 0, z),
+      U = (g.userData = {});
+    U.std = add(
+      [ring(0.05, 0.33, 0.022), dk],
+      ...[0, 1, 2].map((i) => [
+        new THREE.CylinderGeometry(0.016, 0.016, 0.34, 12).rotateZ(0).translate(0, 0, 0),
+        dk,
+        0.29 * cos(i * 2.094),
+        0.29 * sin(i * 2.094),
+        0.17,
+      ]),
+      [ring(0.3, 0.285, 0.014), dk],
+    );
+    for (const o of U.std.children.slice(1, 4)) o.rotation.x = PI / 2;
+    U.mot = add(
+      [
+        lat22([
+          [0.16, 0.02],
+          [0.13, 0.09],
+          [0.075, 0.17],
+          [0.11, 0.2],
+          [0.11, 0.24],
+        ]),
+        dk,
+      ],
+      [
+        lat22([
+          [0.001, 0.22],
+          [0.245, 0.22],
+          [0.262, 0.245],
+          [0.262, 0.64],
+          [0.25, 0.655],
+          [0.001, 0.655],
+        ]),
+        st,
+      ],
+      [ring(0.3), dk],
+      [ring(0.58), dk],
+    );
+    dk.side = 2;
+    U.bol = [0, 1, 2, 3].map((i) => {
+      const a = (i / 4) * 2 * PI + 0.785 + PI / 4,
+        o = a12(U.mot, new THREE.CylinderGeometry(0.019, 0.019, 0.03, 6).rotateZ(PI / 2), st, 0.272 * cos(a), 0.272 * sin(a), 0.3);
+      o.rotation.z = a;
+      return o;
+    });
+    U.fin = [0, 1, 2, 3].map((i) => {
+      const a = (i / 4) * 2 * PI + PI / 4,
+        q = add([fin22(), rd, 0.255, 0, 0.18]);
+      q.rotation.z = a;
+      return q;
+    });
+    U.tnk = add(
+      [cyl(0.262, 0.655, 1.42), wh],
+      [ring(0.66), st],
+      [ring(1.41), st],
+      [
+        lat22([
+          [0.001, 1.4],
+          [0.255, 1.4],
+          [0.262, 1.42],
+        ]),
+        st,
+      ],
+    );
+    // dvierka s batériou a kontrolkou (smerom k −x, kde stojí Edward)
+    U.hat = add([new THREE.BoxGeometry(0.02, 0.2, 0.17), dk, -0.262, 0, 1.24]);
+    U.wir = [0xc22a20, 0x2450b0, 0xd9b020, 0x2f9a48].map((c, i) => {
+      const cv = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-0.272, -0.075 + i * 0.05, 1.29),
+          new THREE.Vector3(-0.33, -0.07 + i * 0.045, 1.24),
+          new THREE.Vector3(-0.276, -0.075 + i * 0.05, 1.185),
+        ]),
+        o = a12(U.hat, new THREE.TubeGeometry(cv, 20, 0.006, 8), m22({ color: c, roughness: 0.4 }));
+      return o;
+    });
+    U.soc = [0xc22a20, 0x2450b0, 0xd9b020, 0x2f9a48].map((c, i) =>
+      a12(
+        U.hat,
+        new THREE.SphereGeometry(0.011, 14, 10),
+        m22({ color: c, emissive: c, emissiveIntensity: 0.1 }),
+        -0.274,
+        -0.075 + i * 0.05,
+        1.185,
+      ),
+    );
+    U.led = a12(U.hat, new THREE.SphereGeometry(0.012, 14, 10), new THREE.MeshBasicMaterial({ color: 0x3a0c08 }), -0.287, 0.06, 1.33);
+    U.dor = add([
+      new THREE.CylinderGeometry(0.279, 0.279, 0.24, 20, 1, true, 0, 0.9)
+        .rotateX(PI / 2)
+        .rotateZ(4.26)
+        .translate(0, 0, 1.24),
+      rd,
+    ]);
+    U.nos = add([nos22().translate(0, 0, 1.42), rd], [ring(1.43), st], [new THREE.SphereGeometry(0.016, 16, 12), st, 0, 0, 1.975]);
+    g.visible = false;
+    W.add(g);
+    return g;
+  },
+  // s: počet hotových etáp (0 stojan … 6 všetko)
+  rs22 = (s, x = RS22[0], y = RS22[1]) => {
+    const g = rk22(),
+      U = g.userData;
+    if (g.parent !== W) W.add(g);
+    g.visible = true;
+    g.position.set(x, y, gz22(x, y));
+    g.rotation.set(0, 0, 0);
+    U.mot.visible = true;
+    U.bol.forEach((b) => (b.visible = s > 0));
+    U.fin.forEach((b) => ((b.visible = s > 1), b.position.set(0, 0, 0)));
+    U.tnk.visible = s > 2;
+    U.tnk.position.set(0, 0, 0);
+    U.hat.visible = s > 2;
+    U.wir.forEach((b) => (b.visible = s > 3 && G.c4 < 189));
+    U.dor.visible = G.c4 > 188;
+    U.nos.visible = s > 5;
+    U.nos.position.set(0, 0, 0);
+    U.nos.rotation.z = 0;
+    U.std.visible = true;
+    U.led.material.color.set(G.c4 > 188 ? 0x4dff7a : 0x3a0c08);
+    return U;
+  };
+// ---- stolík s dielmi, kanistre, debny
+const yd22 = () => {
+    if (C21.yd) return C21.yd;
+    const g = (C21.yd = new THREE.Group()),
+      pl = m22({ color: 0xe9e7df, roughness: 0.38 }),
+      rd = m22({ color: 0xb3241c, roughness: 0.35 }),
+      dk = m22({ color: 0x1b1d20, roughness: 0.5 }),
+      st = m22({ color: 0xa4a8aa, roughness: 0.3, metalness: 0.8 }),
+      t = new THREE.Group(),
+      U = (g.userData = {});
+    // plastový záhradný stolík
+    const s = new THREE.Shape(),
+      w = 0.52,
+      d = 0.36,
+      r = 0.09;
+    s.moveTo(-w + r, -d);
+    s.lineTo(w - r, -d);
+    s.quadraticCurveTo(w, -d, w, -d + r);
+    s.lineTo(w, d - r);
+    s.quadraticCurveTo(w, d, w - r, d);
+    s.lineTo(-w + r, d);
+    s.quadraticCurveTo(-w, d, -w, d - r);
+    s.lineTo(-w, -d + r);
+    s.quadraticCurveTo(-w, -d, -w + r, -d);
+    for (let i = -4; i <= 4; i++)
+      for (const q of [-1, 1]) {
+        const h = new THREE.Path();
+        h.moveTo(i * 0.1 - 0.012, q * 0.05);
+        h.lineTo(i * 0.1 - 0.012, q * 0.25);
+        h.lineTo(i * 0.1 + 0.012, q * 0.25);
+        h.lineTo(i * 0.1 + 0.012, q * 0.05);
+        s.holes.push(h);
+      }
+    a12(
+      t,
+      new THREE.ExtrudeGeometry(s, { depth: 0.018, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.008, bevelSegments: 3 }),
+      pl,
+      0,
+      0,
+      0.66,
+    );
+    for (const a of [-1, 1]) {
+      a12(t, bxG(a * (w - 0.03) - 0.008, a * (w - 0.03) + 0.008, -d + 0.05, d - 0.05, 0.6, 0.66), pl);
+      a12(t, bxG(-w + 0.05, w - 0.05, a * (d - 0.03) - 0.008, a * (d - 0.03) + 0.008, 0.6, 0.66), pl);
+      for (const b of [-1, 1]) {
+        const l = a12(t, new THREE.CylinderGeometry(0.03, 0.022, 0.66, 4).rotateX(PI / 2), pl, a * (w - 0.05), b * (d - 0.05), 0.33);
+        l.rotation.set(-b * 0.05, a * 0.05, PI / 4);
+      }
+    }
+    g.add(t);
+    // na stole: ovládač, kľúč, skrutky, rolka drôtu, plutvy
+    const rm = (U.rem = new THREE.Group());
+    a12(rm, bxG(-0.045, 0.045, -0.08, 0.08, 0, 0.032), dk);
+    a12(rm, new THREE.CylinderGeometry(0.018, 0.018, 0.014, 20).rotateX(PI / 2), rd, 0, -0.03, 0.038);
+    a12(rm, new THREE.CylinderGeometry(0.003, 0.003, 0.17, 8), st, 0.03, 0.16, 0.02);
+    rm.position.set(-0.36, -0.14, 0.69);
+    rm.rotation.z = 0.5;
+    t.add(rm);
+    U.wr = new THREE.Group();
+    a12(U.wr, bxG(-0.011, 0.011, -0.1, 0.1, -0.004, 0.004), st);
+    a12(U.wr, new THREE.TorusGeometry(0.02, 0.008, 8, 20, 4.6), st, 0, 0.118, 0);
+    U.wr.position.set(-0.3, 0.16, 0.694);
+    U.wr.rotation.z = 1.1;
+    t.add(U.wr);
+    for (let i = 0; i < 9; i++)
+      a12(
+        t,
+        new THREE.CylinderGeometry(0.008, 0.008, 0.014, 6).rotateX(PI / 2),
+        st,
+        -0.12 + ((i * 37) % 11) * 0.012,
+        0.2 + ((i * 17) % 7) * 0.012,
+        0.692,
+      );
+    const sp = a12(
+      t,
+      new THREE.TorusGeometry(0.05, 0.016, 10, 30),
+      m22({ color: 0x8a4a1e, roughness: 0.4, metalness: 0.5 }),
+      -0.1,
+      -0.2,
+      0.7,
+    );
+    sp.castShadow = true;
+    U.fi = [0, 1, 2, 3].map((i) => {
+      const o = a12(t, fin22(), rd, 0.06 + 0.05 * i, -0.2 + 0.02 * i, 0.69 + 0.02 * i);
+      o.rotation.set(-PI / 2, 0, 0.3 * i);
+      return o;
+    });
+    t.rotation.z = 0.35;
+    t.position.set(TB22[0], TB22[1], gz22(...TB22));
+    // na tráve: plášť, špička, kanistre, debny
+    const at = (o, x, y, z = 0, rx = 0, rz = 0) => {
+      o.position.set(x, y, gz22(x, y) + z);
+      o.rotation.set(rx, 0, rz);
+      g.add(o);
+      return o;
+    };
+    U.tk = new THREE.Group();
+    a12(U.tk, new THREE.CylinderGeometry(0.262, 0.262, 0.765, 56, 1, true).rotateX(PI / 2), rk22().userData.tnk.children[0].material);
+    rk22().userData.tnk.children[0].material.side = 2;
+    at(U.tk, -2.1, -25.1, 0.265, PI / 2, 0.5);
+    U.ns = at(new THREE.Mesh(nos22(), rd), 0.35, -25.35, 0);
+    U.ns.castShadow = true;
+    U.cn = [at(can22(m22, 0xb3241c), 0.55, -22.55, 0, 0, 0.3), at(can22(m22, 0x1d4f8a), 0.85, -22.85, 0, 0, -0.4)];
+    U.bx = [
+      at(box22(m22), 2.35, -23.0, 0, 0, 0.4),
+      at(box22(m22, 0.34, 0.3, 0.22), 2.25, -23.05, 0.28, 0, -0.2),
+      at(box22(m22, 0.5, 0.36, 0.3), 2.75, -23.6, 0, 0, 1.2),
+    ];
+    U.cl = [at(box22(m22, 0.56, 0.56, 0.5), -1.3, -24.6, 0, 0, 0.3)]; // zabalené diely pred rozbalením
+    g.visible = false;
+    W.add(g);
+    return g;
+  },
+  ys22 = (n, s) => {
+    const g = yd22(),
+      U = g.userData;
+    if (g.parent !== W) W.add(g);
+    g.visible = n >= 184 && n < 190;
+    const o = n > 184;
+    U.fi.forEach((q, i) => (q.visible = o && s < 2 && i >= (C21.fn || 0)));
+    U.tk.visible = o && s < 2;
+    U.ns.visible = o && s < 5;
+    U.cl.forEach((q) => (q.visible = !o));
+    U.rem.visible = o && !(C21.rh > 0);
+    U.wr.visible = o && !(C21.wh > 0);
+    U.cn.forEach((q, i) => (q.visible = !(s === 4 && C21.cn === i)));
+    return U;
+  };
+// ---- Gordonovo auto: pod kapotou motor a batéria
+const bat22 = (M = m22) => {
+    const g = new THREE.Group(),
+      bk = M({ color: 0x17181b, roughness: 0.45 }),
+      pb = M({ color: 0xa9a59c, roughness: 0.4, metalness: 0.7 });
+    a12(g, bxG(-0.115, 0.115, -0.08, 0.08, 0, 0.15), bk);
+    a12(g, bxG(-0.12, 0.12, -0.085, 0.085, 0.15, 0.172), M({ color: 0x24262a, roughness: 0.5 }));
+    a12(
+      g,
+      new THREE.PlaneGeometry(0.2, 0.09).rotateX(PI / 2),
+      M({
+        map: tx11(
+          256,
+          116,
+          (x) => (
+            (x.fillStyle = '#d9b020'),
+            x.fillRect(0, 0, 256, 116),
+            (x.fillStyle = '#17181b'),
+            (x.font = '84px Anton,Impact,sans-serif'),
+            (x.textAlign = 'center'),
+            x.fillText('12 V', 128, 92)
+          ),
+        ),
+        roughness: 0.5,
+      }),
+      0,
+      -0.0815,
+      0.08,
+    );
+    for (const q of [-1, 1]) a12(g, new THREE.CylinderGeometry(0.011, 0.012, 0.03, 16).rotateX(PI / 2), pb, q * 0.08, 0.03, 0.185);
+    return g;
+  },
+  car22 = () => {
+    if (C21.ca) return C21.ca;
+    const g = (C21.ca = mkCar(0x1d3f78, envs[2], EVN[2], SUN1, null, 3)),
+      b = g.children.find((o) => o.isMesh),
+      X0 = 1.02,
+      X1 = 1.96,
+      Y0 = 0.64,
+      g0 = b.geometry,
+      A = Object.entries(g0.attributes),
+      I = g0.index.array,
+      K = A.map(() => []),
+      H = A.map(() => []),
+      U = (g.userData.u22 = {}),
+      px = A.findIndex((q) => q[0] === 'position'),
+      vt = (i) =>
+        A.map(([, q]) =>
+          Array.from({ length: q.itemSize }, (_, j) =>
+            q.array instanceof Float32Array || !q.normalized
+              ? q.array[(q.offset ?? 0) + i * (q.data ? q.data.stride : q.itemSize) + j]
+              : q.getComponent(i, j),
+          ),
+        ),
+      mx = (p, q, t) => p.map((v, k) => v.map((n, j) => n + (q[k][j] - n) * t)),
+      // rozreže mnohouholník rovinou: [vnútri, vonku]
+      cut = (P, f) => {
+        const i = [],
+          o = [];
+        for (let k = 0; k < P.length; k++) {
+          const p = P[k],
+            q = P[(k + 1) % P.length],
+            u = f(p[px]),
+            v = f(q[px]);
+          (u >= 0 ? i : o).push(p);
+          if (u >= 0 !== v >= 0) {
+            const m = mx(p, q, u / (u - v));
+            i.push(m);
+            o.push(m);
+          }
+        }
+        return [i, o];
+      },
+      put = (D, P) => {
+        for (let k = 1; k + 1 < P.length; k++) for (const v of [P[0], P[k], P[k + 1]]) v.forEach((n, j) => D[j].push(...n));
+      },
+      PL = [
+        (p) => p[0] - X0,
+        (p) => X1 - p[0],
+        (p) => Y0 - 0.06 * ss(1.4, 1.96, p[0]) - p[1],
+        (p) => Y0 - 0.06 * ss(1.4, 1.96, p[0]) + p[1],
+        (p) => p[2] - 0.64,
+      ],
+      mk = (D) => {
+        const q = new THREE.BufferGeometry();
+        A.forEach(([n, o], i) => q.setAttribute(n, new THREE.Float32BufferAttribute(D[i], o.itemSize)));
+        return q;
+      };
+    // kapota sa z karosérie presne vyreže, aby sa dala odklopiť
+    let hz = 0,
+      hn = 0;
+    for (let i = 0; i < I.length; i += 3) {
+      let P = [vt(I[i]), vt(I[i + 1]), vt(I[i + 2])];
+      for (const f of PL) {
+        const [n, o] = cut(P, f);
+        if (o.length > 2) put(K, o);
+        P = n;
+        if (P.length < 3) break;
+      }
+      if (P.length > 2) {
+        put(H, P);
+        for (const v of P) if (v[px][0] < X0 + 0.02) ((hz += v[px][2]), hn++);
+      }
+    }
+    const ge = mk(H);
+    U.g0 = g0;
+    U.g1 = mk(K);
+    U.b = b;
+    hz = hn ? hz / hn : 0.95;
+    U.hz = hz;
+    const pv = (U.pv = new THREE.Group()),
+      hd = new THREE.Mesh(ge, b.material);
+    pv.position.set(X0, 0, hz);
+    hd.position.set(-X0, 0, -hz);
+    hd.castShadow = true;
+    pv.add(hd);
+    const li = new THREE.Mesh(ge, m22({ color: 0x1a1c1f, roughness: 0.9, side: 1 }));
+    li.position.set(-X0, 0, -hz - 0.006);
+    pv.add(li);
+    a12(
+      pv,
+      new THREE.CylinderGeometry(0.008, 0.008, 0.62, 8).rotateX(PI / 2),
+      m22({ color: 0x1a1c1f, roughness: 0.6 }),
+      0.55,
+      0.5,
+      -0.33,
+    ).rotation.y = 0.75;
+    g.add(pv);
+    // motorový priestor
+    const dk = m22({ color: 0x0f1012, roughness: 0.85, side: 2 }),
+      md = m22({ color: 0x2a2d31, roughness: 0.5, metalness: 0.3 }),
+      al = m22({ color: 0x8d9294, roughness: 0.4, metalness: 0.7 }),
+      bay = (U.bay = new THREE.Group()),
+      z0 = 0.46;
+    a12(bay, bxG(X0, X1, -Y0, Y0, z0 - 0.02, z0), dk);
+    for (const q of [-1, 1]) a12(bay, bxG(X0, X1, q * Y0 - 0.006, q * Y0 + 0.006, z0, hz - 0.1), dk);
+    a12(bay, bxG(X0 - 0.006, X0 + 0.006, -Y0, Y0, z0, hz - 0.03), dk);
+    a12(bay, bxG(X1 - 0.006, X1 + 0.006, -Y0, Y0, z0, hz - 0.2), dk);
+    a12(bay, bxG(1.2, 1.72, -0.2, 0.24, z0, 0.68), md);
+    a12(bay, bxG(1.24, 1.68, -0.15, 0.19, 0.68, 0.72), al);
+    for (let i = 0; i < 4; i++)
+      a12(bay, new THREE.CylinderGeometry(0.022, 0.022, 0.05, 16).rotateX(PI / 2), dk, 1.3 + i * 0.105, 0.02, 0.74);
+    a12(bay, bxG(1.86, 1.93, -0.5, 0.5, z0, 0.68), al);
+    a12(bay, new THREE.CylinderGeometry(0.075, 0.075, 0.13, 28).rotateX(PI / 2), m22({ color: 0xd8d4c4, roughness: 0.5 }), 1.2, 0.44, 0.68);
+    a12(bay, new THREE.CylinderGeometry(0.03, 0.03, 0.03, 20).rotateX(PI / 2), m22({ color: 0x1d4f8a, roughness: 0.4 }), 1.2, 0.44, 0.76);
+    a12(bay, bxG(1.5, 1.8, 0.34, 0.58, z0, 0.66), md);
+    const hs = (P, r, m) =>
+      a12(bay, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P.map((q) => new THREE.Vector3(...q))), 30, r, 10), m);
+    hs(
+      [
+        [1.88, 0.3, 0.66],
+        [1.8, 0.28, 0.74],
+        [1.7, 0.2, 0.7],
+      ],
+      0.02,
+      dk,
+    );
+    hs(
+      [
+        [1.88, -0.1, 0.6],
+        [1.8, -0.28, 0.66],
+        [1.5, -0.26, 0.62],
+      ],
+      0.018,
+      dk,
+    );
+    // batéria vpravo vzadu, dva káble so svorkami
+    U.bt = bat22();
+    U.bt.position.set(1.5, -0.5, 0.52);
+    U.bt.rotation.z = -PI / 2;
+    bay.add(U.bt);
+    a12(bay, bxG(1.37, 1.63, -0.6, -0.4, z0, 0.52), dk);
+    U.cb = [0x1b1c1f, 0xb3241c].map((c, i) => {
+      const y = [1.42, 1.58][i],
+        m = m22({ color: c, roughness: 0.45 }),
+        q = new THREE.Group();
+      q.add(
+        new THREE.Mesh(
+          new THREE.TubeGeometry(
+            new THREE.CatmullRomCurve3(
+              [
+                [0, 0, 0],
+                [0, 0.06, 0.05],
+                [i ? 0.06 : -0.08, 0.16, 0.0],
+                [i ? 0.1 : -0.16, 0.24, -0.08],
+              ].map((v) => new THREE.Vector3(...v)),
+            ),
+            24,
+            0.011,
+            8,
+          ),
+          m,
+        ),
+      );
+      a12(q, new THREE.TorusGeometry(0.017, 0.007, 8, 18), al);
+      a12(q, new THREE.CylinderGeometry(0.006, 0.006, 0.04, 6).rotateX(PI / 2), al, 0.02, 0.016, 0.008);
+      q.position.set(y, -0.47, 0.71);
+      bay.add(q);
+      return q;
+    });
+    g.add(bay);
+    W.add(g);
+    g.visible = false;
+    return g;
+  },
+  // k: príchod 0..1, h: kapota 0..1
+  cp22 = (k = 1, h = 0) => {
+    const g = car22(),
+      U = g.userData.u22;
+    if (g.parent !== W) W.add(g);
+    const e = 1 - (1 - k) ** 2,
+      y = CA22[1] + 30 * (1 - e);
+    g.visible = true;
+    g.position.set(CA22[0], y, floorZ(11.35, clamp(y, -30, 6)));
+    g.rotation.z = -PI / 2;
+    U.rn ||= U.b.onBeforeRender; // vzdialené auto sa inak samo prepína na jednoduchší model
+    U.b.onBeforeRender = h > 0.001 ? () => {} : U.rn;
+    U.b.geometry = h > 0.001 ? U.g1 : U.g0;
+    U.pv.visible = U.bay.visible = h > 0.001;
+    U.pv.rotation.y = -1.05 * h;
+    U.bt.visible = G.c4 < 188 && !(C21.bh > 0);
+    return g;
+  },
+  // batéria v rukách
+  ht22 = (x, y, w, z, h = 0.82) => {
+    const b = (C21.hbt ||= (() => {
+        const q = bat22();
+        W.add(q);
+        return q;
+      })()),
+      f = F20(w),
+      r = [cos(w), sin(w)];
+    if (b.parent !== W) W.add(b);
+    b.visible = true;
+    b.position.set(x + f[0] * 0.27, y + f[1] * 0.27, z + h - 0.08);
+    b.rotation.z = w;
+    for (const s of [1, -1])
+      grHand(
+        BOY,
+        s > 0 ? 'R' : 'L',
+        [x + f[0] * 0.25 + r[0] * 0.125 * s, y + f[1] * 0.25 + r[1] * 0.125 * s, z + h - 0.02],
+        [f[0], f[1], -0.1],
+        [r[0] * s, r[1] * s, 0],
+        1,
+        -0.6,
+      );
+    return b;
+  };
+// ---- náklad na vozíku za bicyklom
+function tow22(load) {
+  if (!RD.ready || !RD.m.bike || !WT.on) return;
+  const p = RD.on === 'bike' ? [...wtP(), TR.yaw] : RD.pos.bike;
+  if (!p) return;
+  const g = trl21(p[0], p[1], p[2]),
+    U = g.userData;
+  U.b.visible = false;
+  g.position.copy(RD.m.bike.g.position);
+  C21.ty ??= p[2];
+  C21.ty += angD(C21.ty, p[2]) * min(1, 0.02 + 0.05 * (RD.v || 0));
+  g.rotation.z = C21.ty;
+  if (!U.ld) {
+    const c = (U.ld = new THREE.Group()),
+      rd = m18({ color: 0xb3241c, roughness: 0.35 }),
+      wh = m18({ color: 0xd9d6cc, roughness: 0.42 });
+    const t = a12(c, new THREE.CylinderGeometry(0.2, 0.2, 0.7, 40).rotateZ(PI / 2), wh, 0, 0.28, 0.59);
+    t.castShadow = true;
+    a12(c, new THREE.TorusGeometry(0.2, 0.012, 8, 40).rotateY(PI / 2), rd, 0.34, 0.28, 0.59);
+    const n = a12(c, nos22(), rd, 0.18, -0.16, 0.39);
+    n.scale.setScalar(0.75);
+    for (const [q, x, y] of [
+      [can22(m18, 0xb3241c), -0.25, -0.48],
+      [can22(m18, 0x1d4f8a), 0.06, -0.52],
+      [box22(m18, 0.36, 0.28, 0.24), -0.2, -0.16],
+    ]) {
+      q.position.set(x, y, 0.385);
+      c.add(q);
+    }
+    U.c.add(c);
+  }
+  U.ld.visible = !!load;
+}
+// ---- 181 → 182/183: jazda na bicykli
+async function c22Rid(n) {
+  if (C21.tw) return;
+  C21.tw = 1;
+  C10.q = 1;
+  dk21();
+  try {
+    await loadC1();
+    await c4Clp();
+    await rdLoad();
+    if (RD.on) rdOff(1);
+    if (!G.dressed) dress(true);
+    if (!WT.on) await townGo();
+    $('fade').classList.add('on');
+    go('dett', 0);
+    if (WT.n) await wtNight(0);
+    for (const k of ['concr', 'plank', 'plank_n'])
+      if (!T[k]) {
+        T[k] = await tex(k + '.jpg', !/_n$/.test(k));
+        T[k].wrapS = T[k].wrapT = THREE.RepeatWrapping;
+      }
+    bk21().visible = true;
+    const p = n === 182 ? [-279.3, -147, 0] : [366.2, -104.5, 0];
+    await c5At(p[0], p[1], p[2]);
+    RD.own.bike = 1;
+    RD.pos.bike = [...p];
+  } catch (e) {
+    console.warn('c22 jazda', e);
+  }
+  C21.tw = C10.q = 0;
+  C4.bz = 0;
+  if (!WT.on || !c21On() || /^(menu|intro|title)$/.test(G.st)) return;
+  G.c4 = n;
+  C21.sn = n;
+  C21.ty = null;
+  G.day = 18;
+  C1.stay = 0;
+  c4Clk(n === 182 ? 800 : 840);
+  cutK = null;
+  go('walk', 0);
+  rdOn('bike');
+  G.camY = TR.yaw + PI;
+  G.snap = true;
+  WT.wp = n === 182 ? [BD21[0] + 2.4, BD21[1] - 0.6, 'Pawn shop'] : [HD17[0], HD17[1], 'Home'];
+  WT.rt = null;
+  $('fade').classList.remove('on');
+  c12Task(n === 182 ? 'Ride to the pawn shop. The door is at the back, next to the river.' : 'You have everything. Ride home.');
+  save();
+}
+// ---- 182: dohoda je splnená
+function c22Deal() {
+  const E = [0, 3.35, PI, 'idle'];
+  $('fade').classList.add('on');
+  in21(async () => {
+    const P = PLS.paw,
+      say = ln4;
+    lP(P, P.fr, 0.05, 5.15, 0, 'd_lean');
+    cin(E, KW21);
+    $('fade').classList.remove('on');
+    await slp(0.7);
+    cu20(KE21);
+    await say('kid', 'Done. That boy will leave your grandson alone.');
+    cu20(KF21);
+    await slp(0.9);
+    await say('fred', 'Good work.');
+    P.fr.clip = 'd_stalk';
+    cu20(ci21([0.3, 3.5, 1.5], [0.05, 5.1, 1.46], 34, [0.2, 3.7, 1.48], [0.05, 5.1, 1.48], 9, ['b', 0.9]));
+    snd.noise(0.3, 500, 0.4, 0.8);
+    await say('fred', 'Four hundred. Take everything. And you were never here.');
+    G.euro = max(0, (G.euro || 0) - 400);
+    snd.noise(0.25, 2600, 0.2, 2);
+    cu20(KE21);
+    await slp(0.5);
+    await say('kid', 'Now I can finally build it.');
+    C21.fb = 3;
+  }).then(() => {
+    if (!c21On() || C21.fb !== 3) return;
+    C21.fb = 0;
+    PLS.paw.fr.clip = 'd_idle';
+    lfree(0, 3.0, 0);
+    st20(183, 'Load the parts and ride home.');
+    save();
+  });
+}
+// ---- 184: doma na záhrade
+async function c22Hom() {
+  if (C21.tw) return;
+  C21.tw = 1;
+  dk21();
+  try {
+    await loadC1();
+    await c4Clp();
+    if (RD.on) rdOff(1);
+    if (WT.on) townOff();
+    $('fade').classList.add('on');
+  } catch (e) {
+    console.warn('c22 domov', e);
+  }
+  C21.tw = 0;
+  if (!c21On()) return void (C4.bz = 0);
+  if (C21.tr) C21.tr.visible = false;
+  WT.wp = WT.rt = null;
+  RD.pos.bike = [BK22[0] + WOF.home[0], BK22[1] + WOF.home[1], 0.06];
+  G.c4 = 184;
+  C21.sn = 184;
+  G.day = 18;
+  c4Clk(870);
+  await wtl(500);
+  wk20(2.4, -21.2, -0.9);
+  c12Task('Unpack the parts on the lawn.');
+  save();
+}
+const c22Unp = () => {
+    if (C4.bz) return;
+    sc21(async () => {
+      CE.h = [-1.75, -24.35, 0.9, 'c_sneaki'];
+      CE.cam = (t) => (xyW([0.4, -26.3, gz22(0, -25) + 1.5], [-1.0, -24.2, gz22(0, -24) + 0.4], 52 - min(6, t * 2), 0.4), null);
+      CE.ct = 0;
+      G.st !== 'cem' && go('cem', 0.2);
+      for (let i = 0; i < 4; i++) {
+        snd.noise(0.3, 1500 + 300 * i, 0.35, 1.2);
+        await slp(0.45);
+      }
+      await blk(1, 350);
+      G.c4 = 185;
+      G.ro21 = 0;
+      CE.cam = (t) => (
+        xyW([RS22[0] + 2.6 - 0.1 * t, RS22[1] - 3.1, gz22(...RS22) + 1.5], [RS22[0] + 0.5, RS22[1] - 0.3, gz22(...RS22) + 0.55], 54, 0.4),
+        null
+      );
+      CE.ct = 0;
+      CE.h = [RS22[0] - 0.75, RS22[1], PI / 2, 'idle'];
+      await blk(0, 350);
+      await slp(2.4);
+    }).then((ok) => {
+      if (!ok) return;
+      wk20(RS22[0] - 1.0, RS22[1] - 0.2, PI / 2);
+      c12Task('Build the rocket.');
+      save();
+    });
+  },
+  // ukazovateľ v minihrách: zelená zóna a ručička
+  ga22 = (v, a, b, c) => {
+    let e = $('g22');
+    if (!e) {
+      const s = document.createElement('style');
+      s.textContent =
+        '#g22{position:fixed;left:50%;top:15vh;transform:translateX(-50%);width:min(420px,70vw);height:20px;background:rgba(12,14,18,.82);border-radius:5px;overflow:hidden;z-index:6;box-shadow:0 2px 14px rgba(0,0,0,.4)}#g22[hidden]{display:none}#g22 i{position:absolute;top:0;bottom:0;background:#3d9a52}#g22 b{position:absolute;top:-2px;bottom:-2px;width:5px;margin-left:-2px;background:#ffcb3d;border-radius:2px}#g22 u{position:absolute;inset:0;opacity:.85}';
+      document.head.append(s);
+      e = document.createElement('div');
+      e.id = 'g22';
+      e.innerHTML = '<u></u><i></i><b></b>';
+      hud.append(e);
+    }
+    e.hidden = v === null;
+    if (v === null) return;
+    const [u, i, n] = e.children;
+    u.style.background = c || 'none';
+    i.style.left = a * 100 + '%';
+    i.style.width = (b - a) * 100 + '%';
+    n.style.left = clamp(v) * 100 + '%';
+  };
+// ---- 185: skladanie. Každá etapa: nadpis, tlačidlá, kamera, postoj, krok
+const cm22 =
+    (a, r, h, t, f = 46) =>
+    () => {
+      const z = gz22(...RS22);
+      xyW([RS22[0] + r * sin(a), RS22[1] - r * cos(a), z + h], [RS22[0] - 0.16, RS22[1], z + t], f, 0.4);
+      return null;
+    },
+  bad22 = (w, t) => {
+    snd.noise(0.15, 300, 0.6, 1);
+    snd.thud(0.5);
+    w.er = 0.9;
+    $('cet').textContent = t;
+  },
+  CLR22 = ['#c22a20', '#2450b0', '#d9b020', '#2f9a48'],
+  CLN22 = ['red', 'blue', 'yellow', 'green'],
+  hb22 = (x, y, z, w = 1, s = 'R') => {
+    // ruka na dieli; súradnice od stredu rakety
+    const q = gz22(...RS22);
+    grHand(BOY, s, [RS22[0] + x, RS22[1] + y, q + z], [1, 0, s === 'R' ? -0.1 : 0.1], [0, s === 'R' ? -1 : 1, 0.3], w, -0.6);
+  },
+  ST22 = [
+    {
+      t: 'Tighten the motor bolts',
+      n: 'Hold, and let go in the green',
+      btn: [['Tighten (hold E)', 'a']],
+      h: [-0.68, 0, PI / 2, 'c_sneaki'],
+      cam: cm22(-0.35, 1.75, 0.95, 0.38, 46),
+      tick(w, dt) {
+        const U = rk22().userData;
+        w.i ??= 0;
+        w.v ??= 0;
+        U.bol.forEach((b, i) => (b.visible = i < w.i));
+        if (CE.k.a && !w.lk) {
+          w.v += dt / 1.5;
+          if ((w.q = (w.q || 0) - dt) < 0) ((w.q = 0.13), snd.noise(0.05, 2600 + 900 * w.v, 0.3, 3));
+          if (w.v > 1) ((w.v = 0), (w.lk = 1), bad22(w, 'Too tight! Again'));
+        } else {
+          if (!CE.k.a) w.lk = 0;
+          if (w.v > 0.68 && w.v < 0.9) {
+            w.i++;
+            w.v = 0;
+            snd.latch();
+          } else w.v = max(0, w.v - dt * 1.8);
+        }
+        ga22(w.v, 0.68, 0.9);
+        C21.gp = () => {
+          C21.wh = 1;
+          const a = 0.5 * sin(w.v * 9);
+          hb22(-0.3, -0.06 + 0.05 * a, 0.34 + 0.05 * a);
+          hb22(-0.28, 0.14, 0.42, 1, 'L');
+        };
+        return w.i / 4;
+      },
+    },
+    {
+      t: 'Attach the fins',
+      n: 'Press in the green',
+      btn: [['Press the fin on (E)', 'a']],
+      h: [-0.7, 0, PI / 2, 'c_sneaki'],
+      cam: cm22(-0.5, 2.0, 1.0, 0.42, 48),
+      tick(w, dt) {
+        const U = rk22().userData;
+        w.i ??= 0;
+        w.p = (w.p || 0) + dt * (1.5 + 0.35 * w.i);
+        const v = 0.5 + 0.48 * sin(w.p),
+          m = [0.5, 0.3, 0.68, 0.45][w.i] ?? 0.5,
+          d = 0.085 - 0.01 * w.i;
+        C21.fn = w.i + 1;
+        U.fin.forEach((f, i) => {
+          f.visible = i <= w.i && i < 4;
+          const k = i === w.i ? 0.16 + 0.06 * sin(w.p * 1.0) : 0,
+            a = f.rotation.z;
+          f.position.set(k * cos(a), k * sin(a), 0);
+        });
+        if (CE.kp.a && !(w.er > 0)) {
+          if (abs(v - m) < d) {
+            w.i++;
+            snd.latch();
+            snd.thud(0.35);
+          } else bad22(w, 'Crooked. Again');
+        }
+        ga22(v, m - d, m + d);
+        C21.gp = () => {
+          const k = 0.1 + 0.05 * sin(w.p);
+          hb22(-0.3 - k * 0.4, -0.12, 0.42);
+          hb22(-0.3 - k * 0.4, 0.13, 0.42, 1, 'L');
+        };
+        return w.i / 4;
+      },
+    },
+    {
+      t: 'Put the body on the motor',
+      n: 'Keep it in the middle',
+      btn: [
+        ['Left (A)', 'l'],
+        ['Right (D)', 'r'],
+      ],
+      h: [-0.64, 0, PI / 2, 'idle'],
+      cam: cm22(-0.2, 2.9, 1.35, 0.85, 48),
+      tick(w, dt) {
+        const U = rk22().userData;
+        w.p ??= 0;
+        w.o ??= 0.3;
+        w.v ??= 0;
+        w.v += (1.5 * w.o + 0.9 * sin(CE.mg.t * 1.7) + ((CE.k.r ? 1 : 0) - (CE.k.l ? 1 : 0)) * 2.6) * dt;
+        w.v *= 1 - 1.6 * dt;
+        w.o += w.v * dt;
+        if (abs(w.o) > 1) ((w.o = 0.4 * Math.sign(w.o)), (w.v = 0), (w.p = max(0, w.p - 0.25)), bad22(w, 'Careful! It is heavy'));
+        if (abs(w.o) < 0.3) w.p += dt / 7;
+        const k = 1 - clamp(w.p);
+        U.tnk.visible = true;
+        U.tnk.position.set(0, w.o * 0.14 * (0.3 + 0.7 * k), 0.34 * k + 0.004);
+        U.tnk.rotation.x = -w.o * 0.12 * k;
+        ga22(0.5 + w.o / 2, 0.35, 0.65);
+        C21.tkh = 1;
+        C21.gp = () => {
+          hb22(-0.27, -0.13 + w.o * 0.1, 0.86 + 0.32 * k);
+          hb22(-0.27, 0.13 + w.o * 0.1, 0.86 + 0.32 * k, 1, 'L');
+        };
+        return w.p;
+      },
+      end() {
+        rk22().userData.tnk.rotation.x = 0;
+        snd.thud(0.8);
+      },
+    },
+    {
+      t: 'Connect the wires',
+      n: '',
+      btn: [['Connect (E)', 'a']],
+      h: [-0.52, 0.44, 0.5, 'idle'],
+      cam: cm22(-1.12, 1.15, 1.45, 1.2, 40),
+      tick(w, dt) {
+        const U = rk22().userData;
+        w.i ??= 0;
+        w.od ??= [2, 0, 3, 1];
+        w.q = (w.q || 0) + dt * (1.25 + 0.3 * w.i);
+        const c = w.od[w.i] ?? 0,
+          s = Math.floor(w.q) % 4;
+        U.hat.visible = true;
+        U.wir.forEach((b, i) => (b.visible = w.od.indexOf(i) < w.i));
+        U.soc.forEach((b, i) => {
+          b.material.emissiveIntensity = i === s ? 2.2 : 0.06;
+          b.scale.setScalar(i === s ? 1.5 : 1);
+        });
+        $('cen').textContent = w.i < 4 ? 'You hold the ' + CLN22[c] + ' wire. Press when the ' + CLN22[c] + ' light is on' : '';
+        if (CE.kp.a && !(w.er > 0)) {
+          if (s === c) {
+            w.i++;
+            w.q += 1.5;
+            snd.tone(700 + 120 * w.i, 0, 0.12, 0.12);
+          } else {
+            bad22(w, 'Wrong light! Sparks');
+            snd.noise(0.12, 5200, 0.5, 2);
+          }
+        }
+        ga22(
+          0.125 + s * 0.25,
+          0,
+          0,
+          `linear-gradient(90deg,${CLR22.map((q, i) => q + ' ' + i * 25 + '% ' + (i * 25 + 25) + '%').join(',')})`,
+        );
+        C21.gp = () => {
+          hb22(-0.33, -0.05 + 0.03 * s, 1.2, 1);
+          hb22(-0.3, 0.14, 1.12, 1, 'L');
+        };
+        return w.i / 4;
+      },
+      end: () => rk22().userData.soc.forEach((b) => (b.scale.setScalar(1), (b.material.emissiveIntensity = 0.1))),
+    },
+    {
+      t: 'Pour in the fuel',
+      n: 'Keep the flow in the green',
+      btn: [['Tilt (hold E)', 'a']],
+      h: [-0.62, 0, PI / 2, 'idle', 0.3],
+      cam: cm22(-0.45, 2.1, 1.85, 1.3, 46),
+      crate: 1,
+      tick(w, dt) {
+        w.i ??= 0;
+        w.v = clamp((w.v || 0) + (CE.k.a ? 0.62 : -0.75) * dt + 0.1 * sin(CE.mg.t * 2.3) * dt);
+        w.p ??= 0;
+        C21.cn = w.i;
+        const ok = w.v > 0.42 && w.v < 0.72;
+        if (ok) w.p += dt / 8;
+        if (w.v > 0.86) ((w.v = 0.2), (w.p = max(0, w.p - 0.08)), bad22(w, 'You spilled it! Slowly'));
+        if (w.v > 0.3 && (w.s = (w.s || 0) - dt) < 0) ((w.s = 0.17), snd.noise(0.22, 700 + 500 * Math.random(), 0.16 + 0.25 * w.v, 1.5));
+        if (w.p >= 1 && w.i < 1) ((w.i = 1), (w.p = 0), (w.v = 0), snd.latch());
+        $('cen').textContent = 'Canister ' + (w.i + 1) + ' of 2. Keep the flow in the green';
+        ga22(w.v, 0.42, 0.72);
+        C21.gp = () => {
+          const c = (C21.pc ||= [can22(m22, 0xb3241c), can22(m22, 0x1d4f8a)].map((q) => (W.add(q), q))),
+            z = gz22(...RS22),
+            q = c[w.i],
+            a = 0.35 + 1.25 * w.v;
+          c.forEach((o, i) => (o.visible = i === w.i));
+          q.rotation.set(0, a, 0);
+          q.position.set(RS22[0] - 0.36 + 0.05 * w.v, RS22[1], z + 1.56 + 0.05 * w.v);
+          const s = (C21.st ||= (() => {
+            const o = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.009, 0.006, 1, 10).rotateX(PI / 2).translate(0, 0, -0.5),
+              m22({ color: 0xd8b45a, roughness: 0.08, transparent: true, opacity: 0.75 }),
+            );
+            W.add(o);
+            return o;
+          })());
+          q.updateMatrixWorld(true);
+          const v = new THREE.Vector3(0.125, 0, 0.345).applyMatrix4(q.matrixWorld);
+          s.visible = w.v > 0.3;
+          s.position.set(v.x, -v.z, v.y);
+          s.scale.set(0.5 + w.v, 0.5 + w.v, max(0.02, v.y - z - 1.41));
+          grHand(BOY, 'R', [q.position.x - 0.02, RS22[1] - 0.05, q.position.z + 0.3], [1, 0, 0], [0, -1, 0.2], 1, -0.9);
+          grHand(BOY, 'L', [q.position.x - 0.08, RS22[1] + 0.08, q.position.z + 0.06], [1, 0, 0.3], [0, 1, -0.4], 1, -0.7);
+        };
+        return (w.i + w.p) / 2;
+      },
+      end() {
+        for (const o of C21.pc || []) o.visible = false;
+        if (C21.st) C21.st.visible = false;
+        C21.cn = -1;
+      },
+    },
+    {
+      t: 'Screw the nose cone on',
+      n: 'Left, right, left, right',
+      btn: [
+        ['Left (A)', 'l'],
+        ['Right (D)', 'r'],
+      ],
+      h: [-0.62, 0, PI / 2, 'idle', 0.3],
+      cam: cm22(-0.3, 2.5, 1.9, 1.35, 48),
+      crate: 1,
+      tick(w, dt) {
+        const U = rk22().userData;
+        w.n ??= 0;
+        w.a ??= 0;
+        const k = w.n % 2 ? 'r' : 'l';
+        if (CE.kp[k]) {
+          w.n++;
+          snd.noise(0.12, 1500, 0.35, 2.2);
+        } else if (CE.kp[k === 'l' ? 'r' : 'l'] && w.n) w.n = max(0, w.n - 1);
+        w.a += (w.n * 0.42 - w.a) * (1 - exp(-dt * 9));
+        const p = w.n / 14;
+        U.nos.visible = true;
+        U.nos.position.z = 0.09 * (1 - w.a / (14 * 0.42));
+        U.nos.rotation.z = w.a;
+        ga22(w.n % 2 ? 0.85 : 0.15, w.n % 2 ? 0.7 : 0, w.n % 2 ? 1 : 0.3);
+        C21.gp = () => {
+          const s = 0.07 * sin(w.a * 7);
+          hb22(-0.24, -0.13 + s, 1.56);
+          hb22(-0.24, 0.13 + s, 1.56, 1, 'L');
+        };
+        return p;
+      },
+      end: () => snd.latch(),
+    },
+  ],
+  cr22 = (v) => {
+    // debnička, na ktorej Edward stojí
+    const o = (C21.cr ||= (() => {
+      const q = new THREE.Group(),
+        m = m22({ color: 0x9a7448, roughness: 0.9, map: T.plank || null });
+      for (let i = 0; i < 4; i++) a12(q, bxG(-0.2 + i * 0.101, -0.2 + i * 0.101 + 0.094, -0.24, 0.24, 0.28, 0.3), m);
+      for (const s of [-1, 1])
+        for (let i = 0; i < 3; i++) a12(q, bxG(s * 0.19 - 0.009, s * 0.19 + 0.009, -0.24, 0.24, 0.01 + i * 0.095, 0.09 + i * 0.095), m);
+      for (const s of [-1, 1])
+        for (let i = 0; i < 3; i++) a12(q, bxG(-0.2, 0.2, s * 0.23 - 0.009, s * 0.23 + 0.009, 0.01 + i * 0.095, 0.09 + i * 0.095), m);
+      W.add(q);
+      return q;
+    })());
+    if (o.parent !== W) W.add(o);
+    o.visible = v;
+    o.position.set(RS22[0] - 0.62, RS22[1], gz22(...RS22));
+  },
+  cl22 = () => {
+    // upratať pomocné veci
+    ga22(null);
+    C21.gp = null;
+    C21.wh = C21.rh = C21.fn = 0;
+    C21.cn = -1;
+    for (const o of C21.pc || []) o.visible = false;
+    for (const k of ['st', 'cr', 'hbt']) if (C21[k]) C21[k].visible = false;
+  };
+function c22Bld() {
+  if (C4.bz) return;
+  C21.fin = 0;
+  sc21(async () => {
+    while ((G.ro21 || 0) < ST22.length) {
+      const S = ST22[G.ro21 || 0],
+        w = (C21.w = {}),
+        z = S.h[4] || 0;
+      cr22(!!S.crate);
+      const r = await mini({
+        title: S.t,
+        noise: 1,
+        btn: [...S.btn, ['Take a break (Q)', 'x']],
+        h: [RS22[0] + S.h[0], RS22[1] + S.h[1], S.h[2], S.h[3], z],
+        cam: S.cam,
+        tick(dt) {
+          if (CE.kp.x) return mEnd('x');
+          if (w.er > 0 && (w.er -= dt) <= 0) $('cet').textContent = S.t;
+          if (S.n) $('cen').textContent = S.n;
+          rs22(G.ro21 || 0);
+          const p = S.tick(w, dt);
+          $('cep').style.width = clamp(p) * 100 + '%';
+          if (p >= 1) mEnd('ok');
+        },
+      });
+      S.end && S.end();
+      cl22();
+      if (r !== 'ok') return;
+      G.ro21 = (G.ro21 || 0) + 1;
+      await slp(0.5);
+    }
+    C21.fin = 1;
+  }).then((ok) => {
+    cl22();
+    if (!ok) return;
+    if (!C21.fin) {
+      wk20(RS22[0] - 1.0, RS22[1] - 0.2, PI / 2);
+      save();
+      return;
+    }
+    C4.bz = 1;
+    film(FC22A, () => {
+      cl22();
+      C4.bz = 0;
+      G.c4 = 186;
+      C21.wt = 0;
+      c4Clk(905);
+      wk20(RS22[0] - 1.0, RS22[1] - 0.2, PI / 2);
+      c12Task('Wait for Gordon. He comes home soon.');
+      save();
+    });
+  });
+}
+const rm22 = (x, y, w, z, k) => {
+    // ovládač v ruke
+    const r = (C21.rc ||= (() => {
+        const q = yd22().userData.rem.clone(true);
+        W.add(q);
+        return q;
+      })()),
+      f = F20(w),
+      s = [cos(w), sin(w)];
+    if (r.parent !== W) W.add(r);
+    C21.rh = 1;
+    r.visible = true;
+    const p = [x + f[0] * 0.3 + s[0] * 0.02, y + f[1] * 0.3 + s[1] * 0.02, z + 0.98];
+    r.position.set(...p);
+    r.rotation.set(-0.5, 0, w + PI, 'ZXY');
+    grHand(BOY, 'L', [p[0] - s[0] * 0.05, p[1] - s[1] * 0.05, p[2] - 0.02], [f[0], f[1], 0.2], [-s[0], -s[1], -0.4], 1, -0.7);
+    grHand(
+      BOY,
+      'R',
+      [p[0] + s[0] * 0.03 - f[0] * 0.02, p[1] + s[1] * 0.03 - f[1] * 0.02, p[2] + 0.06 - 0.025 * k],
+      [f[0], f[1], -0.5],
+      [s[0], s[1], 0.7],
+      1,
+      0.3,
+    );
+  },
+  nr22 = () => C21.rc && (C21.rc.visible = false),
+  FC22A = [
+    {
+      d: 5.2,
+      say: [[1.6, 'kid', 'It is bigger than me.']],
+      on() {
+        music('sad');
+        $('fade').classList.remove('on');
+      },
+      run(t) {
+        rs22(6);
+        him1(RS22[0] - 0.78, RS22[1] - 0.25, 0.25, t, 'idle');
+        BOY.g.visible = true;
+      },
+      cam(t, u) {
+        const z = gz22(...RS22);
+        xyW([RS22[0] + 0.35, RS22[1] - 3.7 + 0.5 * u, z + 0.75], [RS22[0] - 0.25, RS22[1], z + 1.02], 46, 0.4);
+        return ['b', 1];
+      },
+    },
+    {
+      d: 5.6,
+      say: [[2.5, 'kid', 'Without a battery the motor will not start.']],
+      on: () => (C21.k = 0),
+      run(t) {
+        rs22(6);
+        const x = RS22[0] - 1.5,
+          y = RS22[1] - 0.9;
+        him1(x, y, 2.0, t, 'idle');
+        BOY.g.visible = true;
+        const k = ss(0.7, 0.85, t) * (1 - ss(1.0, 1.15, t)) + ss(1.35, 1.5, t) * (1 - ss(1.65, 1.8, t));
+        rm22(x, y, 2.0, gz22(x, y), k);
+        if (k > 0.8 && !C21.k) ((C21.k = 1), snd.tone(1900, 0, 0.03, 0.12, 'square'));
+        if (k < 0.2) C21.k = 0;
+      },
+      cam(t, u) {
+        const x = RS22[0] - 1.5,
+          y = RS22[1] - 0.9,
+          z = gz22(x, y);
+        t < 2.1
+          ? xyW([x + 0.86, y + 0.2, z + 1.32], [x + 0.2, y + 0.1, z + 0.99], 36, 0.3)
+          : xyW([x + 1.25, y + 0.05, z + 1.3], [x, y, z + 1.16], 40 - 4 * u, 0.3);
+        return t < 2.1 ? null : ['b', 1.1];
+      },
+    },
+    {
+      d: 4.4,
+      say: [[0.8, 'kid', 'Gordon has one. In his car.']],
+      md: ['anger', 0.5],
+      run(t) {
+        nr22();
+        rs22(6);
+        him1(RS22[0] - 1.5, RS22[1] - 0.9, 2.0 + 0.5 * ss(0.3, 1.2, t), t, 'idle');
+        BOY.g.visible = true;
+      },
+      cam(t, u) {
+        const x = RS22[0] - 1.5,
+          y = RS22[1] - 0.9,
+          z = gz22(x, y);
+        xyW([x + 0.95, y + 0.55, z + 1.25], [x, y, z + 1.17], 36 - 5 * u, 0.3);
+        return ['b', 0.9];
+      },
+    },
+  ];
+// ---- 186: Gordon príde domov
+function c22Arr() {
+  if (C4.bz) return;
+  C4.bz = 1;
+  const o = [TR.x, TR.y, TR.yaw];
+  film(FC22B, () => {
+    C6.fam = 0;
+    C1.fd = null;
+    c6Free();
+    C4.bz = 0;
+    G.c4 = 187;
+    cp22(1);
+    wk20(...o);
+    c12Task('Gordon is inside. Take the battery from his car.');
+    save();
+  });
+}
+const FC22B = [
+    {
+      d: 5.2,
+      on() {
+        $('fade').classList.remove('on');
+        music('tension');
+        C21.k = 0;
+      },
+      run(t) {
+        hidB();
+        cp22(ss(-0.8, 4.2, t));
+        if ((C21.k -= FM_.dt) < 0 && t < 4.2) ((C21.k = 0.14), snd.noise(0.25, 190, 0.3 * (1 - t / 6), 0.8, 0, 0.1));
+      },
+      cam(t, u) {
+        const z = floorZ(9.3, -22);
+        xyW([9.2, -23.4, z + 1.35], [11.6, -17 + 8 * (1 - ss(0, 4, t)), z + 0.7], 52 - 4 * u, 0.5);
+        return null;
+      },
+    },
+    {
+      d: 6.0,
+      on: () => (snd.thud(0.7), snd.latch()),
+      run(t) {
+        hidB();
+        cp22(1);
+        C6.fam = 1;
+        const y = -17.4 + 0.95 * t;
+        C1.fd = { x: 9.75, y, yaw: PI, c: 'd_walk', t };
+        C1.fm = { x: -60, y: -90, yaw: 0, c: 'm_idle', t };
+        c6P('may', 'my_walk', t, 9.1, y - 0.75, PI, floorZ(9.1, y - 0.75));
+      },
+      cam(t, u) {
+        const z = floorZ(9.3, -13);
+        xyW([10.0, -9.4, z + 1.25], [9.6, -15 + 0.5 * t, z + 1.0], 44 - 3 * u, 0.5);
+        return null;
+      },
+    },
+  ],
+  // ---- 187: batéria z auta; Gordon občas vyzrie z okna
+  c22Bat = () => {
+    if (C4.bz) return;
+    C21.bo = 0;
+    sc21(async () => {
+      const A = [CA22[0] - 1.17, CA22[1] - 1.5, PI / 2, 'c_push'],
+        z = floorZ(11.35, CA22[1]),
+        cm = () => (xyW([CA22[0] + 0.55, CA22[1] - 2.75, z + 1.72], [CA22[0] - 0.62, CA22[1] - 1.5, z + 0.82], 48, 0.3), null);
+      CE.h = A;
+      CE.cam = () => (xyW([CA22[0] - 2.6, CA22[1] - 3.6, z + 1.5], [CA22[0] - 0.2, CA22[1] - 1.6, z + 0.9], 50, 0.4), null);
+      CE.ct = 0;
+      go('cem', 0.2);
+      snd.latch();
+      for (let i = 0; i <= 24; i++) {
+        C21.hh = ss(0, 1, i / 24);
+        await slp(0.04);
+      }
+      C21.hh = 1;
+      const w = (C21.w = { i: 0, p: 0, pk: 4.5, s: 0 });
+      const r = await mini({
+        title: 'Loosen the first clamp',
+        noise: 1,
+        btn: [
+          ['Work (hold E)', 'a'],
+          ['Stop (Q)', 'x'],
+        ],
+        h: A,
+        cam: cm,
+        tick(dt) {
+          if (CE.kp.x) return mEnd('x');
+          // Gordon pri okne: 0 pokoj, 1 záclona sa hýbe, 2 pozerá
+          w.pk -= dt;
+          if (w.pk <= 0) {
+            w.s = (w.s + 1) % 3;
+            w.pk = [4 + 4 * Math.random(), 1.15, 1.9][w.s];
+            if (w.s === 1) snd.noise(0.3, 1200, 0.25, 1);
+            if (w.s === 2) snd.heart(2);
+          }
+          A[3] = w.s === 2 && !CE.k.a ? 'c_sneaki' : 'c_push';
+          if (w.s === 2 && w.pk < 1.55 && CE.k.a) return mEnd('bad');
+          const o = CE.k.a && w.s !== 2;
+          if (o) {
+            w.p += dt / (w.i < 2 ? 5 : 3.4);
+            if ((w.q = (w.q || 0) - dt) < 0) ((w.q = 0.2), snd.noise(0.06, w.i < 2 ? 2600 : 700, 0.28, 2.6));
+          }
+          if (w.p >= 1) {
+            w.i++;
+            w.p = 0;
+            snd.latch();
+            if (w.i > 2) return mEnd('ok');
+          }
+          $('cet').textContent =
+            w.s === 2
+              ? 'GORDON IS LOOKING! LET GO!'
+              : w.s === 1
+                ? 'The curtain is moving...'
+                : ['Loosen the first clamp', 'Loosen the second clamp', 'Lift the battery out'][w.i];
+          $('cen').textContent = 'Step ' + (w.i + 1) + ' of 3. Let go when Gordon looks out of the window';
+          $('cep').style.width = w.p * 100 + '%';
+          const U = car22().userData.u22;
+          U.cb.forEach((q, i) => {
+            const k = w.i > i ? 1 : w.i === i ? w.p * 0.3 : 0;
+            q.position.set([1.42, 1.58][i], -0.47 + 0.09 * k, 0.71 + 0.03 * k);
+            q.rotation.z = (i ? 0.7 : -0.7) * k;
+          });
+          U.bt.position.z = 0.52 + (w.i > 1 ? 0.16 * w.p : 0);
+          C21.gp = () => {
+            if (A[3] !== 'c_push') return;
+            const q = car22().localToWorld(
+                new THREE.Vector3(
+                  [1.42, 1.58, 1.5][w.i] ?? 1.5,
+                  -0.5,
+                  (w.i > 1 ? 0.66 + 0.16 * w.p : 0.74) + (o ? 0.012 * sin((G.time || 0) * 22) : 0),
+                ),
+              ),
+              p = [q.x, -q.z, q.y];
+            grHand(BOY, 'R', [p[0] - 0.02, p[1] - 0.05, p[2]], [1, 0, -0.8], [0, -1, 0.3], 1, -0.5);
+            grHand(BOY, 'L', [p[0] - 0.05, p[1] + 0.09, p[2]], [1, 0, -0.8], [0, 1, 0.3], 1, -0.5);
+          };
+        },
+      });
+      C21.gp = null;
+      if (r !== 'ok') {
+        if (r === 'bad') ((C21.bo = -1), snd.thud(0.6));
+        return;
+      }
+      C21.bh = 1;
+      snd.thud(0.3);
+      CE.h = [CA22[0] - 0.44, CA22[1] - 2.7, 0.5, 'idle'];
+      C21.gp = () => ht22(CE.h[0], CE.h[1], CE.h[2], floorZ(11.35, CE.h[1]));
+      CE.cam = () => (xyW([CA22[0] + 0.55, CA22[1] - 4.1, z + 1.3], [CA22[0] - 0.44, CA22[1] - 2.7, z + 1.02], 42, 0.3), ['b', 1]);
+      CE.ct = 0;
+      await ln4('kid', 'Twelve volts.');
+      C21.bo = 1;
+    }).then((ok) => {
+      C21.gp = null;
+      C21.hh = 0;
+      C21.bh = 0;
+      const U = car22().userData.u22;
+      U.bt.position.z = 0.52;
+      U.cb.forEach((q, i) => (q.position.set([1.42, 1.58][i], -0.47, 0.71), (q.rotation.z = 0)));
+      if (!ok) return;
+      if (C21.bo === 1) {
+        snd.thud(0.5);
+        G.c4 = 188;
+        wk20(9.5, CA22[1] - 2.4, -0.3);
+        c12Task('Take the battery to the rocket. Gordon must not see you.');
+      } else {
+        wk20(CA22[0] - 0.44, CA22[1] - 2.8, PI);
+        if (C21.bo < 0) c12Task('He almost saw you. Wait a moment and try again.');
+      }
+      save();
+    });
+  };
+// ---- 188: batéria do rakety a Gordon pri aute
+const FC22C = [
+    {
+      d: 5.4,
+      on() {
+        $('fade').classList.remove('on');
+        C21.k = 0;
+      },
+      run(t) {
+        const U = rs22(6),
+          x = RS22[0] - 0.66,
+          y = RS22[1],
+          k = ss(0.6, 1.8, t);
+        him1(x, y, PI / 2, t, 'idle');
+        BOY.g.visible = true;
+        if (t < 2.1) ht22(x + 0.1 * k, y, PI / 2, gz22(x, y), 0.9 + 0.3 * k);
+        else {
+          if (C21.hbt) C21.hbt.visible = false;
+          const q = ss(2.1, 2.7, t);
+          U.dor.visible = true;
+          U.dor.rotation.z = -1.2 * (1 - q);
+          if (q > 0.35) U.wir.forEach((b) => (b.visible = false));
+          hb22(-0.3, -0.08 + 0.2 * (1 - q), 1.24);
+        }
+        const l = t > 3.1 && (t < 3.25 || (t > 3.5 && t < 3.65) || t > 3.9);
+        U.led.material.color.set(l ? 0x4dff7a : 0x3a0c08);
+        if (l && !C21.k) ((C21.k = 1), snd.tone(1320, 0, 0.1, 0.14));
+        if (!l) C21.k = 0;
+      },
+      cam(t, u) {
+        const z = gz22(...RS22);
+        xyW([RS22[0] - 1.35, RS22[1] - 1.15 + 0.15 * u, z + 1.5], [RS22[0] - 0.32, RS22[1], z + 1.2], 42 - 7 * u, 0.3);
+        return null;
+      },
+    },
+    {
+      // Gordon v aute, motor nenaskočí
+      d: 6.2,
+      say: [[3.3, 'dad', 'Why does it not start?!']],
+      on: () => ((C21.k = 0), C21.hbt && (C21.hbt.visible = false)),
+      run(t) {
+        hidB();
+        cp22(1);
+        C6.fam = 1;
+        C1.fd = { x: CA22[0] - 1.45, y: CA22[1] + 0.35, yaw: PI / 2, c: t > 3.1 ? 'd_stalk' : 'd_idle', t };
+        C1.fm = { x: -60, y: -90, yaw: 0, c: 'm_idle', t };
+        for (const [i, q] of [0.5, 1.5, 2.4].entries())
+          if (t > q && C21.k === i) {
+            C21.k++;
+            snd.noise(0.06, 900, 0.5, 2);
+            snd.noise(0.06, 900, 0.3, 2, 0.16);
+          }
+      },
+      cam(t, u) {
+        const z = floorZ(9.3, -18);
+        xyW([9.0, -22.3, z + 1.45], [11.0, CA22[1] + 0.3, z + 1.0], 46 - 7 * u, 0.5);
+        return null;
+      },
+    },
+    {
+      d: 3.6,
+      md: ['joy', 0.7],
+      run(t) {
+        rs22(6);
+        him1(RS22[0] - 1.3, RS22[1] - 0.7, 1.9, t, 'idle');
+        BOY.g.visible = true;
+      },
+      cam(t, u) {
+        const x = RS22[0] - 1.3,
+          y = RS22[1] - 0.7,
+          z = gz22(x, y);
+        xyW([x + 1.0, y + 0.35, z + 1.22], [x, y, z + 1.15], 38 - 5 * u, 0.3);
+        return ['b', 0.9];
+      },
+    },
+  ],
+  c22Ins = () => {
+    if (C4.bz) return;
+    C4.bz = 1;
+    film(FC22C, () => {
+      cl22();
+      C6.fam = 0;
+      C1.fd = C1.fm = null;
+      c6Free();
+      C4.bz = 0;
+      G.c4 = 189;
+      wk20(RS22[0] + 0.95, RS22[1] + 0.35, -PI / 2);
+      c12Task('The garden is not safe. Hide the rocket behind the tree.');
+      save();
+    });
+  },
+  // ---- 189: odtiahnuť raketu na rudle za strom
+  PT22 = new THREE.CatmullRomCurve3(
+    [[RS22[0], RS22[1]], [-2.4, -25.2], [-4.4, -26.1], [-5.9, -25.9], HI22].map((p) => new THREE.Vector3(p[0], p[1], 0)),
+  ),
+  dol22 = (x, y, a) => {
+    // rudla pod raketou
+    const o = (C21.dl ||= (() => {
+      const q = new THREE.Group(),
+        st = m22({ color: 0x2a4f7a, roughness: 0.4, metalness: 0.4 }),
+        ru = m22({ color: 0x141416, roughness: 0.8 });
+      a12(q, bxG(-0.3, 0.3, -0.3, 0.3, 0.1, 0.125), m22({ color: 0x9a7448, roughness: 0.85, map: T.plank || null }));
+      for (const i of [-1, 1])
+        for (const j of [-1, 1]) a12(q, new THREE.CylinderGeometry(0.055, 0.055, 0.04, 24), ru, i * 0.24, j * 0.26, 0.055);
+      a12(q, new THREE.TorusGeometry(0.19, 0.012, 10, 30, PI).rotateX(PI / 2), st, 0, 0.36, 0.78);
+      for (const i of [-1, 1]) a12(q, new THREE.CylinderGeometry(0.012, 0.012, 0.68, 10).rotateX(PI / 2), st, i * 0.19, 0.34, 0.44);
+      W.add(q);
+      return q;
+    })());
+    if (o.parent !== W) W.add(o);
+    o.visible = true;
+    o.position.set(x, y, gz22(x, y));
+    o.rotation.z = a;
+    return o;
+  },
+  c22Hid = () => {
+    if (C4.bz) return;
+    C21.hd = 0;
+    sc21(async () => {
+      const w = (C21.w = { p: 0, o: 0.1, v: 0 }),
+        H = [0, 0, 0, 'c_push'],
+        pl = () => {
+          const a = PT22.getPointAt(clamp(w.p)),
+            d = PT22.getTangentAt(clamp(w.p)),
+            y = Math.atan2(d.x, -d.y);
+          H[0] = a.x - d.x * 0.78;
+          H[1] = a.y - d.y * 0.78;
+          H[2] = y;
+          const g = (rs22(6, a.x, a.y), rk22()),
+            z = gz22(a.x, a.y);
+          g.position.z = z + 0.125;
+          g.rotation.set(0, 0, 0);
+          g.rotation.y = w.o * 0.2 * cos(y);
+          g.rotation.x = w.o * 0.2 * sin(y);
+          dol22(a.x, a.y, y);
+          return [a, d, z];
+        };
+      pl();
+      C21.mv = 1;
+      const r = await mini({
+        title: 'Push the rocket behind the tree',
+        noise: 1,
+        btn: [
+          ['Left (A)', 'l'],
+          ['Push (hold E)', 'a'],
+          ['Right (D)', 'r'],
+          ['Stop (Q)', 'x'],
+        ],
+        h: H,
+        cam(t) {
+          const a = PT22.getPointAt(clamp(w.p)),
+            z = gz22(a.x, a.y);
+          xyW([a.x + 2.5, a.y - 1.7 + 1.1 * w.p, z + 1.75], [a.x + 0.1, a.y, z + 0.95], 56, 0.4);
+          return null;
+        },
+        tick(dt) {
+          if (CE.kp.x) return mEnd('x');
+          const on = CE.k.a && !(w.er > 0);
+          w.v += (1.2 * w.o + (on ? 1.0 : 0.25) * sin(CE.mg.t * 1.9) + ((CE.k.r ? 1 : 0) - (CE.k.l ? 1 : 0)) * 2.5) * dt;
+          w.v *= 1 - 1.5 * dt;
+          w.o += w.v * dt;
+          if (w.er > 0 && (w.er -= dt) <= 0) $('cet').textContent = 'Push the rocket behind the tree';
+          if (abs(w.o) > 1) ((w.o = 0.35 * Math.sign(w.o)), (w.v = 0), (w.p = max(0, w.p - 0.06)), bad22(w, 'It nearly fell! Hold it'));
+          if (on) {
+            w.p += dt / 17;
+            if ((w.q = (w.q || 0) - dt) < 0) ((w.q = 0.42), snd.noise(0.3, 320, 0.22, 0.9));
+          }
+          H[3] = on ? 'c_push' : 'idle';
+          pl();
+          ga22(0.5 + w.o / 2, 0.32, 0.68);
+          $('cen').textContent = 'Hold E to push, keep it upright with A and D';
+          $('cep').style.width = clamp(w.p) * 100 + '%';
+          if (w.p >= 1) mEnd('ok');
+        },
+      });
+      cl22();
+      C21.hd = r === 'ok' ? 1 : 0;
+    }).then((ok) => {
+      cl22();
+      C21.mv = 0;
+      if (C21.dl) C21.dl.visible = false;
+      if (!ok) return;
+      if (!C21.hd) {
+        wk20(RS22[0] + 0.95, RS22[1] + 0.35, -PI / 2);
+        return;
+      }
+      C4.bz = 1;
+      film(FC22D, c22End);
+    });
+  },
+  tp22 = () => {
+    // konáre, ktorými je raketa prikrytá
+    if (C21.br) return C21.br;
+    const g = (C21.br = new THREE.Group()),
+      lf = m22({ color: 0x4d6b2a, roughness: 0.85, side: 2 }),
+      wd = m22({ color: 0x5a3f28, roughness: 0.95 }),
+      L = [];
+    let s = 9;
+    const R_ = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 27; i++) {
+      const a = (i / 27) * 2 * PI + 0.3 * R_(),
+        r = 0.5 + 0.16 * R_(),
+        h = 1.35 + 0.95 * R_(),
+        o = a12(g, new THREE.CylinderGeometry(0.006, 0.016, h, 7).rotateX(PI / 2).translate(0, 0, h / 2), wd, r * cos(a), r * sin(a), 0);
+      const q = new THREE.Euler(-0.28 * sin(a) * -1, -0.28 * cos(a), 0);
+      o.rotation.copy(q);
+      for (let k = 0; k < 58; k++) {
+        const u = 0.15 + 0.85 * R_(),
+          ge = new THREE.SphereGeometry(0.1, 7, 5)
+            .scale(0.5, 1.15, 0.07)
+            .translate(0, 0.1, 0)
+            .rotateX(0.9 * R_() - 0.2)
+            .rotateZ(R_() * 6.28)
+            .translate(0, 0, u * h)
+            .applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(q))
+            .translate(r * cos(a), r * sin(a), 0);
+        L.push(ge);
+      }
+    }
+    // jedna sieť listov
+    let n = 0,
+      c = 0;
+    for (const q of L) ((n += q.attributes.position.count), (c += q.index.count));
+    const P = new Float32Array(n * 3),
+      N = new Float32Array(n * 3),
+      I = new Uint32Array(c);
+    n = c = 0;
+    for (const q of L) {
+      P.set(q.attributes.position.array, n * 3);
+      N.set(q.attributes.normal.array, n * 3);
+      for (let i = 0; i < q.index.count; i++) I[c + i] = q.index.getX(i) + n;
+      c += q.index.count;
+      n += q.attributes.position.count;
+    }
+    const ge = new THREE.BufferGeometry();
+    ge.setAttribute('position', new THREE.BufferAttribute(P, 3));
+    ge.setAttribute('normal', new THREE.BufferAttribute(N, 3));
+    ge.setIndex(new THREE.BufferAttribute(I, 1));
+    a12(g, ge, lf);
+    W.add(g);
+    return g;
+  },
+  hr22 = (k = 1) => {
+    // ukrytá raketa
+    rs22(6, ...HI22);
+    const b = tp22();
+    if (b.parent !== W) W.add(b);
+    b.visible = k > 0.01;
+    b.position.set(HI22[0], HI22[1], gz22(...HI22) - 1.9 * (1 - k));
+  },
+  FC22D = [
+    {
+      d: 6.0,
+      say: [[1.3, 'kid', 'Behind the tree. Nobody will find it there.']],
+      on() {
+        $('fade').classList.remove('on');
+        music('sad');
+      },
+      run(t) {
+        hr22(0);
+        him1(HI22[0] + 0.1, HI22[1] - 0.95, PI - 0.15, t, 'idle');
+        BOY.g.visible = true;
+      },
+      cam(t, u) {
+        const z = gz22(...HI22);
+        xyW([HI22[0] - 1.35, HI22[1] - 2.5 + 0.3 * u, z + 1.35], [HI22[0] + 0.15, HI22[1] - 0.2, z + 1.05], 52, 0.4);
+        return null;
+      },
+    },
+    {
+      d: 7.5,
+      say: [[4.6, 'kid', 'Soon.']],
+      on: () => snd.noise(0.6, 1800, 0.3, 1),
+      run(t) {
+        hr22(1);
+        him1(HI22[0] + 1.25, HI22[1] - 0.95, -2.6, t, 'idle');
+        BOY.g.visible = true;
+      },
+      cam(t, u) {
+        const z = gz22(...HI22);
+        t < 3.6
+          ? xyW([HI22[0] + 2.1 - 0.2 * u, HI22[1] - 2.7, z + 1.5], [HI22[0] + 0.3, HI22[1], z + 1.0], 52, 0.4)
+          : xyW([HI22[0] + 0.55, HI22[1] - 0.15, z + 1.28], [HI22[0] + 1.25, HI22[1] - 0.95, z + 1.17], 42 - 5 * u, 0.3);
+        return t < 3.6 ? null : ['b', 0.95];
+      },
+    },
+  ];
+function c22End() {
+  $('fade').classList.add('on');
+  C4.bz = 0;
+  G.c4 = 190;
+  cl22();
+  title_('End of chapter 12', 'Now You See Me?');
+  wk20(HI22[0] + 2.6, HI22[1] - 0.6, PI / 2);
+  music(null);
+  say('To be continued in chapter 13.', 7);
+  save();
+  ui();
+}
+const fre22 = () => {
+  C21.fam = 0;
+  C6.fam = 0;
+  C1.fd = C1.fm = null;
+};
+function fam22(n, s) {
+  // kde je rodina: Brenda pri televízore, Gordon do 186 v práci, potom na gauči
+  if (HM.ready && !SH.in && s !== 'film' && n < 190 && !/^(menu|intro|title)$/.test(s)) {
+    C6.fam = 1;
+    C21.fam = 1;
+    C1.fm = { x: -1.42, y: SF17[3], yaw: -PI / 2, c: 'm_sit', t: G.time || 0, z: -0.19 };
+    C1.fd =
+      n < 187 ? { x: -60, y: -90, yaw: 0, c: 'd_idle', t: 0 } : { x: -1.42, y: SF17[0], yaw: -PI / 2, c: 'd_tv', t: G.time || 0, z: -0.02 };
+  } else if (n >= 190 && C21.fam) fre22();
+}
+// ---- každý snímok
+function c22Tick(dt) {
+  const n = G.c4,
+    s = G.st,
+    hm = HM.ready && !WT.on && !SH.in && !FW.on;
+  fam22(n, s);
+  // veci na záhrade a na ulici podľa kroku
+  if (hm && n >= 184 && n < 196) {
+    const r = G.ro21 || 0;
+    if (!/^(film|cem)$/.test(s)) n < 185 ? C21.rk && (C21.rk.visible = false) : n < 190 ? rs22(n > 185 ? 6 : r) : hr22();
+    ys22(n, r);
+    if (s !== 'film') {
+      if (n === 187 || n === 188 || n === 189) cp22(1, C21.hh || 0);
+      else if (C21.ca) C21.ca.visible = false;
+    }
+  }
+  if (n === 181 && hm && RD.ready) {
+    RD.own.bike = 1;
+    if (!RD.on) {
+      const o = RDO();
+      RD.pos.bike = [BK22[0] + o[0], BK22[1] + o[1], 0.06];
+    }
+  } else if (n === 181 && hm) rdLoad();
+  if (n === 186 && hm && s === 'walk' && !C4.bz && !restoring) {
+    C21.wt = (C21.wt || 0) + dt;
+    if (C21.wt > (TEST ? 6 : 45) && /^(gar|str|liv|cup|hal|kit|room)/.test(zoneOf(TR.x, TR.y))) c22Arr();
+  }
+  if (n === 183 && WT.on && !FW.on && /^(walk|drv)$/.test(s) && !C4.bz && !C21.tw) {
+    const p = wtP();
+    if (hypot(p[0] - HD17[0], p[1] - HD17[1]) < 10.5) c22Hom();
+  }
+}
+function c22Late() {
+  const n = G.c4,
+    s = G.st;
+  if (WT.on && !FW.on && (n === 182 || n === 183) && s !== 'film') tow22(n === 183);
+  if (C21.gp && s === 'cem') C21.gp();
+  if (n === 188 && !WT.on && /^(walk|inv|phone)$/.test(s)) ht22(TR.x, TR.y, TR.yaw, floorZ(TR.x, TR.y));
+  else if (C21.hbt && n !== 188 && s !== 'cem' && s !== 'film') C21.hbt.visible = false;
+}
+{
+  const z = {
+      get() {
+        return zoneOf(TR.x, TR.y);
+      },
+    },
+    A = (o) => acts.push(mkAct(Object.defineProperty({ toy: 1, ...o }, 'z', z))),
+    ok = (n) => c21On() && G.c4 === n && !C4.bz && G.st === 'walk' && !C21.tw,
+    nr = (x, y, d) => hypot(TR.x - x, TR.y - y) < d,
+    at = (x, y, h) => [x, y, floorZ(x, y) + h];
+  A({
+    id: 'e22bik',
+    text: () => 'Ride to the pawn shop',
+    ok: () => ok(181) && !WT.on && nr(...BK22, 2),
+    pos: () => at(...BK22, 1.0),
+    run: () => (snd.latch(), void c22Rid(182)),
+  });
+  A({
+    id: 'e22in',
+    text: () => 'Open the back door',
+    ok: () => {
+      if (!ok(182) || !WT.on || FW.on) return false;
+      const p = h18(...BD21);
+      return nr(p[0], p[1], 3.4);
+    },
+    pos: () => h18(BD21[0] + 0.15, BD21[1], 1.2),
+    run: () => {
+      if (RD.on) rdOff(1);
+      snd.latch();
+      void c21Paw(182, 2);
+    },
+  });
+  A({
+    id: 'e22unp',
+    text: () => 'Unpack the parts',
+    ok: () => ok(184) && nr(-1.3, -24.6, 2.3),
+    pos: () => at(-1.3, -24.6, 0.7),
+    run: () => c22Unp(),
+  });
+  A({
+    id: 'e22bld',
+    text: () => (G.ro21 || 0 ? 'Continue building' : 'Build the rocket'),
+    ok: () => ok(185) && nr(...RS22, 2.2),
+    pos: () => at(...RS22, 1.1),
+    run: () => c22Bld(),
+  });
+  A({
+    id: 'e22bat',
+    text: () => 'Open the hood',
+    ok: () => ok(187) && (nr(CA22[0], CA22[1] - 2.3, 1.9) || nr(CA22[0] - 1.3, CA22[1] - 1.5, 1.5)),
+    pos: () => at(CA22[0] - 0.2, CA22[1] - 2.0, 1.0),
+    run: () => c22Bat(),
+  });
+  A({
+    id: 'e22ins',
+    text: () => 'Put the battery in',
+    ok: () => ok(188) && nr(...RS22, 2.0),
+    pos: () => at(...RS22, 1.2),
+    run: () => c22Ins(),
+  });
+  A({
+    id: 'e22hid',
+    text: () => 'Push the rocket behind the tree',
+    ok: () => ok(189) && nr(...RS22, 2.2),
+    pos: () => at(...RS22, 1.1),
+    run: () => c22Hid(),
+  });
+}
+const TX22 = () =>
+    ({
+      181: 'Take the bike in front of the house',
+      182: WT.on ? 'Ride to the pawn shop' : '',
+      183: plIn('paw') ? 'Go out' : 'Ride home with the parts',
+      184: 'Unpack the parts on the lawn',
+      185: 'Build the rocket. ' + (G.ro21 || 0) + ' of 6 parts done',
+      186: 'Wait for Gordon. ' + hms21((TEST ? 6 : 45) - (C21.wt || 0)),
+      187: 'Take the battery from Gordon’s car',
+      188: 'Put the battery in the rocket',
+      189: 'Hide the rocket behind the tree',
+      190: 'End of chapter 12',
+    })[G.c4],
+  mk22 = () => {
+    const n = G.c4,
+      z = zoneOf(TR.x, TR.y),
+      h = (x, y, d = 1.5) => [x, y, floorZ(x, y) + d],
+      cup = z === 'cup',
+      out = [KX - 0.8, -0.95, 1.2],
+      gar = z === 'gar',
+      st = z === 'str';
+    if (plIn('paw')) return [CX21, 0.25, 1.5];
+    if (FW.on || SH.in) return null;
+    if (WT.on)
+      return n === 182 && hypot(wtP()[0] - BD21[0], wtP()[1] - BD21[1]) < 45
+        ? h18(...(wtP()[0] > 356 ? [BD21[0] + 0.6, BD21[1]] : wtP()[1] > -120 && wtP()[0] < 343 ? [341, -121.5] : [364.5, -121]), 1.9)
+        : n === 183
+          ? h18(HD17[0], HD17[1], 2)
+          : null;
+    if (n === 186 || n > 189) return null;
+    if (cup) return out;
+    const gr = st ? h(7.4, -19.2, 1.3) : h(1.5, -16.9, 1.3);
+    if (n === 181 || n === 187)
+      return st ? (n === 181 ? h(...BK22, 1.5) : h(CA22[0] - 0.2, CA22[1] - 2.3, 1.5)) : gar ? h(6.9, -19.0, 1.3) : h(4.5, -12.8, 1.4);
+    return gar ? (n === 184 ? h(-1.3, -24.6, 1.1) : h(...RS22, n > 185 ? 2.3 : 1.5)) : gr;
+  };
+//CH21H
 // ---- hlavný krok
 function c21Off() {
+  if (C21.fam) fre22();
+  cl22();
+  for (const k of ['rk', 'yd', 'ca', 'tr', 'dl', 'br', 'rc']) if (C21[k]) C21[k].visible = false;
+  C21.hh = C21.bh = C21.mv = 0;
   C21.on_ = 0;
   C21.sn = 0;
   for (const k of ['dz', 'rp', 'ch', 'tx']) C21[k] = null;
@@ -109474,6 +111387,8 @@ function c21Tick(dt) {
     return;
   }
   C21.on_ = 1;
+  if (n > 180) c22Tick(dt);
+  else if (n > 173) fam22(n, s);
   if (C4.mn && !FW.on) {
     CE.t += dt;
     CE.ct = (CE.ct || 0) + dt;
@@ -109494,9 +111409,15 @@ function c21Tick(dt) {
   if (s !== 'walk' || C4.bz || C21.tw || CE.busy || restoring) return;
   // každý krok sa vie začať aj po načítaní uloženej hry
   if (n === 169) c21Go();
-  else if (n === 170 || n === 174 || n === 175 || n === 181) {
+  else if (n === 182 || n === 183) {
+    if (FW.on) {
+      if (plIn('paw') && n === 182 && C21.sn !== 182.5) c22Deal();
+      return;
+    }
+    if (!WT.on || C21.sn !== n) return void c22Rid(n);
+  } else if (n === 170 || n === 174 || n === 175 || n === 181 || (n > 183 && n < 190)) {
     if (WT.on && !WT.bk) {
-      if (!(n === 181)) townOff();
+      townOff();
     }
   } else if (n === 171 || n === 173) {
     if (FW.on) {
@@ -109518,6 +111439,7 @@ function c21Tick(dt) {
 }
 function c21Late(dt) {
   if (!c21On() || !C21.on_) return;
+  if (G.c4 > 180) c22Late();
   const s = G.st,
     n = G.c4;
   if (C21.dz && s === 'cem') {
@@ -109547,7 +111469,7 @@ function c21Late(dt) {
         w = !q.gone && hypot(p[0] - TR.x, p[1] - TR.y) < 4 && s !== 'film' ? Math.atan2(TR.x - p[0], -(TR.y - p[1])) : q.yaw;
       q.a = (q.a ?? w) + angD(q.a ?? w, w) * (1 - exp(-dt * 5));
       if (q.gone) q.a = q.yaw;
-      pose1(d, q.gone ? 'd_walk' : C21.dt_ ? 'd_talk' : 'd_idle', (G.time || 0) * (q.gone ? 1.05 : 1), p[0], p[1], q.a, p[2], 'door');
+      pose1(d, q.gone ? 'd_walk' : C21.dt_ ? 'd_stalk' : 'd_idle', (G.time || 0) * (q.gone ? 1.05 : 1), p[0], p[1], q.a, p[2], 'door');
     } else d.g.visible = false;
   }
   if (C21.np && WT.on) {
@@ -109569,6 +111491,7 @@ function mk21() {
     out = [KX - 0.8, -0.95, 1.2],
     st = z === 'str',
     gar = z === 'gar';
+  if (n > 180) return mk22();
   if (plIn('paw')) return n === 172 ? [CX21, 3.9, 1.5] : [CX21, 0.25, 1.5];
   if (FW.on || SH.in) return null;
   if (WT.on) {
@@ -109631,7 +111554,7 @@ const MK21 = () =>
     id: 'e21tax',
     text: () => 'Get in the taxi · 7 €',
     ok: () => {
-      if (!ok([170, 173, 175, 181]) || !C21.tx || C21.tx.st !== 'here') return false;
+      if (!ok([170, 173, 175]) || !C21.tx || C21.tx.st !== 'here') return false;
       const g = WT.on ? h18(...TS21.twn) : TS21.home;
       return nr(g[0], g[1], 3.4);
     },
