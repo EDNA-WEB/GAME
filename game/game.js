@@ -57,7 +57,7 @@ const lastSlot = Number(store('mr_slot'));
 if (lastSlot === 2 || lastSlot === 3) slot = lastSlot;
 // Ak hra naposledy skončila pádom (telefónu došla pamäť), spustí sa v najľahšom režime.
 // Vo Windows verzii až po dvoch pádoch za sebou; málo pamäte tam znamená len menšie textúry (SMALL), nie starú grafiku.
-const VER = '0.74',
+const VER = '0.75',
   APP = !!window.MR_APP || Q.has('app'),
   CRASH = store('mr_run') === '1' ? +(store('mr_cr') || 0) + 1 : 0,
   SAFE = Q.has('safe') || CRASH >= (APP ? 2 : 1),
@@ -660,6 +660,7 @@ const zenv = {
     shou: 65,
     shok: 66,
     shof: 66,
+    i1H: 67,
     gard: 9,
     lab: 10,
     strt: 11,
@@ -3700,6 +3701,77 @@ const CSD = {
     'Kevin? He cried louder than the mother. And he wears forty-three.': 'Kevin? Ten brečel hlasitěji než matka. A nosí třiačtyřicítky.',
     "Walter was at his sister's. Three witnesses and nine cats.": 'Walter byl u sestry. Tři svědci a devět koček.',
     'Bruno would have sold the cube.': 'Bruno by tu kostku prodal.',
+    'Four days. The whole town is still looking for him.': 'Čtyři dny. Celý město ho pořád hledá.',
+    'He will not come back.': 'Ten už se nevrátí.',
+    'Seat belt, Maya. From now on I drive you to school. Every day.': 'Pás, Mayo. Ode dneška tě vozím do školy já. Každý den.',
+    'And Edward?': 'A Edward?',
+    'Edward has a bus.': 'Edward má autobus.',
+    'Nobody is afraid for me. That makes things easier.': 'O mě se nikdo nebojí. To hodně usnadňuje.',
+    'No school today. I need a taxi.': 'Dneska žádná škola. Potřebuju taxík.',
+    'Goodies Taxi, good morning.': 'Goodies Taxi, dobré ráno.',
+    'Oak Lane six, please.': 'Dubová šest, prosím.',
+    'Blackwood school, please.': 'Ke škole Blackwood, prosím.',
+    'One minute.': 'Za minutu jsem tam.',
+    'Where to, boss?': 'Kam to bude, šéfe?',
+    'To the end of the town.': 'Na konec města.',
+    'Home.': 'Domů.',
+    'To the school. Stop on the road next to it.': 'Ke škole. Zastavte vedle na silnici.',
+    'Seven euros. There is nothing there but rats.': 'Sedm eur. Tam nejsou nic než krysy.',
+    'Then I will feel at home.': 'Tak to budu jako doma.',
+    "Shouldn't you be at school, boss?": 'Nemáš být ve škole, šéfe?',
+    'I am going there right now.': 'Zrovna tam jedu.',
+    'Password.': 'Heslo.',
+    'Wrong. Go home to your mom.': 'Špatně. Běž domů za maminkou.',
+    'Correct. Go in.': 'Správně. Běž dovnitř.',
+    'I have not seen anybody here.': 'Nikoho jsem tu neviděl.',
+    'What do you need, boy?': 'Co potřebuješ, chlapče?',
+    'Parts for a rocket.': 'Součástky na raketu.',
+    'A toy?': 'Hračku?',
+    'A real one. Fuel. A body. A motor.': 'Opravdovou. Palivo. Trup. Motor.',
+    'Eight hundred euros.': 'Osm set eur.',
+    'I do not have that much.': 'Tolik nemám.',
+    'There is a way to make it five hundred.': 'Je tu možnost, jak to udělat za pět set.',
+    'My grandson goes to your school. One boy there hurts him. Every day.':
+      'Můj vnuk chodí do tvojí školy. Jeden kluk mu tam ubližuje. Každý den.',
+    'I do not mean Kevin. I mean the other one. Rusty.': 'Nemyslím Kevina. Myslím toho druhého. Rustyho.',
+    'Lunch money. Now.': 'Peníze na oběd. Hned.',
+    'I gave it to you yesterday!': 'Vždyť jsem ti je dal včera!',
+    'Yesterday I was hungry, too.': 'Včera jsem měl hlad taky.',
+    'If you can take care of him, we can talk about the price.': 'Když se o něj dokážeš postarat, můžeme se bavit o ceně.',
+    'I know him. I know him very well.': 'Znám ho. Znám ho moc dobře.',
+    'Deal.': 'Platí.',
+    'First I need a hole. A big one.': 'Nejdřív potřebuju díru. Velkou.',
+    'It has to fit a hundred kilos of garbage.': 'Musí se do ní vejít sto kilo odpadu.',
+    'Halfway.': 'Půlka.',
+    'Deep enough.': 'To stačí.',
+    'Everybody is in class.': 'Všichni mají hodinu.',
+    'So many flowers, Frank.': 'Tolik kytek, Franku.',
+    'There he is. Now I only need to make him angry.': 'Tam je. Teď ho jen musím naštvat.',
+    'Well, well. Rusty has a teddy bear.': 'Ale ale. Rusty má medvídka.',
+    'Miss? May I go to the toilet?': 'Paní učitelko? Můžu na záchod?',
+    'Yes, but hurry up.': 'Ano, ale pospěš si.',
+    'Come here! You are dead!': 'Pojď sem! Jsi mrtvej!',
+    'You still have not had enough? You came for a beating on your own?': 'Ty asi nemáš dost, že sis sám přišel pro výprask?',
+    'Do not forget. Today it is one against one.': 'Nezapomínej. Dneska jsme tu jeden na jednoho.',
+    'Kevin? Micky?': 'Kevine? Micky?',
+    'I do not need them for you!': 'Na tebe je nepotřebuju!',
+    'Stop! Please! That is enough!': 'Přestaň! Prosím! Už dost!',
+    'That is what I used to say.': 'To jsem říkával já.',
+    'Heavy.': 'Těžký.',
+    'A little more.': 'Ještě kousek.',
+    'This is school garbage. Nobody will miss it.': 'Tenhle školní odpad už nikomu chybět nebude.',
+    'Bag of vomit.': 'Pytel zvratků.',
+    'Done. That boy will leave your grandson alone.': 'Hotovo. Vašemu vnukovi už dá ten kluk pokoj.',
+    'Good work.': 'Dobrá práce.',
+    'Four hundred. Take everything. And you were never here.': 'Čtyři sta. Ber všechno. A nikdy jsi tu nebyl.',
+    'Now I can finally build it.': 'Teď ji konečně můžu postavit.',
+    'It is bigger than me.': 'Je větší než já.',
+    'Without a battery the motor will not start.': 'Bez baterky motor nenaskočí.',
+    'Gordon has one. In his car.': 'Gordon jednu má. V autě.',
+    'Twelve volts.': 'Dvanáct voltů.',
+    'Why does it not start?!': 'Proč to nestartuje?!',
+    'Behind the tree. Nobody will find it there.': 'Za strom. Tam ji nikdo nenajde.',
+    'Soon.': 'Už brzo.',
     'We are coming to you with breaking news.': 'Hlásíme se s mimořádnou zprávou.',
     'A fire broke out in this house this morning.': 'V tomto domě dnes ráno vypukl požár.',
     'The preliminary cause is a gas leak, followed by an explosion.': 'Předběžnou příčinou je únik plynu a následný výbuch.',
@@ -21239,6 +21311,63 @@ async function mkCaf() {
   gr.add(st);
   s1.visible = gr.visible = false;
   return { g: gr, st, s1, tr };
+}
+// ---- nová nemocnica v štýle domu (?oldhos = stará): obal, zariadenie aj sklad liekov v jednej sieti so svetelnou mapou
+const HSZ = [3860388, 135760];
+async function mkHos() {
+  if (!HM.kit || !HM.vest || Q.has('oldhos')) return null;
+  const X = {},
+    F = ['hs_sgn.jpg', 'tr_crk.jpg'];
+  const [{ h, g1, tx }, pb] = await Promise.all([
+    loadPack('hosn', HSZ[0], ['lm_i1H']),
+    binary('probehs.json', HSZ[1]),
+    ...F.map(async (n) => (X[n] = await tex(n))),
+  ]);
+  Object.assign(T, tx);
+  envs[67] = mkEnv(pb, 0);
+  X['hs_sgn.jpg'].anisotropy = 8;
+  const C = (c, r, o) => ({ color: c, roughness: r, ...o }),
+    D = {
+      tr_crk: { map: X['tr_crk.jpg'], roughness: 0.95 },
+      tr_chk: C(0xece8dc, 0.95),
+      tr_oak: { ...defs.kt_wop, color: 0xc99a66, roughness: 0.5, roughnessMap: null },
+      ch_flr: { ...defs.kt_flr },
+      ch_ext: C(0x9a261c, 0.3),
+      cf_por: C(0xe6e0d0, 0.18),
+      cf_stl: C(0xa2a4a4, 0.25),
+      hs_sgn: { map: X['hs_sgn.jpg'], roughness: 0.6, side: 2 },
+      hs_glw: { map: X['hs_sgn.jpg'], emissive: 0xffffff, emissiveMap: X['hs_sgn.jpg'], emissiveIntensity: 1.5, roughness: 0.3 },
+      hs_til: { ...defs.kt_til, color: 0x93ad9a },
+      hs_tr: C(0x2c4038, 0.45),
+      hs_enm: C(0xd8d6c8, 0.3),
+      hs_fil: C(0x55645a, 0.45),
+      hs_lth: C(0x4a2c1e, 0.42),
+      hs_mon: C(0x3c463f, 0.5),
+      hs_wat: C(0xb4c6c4, 0.12, { transparent: true, opacity: 0.55 }),
+      hs_amb: C(0x6a3210, 0.15),
+      hs_blu: C(0x34506a, 0.5),
+      hs_yel: C(0xb8862e, 0.5),
+      hs_bear: C(0x7a5232, 0.95),
+    };
+  for (const [n, c] of [
+    ['hs_lin', 0xdcd8cc],
+    ['hs_blk', 0x566a62],
+    ['hs_cur', 0x6d8a7c],
+    ['hs_bl2', 0x7a4a3c],
+  ])
+    D[n] = { ...defs.ht_c1, color: c };
+  for (const n in D) if (/^hs_/.test(n) || !defs[n]) defs[n] = D[n];
+  const g0 = get,
+    e = h.mesh[0];
+  for (const q of e.g)
+    if (!defs[q[2]]) {
+      console.warn('mat', q[2]);
+      defs[q[2]] = C(0x999999, 0.7);
+    }
+  get = g1;
+  const b = build(e, 'i1H');
+  get = g0;
+  return new THREE.Mesh(...b);
 }
 // para ide len počas obeda; jas podľa denného svetla
 function cafTick(dt) {
@@ -48101,9 +48230,18 @@ async function loadPl(k) {
       get = g0;
       await breath();
     }
+    if (k === 'hos') P.hn = await mkHos().catch((e) => console.warn('nemocnica', e));
     const g = (P.g = new THREE.Group());
     g.visible = false;
     C1.g.add(g);
+    if (P.hn) {
+      delete E.i1A;
+      delete E.i1F;
+      P.hn.position.x = P.X;
+      g.add(P.hn);
+      P.pr = [1.5, 1.28, 1.0];
+      P.key = [0xffe2b8, 3.0, 0.2, -0.4, 1];
+    }
     P.ei = { value: new THREE.Vector3(...P.pr) };
     P.sun = { value: 0.75 };
     P.gl = [];
@@ -61112,16 +61250,20 @@ const i4coat = (n) => {
       P.dr = [P.dy('xdD'), P.dy('xdD')];
       P.dw = 1.09;
       P.wc = P.dy('xdW');
-      i4sill(
-        P,
-        [
-          [-1.1, 1.1, -0.1],
-          [-1.5, 1.5, 7.7],
-          [-7.4, -6.2, 10.5],
-          [0.4, 1.9, 10.5],
-        ],
-        0x6a7478,
-      );
+      if (P.hn)
+        for (const d of P.dr)
+          for (const m of [].concat(d.material)) if (!m.transparent) (m.color.set(0x4a2d1c), (m.metalness = 0), (m.roughness = 0.5));
+      if (!P.hn)
+        i4sill(
+          P,
+          [
+            [-1.1, 1.1, -0.1],
+            [-1.5, 1.5, 7.7],
+            [-7.4, -6.2, 10.5],
+            [0.4, 1.9, 10.5],
+          ],
+          0x6a7478,
+        );
       i4out(P, 0, 20.5, 40);
       const Z_ = P.J.seat,
         sit = (i, n, c) => {
@@ -64743,34 +64885,37 @@ function c4HosMk(P) {
       u = f.attributes.uv;
     for (let i = 0; i < 4; i++) u.setXY(i, u.getX(i) * 1.6, u.getY(i) * 2);
     const o = new THREE.Mesh(f, fl);
+    o.visible = !P.hn;
     o.position.set((X0 + X1) / 2, (Y0 + Y1) / 2, 0.004);
     o.receiveShadow = true;
     g.add(o);
   }
-  bx(X0 - 0.03, X0, Y0, Y1, 0, H_, wa);
-  bx(X1, X1 + 0.05, Y0, Y1, 0, H_, wa);
-  bx(X0, X1, Y1, Y1 + 0.05, 0, H_, wa);
-  bx(X0, X1, Y0 - 0.02, Y0, 0, H_, wa);
-  bx(X0, X1, Y0, Y1, H_, H_ + 0.05, wh);
-  bx(7.7, 8.8, Y0, Y0 + 0.02, 0, 2.2, mt(0xeef1f0, 0.5));
-  bx(7.78, 8.72, Y0 + 0.02, Y0 + 0.03, 0.1, 2.1, mt(0xa8c4c8, 0.5));
-  bx(7.86, 7.92, Y0 + 0.03, Y0 + 0.08, 0.98, 1.04, mt(0xd8b04a, 0.3));
-  bx(
-    7.4,
-    9.2,
-    12.3,
-    12.6,
-    H_ - 0.03,
-    H_,
-    P.M_(new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.8 })),
-  );
+  if (!P.hn) {
+    bx(X0 - 0.03, X0, Y0, Y1, 0, H_, wa);
+    bx(X1, X1 + 0.05, Y0, Y1, 0, H_, wa);
+    bx(X0, X1, Y1, Y1 + 0.05, 0, H_, wa);
+    bx(X0, X1, Y0 - 0.02, Y0, 0, H_, wa);
+    bx(X0, X1, Y0, Y1, H_, H_ + 0.05, wh);
+    bx(7.7, 8.8, Y0, Y0 + 0.02, 0, 2.2, mt(0xeef1f0, 0.5));
+    bx(7.78, 8.72, Y0 + 0.02, Y0 + 0.03, 0.1, 2.1, mt(0xa8c4c8, 0.5));
+    bx(7.86, 7.92, Y0 + 0.03, Y0 + 0.08, 0.98, 1.04, mt(0xd8b04a, 0.3));
+    bx(
+      7.4,
+      9.2,
+      12.3,
+      12.6,
+      H_ - 0.03,
+      H_,
+      P.M_(new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.8 })),
+    );
+  }
   // regály s krabičkami
   const col = [0xd8e4ea, 0xe8d8b0, 0xc8dcc8, 0xe0b8b0, 0xb8c8e0, 0xf0f0ec];
   for (const [a, b, c, d, dir] of [
     [X0, X0 + 0.42, 11.6, 14.6, 'y'],
     [7.2, 8.9, 14.28, 14.7, 'x'],
   ]) {
-    for (const z of [0.12, 0.62, 1.12, 1.62]) {
+    for (const z of P.hn ? [] : [0.12, 0.62, 1.12, 1.62]) {
       bx(a, b, c, d, z, z + 0.03, st);
       const L = dir === 'y' ? d - c : b - a;
       for (let i = 0, p = 0.06; p < L - 0.24; i++) {
