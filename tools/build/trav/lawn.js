@@ -24,7 +24,8 @@ const LWN = {
     if (x > 1.55 && x < 4.95 && y > -19.18) return 0;
     if (x > 5.28 && x < 7.82 && y > -27.68 && y < -25.13) return 0;
     for (let i = 0; i < 11; i++) if (abs(x - 3.0 - 0.35 * sin(i * 0.55) - i * 0.3) < 0.27 && abs(y + 19.55 + i * 0.55) < 0.235) return 0;
-    for (const [a, b, c, d] of LWN.hole) if (hypot((x - a) / c, (y - b) / d) < 1) return 0;
+    if (!zhK(x, y)) return 0;
+  for (const [a, b, c, d] of LWN.hole) if (hypot((x - a) / c, (y - b) / d) < 1) return 0;
     const e = min(7.98 - abs(x), y + 28);
     return 0.3 + 0.13 * lwN(x, y) + 0.1 * clamp(1 - e / 0.4) + 0.08 * clamp(1 - (tc - 0.58) / 0.5);
   },
@@ -274,6 +275,7 @@ function lwTick() {
   if (Q.has('oldlawn') || !HM.gard || !HM.tufts) return;
   const v = HM.gard.visible && (HM.tufts.visible || C14.mo);
   if (LWN.g) LWN.g.visible = v;
+  zhTick(v);
   if (!v) return;
   if (!LWN.on) lwBuild();
   const now = performance.now() / 1000,

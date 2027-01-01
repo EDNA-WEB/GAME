@@ -3,18 +3,24 @@
 const MWC = [
   [-6.2, -21.4],
   [-1.9, -26.2],
-  [6.6, -23.3],
+  [5.9, -21.6],
   [0.4, -18.3],
   [3.9, -26.6],
   [-6.4, -18.6],
   [-2.2, -21.1],
 ];
 function mwSol() {
-  // prekážky v záhrade: pne, dom na strome, kríky, kôlňa, kôš
-  if (!WS) refreshWalls();
+  // prekážky v záhrade: kmeň s domčekom, rebrík, jablone, kríky, kôlňa, kôš
   return [
-    ...WS.filter((b) => b[5] === 1 && b[1] < -17.5 && b[3] > -28.2 && b[0] < 8.1 && b[2] > -8.1 && b[2] - b[0] < 9).map((b) => b.slice(0, 4)),
+    [-5.0, -24.0, -4.2, -23.2],
+    [-4.02, -22.2, -3.54, -21.78],
+    [-7.16, -27.16, -6.84, -26.84],
+    [2.44, -27.36, 2.76, -27.04],
+    [-4.62, -17.95, -3.78, -17.3],
+    [-0.52, -17.95, 1.12, -17.3],
+    [5.3, -27.65, 7.8, -25.15],
     [BN14[0] - 0.3, BN14[1] - 0.3, BN14[0] + 0.3, BN14[1] + 0.3],
+    ...(zhOn() ? ZHS : []),
   ];
 }
 // vytlačí kruh z prekážok a plota, vráti posun
@@ -327,7 +333,7 @@ async function c14Mow(fr) {
           w.p = 1 - todo() / n0;
         }
         const db = hypot(MOW.x - BN14[0], MOW.y - BN14[1]),
-          dn = w.p >= 0.92;
+          dn = w.p >= 0.88;
         if (db < 1.35 && w.bag > (dn ? 0.02 : 0.45)) {
           w.bag = 0;
           w.em++;
@@ -353,10 +359,10 @@ async function c14Mow(fr) {
                   ? 'Wait for the hedgehog'
                   : w.om < 0.52
                     ? 'Too much grass! Slow down'
-                    : 'Mow the whole lawn · ' + Math.round(min(1, w.p / 0.92) * 100) + ' %';
+                    : 'Mow the whole lawn · ' + Math.round(min(1, w.p / 0.88) * 100) + ' %';
         if ($('cen').firstChild.nodeType === 3) $('cen').firstChild.data = 'Bag ';
         ($('cen').querySelector('i,b,u') || $('cen').firstElementChild).style.width = w.bag * 100 + '%';
-        $('cep').style.width = min(1, w.p / 0.92) * 100 + '%';
+        $('cep').style.width = min(1, w.p / 0.88) * 100 + '%';
         $('mwr').textContent = w.on ? Math.round(900 + 2100 * w.om) + ' rpm' : 'off';
         $('mwb').style.width = w.om * 100 + '%';
         $('mwb').style.background = w.om > 0.62 ? '#7fbf4d' : w.om > 0.48 ? '#e0a92c' : '#d0482e';
@@ -373,7 +379,7 @@ async function c14Mow(fr) {
     });
     C14.mk = 0;
     lwSave();
-    const sc = (w.ln >= 8) + (w.ln >= 4) + (w.co >= 5) + (w.ch === 0) + (w.t < 330),
+    const sc = (w.ln >= 8) + (w.ln >= 4) + (w.co >= 5) + (w.ch === 0) + (w.t < 420),
       gr = ['D', 'C', 'B', 'B+', 'A', 'A+'][sc],
       mm = (w.t / 60) | 0;
     title_('Lines ' + w.ln + ' · coins ' + w.co + ' · ' + mm + ':' + String((w.t | 0) % 60).padStart(2, '0'), 'Lawn: ' + gr);

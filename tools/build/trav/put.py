@@ -8,6 +8,9 @@ def r(a,b,n=1):
 L=open(D+'lawn.js').read();M=open(D+'mow.js').read()
 if '//LAWN-A' in s:s=s[:s.index('//LAWN-A')]+L.rstrip()+s[s.index('//LAWN-E')+8:]
 else:s=s.replace('// ---- doma: otčim a kosačka\n',L+'// ---- doma: otčim a kosačka\n',1)
+N=open(D+'zah.js').read()
+if '//ZAH-A' in s:s=s[:s.index('//ZAH-A')]+N.rstrip()+s[s.index('//ZAH-E')+7:]
+else:s=s.replace('// ---- doma: otčim a kosačka\n',N+'// ---- doma: otčim a kosačka\n',1)
 if '//MOW-A' in s:s=s[:s.index('//MOW-A')]+M.rstrip()+s[s.index('//MOW-E')+7:]
 else:
     a=s.index('async function c14Mow() {');b=s.index('// ---- televízia\n',a);s=s[:a]+M+s[b:]
