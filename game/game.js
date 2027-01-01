@@ -57,7 +57,7 @@ const lastSlot = Number(store('mr_slot'));
 if (lastSlot === 2 || lastSlot === 3) slot = lastSlot;
 // Ak hra naposledy skončila pádom (telefónu došla pamäť), spustí sa v najľahšom režime.
 // Vo Windows verzii až po dvoch pádoch za sebou; málo pamäte tam znamená len menšie textúry (SMALL), nie starú grafiku.
-const VER = '0.82',
+const VER = '0.83',
   APP = !!window.MR_APP || Q.has('app'),
   CRASH = store('mr_run') === '1' ? +(store('mr_cr') || 0) + 1 : 0,
   SAFE = Q.has('safe') || CRASH >= (APP ? 2 : 1),
@@ -1939,7 +1939,7 @@ function refreshWalls(ghost) {
       n = abs(sin(MOW.yaw)),
       a = 0.36 * c + 0.52 * n,
       b = 0.52 * c + 0.36 * n;
-    if (!(DAD.job && DAD.job.mow && DAD.st === 'do')) WD.push([MOW.x - a, MOW.y - b, MOW.x + a, MOW.y + b, 0, 1]);
+    if (!C14.mo && !(DAD.job && DAD.job.mow && DAD.st === 'do')) WD.push([MOW.x - a, MOW.y - b, MOW.x + a, MOW.y + b, 0, 1]);
   }
   if (BU.out && BU.out.visible) WD.push(busBox());
   if (BS.car && BS.ready) WD.push([BQP.x - 0.86, BQP.y - 2.28, BQP.x + 0.86, BQP.y + 2.28, 0, 1]);
@@ -2624,6 +2624,10 @@ const CSD = {
     'Can I sit here, or is your bag expecting someone?': 'Můžu si sednout, nebo tvoje taška na někoho čeká?',
     'Wow. Popular as always. Back to the driver, then.': 'Páni. Oblíbenej jako vždy. Tak zpátky k řidiči.',
     'Come up front, sit with me.': 'Pojď sem dopředu, sedni si ke mně.',
+    'Hey, little guy. Off you go, before my stepfather sees you.': 'Čau, prcku. Běž, než tě uvidí můj nevlastní táta.',
+    'It choked. Smaller bites, you iron cow.': 'Zadusila se. Menší sousta, ty železná krávo.',
+    'A coin! This lawn finally pays.': 'Mince! Ten trávník konečně vynáší.',
+    "I like the smell. Don't tell Gordon.": 'Mám rád tu vůni. Neříkej to Gordonovi.',
     'This morning an explosion completely destroyed a family house in Blackwood.':
       'Dnes ráno výbuch úplně zničil rodinný dům v Blackwoodu.',
     'Edward is behind several deaths in our town. All of them in the last few weeks.':
@@ -5423,6 +5427,8 @@ const CSD = {
     'Police officer': 'Policista',
     Convict: 'Vězeň',
     'Locker Larry': 'Skříňkář Larry',
+    Father: 'Otec',
+    Mother: 'Matka',
     Father: 'Otec',
     Mother: 'Matka',
     Father: 'Otec',
@@ -9562,6 +9568,7 @@ function newDay() {
   G.beep = 0;
 }
 const SK = [
+  'lwn',
   'crsh',
   'day',
   'clk',
@@ -9788,10 +9795,11 @@ async function loadVoices() {
     await breath();
     VO.m = JSON.parse(new TextDecoder().decode(u));
     // doplnkové vety (voice_x.json) neprepisujú hlavný balík
-    try {
-      const r = await fetch('a/voice_x.json');
-      if (r.ok) VO.m = { ...(await r.json()), ...VO.m };
-    } catch {}
+    for (const f of ['x', 'y'])
+      try {
+        const r = await fetch(`a/voice_${f}.json`);
+        if (r.ok) VO.m = { ...(await r.json()), ...VO.m };
+      } catch {}
     VO.ok = 1;
   } catch (e) {
     console.warn('hlasy', e);
@@ -10487,6 +10495,7 @@ function mowTick(N, dt) {
   MOW.x = T.x + sin(T.yaw) * 1.32;
   MOW.y = T.y - cos(T.yaw) * 1.32;
   MOW.yaw = T.yaw;
+  if (LWN.on) lwCut(MOW.x, MOW.y, T.yaw, 0.43, 0.055);
   if (outz(zoneOf(TR.x, TR.y)) && (N.ms = (N.ms || 0) - dt) < 0) {
     N.ms = 0.3;
     const q = clamp(1.1 - hypot(TR.x - T.x, TR.y - T.y) / 14, 0.05, 1);
@@ -11110,6 +11119,7 @@ function lifeVis() {
     LF.cover.geometry.computeVertexNormals();
   }
   LF.mower.position.set(MOW.x, MOW.y, -2.67);
+  lwTick();
   LF.mower.rotation.z = MOW.yaw;
   for (const k of ['mom', 'dad']) {
     const N = k === 'mom' ? MUM : DAD;
@@ -12178,7 +12188,7 @@ acts.push(
     id: 'mower',
     z: 'gar',
     text: () => 'Start the mower',
-    ok: () => MA.ph === 'off' && !(DAD.job && DAD.job.mow && DAD.st === 'do'),
+    ok: () => MA.ph === 'off' && !(G.c4 >= 117) && !(DAD.job && DAD.job.mow && DAD.st === 'do'),
     pos: () => [MOW.x, MOW.y + 0.1, -1.75],
     run: () =>
       act2(MOW.x - sin(MOW.yaw) * 1.28, MOW.y + cos(MOW.yaw) * 1.28, MOW.yaw, {
@@ -91513,6 +91523,417 @@ function c14Box() {
     c14Home();
   });
 }
+//LAWN-A
+// ================================================================ živý trávnik (?oldlawn = starý)
+// mriežka 10 cm: výška, ohnutie, smer kosenia; tráva rastie podľa času v hre, polihne pod nohami a zase vstane
+const LWN = {
+    x0: -8,
+    y0: -28,
+    s: 0.1,
+    nx: 160,
+    ny: 109,
+    z: -2.67,
+    HM: 0.6,
+    on: 0,
+    t: null,
+    tk: 0,
+    sv: 0,
+    hole: [],
+  },
+  lwN = (x, y) =>
+    0.5 + 0.22 * sin(x * 1.13 + 1.7 * sin(y * 0.61)) + 0.18 * sin(y * 1.47 + 1.3 * sin(x * 0.83 + 2)) + 0.1 * sin(x * 3.1 + y * 2.3 + 1),
+  // najväčšia výška na mieste, 0 = tu tráva nerastie
+  lwK = (x, y) => {
+    const tc = hypot(x + 4.6, y + 23.6);
+    if (y > -17.3 || y < -28 || abs(x) > 7.98 || tc < 0.58) return 0;
+    if (x > 1.55 && x < 4.95 && y > -19.18) return 0;
+    if (x > 5.28 && x < 7.82 && y > -27.68 && y < -25.13) return 0;
+    for (let i = 0; i < 11; i++) if (abs(x - 3.0 - 0.35 * sin(i * 0.55) - i * 0.3) < 0.27 && abs(y + 19.55 + i * 0.55) < 0.235) return 0;
+    for (const [a, b, c, d] of LWN.hole) if (hypot((x - a) / c, (y - b) / d) < 1) return 0;
+    const e = min(7.98 - abs(x), y + 28);
+    return 0.3 + 0.13 * lwN(x, y) + 0.1 * clamp(1 - e / 0.4) + 0.08 * clamp(1 - (tc - 0.58) / 0.5);
+  },
+  lwI = (x, y) => {
+    const a = Math.floor((x - LWN.x0) / LWN.s),
+      b = Math.floor((y - LWN.y0) / LWN.s);
+    return a < 0 || b < 0 || a >= LWN.nx || b >= LWN.ny ? -1 : b * LWN.nx + a;
+  },
+  lwH = (x, y) => {
+    const i = lwI(x, y);
+    return i < 0 || !LWN.h ? 0 : LWN.h[i];
+  },
+  lwNow = () => (G.day || 1) * 1440 + (G.clk || 0);
+function lwData() {
+  if (LWN.h) return;
+  const n = LWN.nx * LWN.ny;
+  for (const k of ['h', 'K', 'r', 'bx', 'by', 'lx', 'ly', 'c']) LWN[k] = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const x = LWN.x0 + ((i % LWN.nx) + 0.5) * LWN.s,
+      y = LWN.y0 + (((i / LWN.nx) | 0) + 0.5) * LWN.s,
+      K = (LWN.K[i] = lwK(x, y));
+    // v tieni stromu a pri plote rastie pomalšie
+    LWN.r[i] = (0.5 + 0.35 * lwN(y * 0.7, x * 0.9)) * (hypot(x + 4.6, y + 23.6) < 2.4 ? 0.65 : 1);
+    LWN.h[i] = K ? min(K, 0.085 + 0.05 * lwN(x * 1.7, y * 1.3) + (K > 0.42 ? 0.1 : 0)) : 0;
+  }
+  lwLoad();
+}
+// uložená výška: 80 × 55 znakov v G.lwn
+function lwLoad() {
+  const q = typeof G.lwn === 'string' && G.lwn.split('|');
+  if (!q || q[1]?.length !== 4400) return void (LWN.t = lwNow());
+  for (let i = 0; i < LWN.h.length; i++)
+    if (LWN.K[i])
+      LWN.h[i] = clamp(
+        (q[1].charCodeAt(min(54, ((i / LWN.nx) | 0) >> 1) * 80 + ((i % LWN.nx) >> 1)) - 48) * 0.0075 * (0.95 + 0.1 * Math.random()),
+        0.03,
+        LWN.K[i],
+      );
+  LWN.t = +q[0] || lwNow();
+}
+function lwSave() {
+  if (!LWN.h) return;
+  let s = '';
+  for (let b = 0; b < 55; b++)
+    for (let a = 0; a < 80; a++) s += String.fromCharCode(48 + clamp(Math.round(LWN.h[min(108, b * 2) * LWN.nx + a * 2] / 0.0075), 0, 74));
+  G.lwn = Math.round(LWN.t) + '|' + s;
+}
+// rast: logistická krivka, za deň z 5 cm asi na 8, za týždeň po kolená
+function lwGrow() {
+  const now = lwNow();
+  if (LWN.t === null || now < LWN.t - 5) LWN.t = now;
+  const d = min(12, (now - LWN.t) / 1440);
+  if (d < 0.004) return;
+  LWN.t = now;
+  for (let i = 0; i < LWN.h.length; i++) {
+    const K = LWN.K[i];
+    if (!K) continue;
+    const h = max(LWN.h[i], 0.02);
+    LWN.h[i] = K / (1 + (K / h - 1) * Math.exp(-LWN.r[i] * d));
+    LWN.c[i] *= Math.exp(-d * 0.9);
+    LWN.lx[i] *= Math.exp(-d * 1.2);
+    LWN.ly[i] *= Math.exp(-d * 1.2);
+  }
+  LWN.up = 1;
+}
+function lwTall() {
+  lwData();
+  for (let i = 0; i < LWN.h.length; i++) {
+    LWN.h[i] = LWN.K[i] * (0.86 + 0.14 * lwN(i * 0.13, i * 0.07));
+    LWN.c[i] = LWN.bx[i] = LWN.by[i] = LWN.lx[i] = LWN.ly[i] = 0;
+  }
+  LWN.t = lwNow();
+  LWN.up = 1;
+}
+const lwEach = (x, y, r, f) => {
+  const a0 = max(0, Math.floor((x - r - LWN.x0) / LWN.s)),
+    a1 = min(LWN.nx - 1, Math.floor((x + r - LWN.x0) / LWN.s)),
+    b0 = max(0, Math.floor((y - r - LWN.y0) / LWN.s)),
+    b1 = min(LWN.ny - 1, Math.floor((y + r - LWN.y0) / LWN.s));
+  for (let b = b0; b <= b1; b++)
+    for (let a = a0; a <= a1; a++) {
+      const i = b * LWN.nx + a,
+        dx = LWN.x0 + (a + 0.5) * LWN.s - x,
+        dy = LWN.y0 + (b + 0.5) * LWN.s - y,
+        d = hypot(dx, dy);
+      if (LWN.K[i] && d < r) f(i, d, dx, dy);
+    }
+};
+// pokosí kruh, vráti objem trávy v litroch voľnej trávy
+function lwCut(x, y, yaw, r = 0.43, hc = 0.05) {
+  if (!LWN.h) return 0;
+  let v = 0;
+  const fx = sin(yaw),
+    fy = -cos(yaw);
+  lwEach(x, y, r, (i) => {
+    const d = LWN.h[i] - hc;
+    if (d > 0.012) {
+      v += d;
+      LWN.h[i] = hc + 0.008 * Math.random();
+      LWN.c[i] = 1;
+    }
+    // steblá ostanú naklonené v smere kosenia, preto vidno pásy
+    LWN.lx[i] = fx * 0.55;
+    LWN.ly[i] = fy * 0.55;
+    LWN.bx[i] = LWN.lx[i];
+    LWN.by[i] = LWN.ly[i];
+    LWN.c[i] = max(LWN.c[i], 0.6);
+  });
+  if (v) LWN.up = 1;
+  return v * LWN.s * LWN.s * 1000;
+}
+// telo odtlačí steblá od seba a v smere chôdze
+function lwPress(x, y, r, vx, vy, k = 1) {
+  if (!LWN.h) return;
+  lwEach(x, y, r, (i, d, dx, dy) => {
+    const q = k * (1 - (d / r) ** 2),
+      n = max(d, 0.03),
+      tx = (dx / n) * 0.6 + vx * 0.7,
+      ty = (dy / n) * 0.6 + vy * 0.7;
+    LWN.bx[i] = lerp(LWN.bx[i], clamp(tx, -1, 1), q);
+    LWN.by[i] = lerp(LWN.by[i], clamp(ty, -1, 1), q);
+  });
+  LWN.mv = 4;
+}
+function lwBuild() {
+  lwData();
+  const few = LITE || +store('mr_ql') >= 2,
+    n = LWN.nx * LWN.ny,
+    D = (LWN.d = new Uint8Array(n * 4)),
+    X = (LWN.tx = new THREE.DataTexture(D, LWN.nx, LWN.ny, THREE.RGBAFormat));
+  X.magFilter = X.minFilter = THREE.LinearFilter;
+  X.needsUpdate = true;
+  // trs: steblo má 5 bodov (dva pri zemi, dva v strede, špička)
+  const B = few ? 6 : 7,
+    P = [],
+    A = [],
+    I = [];
+  for (let i = 0; i < B; i++) {
+    const a = i * 2.39996,
+      r = 0.075 * Math.sqrt((i + 0.3) / B),
+      o = i * 5,
+      y = a * 1.7;
+    for (const [s, t] of [
+      [-1, 0],
+      [1, 0],
+      [-1, 0.55],
+      [1, 0.55],
+      [0, 1],
+    ]) {
+      P.push(cos(a) * r, sin(a) * r, t);
+      A.push(s, y, 0.66 + (0.34 * ((i * 5) % 7)) / 6, (i * 3) % 7);
+    }
+    I.push(o, o + 1, o + 3, o, o + 3, o + 2, o + 2, o + 3, o + 4);
+  }
+  defs.lwn = { color: 0xffffff, roughness: 0.95, side: 2, wrap: [0.45, 0.5, 0.3], cards: 1 };
+  const m = cloneM(mat('lwn'));
+  m.envMap = envs[9];
+  m.envRef = EVN[9] || m.envRef;
+  m.sunRef = { value: 0.62 };
+  m.envMapIntensity = 0.8;
+  const f0 = m.onBeforeCompile,
+    k0 = m.customProgramCacheKey;
+  LWN.U = { uL: { value: X }, uT: { value: 0 }, uC: { value: new THREE.Vector3() }, uW: { value: few ? 1.5 : 1 }, uG: { value: 1 } };
+  m.onBeforeCompile = function (s) {
+    f0.call(this, s);
+    Object.assign(s.uniforms, LWN.U);
+    s.vertexShader =
+      `uniform sampler2D uL; uniform float uT; uniform float uW; uniform float uG; uniform vec3 uC; attribute vec4 aB; attribute vec4 iP; varying vec4 vGr;\n` +
+      s.vertexShader
+        .replace(
+          '#include <beginnormal_vertex>',
+          `float gc = cos(iP.w * 6.28), gs = sin(iP.w * 6.28);
+  vec2 gw = iP.xy + mat2(gc, gs, -gs, gc) * position.xy * uW;
+  vec4 gL = texture2D(uL, (gw - vec2(${LWN.x0}., ${LWN.y0}.)) / vec2(${(LWN.nx * LWN.s).toFixed(1)}, ${(LWN.ny * LWN.s).toFixed(1)}));
+  float gh = gL.r * ${LWN.HM}, gt = position.z, gq = fract(iP.w * 7.3 + aB.w * .137);
+  gh *= mix(.93 + .07 * gq, aB.z * (.82 + .36 * iP.z), smoothstep(.055, .16, gh));
+  gh *= step(.012, gL.r);
+  vec2 gb = (gL.gb - .50196) * 2.;
+  float ga = aB.y + iP.w * 6.28;
+  vec2 gd = vec2(cos(ga), sin(ga)), gp = vec2(-gd.y, gd.x);
+  float gv = sin(uT * 1.5 + dot(gw, vec2(.9, .55))) * .55 + sin(uT * 2.7 + gw.x * 2.1 - gw.y * 1.3 + gq * 2.) * .3 + .25;
+  vec2 gB = gb * (1.15 - .3 * gq) + (gd * (.22 + .3 * gq) + vec2(.24, .17) * gv) * smoothstep(.03, .30, gh) * (1. - .6 * min(1., length(gb)));
+  float gk = min(1.25, length(gB));
+  vec2 gx = gB * gh * gt * (.35 + .65 * gt);
+  float gz = gh * gt * sqrt(max(.05, 1. - .62 * gk * gk * gt));
+  float gD = length(uC.xy - gw);
+  float gWd = (.0042 + .0026 * gq + .0009 * min(gD, 9.)) * uW * mix(1., .72, step(.5, gt)) * mix(2.1, 1., smoothstep(.05, .14, gh));
+  vec3 objectNormal = normalize(vec3(gB * -.35 + gp * aB.x * .45, 1.));
+  vec2 gvw = normalize(gw - uC.xy);
+  vGr = vec4(gt, gq * .6 + iP.z * .4, gL.a, dot(gb, gvw));
+  vGr.w *= smoothstep(.16, .07, gh);`,
+        )
+        .replace('#include <begin_vertex>', `vec3 transformed = vec3(gw + gx + gp * aB.x * gWd, ${LWN.z.toFixed(2)} + gz);`);
+    s.fragmentShader =
+      'varying vec4 vGr;\n' +
+      s.fragmentShader.replace(
+        '#include <map_fragment>',
+        `#include <map_fragment>
+  { vec3 r_ = vec3(.016, .034, .008), t_ = mix(vec3(.120, .215, .034), vec3(.235, .300, .070), vGr.y * vGr.y);
+    t_ = mix(t_, vec3(.215, .330, .070), vGr.z * .7);
+    float q_ = mix(vGr.x, .62 + .38 * vGr.x, vGr.z);
+    diffuseColor.rgb = mix(r_, t_, pow(q_, .85)) * (1. + .55 * clamp(vGr.w * 1.9, -1., 1.)); }`,
+      );
+  };
+  m.customProgramCacheKey = () => k0() + 'lwn';
+  // kusy 4 × 3 kvôli orezaniu mimo záberu
+  const bins = Array.from({ length: 12 }, () => []),
+    sk = few ? 2.6 : 1.16;
+  for (let b = 0; b < LWN.ny / sk; b++)
+    for (let a = 0; a < LWN.nx / sk; a++) {
+      const x = LWN.x0 + (a + 0.5 + 0.9 * (Math.random() - 0.5)) * LWN.s * sk,
+        y = LWN.y0 + (b + 0.5 + 0.9 * (Math.random() - 0.5)) * LWN.s * sk,
+        i = lwI(x, y);
+      if (i < 0 || !LWN.K[i]) continue;
+      bins[min(2, Math.floor((y - LWN.y0) / 3.64)) * 4 + min(3, Math.floor((x - LWN.x0) / 4))].push(x, y, Math.random(), Math.random());
+    }
+  const g = (LWN.g = new THREE.Group());
+  for (const q of bins) {
+    if (!q.length) continue;
+    const e = new THREE.InstancedBufferGeometry();
+    e.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+    e.setAttribute(
+      'normal',
+      new THREE.Float32BufferAttribute(
+        new Float32Array(P.length).map((_, i) => +(i % 3 === 2)),
+        3,
+      ),
+    );
+    e.setAttribute('aB', new THREE.Float32BufferAttribute(A, 4));
+    e.setAttribute('iP', new THREE.InstancedBufferAttribute(new Float32Array(q), 4));
+    e.setIndex(I);
+    e.instanceCount = q.length / 4;
+    let x = 0,
+      y = 0;
+    for (let i = 0; i < q.length; i += 4) ((x += q[i]), (y += q[i + 1]));
+    e.boundingSphere = new THREE.Sphere(new THREE.Vector3((x * 4) / q.length, (y * 4) / q.length, LWN.z + 0.2), 3.3);
+    const o = new THREE.Mesh(e, m);
+    o.receiveShadow = true;
+    o.onBeforeRender = (r, s_, cam) => o.worldToLocal(LWN.U.uC.value.setFromMatrixPosition(cam.matrixWorld));
+    g.add(o);
+  }
+  W.add(g);
+  // staré trsy už netreba
+  HM.tufts.geometry.setDrawRange(0, 0);
+  LWN.up = 1;
+  LWN.on = 1;
+}
+// drží sa viditeľnosti záhrady; volá sa každú snímku
+function lwTick() {
+  if (Q.has('oldlawn') || !HM.gard || !HM.tufts) return;
+  const v = HM.gard.visible && (HM.tufts.visible || C14.mo);
+  if (LWN.g) LWN.g.visible = v;
+  if (!v) return;
+  if (!LWN.on) lwBuild();
+  const now = performance.now() / 1000,
+    dt = min(0.1, now - (LWN.now || now));
+  LWN.now = now;
+  LWN.U.uT.value = (G.time || 0) % 1000;
+  if ((LWN.gt = (LWN.gt || 0) - dt) < 0) {
+    LWN.gt = 2;
+    if (!C14.mo) lwGrow();
+    if (--LWN.sv < 0) {
+      LWN.sv = 6;
+      lwSave();
+    }
+  }
+  // kto chodí po tráve
+  LWN.P ||= {};
+  for (const [k, T, on] of [
+    ['b', TR, 1],
+    ['d', DAD.T, !!DAD.job],
+    ['m', MUM.T, !!MUM.job],
+  ]) {
+    if (!T || !on || T.y > -17 || T.y < -28.2 || abs(T.x) > 8.1) continue;
+    const q = (LWN.P[k] ||= [T.x, T.y]),
+      d = hypot(T.x - q[0], T.y - q[1]);
+    if (d > 0.02 || !LWN.P[k + 1]) {
+      const c = d > 0.02 && d < 1 ? [(T.x - q[0]) / d, (T.y - q[1]) / d] : [0, 0];
+      lwPress(T.x, T.y, k === 'b' ? 0.2 : 0.25, c[0], c[1], 0.8);
+      LWN.P[k] = [T.x, T.y];
+      LWN.P[k + 1] = 1;
+    }
+  }
+  if (LWN.mv > 0 && (LWN.tk += dt) > 0.05) {
+    // steblá sa pružne vracajú, vysoké pomalšie
+    const t = LWN.tk;
+    LWN.tk = 0;
+    LWN.mv -= t;
+    for (let i = 0; i < LWN.h.length; i++) {
+      const dx = LWN.lx[i] - LWN.bx[i],
+        dy = LWN.ly[i] - LWN.by[i];
+      if (dx * dx + dy * dy < 1e-4) continue;
+      const k = 1 - Math.exp(-t / (1.1 + 7 * LWN.h[i]));
+      LWN.bx[i] += dx * k;
+      LWN.by[i] += dy * k;
+    }
+    LWN.up = 1;
+  }
+  if (LWN.up) {
+    LWN.up = 0;
+    const D = LWN.d;
+    for (let i = 0, j = 0; i < LWN.h.length; i++, j += 4) {
+      D[j] = min(255, (LWN.h[i] / LWN.HM) * 255);
+      D[j + 1] = 128 + 127 * clamp(LWN.bx[i], -1, 1);
+      D[j + 2] = 128 + 127 * clamp(LWN.by[i], -1, 1);
+      D[j + 3] = 255 * LWN.c[i];
+    }
+    LWN.tx.needsUpdate = true;
+  }
+}
+// jama alebo iná diera v tráve
+function lwHole(x, y, a, b) {
+  LWN.hole.push([x, y, a, b]);
+  if (!LWN.h) return;
+  lwEach(x, y, max(a, b), (i, d, dx, dy) => {
+    if (hypot(dx / a, dy / b) < 1) LWN.h[i] = LWN.K[i] = 0;
+  });
+  LWN.up = 1;
+}
+// odrezky trávy vo vzduchu
+function lwBits(x, y, z, n, yaw) {
+  let o = LWN.bt;
+  if (!o) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute([-0.004, 0, 0, 0.004, 0, 0, 0, 0.055, 0.008], 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 0, 0, 1], 3));
+    o = LWN.bt = new THREE.InstancedMesh(g, m12({ color: 0x7fa83a, roughness: 1, side: 2 }, 11), 420);
+    o.frustumCulled = false;
+    o.L = [];
+    o.i = 0;
+    o.count = 0;
+    W.add(o);
+  }
+  for (let k = 0; k < n; k++) {
+    const a = yaw + PI / 2 + 1.5 * (Math.random() - 0.5) + (Math.random() < 0.35 ? PI : 0),
+      v = 0.8 + 1.9 * Math.random();
+    o.L[o.i] = {
+      p: [x + 0.3 * sin(a), y - 0.3 * cos(a), z + 0.06],
+      v: [sin(a) * v, -cos(a) * v, 0.9 + 1.7 * Math.random()],
+      r: Math.random() * 9,
+      w: 6 + 12 * Math.random(),
+      t: 0,
+    };
+    o.i = (o.i + 1) % 420;
+  }
+  o.count = o.L.length;
+}
+const lwM = new THREE.Matrix4(),
+  lwE = new THREE.Euler(),
+  lwQ = new THREE.Quaternion(),
+  lwV = new THREE.Vector3(),
+  lwS = new THREE.Vector3();
+function lwBitT(dt) {
+  const o = LWN.bt;
+  if (!o) return;
+  for (let i = 0; i < o.L.length; i++) {
+    const b = o.L[i];
+    b.t += dt;
+    if (b.p[2] > LWN.z + 0.05 || b.v[2] > 0) {
+      b.v[2] -= 5.5 * dt;
+      for (let k = 0; k < 3; k++) {
+        b.v[k] *= 1 - 1.6 * dt;
+        b.p[k] += b.v[k] * dt;
+      }
+      b.r += b.w * dt;
+    }
+    lwM.compose(lwV.set(...b.p), lwQ.setFromEuler(lwE.set(b.r, b.r * 0.7, b.w)), lwS.setScalar(clamp((6 - b.t) / 1.5)));
+    o.setMatrixAt(i, lwM);
+  }
+  o.instanceMatrix.needsUpdate = true;
+}
+let lwAv = [-99, 0];
+const DRK14 = () => G.clk > 1200 || G.clk < 420,
+  lwAvg = () => {
+    const t = performance.now() / 1000;
+    if (t - lwAv[0] > 2) {
+      let a = 0,
+        n = 0;
+      for (let i = 0; i < LWN.h.length; i += 7) if (LWN.K[i]) ((a += LWN.h[i]), n++);
+      lwAv = [t, a / n];
+    }
+    return lwAv[1];
+  };
+//LAWN-E
 // ---- doma: otčim a kosačka
 const DA14 = [2.6, -20.4],
   FC14D = [
@@ -91562,39 +91983,9 @@ const DA14 = [2.6, -20.4],
       },
     },
   ],
-  LW14 = { x0: -2.8, x1: 4.8, y0: -27.1, y1: -18.4, s: 0.3 },
-  LN14 = [Math.round((LW14.x1 - LW14.x0) / LW14.s), Math.round((LW14.y1 - LW14.y0) / LW14.s)],
   BN14 = [6.5, -19.6];
 function lawn14() {
-  if (C14.lw) return C14.lw;
-  const n = LN14[0] * LN14[1],
-    // trs trávy zo siedmich stebiel
-    P = [],
-    N_ = [];
-  for (let i = 0; i < 9; i++) {
-    const a = i * 2.4,
-      r = 0.02 + 0.115 * Math.sqrt(i / 9),
-      x = cos(a) * r,
-      y = sin(a) * r,
-      h = 0.15 + 0.07 * ((i * 7) % 5) * 0.25,
-      w = 0.009,
-      b = a + 1.2,
-      lx = 0.04 * cos(a * 1.7),
-      ly = 0.04 * sin(a * 1.7);
-    P.push(x - cos(b) * w, y - sin(b) * w, 0, x + cos(b) * w, y + sin(b) * w, 0, x + lx, y + ly, h);
-    for (let k = 0; k < 3; k++) N_.push(0.25 * cos(a), 0.25 * sin(a), 0.93);
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
-  g.setAttribute('normal', new THREE.Float32BufferAttribute(N_, 3));
-  const m = m12({ color: 0xffffff, roughness: 0.9, side: 2 }, 11),
-    o = (C14.lw = new THREE.InstancedMesh(g, m, n * 2)),
-    c = new THREE.Color();
-  for (let i = 0; i < n * 2; i++) o.setColorAt(i, c.setHSL(0.23 + 0.03 * sin(i * 1.7), 0.55, 0.27 + 0.07 * sin(i * 5.3)));
-  o.frustumCulled = false;
-  o.receiveShadow = true;
-  o.visible = false;
-  W.add(o);
+  if (C14.bn) return;
   // zelený kôš na trávu
   const b = (C14.bn = new THREE.Group()),
     gr = m12({ color: 0x2f5f35, roughness: 0.55 }, 11),
@@ -91614,7 +92005,6 @@ function lawn14() {
   C14.mb.removeFromParent();
   C14.mb.visible = false;
   W.add(C14.mb);
-  return o;
 }
 function c14Home() {
   if (FW.on) mkOff();
@@ -91637,6 +92027,9 @@ function c14Home() {
   MOW.x = 1.0;
   MOW.y = -20.6;
   MOW.yaw = 0;
+  // film už ukáže vysokú trávu
+  C14.tl = 1;
+  lwTall();
   film(FC14D, () => {
     C4.bz = 0;
     c6Hide();
@@ -91644,54 +92037,172 @@ function c14Home() {
     c14Mow();
   });
 }
-async function c14Mow() {
+//MOW-A
+// ---- kosenie: motor má otáčky a záťaž podľa výšky trávy, kôš sa plní objemom, v tráve sú mince a ježko
+const MWC = [
+  [-6.2, -21.4],
+  [-1.9, -26.2],
+  [6.6, -23.3],
+  [0.4, -18.3],
+  [3.9, -26.6],
+  [-6.4, -18.6],
+  [-2.2, -21.1],
+];
+function mwSol() {
+  // prekážky v záhrade: pne, dom na strome, kríky, kôlňa, kôš
+  if (!WS) refreshWalls();
+  return [
+    ...WS.filter((b) => b[5] === 1 && b[1] < -17.5 && b[3] > -28.2 && b[0] < 8.1 && b[2] > -8.1 && b[2] - b[0] < 9).map((b) =>
+      b.slice(0, 4),
+    ),
+    [BN14[0] - 0.3, BN14[1] - 0.3, BN14[0] + 0.3, BN14[1] + 0.3],
+  ];
+}
+// vytlačí kruh z prekážok a plota, vráti posun
+function mwPush(S, x, y, r) {
+  const x0 = x,
+    y0 = y;
+  for (let k = 0; k < 2; k++) {
+    for (const b of S) {
+      const cx = clamp(x, b[0], b[2]),
+        cy = clamp(y, b[1], b[3]),
+        dx = x - cx,
+        dy = y - cy,
+        d = hypot(dx, dy);
+      if (d >= r) continue;
+      if (d > 1e-4) ((x = cx + (dx / d) * r), (y = cy + (dy / d) * r));
+      else {
+        const q = [x - b[0], b[2] - x, y - b[1], b[3] - y],
+          i = q.indexOf(min(...q));
+        if (i === 0) x = b[0] - r;
+        else if (i === 1) x = b[2] + r;
+        else if (i === 2) y = b[1] - r;
+        else y = b[3] + r;
+      }
+    }
+    x = clamp(x, -7.92 + r, 7.92 - r);
+    y = clamp(y, -27.95 + r, -17.45 - r);
+  }
+  return [x - x0, y - y0];
+}
+function mwHog() {
+  // ježko: telo z bodlín, ňufák, labky
+  const g = new THREE.Group(),
+    br = m12({ color: 0x4a3626, roughness: 1 }, 11),
+    sk = m12({ color: 0xb08a62, roughness: 0.9 }, 11),
+    bk = m12({ color: 0x0e0b0a, roughness: 0.3 }, 11),
+    sp = new THREE.InstancedMesh(
+      new THREE.ConeGeometry(0.0045, 0.05, 4).translate(0, 0.02, 0),
+      m12({ color: 0x8d7452, roughness: 0.9 }, 11),
+      260,
+    ),
+    M = new THREE.Matrix4(),
+    U = new THREE.Vector3(0, 1, 0);
+  a12(g, new THREE.SphereGeometry(0.1, 20, 14).scale(0.82, 1.15, 0.78), br, 0, 0.01, 0.085);
+  a12(g, new THREE.SphereGeometry(0.06, 16, 12).scale(0.8, 1.1, 0.75), sk, 0, -0.1, 0.066);
+  a12(g, new THREE.ConeGeometry(0.03, 0.07, 12).rotateX(PI), sk, 0, -0.165, 0.058);
+  a12(g, new THREE.SphereGeometry(0.0105, 10, 8), bk, 0, -0.2, 0.06);
+  for (const s of [-1, 1]) {
+    a12(g, new THREE.SphereGeometry(0.0085, 10, 8), bk, s * 0.027, -0.145, 0.083);
+    a12(g, new THREE.SphereGeometry(0.017, 10, 8).scale(1, 0.5, 1), sk, s * 0.042, -0.085, 0.108);
+    for (const y of [-0.06, 0.07]) a12(g, new THREE.SphereGeometry(0.02, 8, 6).scale(1, 1.4, 0.6), sk, s * 0.05, y, 0.012);
+  }
+  for (let i = 0; i < 260; i++) {
+    const a = i * 2.39996,
+      c = 1 - (i / 260) * 1.02,
+      r = Math.sqrt(max(0, 1 - c * c)),
+      n = new THREE.Vector3(cos(a) * r, sin(a) * r, c),
+      p = new THREE.Vector3(n.x * 0.082, n.y * 0.115 + 0.018, n.z * 0.078 + 0.085);
+    if (n.y < -0.72) n.set(0, 0.5, 1);
+    n.y += 0.55;
+    M.compose(p, new THREE.Quaternion().setFromUnitVectors(U, n.normalize()), new THREE.Vector3(1, 1, 1));
+    sp.setMatrixAt(i, M);
+  }
+  sp.castShadow = true;
+  g.add(sp);
+  W.add(g);
+  return g;
+}
+function mwHud(on) {
+  let e = $('mwh');
+  if (!e) {
+    e = document.createElement('div');
+    e.id = 'mwh';
+    e.style.cssText =
+      'position:absolute;left:20px;bottom:20px;width:190px;color:#f2f1ec;font:600 15px "Barlow Condensed",sans-serif;background:rgba(13,15,19,.78);border-radius:6px;padding:10px 12px;pointer-events:none';
+    e.innerHTML =
+      '<div style="display:flex;justify-content:space-between"><span>Engine</span><span id="mwr"></span></div><div style="height:6px;background:#3a3f47;border-radius:3px;margin:5px 0 9px;overflow:hidden"><i id="mwb" style="display:block;height:100%"></i></div><div style="display:flex;justify-content:space-between"><span>Straight lines</span><b id="mwl">0</b></div><div style="display:flex;justify-content:space-between"><span>Coins found</span><b id="mwc">0 / 7</b></div>';
+    $('hud').appendChild(e);
+  }
+  e.hidden = !on;
+  $('say').style.bottom = on ? '190px' : '';
+}
+async function c14Mow(fr) {
+  const free_ = fr === 1;
   if (C4.bz) return;
   C4.bz = 1;
   await loadC1();
   await c4Clp();
   ceDom();
   c12Dom();
-  if (G.c4 !== 117) return void (C4.bz = 0);
-  const L = lawn14(),
-    n = LN14[0] * LN14[1],
-    cut = new Uint8Array(n),
-    M_ = new THREE.Matrix4(),
-    q = new THREE.Quaternion(),
+  if (!free_ && G.c4 !== 117) return void (C4.bz = 0);
+  lawn14();
+  if (!LWN.on) lwBuild();
+  if (!free_ && !C14.tl) {
+    C14.tl = 1;
+    lwTall();
+  }
+  const S = mwSol(),
+    gl = [],
     zc = (x, y) => floorZ(x, y),
-    set = (i, k) => {
-      const a = i % LN14[0],
-        b = (i / LN14[0]) | 0;
-      for (let j = 0; j < 2; j++) {
-        const r = i * 2 + j,
-          x = LW14.x0 + (a + 0.5 + 0.3 * sin(r * 12.7)) * LW14.s,
-          y = LW14.y0 + (b + 0.5 + 0.3 * sin(r * 7.3 + 2)) * LW14.s;
-        q.setFromAxisAngle(Z, r * 1.3);
-        M_.compose(new THREE.Vector3(x, y, zc(x, y)), q, new THREE.Vector3(1, 1, k ? 0.12 : 1 + 0.3 * sin(r * 3.1)));
-        L.setMatrixAt(r, M_);
-      }
-    },
-    w = { t: 0, v: 0, c: 0, bag: 0, em: 0, on: 0, s: 0, pr: 0 },
-    H = [1.0, -20.4, 0, 'c_push'],
-    T_ = { x: 1.0, y: -20.4, yaw: 0 };
-  for (let i = 0; i < n; i++) set(i, 0);
-  L.instanceMatrix.needsUpdate = true;
-  L.visible = C14.bn.visible = C14.mb.visible = true;
+    w = { t: 0, v: 0, bag: 0, em: 0, on: 0, om: 0, s: 0, pl: 0, st: 0, ln: 0, lt: 0, yw: 0, co: 0, tm: 0, ch: 0 },
+    T_ = { x: MOW.x - sin(MOW.yaw) * 1.32, y: MOW.y + cos(MOW.yaw) * 1.32, yaw: MOW.yaw },
+    H = [T_.x, T_.y, T_.yaw, 'idle'],
+    CO = [],
+    HG = { st: 0, x: -2.6, y: -25.2, yaw: 2, t: 0 };
+  for (let i = 0; i < LWN.h.length; i++) {
+    if (LWN.K[i] < 0.05) continue;
+    const x = LWN.x0 + ((i % LWN.nx) + 0.5) * LWN.s,
+      y = LWN.y0 + (((i / LWN.nx) | 0) + 0.5) * LWN.s,
+      q = mwPush(S, x, y, 0.36);
+    if (abs(q[0]) + abs(q[1]) < 0.001) gl.push(i);
+  }
+  const todo = () => gl.reduce((a, i) => a + (LWN.h[i] > 0.075 ? 1 : 0), 0),
+    n0 = max(1, todo());
+  C14.bn.visible = C14.mb.visible = true;
   C14.bg.visible = false;
-  Object.assign(MOW, { x: 1.0, y: -21.72, yaw: 0 });
+  C14.hg ||= mwHog();
+  C14.hg.visible = !free_ || Math.random() < 0.5;
+  C14.cg ||= MWC.map(() => {
+    const o = a12(
+      W,
+      new THREE.CylinderGeometry(0.045, 0.045, 0.009, 24).rotateX(PI / 2),
+      m12({ color: 0xe2b23c, roughness: 0.28, metalness: 1 }, 11),
+    );
+    o.visible = false;
+    return o;
+  });
+  for (let i = 0; i < 7; i++) CO.push({ x: MWC[i][0], y: MWC[i][1], st: free_ && i > 2 ? 3 : 0, t: 0 });
   C14.w = w;
   C14.T = T_;
   C14.mo = 1;
   mn13(1);
+  mwHud(1);
+  let cy = T_.yaw;
   const cm = () => {
-    const f = [sin(T_.yaw), -cos(T_.yaw)],
+    const f = [sin(cy), -cos(cy)],
       z = zc(T_.x, T_.y);
     xyW(
-      [clamp(T_.x - f[0] * 2.7, -7.4, 7.6), clamp(T_.y - f[1] * 2.7, -27.6, -17.5), z + 3.0],
-      [T_.x + f[0] * 1.6, T_.y + f[1] * 1.6, z],
-      62,
+      [clamp(T_.x - f[0] * 2.5, -7.6, 7.7), clamp(T_.y - f[1] * 2.5, -27.7, -17.4), z + 2.25],
+      [T_.x + f[0] * 1.9, T_.y + f[1] * 1.9, z + 0.1],
+      64,
       0.4,
     );
     return null;
+  };
+  const note = (t) => {
+    w.nt = t;
+    w.ntt = 2.2;
   };
   await ceS(async () => {
     $('fade').classList.remove('on');
@@ -91703,39 +92214,62 @@ async function c14Mow() {
             ['Push', 'a'],
             ['▶', 'r'],
           ]
-        : [['W push · A and D turn · S back', 'x']],
+        : [['W push · A and D turn · S back · E pull the cord', 'e']],
       noise: 1,
       h: H,
       cam: cm,
       tick(dt) {
         w.t += dt;
-        const fw = K13.KeyW || K13.ArrowUp || (mobile && CE.k.a) ? 1 : K13.KeyS || K13.ArrowDown ? -0.6 : 0,
+        const key = K13.KeyE || K13.Space || CE.k.e || (mobile && !w.on && CE.k.a) ? 1 : 0,
+          pull = key && !w.ek;
+        w.ek = key;
+        const fw = K13.KeyW || K13.ArrowUp || (mobile && w.on && CE.k.a) ? 1 : K13.KeyS || K13.ArrowDown ? -0.6 : 0,
           tn = (K13.KeyD || K13.ArrowRight || CE.k.r ? 1 : 0) - (K13.KeyA || K13.ArrowLeft || CE.k.l ? 1 : 0),
-          full = w.bag >= 1,
-          p = w.c / n;
-        w.v = lerp(w.v, fw * 1.75, 1 - exp(-dt * 6));
-        T_.yaw -= tn * dt * 1.9;
-        const x0 = T_.x,
-          y0 = T_.y;
-        T_.x += sin(T_.yaw) * w.v * dt;
-        T_.y -= cos(T_.yaw) * w.v * dt;
-        // kosačka nesmie do plota, kôlne ani domu
+          full = w.bag >= 1;
+        // štartovanie šnúrou
+        if (!w.on && pull && w.t - (w.lp || -1) > 0.35) {
+          w.lp = w.t;
+          w.pl++;
+          w.om = 0.25 + 0.12 * w.pl;
+          G.jolt = 0.25;
+          snd.noise(0.28, 520 + 90 * w.pl, 0.34, 1, 0, 0.1);
+          snd.tone(46 + 9 * w.pl, 0.06, 0.3, 0.1, 'sawtooth', 40);
+          if (w.pl >= 3) {
+            w.on = 1;
+            w.pl = 0;
+            w.om = 0.7;
+            snd.noise(0.6, 190, 0.35, 0.7, 0, 0.1);
+          }
+        }
+        if (!w.on) w.om = max(0, w.om - dt * 0.9);
+        // ježko v ceste: kosačka pred ním sama zastane
         const mx = () => T_.x + sin(T_.yaw) * 1.32,
           my = () => T_.y - cos(T_.yaw) * 1.32,
-          bad = () => {
-            const a = mx(),
-              b = my(),
-              o = (x, y) => x < -3.15 || x > 7.4 || y < -27.45 || y > -18.0 || (x > 4.95 && y < -24.8);
-            return o(a, b) || o(T_.x, min(-18.0, T_.y)) || T_.y > -17.35;
-          };
-        if (bad()) {
-          const ny = T_.y;
-          T_.y = y0;
-          if (bad()) {
-            T_.x = x0;
-            T_.y = ny;
-            if (bad()) ((T_.y = y0), (T_.yaw += tn * dt * 1.9));
-          }
+          hd = C14.hg.visible && HG.st < 2 ? hypot(mx() - HG.x, my() - HG.y) : 9,
+          stop = hd < 1.25;
+        if (stop && !HG.st) {
+          HG.st = 1;
+          HG.t = 0;
+          kid('Hey, little guy. Off you go, before my stepfather sees you.');
+          if (!free_) resp(2, 'hedgehog saved');
+        }
+        // rýchlosť: otáčky, váha koša; bez motora ide kosačka ťažko
+        const top = (w.on ? 0.6 + 1.35 * w.om : 0.75) * (1 - 0.22 * w.bag);
+        w.v = lerp(w.v, stop && fw > 0 ? 0 : fw * top, 1 - exp(-dt * (4.5 - 1.6 * w.bag)));
+        if (stop && w.v > 0) w.v = 0;
+        w.yw = lerp(w.yw, tn * (1.9 - 0.5 * w.bag), 1 - exp(-dt * 9));
+        T_.yaw -= w.yw * dt;
+        cy += angD(cy, T_.yaw) * (1 - exp(-dt * 4.5));
+        T_.x += sin(T_.yaw) * w.v * dt;
+        T_.y -= cos(T_.yaw) * w.v * dt;
+        for (const [a, b, r] of [
+          [mx(), my(), 0.4],
+          [T_.x, T_.y, 0.2],
+        ]) {
+          const q = mwPush(S, a, b, r);
+          T_.x += q[0];
+          T_.y += q[1];
+          if (abs(q[0]) + abs(q[1]) > 0.01) w.lt = 0;
         }
         MOW.x = mx();
         MOW.y = my();
@@ -91743,88 +92277,192 @@ async function c14Mow() {
         H[0] = T_.x;
         H[1] = T_.y;
         H[2] = T_.yaw;
-        H[3] = abs(w.v) > 0.15 ? 'c_push' : 'idle';
-        // motor
-        if ((w.s -= dt) < 0) {
-          w.s = 0.22;
-          snd.noise(0.3, full ? 150 : 210, 0.2, 0.8, 0, 0.12);
-          snd.tone((full ? 58 : 74) + 5 * Math.random(), 0, 0.27, 0.05, 'sawtooth', 66);
-        }
-        // kosenie pod kosačkou
-        if (!full) {
-          let ch = 0;
-          const r = 0.4,
-            a0 = Math.floor((MOW.x - r - LW14.x0) / LW14.s),
-            a1 = Math.floor((MOW.x + r - LW14.x0) / LW14.s),
-            b0 = Math.floor((MOW.y - r - LW14.y0) / LW14.s),
-            b1 = Math.floor((MOW.y + r - LW14.y0) / LW14.s);
-          for (let b = max(0, b0); b <= min(LN14[1] - 1, b1); b++)
-            for (let a = max(0, a0); a <= min(LN14[0] - 1, a1); a++) {
-              const i = b * LN14[0] + a;
-              if (cut[i] || hypot(LW14.x0 + (a + 0.5) * LW14.s - MOW.x, LW14.y0 + (b + 0.5) * LW14.s - MOW.y) > r) continue;
-              cut[i] = 1;
-              set(i, 1);
-              w.c++;
-              ch++;
-            }
-          if (ch) {
-            w.bag = min(1, w.bag + ch / (n * 0.49));
-            L.instanceMatrix.needsUpdate = true;
-            if (Math.random() < 0.4) snd.noise(0.12, 2400, 0.1, 0.7);
-            if (w.bag >= 1) {
-              snd.tone(300, 0, 0.3, 0.12, 'square', 180);
-              kid(w.em ? 'Full again. This grass eats more than Trevor.' : 'The bag is full. Off to the bin.');
-            }
+        H[3] = abs(w.v) > 0.12 ? 'c_push' : 'idle';
+        if (abs(w.v) > 0.05) lwPress(T_.x, T_.y, 0.2, sin(T_.yaw) * sign14(w.v), -cos(T_.yaw) * sign14(w.v), 0.5);
+        // nôž
+        let vol = 0;
+        if (w.on && !full && w.om > 0.3) vol = lwCut(MOW.x, MOW.y, T_.yaw, 0.43, 0.05);
+        else if (abs(w.v) > 0.05) lwPress(MOW.x, MOW.y, 0.42, sin(T_.yaw) * sign14(w.v), -cos(T_.yaw) * sign14(w.v), 0.7);
+        w.ld = lerp(w.ld || 0, vol / max(dt, 0.008), 1 - exp(-dt * 5)); // litre za sekundu
+        if (w.on) {
+          w.om = clamp(w.om + dt * (2.3 * (1 - w.om) - (w.ld / 430) * 1.15), 0, 1);
+          w.lo = w.om < 0.42 ? (w.lo || 0) + dt : 0;
+          if (w.lo > 0.8) {
+            w.on = w.lo = 0;
+            w.pl = 0;
+            w.v *= 0.3;
+            snd.thud(0.8);
+            snd.tone(70, 0, 0.7, 0.16, 'sawtooth', 24);
+            if (!w.ch++) kid('It choked. Smaller bites, you iron cow.');
           }
         }
-        // vysypanie do koša
+        if (vol > 0) {
+          w.bag = min(1, w.bag + vol / 11500);
+          w.bf = (w.bf || 0) + vol * 0.16;
+          const k = min(14, w.bf | 0);
+          w.bf -= k;
+          if (k) lwBits(MOW.x, MOW.y, zc(MOW.x, MOW.y), k, T_.yaw);
+          if ((w.cs = (w.cs || 0) - dt) < 0) {
+            w.cs = 0.07;
+            snd.noise(0.1, 2100 + 900 * Math.random(), 0.05 + 0.1 * min(1, w.ld / 400), 0.8);
+          }
+          if (w.bag >= 1) {
+            snd.tone(300, 0, 0.3, 0.12, 'square', 180);
+            kid(w.em ? 'Full again. This grass eats more than Trevor.' : 'The bag is full. Off to the bin.');
+          }
+        }
+        lwBitT(dt);
+        // motor: tón klesá so záťažou
+        if (w.om > 0.05 && (w.s -= dt) < 0) {
+          w.s = 0.11;
+          const f = 34 + 62 * w.om + 4 * Math.random();
+          snd.tone(f, 0, 0.16, 0.05, 'sawtooth', f * 0.96);
+          snd.tone(f * 2.02, 0, 0.15, 0.018, 'square', f * 1.98);
+          snd.noise(0.15, 150 + 190 * w.om, 0.2, 0.8, 0, 0.12);
+        }
+        // rovný pás: aspoň 3,5 m bez zatáčania
+        if (abs(w.yw) > 0.3 || w.v < 0.25 || !w.on) w.lt = 0;
+        else {
+          w.lt += w.v * dt * (w.ld > 15 ? 1 : 0);
+          if (w.lt > 3.5) {
+            w.lt = -3;
+            w.ln++;
+            note('Straight line!');
+            [660, 880].forEach((f, i) => snd.tone(f, i * 0.09, 0.16, 0.07));
+          }
+        }
+        // mince vyskočia spod noža
+        CO.forEach((c, i) => {
+          const o = C14.cg[i];
+          if (c.st === 0 && lwH(c.x, c.y) < 0.075 && hypot(c.x - MOW.x, c.y - MOW.y) < 0.7) {
+            c.st = 1;
+            w.co++;
+            G.euro = Math.round((G.euro + 1) * 100) / 100;
+            [1318, 1760, 2093].forEach((f, k) => snd.tone(f, k * 0.07, 0.2, 0.08));
+            note('+1 €');
+            if (w.co === 1) kid('A coin! This lawn finally pays.');
+          }
+          o.visible = c.st === 1;
+          if (c.st === 1) {
+            c.t += dt;
+            const u = c.t / 0.9;
+            o.position.set(lerp(c.x, T_.x, u * u), lerp(c.y, T_.y, u * u), zc(c.x, c.y) + 0.1 + 3.4 * u * (1 - 0.72 * u));
+            o.rotation.set(c.t * 11, c.t * 7, 0);
+            if (u >= 1) c.st = 2;
+          }
+        });
+        // ježko odíde k plotu a rozhŕňa trávu
+        const hg = C14.hg;
+        if (hg.visible) {
+          HG.t += dt;
+          if (HG.st === 1 && HG.t > 0.9) {
+            const a = Math.atan2(-27.8 - HG.y, -3.4 - HG.x),
+              q = mwPush(
+                S.concat([[MOW.x - 0.4, MOW.y - 0.4, MOW.x + 0.4, MOW.y + 0.4]]),
+                (HG.x += cos(a) * dt * 0.85),
+                (HG.y += sin(a) * dt * 0.85),
+                0.12,
+              );
+            HG.x += q[0];
+            HG.y += q[1];
+            HG.yaw += angD(HG.yaw, a + PI / 2) * min(1, dt * 5);
+            lwPress(HG.x, HG.y, 0.16, cos(a), sin(a), 0.5);
+            if (HG.y < -27.7 || HG.t > 14) HG.st = 2;
+          }
+          if (HG.st === 2) hg.visible = false;
+          else if (HG.t < 0.1 || HG.st) lwPress(HG.x, HG.y, 0.17, 0, 0, 0.4);
+          hg.position.set(HG.x, HG.y, LWN.z + 0.008 * abs(sin(HG.t * 16)) * (HG.st === 1 && HG.t > 0.9));
+          hg.rotation.z = HG.yaw + 0.05 * sin(HG.t * 16) * (HG.st === 1);
+          hg.scale.setScalar(1.25);
+        }
+        // koľko ostáva
+        if ((w.tm -= dt) < 0) {
+          w.tm = 0.25;
+          w.p = 1 - todo() / n0;
+        }
         const db = hypot(MOW.x - BN14[0], MOW.y - BN14[1]),
-          dn = p >= 0.965;
-        if (db < 1.25 && w.bag > (dn ? 0.02 : 0.6)) {
+          dn = w.p >= 0.92;
+        if (db < 1.35 && w.bag > (dn ? 0.02 : 0.45)) {
           w.bag = 0;
           w.em++;
           C14.bg.visible = true;
-          C14.bg.position.z = 0.76 + 0.07 * w.em;
+          C14.bg.position.z = 0.74 + 0.035 * min(4, w.em);
           snd.noise(0.7, 900, 0.6, 0.6, 0, 0.1);
           snd.thud(0.7);
-          if (dn) return mEnd('ok');
+          lwBits(BN14[0], BN14[1], zc(...BN14) + 0.8, 40, T_.yaw);
         }
+        if (dn && w.bag <= 0.02) return mEnd('ok');
         C14.mb.position.set(T_.x + sin(T_.yaw) * 0.78, T_.y - cos(T_.yaw) * 0.78, zc(T_.x, T_.y));
         C14.mb.rotation.z = T_.yaw;
         C14.mb.scale.z = 0.75 + 0.35 * w.bag;
-        $('cet').textContent = full || dn ? 'Empty the bag into the green bin' : 'Mow the whole lawn';
+        w.ntt = (w.ntt || 0) - dt;
+        $('cet').textContent =
+          w.ntt > 0
+            ? w.nt
+            : !w.on
+              ? 'Pull the cord: ' + w.pl + ' / 3'
+              : full || dn
+                ? 'Empty the bag into the green bin'
+                : stop
+                  ? 'Wait for the hedgehog'
+                  : w.om < 0.52
+                    ? 'Too much grass! Slow down'
+                    : 'Mow the whole lawn · ' + Math.round(min(1, w.p / 0.92) * 100) + ' %';
         if ($('cen').firstChild.nodeType === 3) $('cen').firstChild.data = 'Bag ';
         ($('cen').querySelector('i,b,u') || $('cen').firstElementChild).style.width = w.bag * 100 + '%';
-        $('cep').style.width = min(1, p / 0.965) * 100 + '%';
+        $('cep').style.width = min(1, w.p / 0.92) * 100 + '%';
+        $('mwr').textContent = w.on ? Math.round(900 + 2100 * w.om) + ' rpm' : 'off';
+        $('mwb').style.width = w.om * 100 + '%';
+        $('mwb').style.background = w.om > 0.62 ? '#7fbf4d' : w.om > 0.48 ? '#e0a92c' : '#d0482e';
+        $('mwl').textContent = w.ln;
+        $('mwc').textContent = w.co + (free_ ? '' : ' / 7');
         C14.mk = full || dn;
         if (dn && !w.dn) {
           w.dn = 1;
-          // posledné steblá sa zrovnajú samé
-          for (let i = 0; i < n; i++) if (!cut[i]) (set(i, 1), (cut[i] = 1));
-          L.instanceMatrix.needsUpdate = true;
+          // posledné steblá dorovná hra sama
+          for (const i of gl) if (LWN.h[i] > 0.075) ((LWN.h[i] = 0.055), (LWN.c[i] = 1));
+          LWN.up = 1;
         }
       },
     });
     C14.mk = 0;
-    await ln4('kid', 'Done. Not one word of thanks, not one glass of water.');
+    lwSave();
+    const sc = (w.ln >= 8) + (w.ln >= 4) + (w.co >= 5) + (w.ch === 0) + (w.t < 330),
+      gr = ['D', 'C', 'B', 'B+', 'A', 'A+'][sc],
+      mm = (w.t / 60) | 0;
+    title_('Lines ' + w.ln + ' · coins ' + w.co + ' · ' + mm + ':' + String((w.t | 0) % 60).padStart(2, '0'), 'Lawn: ' + gr);
+    await ln4(
+      'kid',
+      free_ ? 'I like the smell. Don’t tell Gordon.'.replace('’', "'") : 'Done. Not one word of thanks, not one glass of water.',
+    );
     await blk(1, 500);
     c14MoO();
     mn13(0);
     C4.bz = 0;
-    c4Clk(1105);
+    if (!free_) c4Clk(1105);
     Object.assign(TR, { x: 1.0, y: -19.2, yaw: PI, sp: 0 });
+    Object.assign(MOW, { x: 1.0, y: -21.9, yaw: 0 });
+    LWN.t = lwNow();
     G.camY = 0;
     G.snap = true;
     free();
-    c4Step(118);
-    c12Task('Go to the living room and turn on the TV.');
+    if (!free_) {
+      c4Step(118);
+      c12Task('Go to the living room and turn on the TV.');
+    }
     blk(0, 500);
   });
 }
+const sign14 = (v) => (v < 0 ? -1 : 1);
 function c14MoO() {
   C14.mo = C14.mk = 0;
-  for (const k of ['lw', 'mb']) if (C14[k]) C14[k].visible = false;
+  mwHud(0);
+  if (C14.mb) C14.mb.visible = false;
+  if (C14.hg) C14.hg.visible = false;
+  for (const o of C14.cg || []) o.visible = false;
+  if (LWN.bt) LWN.bt.count = LWN.bt.L.length = LWN.bt.i = 0;
 }
+//MOW-E
 // ---- televízia
 const SO14 = [-1.42, -13.62], // miesto na gauči
   so14 = (t, c = 'b_sit') => {
@@ -92267,6 +92905,16 @@ acts.push(
     run: c14Mow,
     toy: 1,
   }),
+  // voľné kosenie, keď tráva znova narastie
+  mkAct({
+    id: 'x14f',
+    z: 'gar',
+    text: () => 'Mow the lawn',
+    ok: () => G.c4 >= 119 && !C4.bz && LWN.on && !DRK14() && lwAvg() > 0.1 && !(DAD.job && DAD.job.mow && DAD.st === 'do'),
+    pos: () => [MOW.x, MOW.y + 0.1, -1.75],
+    run: () => c14Mow(1),
+    toy: 1,
+  }),
 );
 PLA_(
   'chu',
@@ -92451,8 +93099,6 @@ if (TEST)
     tv14,
     rack14,
     door14,
-    LW14,
-    LN14,
     BN14,
     CB14,
     RK14,
@@ -109113,6 +109759,8 @@ const HO21 = [-5.35, -20.3], // stred jamy
     // tráva na mieste jamy zmizne
     if (C21.tf || !HM.tufts) return;
     C21.tf = 1;
+    lwHole(HO21[0], HO21[1], 1.5, 1.1);
+    lwHole(HO21[0], HO21[1] + 1.75, 0.9, 0.6);
     HM.tufts.updateMatrixWorld(true);
     const a = HM.tufts.geometry.attributes.position,
       v = new THREE.Vector3();
