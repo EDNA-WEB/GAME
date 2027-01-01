@@ -57,7 +57,7 @@ const lastSlot = Number(store('mr_slot'));
 if (lastSlot === 2 || lastSlot === 3) slot = lastSlot;
 // Ak hra naposledy skončila pádom (telefónu došla pamäť), spustí sa v najľahšom režime.
 // Vo Windows verzii až po dvoch pádoch za sebou; málo pamäte tam znamená len menšie textúry (SMALL), nie starú grafiku.
-const VER = '0.80',
+const VER = '0.81',
   APP = !!window.MR_APP || Q.has('app'),
   CRASH = store('mr_run') === '1' ? +(store('mr_cr') || 0) + 1 : 0,
   SAFE = Q.has('safe') || CRASH >= (APP ? 2 : 1),
@@ -686,6 +686,7 @@ const zenv = {
     i1H: 67,
     i2H: 68,
     i3H: 69,
+    gymH: 70,
     gard: 9,
     lab: 10,
     strt: 11,
@@ -21513,6 +21514,68 @@ function steamM(L) {
   o.renderOrder = 4;
   return o;
 }
+// ---- nová telocvičňa v štýle domu (?oldgym = stará)
+async function mkGym() {
+  if (!HM.kit || !HM.vest || Q.has('oldgym')) return null;
+  const X = {},
+    F = ['gm_flr.jpg', 'gm_flr_n.jpg', 'gm_flr_r.jpg', 'gm_sgn.jpg', 'gm_log.webp', 'u_brk.jpg', 'u_brk_n.jpg'];
+  const [{ h, g1, tx }, pb] = await Promise.all([
+    loadPack('gymn', 2494356, ['lm_gymH']),
+    binary('probegm.json', 120784),
+    ...F.map(async (n) => (X[n] = await tex(n, !/_[nr]\.jpg$/.test(n)))),
+  ]);
+  Object.assign(T, tx);
+  envs[70] = mkEnv(pb, 0);
+  for (const k in X) {
+    X[k].anisotropy = 8;
+    if (!/sgn|log/.test(k)) X[k].wrapS = X[k].wrapT = THREE.RepeatWrapping;
+  }
+  const C = (c, r, o) => ({ color: c, roughness: r, ...o }),
+    O = (k) => ({ polygonOffset: true, polygonOffsetFactor: -k, polygonOffsetUnits: -k });
+  Object.assign(defs, {
+    gm_flr: { map: X['gm_flr.jpg'], normalMap: X['gm_flr_n.jpg'], roughnessMap: X['gm_flr_r.jpg'], roughness: 1 },
+    gm_cei: { ...defs.lv_wal },
+    gm_brk: { map: X['u_brk.jpg'], normalMap: X['u_brk_n.jpg'], roughness: 0.95 },
+    gm_sgn: { map: X['gm_sgn.jpg'], roughness: 0.6, side: 2 },
+    gm_log: { map: X['gm_log.webp'], roughness: 0.3, transparent: true, depthWrite: false, ...O(3) },
+    gm_key: C(0x7c2a20, 0.3, { transparent: true, opacity: 0.86, depthWrite: false, ...O(2) }),
+    gm_wht: C(0xe9e2d0, 0.42, O(4)),
+    gm_red: C(0x8e2a20, 0.42, O(4)),
+    gm_blu: C(0x274a72, 0.6),
+    gm_grn: C(0x2f5a4a, 0.4, { side: 2 }),
+    gm_lea: C(0x6a3a1e, 0.5),
+    gm_led: C(0x43230f, 0.55),
+    gm_rop: C(0xb08a56, 0.95),
+    gm_stl: C(0x8f9292, 0.35),
+    gm_bal: C(0xb2602a, 0.65),
+    gm_pad: C(0x2b4b6c, 0.5),
+    gm_pdd: C(0x6e2a22, 0.5),
+    gm_net: C(0xddd6c4, 0.95),
+  });
+  const g0 = get,
+    e = h.mesh[0];
+  for (const q of e.g)
+    if (!defs[q[2]]) {
+      console.warn('mat', q[2]);
+      defs[q[2]] = C(0x999999, 0.7);
+    }
+  get = g1;
+  const b = build(e, 'gymH');
+  get = g0;
+  // stojan s loptami, stolík, koza, lavičky a medicinbaly
+  for (const r of [
+    [-31.2, -4.7, -30.2, -2.8, 1.3],
+    [-31.5, -6.35, -30.3, -5.2, 0.8],
+    [-38.95, -9.8, -38.2, -9.0, 1],
+    [-51.4, 11.5, -48.6, 12, 0.35],
+    [-35, 11.5, -32, 12, 0.35],
+    [-39.8, -9.8, -38.95, -9.4, 0.5],
+  ]) {
+    SD.sol[0].push(r);
+    SW_[0].push([r[0] + SX, r[1], r[2] + SX, r[3], 0, r[4]]);
+  }
+  return b;
+}
 async function mkCaf() {
   if (!HM.kit || !HM.vest || Q.has('oldcaf')) return null;
   const X = {},
@@ -21840,6 +21903,7 @@ function loadSchool() {
     const TRI = await mkTri(),
       CHO = await mkChod(E);
     SH.caf = await mkCaf();
+    const GYM = await mkGym();
     const g = (SH.gr = new THREE.Group());
     g.visible = false;
     W.add(g);
@@ -21864,6 +21928,40 @@ function loadSchool() {
         return o;
       };
     const M_ = (SH.m = { A: add('scA'), B: add('scB'), G: add('scG'), K: add('scK'), X: add('scX'), C: [] });
+    if (GYM) {
+      [M_.G.geometry, M_.G.material] = GYM;
+      // stará stena nad chodbou sa prekrývala s novou telocvičňou
+      const q = M_.X.geometry,
+        P = q.attributes.position,
+        I = q.index;
+      for (let i = 0; i < I.count; i += 3) {
+        const a = I.getX(i),
+          b = I.getX(i + 1),
+          c = I.getX(i + 2);
+        if ([a, b, c].every((v) => P.getX(v) < -29.9 && P.getX(v) > -30.5 && P.getZ(v) > 3.5)) {
+          const n = (P.getY(b) - P.getY(a)) * (P.getZ(c) - P.getZ(a)) - (P.getZ(b) - P.getZ(a)) * (P.getY(c) - P.getY(a));
+          if (n < 0) (I.setX(i + 1, a), I.setX(i + 2, a));
+        }
+      }
+      I.needsUpdate = true;
+    }
+    if (GYM) {
+      [M_.G.geometry, M_.G.material] = GYM;
+      // stará stena nad chodbou sa prekrývala s novou telocvičňou
+      const q = M_.X.geometry,
+        P = q.attributes.position,
+        I = q.index;
+      for (let i = 0; i < I.count; i += 3) {
+        const a = I.getX(i),
+          b = I.getX(i + 1),
+          c = I.getX(i + 2);
+        if ([a, b, c].every((v) => P.getX(v) < -29.9 && P.getX(v) > -30.5 && P.getZ(v) > 3.5)) {
+          const n = (P.getY(b) - P.getY(a)) * (P.getZ(c) - P.getZ(a)) - (P.getZ(b) - P.getZ(a)) * (P.getY(c) - P.getY(a));
+          if (n < 0) (I.setX(i + 1, a), I.setX(i + 2, a));
+        }
+      }
+      I.needsUpdate = true;
+    }
     if (CHO) {
       const t = new THREE.Mesh(new THREE.BoxGeometry(6, 0.06, 0.16), new THREE.MeshBasicMaterial({ color: 0x1d0f0a }));
       t.position.set(0, 2.21, 6.75); // medzera medzi stropom chodby a schodiska
@@ -22546,7 +22644,7 @@ function schVis() {
     (/^c10/.test(s) && op(s)) ||
     (SH.fl && s === 'cor1' && abs(TR.x - SX) < 7);
   m.B.visible = (SH.fl === 1 && (!/^c20/.test(s) || op(s))) || st || (dn && s === 'cor0' && abs(TR.x - SX) < 5);
-  m.G.visible = s === 'gym' || (op('gym') && dn && !out);
+  m.G.visible = s === 'gym' || ((op('gym') || (TR.x < SX - 21 && Math.abs(TR.y) < 3)) && dn && !out);
   m.K.visible = s === 'caf' || (op('caf') && dn && !out);
   for (const o of m.C) o.visible = o.k === s || (op(o.k) && (o.k[1] === '1') === dn && !out);
   const x = out || winr || op('back') || op('main0') || op('main1') || SH.fl === 1;
