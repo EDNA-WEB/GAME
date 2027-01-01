@@ -57,7 +57,7 @@ const lastSlot = Number(store('mr_slot'));
 if (lastSlot === 2 || lastSlot === 3) slot = lastSlot;
 // Ak hra naposledy skončila pádom (telefónu došla pamäť), spustí sa v najľahšom režime.
 // Vo Windows verzii až po dvoch pádoch za sebou; málo pamäte tam znamená len menšie textúry (SMALL), nie starú grafiku.
-const VER = '0.73',
+const VER = '0.74',
   APP = !!window.MR_APP || Q.has('app'),
   CRASH = store('mr_run') === '1' ? +(store('mr_cr') || 0) + 1 : 0,
   SAFE = Q.has('safe') || CRASH >= (APP ? 2 : 1),
@@ -9233,7 +9233,7 @@ function clockTick(dt) {
                 : 1));
     const at = (m) => c0 < m && G.clk >= m;
     if (at(1200) && !inC1()) kid('Getting dark. Bed soon. Yay.');
-    if (at(1290) && s === 'walk' && !inC1()) {
+    if (at(1290) && s === 'walk' && !inC1() && gate() !== 6) {
       const z = zoneOf(TR.x, TR.y);
       if (z !== 'room') V('mom', "It's late! Bed, right now!", MT);
     }
@@ -13239,6 +13239,10 @@ function goalT() {
       : G.dressed
         ? 'The school bus comes at 7:40'
         : 'Get dressed, the bus comes at 7:40';
+  {
+    const g = GTX[gate()];
+    if (g) return g;
+  }
   if (G.q === 'go') return 'Get your blueprint back from Micky, down the street';
   return !school()
     ? 'Free day: work on your rocket'
@@ -27348,9 +27352,7 @@ const c1Mk = () => {
         ? [GX_ + 1.95, 2.55, 1.4]
         : [GX_, -2.7, 1.5]
       : z === 'gg'
-        ? TR.y > -10
-          ? [GX_, -12.7, 1.4]
-          : null
+        ? [GX_, TR.y > -10 ? -12.7 : -14.6, 1.4]
         : xtWay(h, 0);
   if (s === 11) return out ? [KX - 1.5, 0.6, 0.9] : h(KDX, -11.2, 1.1);
   return null;
@@ -28529,8 +28531,94 @@ const FC1ej = [
   },
 ];
 // ---- spánok a koniec kapitoly
+// v0.74: medzi kapitolami má hráč vždy úlohu, žltý bod a čakanie sa dá prespať (predtým sa tu hra „zastavila“)
+// 1 inzerát · 2 autobus · 3 spať do školy · 4 list v obývačke · 5 počkať do tmy · 6 večer von · 7 počkať na večer · 8 opatrovateľka · 9 spať
+function gate() {
+  if (inC1() || BS.on || SH.in || WT.on || FW.on || CE.on || CP.on || PO.on || G.c4 || !C1.ready) return 0;
+  if (zoneOf(TR.x, TR.y) === 'bus' || /^(ride|in)$/.test(BU.st)) return 0;
+  if (c2Day()) return 1;
+  if (!G.c2) return 0;
+  const k = G.clk;
+  if (!(G.sq > 9)) return school() && BU.trip !== G.day && k < 505 ? 2 : 3;
+  if (G.offd && !G.let) return (G.day || 1) > G.offd && k <= 1200 ? 4 : 3;
+  if (!G.c3) return k > 1260 ? 6 : k < 330 ? 3 : 5;
+  if (!G.bs) return k > 1080 && k < 1290 ? 8 : k >= 1290 || k < 330 ? 3 : 7;
+  return G.bs === 20 ? 9 : 0;
+}
+const GTX = {
+    3: 'Nothing more to do today. Sleep in your closet until morning',
+    4: 'There is a letter from the school. Go to the living room',
+    5: 'Rest in your closet until it gets dark',
+    6: "It's dark. Take a walk down the street",
+    7: 'Rest in your closet until the evening',
+    8: 'Stay at home. The babysitter will be here any minute',
+    9: 'Go to sleep in your closet',
+  },
+  gateMk = () => {
+    const z = zoneOf(TR.x, TR.y),
+      h = (x, y, dz = 1.2) => [x, y, floorZ(x, y) + dz],
+      cup = z === 'cup',
+      st = z === 'str',
+      nr = (re) => {
+        // najbližšia dostupná vec v tejto miestnosti
+        let b = null,
+          d = 1e9;
+        for (const a of acts)
+          if (re.test(a.id) && a.z && a.z.split(' ').includes(z) && a.ok()) {
+            const p = a.pos(),
+              e = hypot(p[0] - TR.x, p[1] - TR.y);
+            if (e < d) ((d = e), (b = p));
+          }
+        return b && [b[0], b[1], b[2] + 0.45];
+      };
+    if (z === 'mkt' && !G.c4 && FW.on && FW.goal) {
+      if (/basket by/.test(FW.goal)) return nr(/^k_bk$/);
+      if (/^Pay/.test(FW.goal)) return nr(/^k_(pay|till|ch)/);
+      return /exit/.test(FW.goal) ? nr(/^k_out$/) : null;
+    }
+    if (/^ce[lo]$/.test(z) && CE.on && !PO.on && !G.c4) return ceMk();
+    if (z === 'bus' && !(G.c4 > 0) && /^(ride|in)$/.test(BU.st) && !BU.sit) {
+      if (BU.no >= 3) return [IB.x + 0.5, IB.y - 2.3, 1.8];
+      let b = null;
+      for (const k of BU.kids) if (!k.tr && (!b || abs(IB.y + k.y - TR.y) < abs(IB.y + b.y - TR.y))) b = k;
+      return b && [IB.x + b.sx, IB.y + b.y, 1.55];
+    }
+    const g = gate();
+    if (!g) return null;
+    const out = [KX - 0.8, -0.95, 1.2],
+      home = TR.x > -40 && st ? xtWay(h, 0) : null,
+      bed = cup ? [KX - 1.5, 0.6, 0.9] : home || h(KDX, -11.2, 1.1);
+    if (g === 1) {
+      if (!G.adn && !(G.ronp && G.sim)) return cup ? out : home || [3.75, -1.75, 1.3];
+      if (!G.ronp) return cup ? [...WLKR, 1.5] : bed;
+      if (!G.sim) return cup ? out : st ? [SMP[0], SMP[1] - 0.3, SMP[2] + 1.6] : h(4.5, -12.8, 1.4);
+      return cup ? out : home || [3.75, -1.75, 1.3];
+    }
+    if (g === 2) return !G.dressed ? (cup ? [...WLKR, 1.5] : bed) : cup ? out : st ? [10.3, -13.2, -1.2] : h(4.5, -12.8, 1.4);
+    if (g === 4) return cup ? out : home || h(0.5, -14.2, 1.2);
+    if (g === 6) return cup ? out : st ? h(9.6, TR.y > -14 ? -16 : -29.6, 1.4) : h(4.5, -12.8, 1.4);
+    if (g === 8) return cup ? out : home;
+    return bed;
+  };
+// noc pred ďalšou úlohou: ak je víkend alebo zákaz školy, prespí sa až do školského dňa
+function gateRest(g) {
+  if (g === 5) return c1Time(1265, 'It gets dark');
+  if (g === 7) return c1Time(1090, 'Evening');
+  kid('Good night, cruel world.');
+  if (g === 3 && !(G.sq > 9)) {
+    const d = G.day || 1;
+    for (let i = 0; i < 9; i++) {
+      G.day = d + i + 1;
+      if (school()) break;
+    }
+    G.day--;
+  }
+  sleepNow();
+}
 function c1Sleep() {
   if (G.c1 === 11) return c1End();
+  const gt = gate();
+  if (gt === 3 || gt === 5 || gt === 7 || gt === 9) return gateRest(gt);
   if (!inC1()) {
     if (G.clk < 1080 && G.clk > 330) return kid("I'll go at night. Until then: TV or sleep.");
     kid('Good night, cruel world.');
@@ -28829,7 +28917,7 @@ function c1Tick(dt) {
   }
   C1.snk = (keys.KeyC || C1.snT) && s === 'walk' ? 1 : 0;
   $('snk').hidden = !(s === 'walk' && (c1Stealth(z) || C1.snT || (c10On() && W10[z])));
-  const p = BS.on ? bsMk() : inC1() ? c1Mk() : null,
+  const p = BS.on ? bsMk() : inC1() ? c1Mk() : gateMk(),
     o = C1.mk;
   if (o.parent !== W) W.add(o);
   o.visible = !!p && s === 'walk' && !SH.in && c1on(z) === p[0] < -40 && abs(p[2] - floorZ(TR.x, TR.y)) < 2.9;
@@ -39261,11 +39349,56 @@ async function ceCheck() {
     ceGoal();
   });
 }
+// žltý bod v pivnici: čo treba urobiť ako ďalšie
+function ceMk() {
+  const f = CE.f,
+    s = CE.s,
+    [x, y] = cePos();
+  if (CE.busy || CE.w.on === 2) return null;
+  const at = (id, dz = 0.4) => {
+    const a = CEAC.find((q) => q.id === id),
+      p = a.pos();
+    return [p[0], p[1], p[2] + dz];
+  };
+  const bed = () => (CE.bed ? 'c_bed' : 'c_li');
+  if (CE.hide > 0) return at(bed());
+  if (s === 's1') {
+    const L = [
+      !CE.cr && 'c_cr',
+      CE.cr && !f.win && 'c_win',
+      !f.hat && 'c_hat',
+      !f.bu && 'c_bu',
+      !f.ht && 'c_ht',
+      !f.ct && 'c_ct',
+      !f.ty && 'c_ty',
+      CE.cr && !f.dr && 'c_dr',
+    ].filter(Boolean);
+    return (f.n || 0) < 6 && L[0] ? at(L[0]) : null;
+  }
+  if (s === 's2') return !f.eat ? (CE.tray ? at('c_eat') : null) : !f.sp ? null : at(CE.bed ? 'c_bk' : 'c_bed');
+  if (s === 's3' || s === 's5') return at(bed());
+  if (s === 's4') return at(!f.mag ? 'c_ty' : !f.key ? 'c_hat' : 'c_h1');
+  if (s === 's6') return at('c_door');
+  if (s === 's7') return at(!f.lock ? (f.code ? 'c_lk' : 'c_ca') : !f.cst ? 'c_cs' : 'c_cl', 0.25);
+  if (s === 's9' || s === 's10') {
+    const Q_ = CE.J.path;
+    let b = 0,
+      d = 1e9;
+    const [tx, ty] = s === 's9' ? [x, 30] : [x, y];
+    Q_.forEach((p, i) => {
+      const e = s === 's9' ? abs(p[1] - 30) : hypot(p[0] - tx, p[1] - ty);
+      if (e < d) ((d = e), (b = i));
+    });
+    if (s === 's10') while (b < Q_.length - 1 && hypot(Q_[b][0] - x, Q_[b][1] - y) < 9) b++;
+    return [CLX + Q_[b][0], Q_[b][1], floorZ(CLX + Q_[b][0], Q_[b][1]) + 1.5];
+  }
+  return null;
+}
 function ceGoal() {
   const f = CE.f;
   goal3(
     {
-      s1: 'Look around the cell',
+      s1: 'Look around the cell (' + min(6, f.n || 0) + ' of 6)',
       s2: !f.eat
         ? 'Eat something'
         : !f.sp
@@ -39293,6 +39426,7 @@ const seen = (k) => {
   CE.f[k] = 1;
   CE.f.n = (CE.f.n || 0) + 1;
   ceSave();
+  if (CE.s === 's1') ceGoal();
 };
 // ---- veci v cele a v pivnici
 const CA_ = (id, text, x, y, h, run, ok = () => 1, far = 1.5, z = 'cel') => ({
@@ -40711,6 +40845,8 @@ function ceLock() {
         e.querySelector('[data-k=o]').onclick = () => {
           if (v.join('') === '1406') return done(1);
           snd.rattle();
+          if ((CE.f.lkn = (CE.f.lkn || 0) + 1) > 1)
+            e.querySelector('h3').textContent = 'The best day of his life: 14 June on the calendar. Day, then month';
           CE.wk = min(0.95, CE.wk + 0.1);
           g.classList.remove('no');
           void g.offsetWidth;
@@ -41738,7 +41874,7 @@ function vnPath() {
 }
 const vnOut = () =>
   WT.on
-    ? WT.n && WT.fr === 'twn' && !wtInr() && !c4On()
+    ? WT.n && WT.fr === 'twn' && !wtInr() && !c4On() && !(WT.story && (WT.story.c3 || !(WT.story.sq > 9)))
     : !CE.on &&
       !CP.on &&
       !PO.on &&
@@ -41789,6 +41925,7 @@ function VNtick(dt) {
       }
       return;
     }
+    if (!WT.on || WT.story) VN.cd = min(VN.cd, 3);
     if ((VN.cd -= dt) > 0) return;
     const p = vnPath();
     if (!p) return;
@@ -41814,7 +41951,7 @@ function VNtick(dt) {
     VN.st = 1;
     VN.v = 6;
     VN.t = 0;
-    VN.stop = VN.n > 0 && (VN.n > 2 || Math.random() < 0.7);
+    VN.stop = !WT.on || !!WT.story || (VN.n > 0 && (VN.n > 2 || Math.random() < 0.7));
     VN.n++;
     if (!VN.stop) setTimeout(() => G.st === 'walk' && V(...C3L.v1, null), TEST ? 5 : 2500);
     return;
@@ -41865,8 +42002,8 @@ function VNtick(dt) {
 }
 async function vnGrab(x, y) {
   VN.st = 4;
-  const story = !WT.on;
-  if (story) save();
+  const story = !WT.on || !!WT.story;
+  if (!WT.on) save();
   {
     CE.bx = 0;
     const gx = TR.x - x,
@@ -47627,6 +47764,7 @@ const stOk = () =>
   !C1.push &&
   !C1.mv &&
   G.st === 'walk' &&
+  gate() !== 6 &&
   !st1(6, 7, 8, 9);
 function stRest() {
   const o = WT.story;
@@ -47739,6 +47877,7 @@ function stTick(dt) {
         p.catch(() => {});
       }
   }
+  if (gate() === 6 && TR.y < -30.2) TR.y = -30.2;
   if (TR.y < -30.35) stTown();
   else if (TR.x > 17.45 && TR.y > -3.6 && (WT.de || 0) < G.time) {
     WT.de = G.time + 14;
@@ -55158,6 +55297,13 @@ async function admGo(id) {
   ADM.m = {};
   fresh();
   Object.assign(G, { c1: 13, c2: 1, c3: 1, sq: 20, bs: 20, bsf: {}, day: 1, clk: 700, q: 'done', bl: 0, euro: 20 });
+  {
+    // misia z 1. a 2. kapitoly nesmie mať za sebou neskorší príbeh, inak sa naraz spustí aj 4. kapitola
+    const k = ADML.findIndex((s) => s.slice(1).includes(q));
+    if (k < 3) G.bs = 0;
+    if (k < 2 || id === 'grey') G.c3 = 0;
+    if (k === 0) Object.assign(G, { c2: 0, sq: 0 });
+  }
   Object.assign(C1, {
     sub: 0,
     bgp: null,
@@ -66354,6 +66500,7 @@ function c4Tick(dt) {
   // začiatok kapitoly: voľný deň po stráženej noci
   if (
     !G.c4 &&
+    !ADM.bz &&
     G.bs === 20 &&
     s === 'walk' &&
     !WT.on &&
