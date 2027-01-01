@@ -14,8 +14,8 @@ for w in a:
     tex('skin',P+'skin.jpg')
     for n,f in(('shirt','shirt'),('pants','pants')):tex(n,P+f+'.jpg')
     tex('trim',P+'shirt.jpg')
-    tex('hair','t_hair.png',True);tex('eyes','t_eye.png',True);tex('lashes','t_lash.png',True)
-    hc={'co':(1.5,.8,.4),'by':(.35,.3,.28),'pr':(1.5,2.2,3.3)}.get(w,(1,1,1))
+    tex('hair','hp_hair.png' if w=='hp' else 't_hair.png',True);tex('eyes','hp_eye.png' if w=='hp' else 't_eye.png',True);tex('lashes','hp_lash.png' if w=='hp' else 't_lash.png',True)
+    hc={'co':(1.5,.8,.4),'by':(.35,.3,.28),'pr':(1.5,2.2,3.3),'bb':(.5,.45,.42)}.get(w,(1,1,1))
     m=bpy.data.materials['hair'];nt=m.node_tree;t=[n for n in nt.nodes if n.type=='TEX_IMAGE'][0];b=nt.nodes['Principled BSDF'];x=nt.nodes.new('ShaderNodeVectorMath');x.operation='MULTIPLY';x.inputs[1].default_value=hc;nt.links.new(t.outputs[0],x.inputs[0]);nt.links.new(x.outputs[0],b.inputs['Base Color'])
     sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=12;sc.cycles.use_denoising=False;sc.render.resolution_x=420;sc.render.resolution_y=640
     wd=bpy.data.worlds.new('w');sc.world=wd;wd.use_nodes=True;wd.node_tree.nodes['Background'].inputs[0].default_value=(.7,.75,.8,1);wd.node_tree.nodes['Background'].inputs[1].default_value=.8

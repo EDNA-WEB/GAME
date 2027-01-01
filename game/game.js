@@ -57,7 +57,7 @@ const lastSlot = Number(store('mr_slot'));
 if (lastSlot === 2 || lastSlot === 3) slot = lastSlot;
 // Ak hra naposledy skončila pádom (telefónu došla pamäť), spustí sa v najľahšom režime.
 // Vo Windows verzii až po dvoch pádoch za sebou; málo pamäte tam znamená len menšie textúry (SMALL), nie starú grafiku.
-const VER = '0.81',
+const VER = '0.82',
   APP = !!window.MR_APP || Q.has('app'),
   CRASH = store('mr_run') === '1' ? +(store('mr_cr') || 0) + 1 : 0,
   SAFE = Q.has('safe') || CRASH >= (APP ? 2 : 1),
@@ -21811,6 +21811,28 @@ function loadCrew() {
     for (const e of h.mesh) CREW.m[e.m + e.n] = build(e, null)[0];
     get = g0;
     CREW.h = h.ch;
+    // slečna Harperová: vlastný model, vlasy, oči a mihalnice
+    // (súbory s jej podobou nie sú na GitHube; keď chýbajú, ostane pôvodná učiteľka)
+    if (!Q.has('oldharp'))
+      try {
+        const q = await loadPack(
+            'harp',
+            4063440,
+            ['skin', 'skin_n', 'shirt', 'shirt_n', 'pants', 'pants_n'].map((n) => 'hp_' + n),
+          ),
+          g2 = get;
+        Object.assign(T, q.tx);
+        await Promise.all(['hair', 'lash', 'eye'].map(async (n) => (T['hp_' + n] = await tex('hp_' + n + '.webp', true))));
+        T.hp_skin.anisotropy = T.hp_hair.anisotropy = 8;
+        get = q.g1;
+        for (const e of q.h.mesh) CREW.m[e.m + e.n] = build(e, null)[0];
+        get = g2;
+        if (LITE) for (const k of CREW.m.hphair.groups) k.count = 3 * Math.floor((k.count * 0.55) / 3);
+        Object.assign(CREW.h, q.h.ch);
+      } catch (e) {
+        get = g0;
+        console.log('bez modelu učiteľky', e.message);
+      }
   })().catch((e) => {
     CREW.p = null;
     throw e;
@@ -21818,8 +21840,8 @@ function loadCrew() {
 }
 function crew(w, sc, gr) {
   const C = makeChar(CREW.h[w]),
-    HC = { co: 0x6b4424, by: 0x1a1412, pr: 0xa8a69e }[w],
-    SC = { co: 0xe8e6e0, by: 0x241a14, pr: 0x16130f }[w];
+    HC = { co: 0x6b4424, by: 0x1a1412, pr: 0xa8a69e, hp: 0xffffff }[w],
+    SC = { co: 0xe8e6e0, by: 0x241a14, pr: 0x16130f, hp: 0x1a1719 }[w];
   W.remove(C.g);
   C.ms = [];
   for (const n of ['skin', 'teeth', 'lashes', 'eyes', 'shirt', 'pants', 'hair', 'socks']) {
@@ -21838,6 +21860,33 @@ function crew(w, sc, gr) {
       c.envMapIntensity = 0.5;
     }
     if (n === 'socks') c.color.set(SC);
+    if (w === 'hp') {
+      const k = { hair: 'hp_hair', lashes: 'hp_lash', eyes: 'hp_eye' }[n];
+      if (k) c.map = T[k];
+      if (n === 'hair') {
+        c.color.set(0xffffff);
+        c.roughness = 0.9;
+        c.envMapIntensity = 0.7;
+        // pramienky si nechajú vlastnú farbu z textúry
+        const f0 = c.onBeforeCompile,
+          k0 = c.customProgramCacheKey;
+        c.onBeforeCompile = function (s) {
+          f0.call(this, s);
+          s.fragmentShader = s.fragmentShader.replace(', .72) * 1.35 * mix(.6, 1.15, vMapUv.y)', ', .22) * mix(1.1, 1.55, vMapUv.y)');
+        };
+        c.customProgramCacheKey = () => k0() + 'hp';
+      }
+      if (n === 'skin') {
+        c.color.set(0xf2d2bc);
+        c.roughness = 0.56;
+      }
+      if (n === 'eyes') {
+        // obloha z okien by hnedé oči zafarbila na modro
+        c.color.setRGB(1.9, 1.3, 0.95);
+        c.roughness = 0.5;
+        c.envMapIntensity = 0.5;
+      }
+    }
     C.ms.push(c);
     const o = new THREE.SkinnedMesh(CREW.m[w + n], n === 'shirt' || n === 'pants' ? [c, c] : [c]);
     o.bind(C.skel, new THREE.Matrix4());
@@ -21846,6 +21895,17 @@ function crew(w, sc, gr) {
     if (o.geometry.morphAttributes.position) {
       o.updateMorphTargets();
       C.faces.push(o);
+    }
+    if (w === 'hp' && n === 'hair') {
+      // z diaľky stačí polovica pramienkov
+      const q = o.geometry.groups[0],
+        N = q.count,
+        A = new THREE.Vector3(),
+        B = new THREE.Vector3();
+      o.onBeforeRender = (r, sc_, cam) => {
+        const d = A.setFromMatrixPosition(cam.matrixWorld).distanceTo(B.setFromMatrixPosition(o.matrixWorld));
+        q.count = d > 4.5 ? 3 * Math.floor(N / 6) : N;
+      };
     }
     if (n === 'lashes') o.renderOrder = 2;
     C.g.add(o);
@@ -22119,7 +22179,12 @@ function loadSchool() {
             mt: o.material,
           })),
       };
-    N_({ id: 'harp', nm: 'Ms. Harper', w: 'mom', v: 'harp' }, clone(mm, { shirt: 0x7a8fd0, pants: 0x3a3c48, hair: 0x5a3420 }, 1.23), 1.23);
+    await loadCrew();
+    N_(
+      { id: 'harp', nm: 'Ms. Harper', w: 'mom', v: 'harp' },
+      CREW.h.hp ? crew('hp', 1.23, g) : clone(mm, { shirt: 0x7a8fd0, pants: 0x3a3c48, hair: 0x5a3420 }, 1.23),
+      1.23,
+    );
     N_(
       { id: 'pike', nm: 'Mrs. Pike', w: 'mom', v: 'pike', f: 1, act: 'idle' },
       clone(mm, { shirt: 0x6a2f3a, pants: 0x24262e, hair: 0x18161a }, 1.27),

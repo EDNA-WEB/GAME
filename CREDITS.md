@@ -17,3 +17,4 @@ Pred vydaním treba zoznam ešte raz skontrolovať.
 - Obrysy štátov: Natural Earth (voľné dielo) cez world-atlas 2.0.2 a us-atlas (ISC, Michael Bostock)
 - Male dieta, pivnica a rekvizity kapitoly 13 (0.79, 0.80): vlastne modely, postavy na zaklade MakeHuman (CC0)
 - Nova telocvicna (0.81): vlastny model, textury aj znak vlkov
+- Model ucitelky (0.82): vlastna praca podla fotky so suhlasom zobrazenej osoby; postava na zaklade MakeHuman (CC0)

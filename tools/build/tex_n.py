@@ -1,5 +1,5 @@
 import bpy,numpy as np,cv2,json,ctypes,math,os
-WHO=os.environ.get('WHO','char');MOM=WHO=='mom';BU=WHO if WHO in('b1','b2','b3','f1','dad','g1','g2','k1','drv','kk','my','gr','co','by','pr','bb') else None;PX='m_' if MOM else BU+'_' if BU else 't_';K0=.826 if MOM else 1
+WHO=os.environ.get('WHO','char');MOM=WHO=='mom';BU=WHO if WHO in('b1','b2','b3','f1','dad','g1','g2','k1','drv','kk','my','gr','co','by','pr','bb','hp') else None;PX='m_' if MOM else BU+'_' if BU else 't_';K0=.826 if MOM else 1
 from PIL import Image,ImageDraw
 bpy.ops.wm.open_mainfile(filepath=WHO+'.blend');C=json.load(open(WHO+'.json'))
 lib=ctypes.CDLL('./rast.so');fp=ctypes.POINTER(ctypes.c_float)
@@ -44,6 +44,7 @@ def save(p,a,q=90):
     Image.fromarray(np.clip(a,0,255).astype(np.uint8)).save(p,quality=q)
 lin=lambda c:c
 # ---------- skin
+HAIRP=[[(0,0),(478,0),(478,80),(455,155),(405,212),(355,242),(315,266),(300,300),(306,330),(290,520),(0,520)],[(565,0),(856,0),(856,440),(715,440),(705,345),(668,300),(640,250),(624,195),(604,125),(585,60)]]
 N=2048;o=bpy.data.objects['skin'];(u,uo),P,Nn,_=data(o,['UVMap','old'])
 A,m=rast(u,np.hstack([P,Nn,uo]),N);A=dilate(A,m)
 p=A[...,:3];nr=A[...,3:6];ou=A[...,6:8]
@@ -55,7 +56,7 @@ if MOM or BU: # zmenši mierky tváre okolo očí
 lips=cv2.GaussianBlur(mask('lips'),(0,0),3);nail=np.maximum(mask('fingernails'),mask('toenails'));inm=mask('inside-mouth');lid=cv2.GaussianBlur(mask('eyelids'),(0,0),6)
 x,y,zz=p[...,0],p[...,1],p[...,2];ax=np.abs(x);ez=C['eyez'];fr=C['front']
 G=lambda cx,cy,cz,r:np.exp(-(((ax-cx)**2+(y-cy)**2+(zz-cz)**2)/r**2))
-SKT={'k1':(126,84,62),'g2':(226,186,152),'g1':(236,198,178),'drv':(214,166,142),'kk':(238,196,176),'my':(240,204,184),'gr':(226,190,170),'dad':(222,178,154),'bb':(242,204,184),'co':(226,156,128),'by':(214,176,158),'pr':(226,198,182)}.get(WHO,(230,189,167));col=np.ones((N,N,3),np.float32)*np.array(SKT,np.float32)
+SKT={'hp':(238,196,170),'k1':(126,84,62),'g2':(226,186,152),'g1':(236,198,178),'drv':(214,166,142),'kk':(238,196,176),'my':(240,204,184),'gr':(226,190,170),'dad':(222,178,154),'bb':(242,204,184),'co':(226,156,128),'by':(214,176,158),'pr':(226,198,182)}.get(WHO,(230,189,167));col=np.ones((N,N,3),np.float32)*np.array(SKT,np.float32)
 n1=noise3(p,60,1);n2=noise3(p,350,2,2);n3=noise3(p,18,3)
 col+=((n1-.5)*16+(n2-.5)*14)[...,None]*np.array([.6,1,1])
 col+=((n3-.5)*18)[...,None]*np.array([.2,-1,-.6])
@@ -69,30 +70,31 @@ hf=(~face)&((ax>.3)|(zz<.12));col+=(hf*(noise3(p,45,5)*.55))[...,None]*red
 eye=np.array([.031,0,0]);under=np.exp(-(((ax-.031)/.017)**2+((zz-ez+.014)/.007)**2))*(y<fr+.05)
 col+=under[...,None]*np.array([-10,-20,-12])*.8
 col=col*(1-lid[...,None]*.25)+lid[...,None]*.25*np.array([205,140,125])
-lc=np.array([176,74,76] if MOM else [120,66,60] if WHO=='k1' else [208,122,118] if WHO in('g1','g2','my') else [206,130,120],np.float32)+((noise3(p*[1,1,.25],500,7,2)-.5)*40)[...,None]
-col=col*(1-lips[...,None]*.68)+lc*lips[...,None]*.68
+lc=np.array([176,74,76] if MOM else [150,38,54] if WHO=='hp' else [120,66,60] if WHO=='k1' else [208,122,118] if WHO in('g1','g2','my') else [206,130,120],np.float32)+((noise3(p*[1,1,.25],500,7,2)-.5)*40)[...,None]
+LK_=.72 if WHO=='hp' else .68;col=col*(1-lips[...,None]*LK_)+lc*lips[...,None]*LK_
 col=col*(1-inm[...,None])+np.array([120,45,45])*inm[...,None]
 col=col*(1-nail[...,None]*.55)+np.array([240,200,188])*nail[...,None]*.55
 # freckles
 fm=np.exp(-((ax/.05)**2+((zz-ez+.028)/.018)**2))*(y<fr+.045)
-f=noise3(p,430,9,1);col-=0 if (MOM or WHO in('k1','g2','drv','dad','gr','my','co','by','pr','bb')) else (ss(.80,.92,f)*fm)[...,None]*np.array([28,38,38])
+f=noise3(p,430,9,1);col-=0 if (MOM or WHO in('k1','g2','drv','dad','gr','my','co','by','pr','bb','hp')) else (ss(.80,.92,f)*fm)[...,None]*np.array([28,38,38])
+col0=col.copy()
 # brows: planar strokes
 BS=1600;im=Image.new('L',(BS,BS),0);d=ImageDraw.Draw(im) # x 0..0.08 , z ez..ez+.05
 for i in range(750 if MOM else 1300):
-    t=rng.random();bx=.0135+.031*t;bz=.0150+.0050*math.sin(min(1,t/.68)*math.pi/2)-.006*max(0,(t-.68)/.32)**1.4;th=.0040*(1-.55*t)*(.6+.4*min(1,t/.12))
+    t=rng.random();bx=(.0125+.036*t if WHO=='hp' else .0135+.031*t);bz=(-.0008 if WHO=='hp' else 0)+.0150+.0050*math.sin(min(1,t/.68)*math.pi/2)-.006*max(0,(t-.68)/.32)**1.4;th=.0040*(1-.55*t)*(.6+.4*min(1,t/.12))
     bz+=rng.normal(0,.42)*th
     ang=math.radians(62-58*min(1,t*1.5)+rng.normal(0,11))*(1);L=.0052*(.6+.6*rng.random())
     x0,z0=bx/.08*BS,BS-bz/.05*BS*1; x1,z1=(bx+math.cos(ang)*L)/.08*BS,BS-(bz+math.sin(ang)*L*(.8 if t<.6 else -.1))/.05*BS
     d.line((x0,z0,x1,z1),fill=int(90+110*rng.random()),width=int(rng.integers(3,7)))
 bi=cv2.GaussianBlur(np.array(im).astype(np.float32)/255,(0,0),3)
 br=cv2.remap(bi,(ax/.08*BS).astype(np.float32),(BS-(zz-ez)/.05*BS).astype(np.float32),cv2.INTER_LINEAR,borderValue=0)*(y<fr+.05)*(nr[...,1]<.2)
-hairc=np.array({'k1':(26,18,14),'g2':(24,18,16),'g1':(150,112,66),'drv':(130,126,120),'kk':(176,136,74),'my':(96,58,34),'gr':(196,192,186),'co':(122,74,40),'by':(30,24,22),'pr':(168,166,160)}.get(WHO,(74,48,31)),np.float32)
+hairc=np.array({'hp':(40,27,23),'k1':(26,18,14),'g2':(24,18,16),'g1':(150,112,66),'drv':(130,126,120),'kk':(176,136,74),'my':(96,58,34),'gr':(196,192,186),'co':(122,74,40),'by':(30,24,22),'pr':(168,166,160)}.get(WHO,(74,48,31)),np.float32)
 col=col*(1-br[...,None]*.85)+hairc*br[...,None]*.85
 # scalp shade
 a=(y-fr)/(C['back']-fr);hx=ax/C['headw']
 line=ez+np.where(a<.32,(.053 if MOM else .061)-.026*np.clip((hx-.45)/.55,0,None),np.where(a<.42,.03,np.where(a<.52,.012,-.006-.022*np.clip((a-.52)/.4,0,1))))
 line=cv2.GaussianBlur(line.astype(np.float32),(0,0),9)
-sc=ss(-.004,.008,zz-line+(n1-.5)*.008)*face*(zz>ez-.05)
+sc=(ss(-.004,.020,zz-line-.009+(noise3(p*[1,1,.3],600,8,1)-.5)*.008+(n1-.5)*.01)*.95 if WHO=='hp' else ss(-.004,.008,zz-line+(n1-.5)*.008))*face*(zz>ez-.05)
 if WHO=='co':sc=sc*ss(ez+.045,ez+.028,zz)*ss(C['hcen'][1]-.005,C['hcen'][1]+.02,y)
 col=col*(1-sc[...,None]*.85)+hairc*.8*sc[...,None]*.85
 if WHO=='by': # tetovanie na krku a jazva cez obočie
@@ -109,6 +111,58 @@ if WHO=='pr':
 if WHO in('dad','drv','co','by'): # strnisko
     st=ss(-.030,-.052,zz-ez)*ss(neckz_-.03,neckz_+.01,zz)*(y<fr+.075)*(1-lips)*np.clip(1-G(.043,fr+.025,ez-.036,.030)*1.2,0,1);g_=.55+.9*(noise3(p,700,21,1)-.3)
     col=col*(1-(st*g_*.30)[...,None])+np.array([92,84,82] if WHO in('dad','co','by') else [170,166,160])*(st*g_*.30)[...,None]
+if WHO=='hp':
+    bl=G(.050,fr+.030,ez-.030,.024);col+=bl[...,None]*np.array([2,-20,-14]) # lícenka
+    es=np.exp(-(((ax-.036)/.022)**2+((zz-ez-.009)/.0075)**2))*(y<fr+.06);col=col*(1-es[...,None]*.38)+np.array([150,92,80])*es[...,None]*.38
+    from scipy.spatial import cKDTree
+    R_=np.array(C['rim'],np.float32);q_=A[...,:3].reshape(-1,3);f_=np.nonzero((zz>ez-.03).ravel()&(zz<ez+.03).ravel()&(y<fr+.07).ravel()&(ax<.07).ravel())[0];dd=np.full(len(q_),1.,np.float32);di=np.zeros(len(q_),int);dd[f_],di[f_]=cKDTree(R_).query(q_[f_]);dd=dd.reshape(x.shape);up_=(zz>ez-.002+ (ax-.031)*.25)
+    ln=ss(.0030,.0008,dd)*np.where(up_,.85,.30);ox_=np.abs(R_[:,0]).max();oz_=R_[np.argmax(np.abs(R_[:,0])),2];X_=np.abs(A[...,0]);t_=np.clip((X_-ox_+.003)/.008,0,1);wg=ss(.0016*1.3,.0004,np.abs(A[...,2]-oz_-.0010-(X_-ox_)*.55)/(1.05-t_*.8))*(X_>ox_-.003)*(X_<ox_+.0035)*(y<fr+.07)*.5
+    ln=cv2.GaussianBlur(np.maximum(ln,wg).astype(np.float32),(0,0),1.2);col=col*(1-ln[...,None])+np.array([34,22,22])*ln[...,None]
+    for mx_,mz_,mr_,mk_ in((.040,.0215,.0013,.8),(.026,.056,.0009,.6),(.014,.060,.0008,.5),(.036,.066,.0008,.5),(-.011,.008,.0009,.55),(-.040,-.046,.0009,.5)):
+        k=np.exp(-(((x-mx_)**2+(zz-ez-mz_)**2)/mr_**2)**1.5)*(y<fr+.07)*mk_;col=col*(1-k[...,None])+np.array([74,46,40])*k[...,None]
+    # tri bodky na zápästí
+    hp_=C['dots']
+    for q_ in hp_:k=np.exp(-((((A[...,0]-q_[0])**2+(A[...,1]-q_[1])**2+(A[...,2]-q_[2])**2))/q_[3]**2)**2)*.85;col=col*(1-k[...,None])+np.array([40,48,62])*k[...,None]
+if WHO=='hp' and os.path.exists('hpfit_new.npz') and os.path.exists('hpfit.npz'): # pleť prenesená z fotky cez zmerané body
+    from scipy.interpolate import RBFInterpolator
+    from scipy.spatial import cKDTree
+    Z_=np.load('hpfit_new.npz');X_=Z_['X'].copy();F_=Z_['p'];mi_=Z_['mi']
+    ph=cv2.cvtColor(cv2.imread('/mnt/user-data/uploads/629f1f0b-image.jpg'),cv2.COLOR_BGR2RGB).astype(np.float32);HH,WW=ph.shape[:2]
+    # maska použiteľnej pleti vo fotke: ovál tváre mínus vlasy a ruka
+    oval=[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109]
+    pm=np.zeros((HH,WW),np.uint8);cv2.fillPoly(pm,[F_[oval].round().astype(np.int32)],255)
+    for q_ in HAIRP:cv2.fillPoly(pm,[np.array(q_,np.int32)],0)
+    L0=ph@np.array([.3,.59,.11],np.float32);yy_,xx_=np.mgrid[0:HH,0:WW];b0,b1=F_[105],F_[334];above=(yy_<b0[1]+(xx_-b0[0])*(b1[1]-b0[1])/(b1[0]-b0[0])-16)&(pm>0);dk=(above&(L0<.88*np.percentile(L0[above],75))).astype(np.uint8);dk=cv2.dilate(cv2.morphologyEx(dk,cv2.MORPH_OPEN,np.ones((11,11))),np.ones((15,15)));pm[dk>0]=0;print('tmave celo',int(dk.sum()))
+    pm=cv2.erode(pm,np.ones((31,31)));pm=cv2.GaussianBlur(pm.astype(np.float32)/255,(0,0),9)
+    raw=A[...,:3].reshape(-1,3);_,u_=np.unique((X_[:,[0,2]]/.0009).round().astype(int),axis=0,return_index=True)
+    X2=X_[:,[0,2]];f_=RBFInterpolator(X2[u_],F_[u_],kernel='thin_plate_spline',smoothing=1e-7,neighbors=48)
+    sel_=np.nonzero((raw[:,1]<-.045)&(raw[:,2]>X_[:,2].min()-.006)&(raw[:,2]<X_[:,2].max()+.006)&(np.abs(raw[:,0])<.075)&(nr[...,1].ravel()<.15))[0]
+    def proj(sgn):
+        q=raw[sel_][:,[0,2]]*[sgn,1];uv_=np.zeros((len(q),2),np.float32)
+        for a in range(0,len(q),200000):uv_[a:a+200000]=f_(q[a:a+200000])
+        c_=np.zeros((N*N,3),np.float32);w_=np.zeros(N*N,np.float32);mx=uv_[:,0].reshape(-1,1);my=uv_[:,1].reshape(-1,1)
+        def rm(im_):
+            o_=[cv2.remap(im_,mx[a:a+30000],my[a:a+30000],cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE) for a in range(0,len(mx),30000)];return np.concatenate(o_).reshape(len(mx),-1)
+        c_[sel_]=rm(PH);w_[sel_]=rm(pm)[:,0];return c_.reshape(N,N,3),w_.reshape(N,N)
+    # potlač svetlo z fotky: veľké tiene vyrovnaj k priemeru
+    L_=ph@np.array([.3,.59,.11],np.float32);wb=cv2.GaussianBlur(pm,(0,0),38)+1e-3;sk=(L_>95).astype(np.float32)*pm;wb=cv2.GaussianBlur(sk,(0,0),38)+1e-3;lo=cv2.GaussianBlur(L_*sk,(0,0),38)/wb;ml=float((L_*sk).sum()/sk.sum());PH=ph*np.clip((ml/np.maximum(lo,30))**.60,.75,1.45)[...,None]
+    a_,wa=proj(1);b_,wb_=proj(-1)
+    fc=ss(.60,.20,nr[...,1]+1.0) # čelne otočené plochy
+    fc=ss(-.18,-.50,nr[...,1]);ed=ss(.073,.060,ax)
+    wa=np.clip(wa,0,1);wb_=np.clip(wb_,0,1)
+    # mäkký prechod: kde chýba jedna strana, použije sa zrkadlo druhej
+    wa2=ss(.15,.85,cv2.GaussianBlur(wa,(0,0),5));tot=np.maximum(wa2,ss(.15,.85,cv2.GaussianBlur(wb_,(0,0),5)))*fc
+    ph_=a_*wa2[...,None]+b_*(1-wa2[...,None]);tot=cv2.GaussianBlur(tot.astype(np.float32),(0,0),14)
+    good=(tot>.95)&(lips<.05)&(zz<ez-.02);tgt_=np.median(ph_[good],0);cur=np.median(col0[good],0);print('farba',tgt_,cur)
+    lk=cv2.GaussianBlur(lips,(0,0),4)[...,None];ph_=ph_*(1-lk*np.array([.16,.34,.30]))
+    HPC=tgt_/cur;base_=col0*HPC*np.array([1.0,1.0,1.0]);col=base_*(1-tot[...,None])+ph_*tot[...,None]
+    for Lc in([107,66,105,63,70],[336,296,334,293,300]): # koniec obočia, ktorý na fotke zakrývajú vlasy
+        c_=X_[Lc][:,[0,2]];q=A[...,[0,2]];best=np.full(x.shape,1.,np.float32);tt=np.zeros(x.shape,np.float32)
+        for i_ in range(4):
+            a1,b1=c_[i_],c_[i_+1];e_=b1-a1;t_=np.clip(((q-a1)@e_)/(e_@e_),0,1);dd_=np.linalg.norm(q-(a1+t_[...,None]*e_),axis=-1);k_=dd_<best;best=np.where(k_,dd_,best);tt=np.where(k_,(i_+t_)/4,tt)
+        fb=noise3(np.stack([A[...,0]*.35+A[...,2]*.9*np.sign(c_[0,0])*-1,A[...,1]*0,A[...,2]*1.2],-1),900,91,2);k=ss(.0040,.0008,best+tt*.0014)*ss(.45,.75,tt)*(.45+.75*fb)*(y<fr+.06)*.75*(1-.85*tot);col=col*(1-k[...,None])+np.array([92,68,58])*k[...,None]
+    hl=ss(.0,1.,sc)*ss(C['eyez']+.040,C['eyez']+.060,A[...,2]) if 0 else sc
+    col=col*(1-hl[...,None]*.85*(1-tot[...,None]*.9))+hairc*.9*hl[...,None]*.85*(1-tot[...,None]*.9);PHT=tot
 # jemné škvrnky a cievky, aby pleť nebola voskovo hladká
 v3=noise3(p,150,31,2);v4=noise3(p,1100,32,1);col*=(1+.07*(v3-.5)+.10*(v4-.5))[...,None]
 save('t_skin.jpg',col,91)
@@ -229,10 +283,20 @@ if MOM:
     cloth('shirt',2048,dict(c=(156,66,68),t=(134,50,56),knit=1));cloth('pants',1024,dict(c=(70,72,80),t=(62,64,72)))
 elif BU:
     _hy=float(C['ankle']);hd_y=lambda z_:np.interp(z_,[C['ankle'],C['hipz']],[.030,-.005]).astype(np.float32)
-    s_,p_={'bb':(dict(c=(150,178,196),t=(236,234,226),print='star',sleeve=(236,234,226)),dict(c=(226,222,210),t=(200,206,210))),'co':(dict(c=(178,38,32),t=(240,236,226),track=1),dict(c=(30,38,58),t=(26,32,50),side=1)),'by':(dict(c=(138,24,20),t=(34,14,13),jacket=1),dict(c=(44,46,52),t=(36,38,44),jean=1)),'pr':(dict(c=(52,56,68),t=(232,230,222),suit=1),dict(c=(50,54,64),t=(44,48,58))),'kk':(dict(c=(226,120,44),t=(240,236,226),stripe=(240,236,226)),dict(c=(96,104,84),t=(80,88,70))),'my':(dict(c=(240,168,192),t=(250,240,244),print='star',sleeve=(250,232,238)),dict(c=(214,120,156),t=(190,96,134))),'gr':(dict(c=(146,130,168),t=(120,104,144),knit=1),dict(c=(92,84,98),t=(80,72,86))),'g1':(dict(c=(196,176,214),t=(150,120,176),print='star',sleeve=(150,120,176)),dict(c=(72,92,130),t=(60,78,112),jean=1)),'g2':(dict(c=(226,176,66),t=(196,146,44),pocket=1),dict(c=(58,60,74),t=(48,50,62))),'k1':(dict(c=(178,54,44),t=(236,232,222),print='23'),dict(c=(74,80,92),t=(60,66,78),jean=1)),'drv':(dict(c=(158,182,206),t=(120,146,174),plaid=((158,182,206),(150,174,200),(128,152,182))),dict(c=(44,48,60),t=(38,42,54))),'dad':(dict(c=(74,98,88),t=(120,40,34),plaid=((172,60,48),(44,52,74),(222,206,172))),dict(c=(92,82,66),t=(72,64,52))),'f1':(dict(c=(38,44,62),t=(212,206,60),fire=1),dict(c=(38,44,62),t=(212,206,60),fire=2)),'b1':(dict(c=(44,46,54),t=(34,36,42),print='band',pocket=1),dict(c=(52,62,84),t=(44,52,72),jean=1)),'b2':(dict(c=(112,58,46),t=(92,46,38),stripe=(48,44,48)),dict(c=(104,106,110),t=(92,94,98))),'b3':(dict(c=(92,104,66),t=(74,84,52),sleeve=(58,62,50),print='7'),dict(c=(62,84,118),t=(50,70,102),jean=1))}[BU]
+    s_,p_={'hp':(dict(c=(36,40,56),t=(30,33,46),knit=1),dict(c=(62,56,58),t=(54,49,51))),'bb':(dict(c=(150,178,196),t=(236,234,226),print='star',sleeve=(236,234,226)),dict(c=(226,222,210),t=(200,206,210))),'co':(dict(c=(178,38,32),t=(240,236,226),track=1),dict(c=(30,38,58),t=(26,32,50),side=1)),'by':(dict(c=(138,24,20),t=(34,14,13),jacket=1),dict(c=(44,46,52),t=(36,38,44),jean=1)),'pr':(dict(c=(52,56,68),t=(232,230,222),suit=1),dict(c=(50,54,64),t=(44,48,58))),'kk':(dict(c=(226,120,44),t=(240,236,226),stripe=(240,236,226)),dict(c=(96,104,84),t=(80,88,70))),'my':(dict(c=(240,168,192),t=(250,240,244),print='star',sleeve=(250,232,238)),dict(c=(214,120,156),t=(190,96,134))),'gr':(dict(c=(146,130,168),t=(120,104,144),knit=1),dict(c=(92,84,98),t=(80,72,86))),'g1':(dict(c=(196,176,214),t=(150,120,176),print='star',sleeve=(150,120,176)),dict(c=(72,92,130),t=(60,78,112),jean=1)),'g2':(dict(c=(226,176,66),t=(196,146,44),pocket=1),dict(c=(58,60,74),t=(48,50,62))),'k1':(dict(c=(178,54,44),t=(236,232,222),print='23'),dict(c=(74,80,92),t=(60,66,78),jean=1)),'drv':(dict(c=(158,182,206),t=(120,146,174),plaid=((158,182,206),(150,174,200),(128,152,182))),dict(c=(44,48,60),t=(38,42,54))),'dad':(dict(c=(74,98,88),t=(120,40,34),plaid=((172,60,48),(44,52,74),(222,206,172))),dict(c=(92,82,66),t=(72,64,52))),'f1':(dict(c=(38,44,62),t=(212,206,60),fire=1),dict(c=(38,44,62),t=(212,206,60),fire=2)),'b1':(dict(c=(44,46,54),t=(34,36,42),print='band',pocket=1),dict(c=(52,62,84),t=(44,52,72),jean=1)),'b2':(dict(c=(112,58,46),t=(92,46,38),stripe=(48,44,48)),dict(c=(104,106,110),t=(92,94,98))),'b3':(dict(c=(92,104,66),t=(74,84,52),sleeve=(58,62,50),print='7'),dict(c=(62,84,118),t=(50,70,102),jean=1))}[BU]
     cloth('shirt',2048,s_);cloth('pants',1024,p_)
 else:
     cloth('shirt',1024);cloth('pants',1024);cloth('shirt',2048,dict(c=(226,221,208),t=(38,86,100),sleeve=(42,92,106),print='rocket'),'tee');cloth('pants',1024,dict(c=(62,84,118),t=(50,70,102),jean=1),'jeans')
+if WHO=='hp': # vlasy s melírom a tmavé oči
+    W,H=1024,512;im=np.zeros((H,W,3),np.float32);al=np.zeros((H,W),np.float32)
+    for c in range(4):
+        for i in range(54):
+            x0=rng.uniform(.05,.95);x1=.5+(x0-.5)*rng.uniform(.3,.95)+rng.normal(0,.05);b=rng.normal(0,.10);L=rng.uniform(.62,1) if i>6 else 1;w0=rng.uniform(1.9,4.4);hl=rng.random()<(.03,.06,.10,.42)[c];cc=np.array([158,116,82] if hl else [70,45,32],np.float32)*rng.uniform(.6,1.25)
+            pts=[(c*256+np.clip(x0+(x1-x0)*(k/25*L)**1.3+b*math.sin(k/25*L*3.1),.03,.97)*256,H-k/25*L*H) for k in range(26)]
+            for k in range(25):
+                f=.45+.75*min(1,k/12) if hl else .8+.25*k/25;w=int(round(max(1,w0*(1-(k/25)**2.2))));a=tuple(int(v*8) for v in pts[k]);q=tuple(int(v*8) for v in pts[k+1]);cv2.line(al,a,q,1.,w,cv2.LINE_AA,3);cv2.line(im,a,q,tuple(float(v) for v in cc*f),w,cv2.LINE_AA,3)
+    im=np.where(al[...,None]>.02,im/np.maximum(al[...,None],.3),np.array([70,45,32]));l_=np.array(Image.open('t_lash.png')).astype(np.float32);l_[...,3]*=.38;Image.fromarray(l_.astype(np.uint8)).save('hp_lash.png');Image.fromarray(np.dstack([np.clip(im,0,255),np.clip(al*255,0,255)]).astype(np.uint8)).save('hp_hair.png')
+    e=np.array(Image.open('brown_eye.png').convert('RGBA')).astype(np.float32);h_=cv2.cvtColor(e[...,:3].astype(np.uint8),cv2.COLOR_RGB2HSV);k=cv2.GaussianBlur((h_[...,1]>110).astype(np.float32),(0,0),3)[...,None];gr_=e[...,:3].mean(-1,keepdims=True);e[...,:3]=e[...,:3]*(1-k)+(gr_*np.array([1.10,.52,.25])*.62)*k;Image.fromarray(np.clip(e,0,255).astype(np.uint8)).save('hp_eye.png')
 if MOM or BU:raise SystemExit
 # ---------- hair strands
 W,H=1024,512;im=np.zeros((H,W),np.float32);co=np.zeros((H,W),np.float32)

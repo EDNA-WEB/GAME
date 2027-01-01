@@ -4,3 +4,7 @@ __pycache__/
 *.blend1
 /tests/out/
 .DS_Store
+
+# podoba skutočnej osoby: iba v hre pre Windows, nie na verejnom GitHube
+game/a/harp.json
+game/a/hp_*

@@ -1,5 +1,5 @@
 import bpy,json,numpy as np,math,random,os
-WHO=os.environ.get('WHO','char');MOM=WHO=='mom';BU=WHO if WHO in('b1','b2','b3','f1','dad','g1','g2','k1','drv','kk','my','gr','co','by','pr','bb') else None;HS=int(os.environ.get('HS','0'))
+WHO=os.environ.get('WHO','char');MOM=WHO=='mom';BU=WHO if WHO in('b1','b2','b3','f1','dad','g1','g2','k1','drv','kk','my','gr','co','by','pr','bb','hp') else None;HS=int(os.environ.get('HS','0'))
 from mathutils import Vector,Matrix
 from mathutils.bvhtree import BVHTree
 rnd=random.Random(4);np.random.seed(4)
@@ -30,6 +30,13 @@ elif BU=='kk':
     V=V+.72*(tgt(M+'caucasian-male-child')+tgt(M+'universal-male-child-averagemuscle-maxweight'))+.28*(tgt(M+'caucasian-male-young')+tgt(M+'universal-male-young-averagemuscle-maxweight'))+.6*tgt('head/head-fat-incr')+.5*tgt('head/head-square')
 elif BU=='k1':V=V+.85*(tgt(M+'african-male-child')+tgt(M+'universal-male-child-averagemuscle-averageweight'))+.15*(tgt(M+'african-male-young')+tgt(M+'universal-male-young-averagemuscle-averageweight'))
 elif BU=='drv':V=V+.8*(tgt(M+'caucasian-male-old')+tgt(M+'universal-male-old-averagemuscle-maxweight'))+.2*(tgt(M+'caucasian-male-young')+tgt(M+'universal-male-young-averagemuscle-maxweight'))+.5*tgt('head/head-round')
+elif BU=='hp': # učiteľka podľa fotky (súhlas majiteľky podoby)
+    V=V+tgt(M+'asian-female-young')+tgt(M+'universal-female-young-averagemuscle-averageweight')
+    for n_,k_ in [('head/head-oval',.6),('head/head-fat-decr',.15),('head/head-age-incr',.15),('chin/chin-width-decr',.45),('chin/chin-height-incr',.25),('chin/chin-jaw-drop-decr',.3),
+      ('cheek/?-cheek-volume-incr',.10),('cheek/?-cheek-bones-incr',.55),('eyes/?-eye-scale-incr',.9),('eyes/?-eye-corner2-up',.85),('eyes/?-eye-corner1-down',.15),('eyes/?-eye-height2-incr',.05),('eyes/?-eye-height3-incr',.15),('eyes/?-eye-eyefold-down',.3),('eyes/?-eye-trans-out',.12),
+      ('mouth/mouth-upperlip-volume-incr',.15),('mouth/mouth-lowerlip-volume-incr',.15),('mouth/mouth-scale-horiz-incr',.30),('mouth/mouth-scale-vert-decr',.55),('mouth/mouth-scale-depth-decr',.2),('mouth/mouth-angles-up',.75),('mouth/mouth-cupidsbow-incr',.3),('mouth/mouth-trans-up',.1),
+      ('nose/nose-scale-horiz-decr',.28),('nose/nose-scale-vert-decr',.12),('nose/nose-point-up',.2),('nose/nose-flaring-decr',.3),('eyebrows/eyebrows-trans-forward',.2),('ears/?-ear-scale-decr',.7),('ears/?-ear-wing-decr',.9)]:
+        for c_ in(('l','r') if '?' in n_ else ('',)):V=V+k_*tgt(n_.replace('?',c_))
 elif BU=='bb':V=V+.70*(tgt(M+'caucasian-male-baby')+tgt(M+'universal-male-baby-averagemuscle-averageweight'))+.30*(tgt(M+'caucasian-male-child')+tgt(M+'universal-male-child-averagemuscle-averageweight'))+.5*tgt('head/head-round')
 elif BU=='co':V=V+.55*(tgt(M+'caucasian-male-young')+tgt(M+'universal-male-young-maxmuscle-maxweight'))+.45*(tgt(M+'caucasian-male-old')+tgt(M+'universal-male-old-maxmuscle-maxweight'))+.9*tgt('head/head-square')+.8*tgt('chin/chin-width-incr')+.5*tgt('head/head-fat-incr')
 elif BU=='by':V=V+.94*(tgt(M+'caucasian-male-young')+tgt(M+'universal-male-young-maxmuscle-averageweight'))+.06*(tgt(M+'caucasian-male-old')+tgt(M+'universal-male-old-averagemuscle-averageweight'))+.8*tgt('head/head-rectangular')+.7*tgt('chin/chin-prominent-incr')
@@ -57,6 +64,18 @@ KEYS={}
 for k,l in X.items():
     print(k);KEYS[k]=conv(sum(tgt('expression/units/caucasian/'+n) for n in l),False)
 P=conv(V)
+if WHO=='hp' and os.path.exists('hpfit.npz'): # tvar tváre podľa zmeraných bodov z fotky
+    from scipy.interpolate import RBFInterpolator
+    from scipy.spatial import cKDTree
+    Z_=np.load('hpfit.npz')
+    for X_,D_ in zip(Z_['Xs'],Z_['Ds']):
+        D_=D_.copy();D_[:,1]=np.clip(D_[:,1]*.45,-.004,.004);D_=np.clip(D_,-.009,.009)
+        ok_=X_[:,1]<-.055;D_[:,1]*=ok_
+        _,u_=np.unique((X_/.0012).round().astype(int),axis=0,return_index=True)
+        f_=RBFInterpolator(X_[u_],D_[u_],kernel='thin_plate_spline',smoothing=2e-6,neighbors=60)
+        near=np.nonzero((P[:,2]>X_[:,2].min()-.05)&(np.abs(P[:,0])<.11))[0];d_=cKDTree(X_).query(P[near])[0];w_=np.exp(-(np.maximum(d_-.012,0)/.022)**2);d3=np.clip(f_(P[near]),-.010,.010);P[near]+=d3*w_[:,None]
+    V[:,0]=P[:,0]/S;V[:,2]=-P[:,1]/S;V[:,1]=P[:,2]/S+floor
+if WHO=='hp':P=P-.17*KEYS['blink'];V[:,0]=P[:,0]/S;V[:,2]=-P[:,1]/S;V[:,1]=P[:,2]/S+floor
 # ---- rig
 sk=json.load(open('default.mhskel'));J={k:P[v].mean(0) for k,v in sk['joints'].items()}
 B=sk['bones'];hd=lambda b:J[B[b]['head']];tl=lambda b:J[B[b]['tail']]
@@ -137,7 +156,7 @@ def mk(name,faces,uvf,pos,mt,keys=None,wsrc=None,uv=UV):
 # ---- skin (only what clothes leave visible)
 ankle=J[B['foot.L']['head']][2];wr=hd('wrist.L');el=hd('lowerarm01.L')
 neckz=hd('neck01')[2]
-fa=(wr-el)/np.linalg.norm(wr-el)
+fa=(wr-el)/np.linalg.norm(wr-el);SL=.085 if WHO=='hp' else 0
 armW0=sum(W[b+s] for b in('upperarm','forearm','twist','hand') for s in('.L','.R'))+sum(W[b] for b in W if b.startswith('finger'))
 def vis(i):
     p=P[i].copy();p[0]=abs(p[0])
@@ -145,7 +164,7 @@ def vis(i):
     if legw>.3:return p[2]<ankle+.075
     armw=sum(W[b+s][i] for b in('forearm','twist','hand','upperarm') for s in('.L','.R'))
     hand=sum(W[b][i] for b in W if b.startswith(('hand','finger')))
-    if hand+armw>.3:return (p-wr)@fa>-.055
+    if hand+armw>.3:return (p-wr)@fa>-.055-SL
     return p[2]>neckz-.075
 vi={i:vis(i) for i in body}
 sel=[k for k,(f,g) in enumerate(zip(F,G)) if g=='body' and all(vi[i] for i in f)]
@@ -162,7 +181,7 @@ for i in body:
     p=P[i].copy();p[0]=abs(p[0])
     if W['head'][i]+W['jaw'][i]>.6:continue
     if p[2]>neckz-.12 and armW0[i]<.5:PS[i]-=_vn[i]*.012*ss(neckz+.012,neckz-.01,p[2])
-    elif armW0[i]>.5:PS[i]-=_vn[i]*.007*ss(-.008,-.03,(p-wr)@fa)
+    elif armW0[i]>.5:PS[i]-=_vn[i]*.007*ss(-.008-SL,-.03-SL,(p-wr)@fa)
     elif p[2]<.3:PS[i]-=_vn[i]*.008*ss(ankle+.03,ankle+.055,p[2])
 skin=mk('skin',[F[k] for k in sel],[FT[k] for k in sel],PS,mat('skin',(.8,.55,.43),.5),KEYS)
 def repack(o,big=None,smart=False):
@@ -200,6 +219,8 @@ for l in L:
     if on and len(p)==9:rows.append([float(x) for x in p])
     elif on and rows and p:break
 r=np.array(rows);ii=r[:,:3].astype(int);EP=(V[ii]*r[:,3:6,None]).sum(1)+r[:,6:9]*np.array(sc);EP=conv(EP)
+if WHO=='hp' and os.path.exists('hpfit_new.npz'): # dúhovka do stredu medzi viečka
+    X_=np.load('hpfit_new.npz')['X'];oz=(X_[[159,386],2].mean()*.56+X_[[145,374],2].mean()*.44);dz=float(np.clip(oz-hd('eye.L')[2],-.006,.006))*.42;print('oko posun mm',dz*1000);EP[:,2]+=dz
 ef=[];eft=[];euv=[]
 for l in open('high-poly.obj'):
     p=l.split()
@@ -277,14 +298,14 @@ def folds(c,name):
 def so(c):
     ax=abs(c.x)
     if ax>.17:return .012+.005*min(1,(ax-.17)/.2)
-    t=max(0,min(1,(neckz-c.z)/.35));return .005+.017*t
+    t=max(0,min(1,(neckz-c.z)/.35));return .005+(.007 if WHO=='hp' else .017)*t
 def po(c):
-    t=max(0,min(1,(waist-c.z)/.55));return .004+.017*t
+    t=max(0,min(1,(waist-c.z)/.55));return .004+(.011 if WHO=='hp' else .017)*t
 def tm(n,c):
     m=mat(n,c,.9);return m
 nk=(0,hd('neck01')[1],neckz+.012)
 shirt=garment('shirt',sf,so,[(nk,(0,-.38,.92),lambda c:abs(c.x)<.085 and c.z>neckz-.08,.013),
-  (wr_-Vector(fa)*.004,Vector(fa),lambda c:c.x>.22,.016),((-(wr_-Vector(fa)*.004).x,(wr_-Vector(fa)*.004).y,(wr_-Vector(fa)*.004).z),(-fa[0],fa[1],fa[2]),lambda c:c.x<-.22,.016),
+  (wr_-Vector(fa)*(.004+SL),Vector(fa),lambda c:c.x>.22,.016),((-(wr_-Vector(fa)*(.004+SL)).x,(wr_-Vector(fa)*(.004+SL)).y,(wr_-Vector(fa)*(.004+SL)).z),(-fa[0],fa[1],fa[2]),lambda c:c.x<-.22,.016),
   ((0,0,hipz-.03),(0,0,-1),lambda c:abs(c.x)<.2 and c.z<hipz+.08,.012)],tm('shirt',(.10,.17,.33)),tm('trim',(.75,.76,.78)))
 pants=garment('pants',pf,po,[((0,0,waist),(0,0,1),lambda c:c.z>waist-.1,.0001),((0,0,ankle+.022),(0,0,-1),lambda c:c.z<.3,.014)],tm('pants',(.10,.17,.33)),bpy.data.materials['trim'])
 # ---- socks
@@ -317,6 +338,7 @@ if 1: # tenisky: obal okolo chodidla
 sm=skin.data;bv=BVHTree.FromObject(skin,bpy.context.evaluated_depsgraph_get())
 hc=(hd('head')+tl('head'))/2
 top=max(P[body,2]);eyez=hd('eye.L')[2];hcen=Vector((0,hd('head')[1]-.012,eyez+.022));headw=P[body][P[body,2]>eyez][:,0].max()
+headw=max(headw,.0735) if WHO=='hp' else headw
 front=min(P[i][1] for i in body if P[i][2]>eyez+.03)
 back=max(P[i][1] for i in body if P[i][2]>eyez)
 print('head',top,eyez,hcen,headw,front,back)
@@ -358,14 +380,77 @@ def strand(root,n,L,w,lift):
         ww=w*(1-.45*(k/seg)**2)
         hv.append(q-s*ww/2);hv.append(q+s*ww/2);hu.append((u+.005,k/seg));hu.append((u+.245,k/seg))
     for k in range(seg):hf.append((b+2*k,b+2*k+1,b+2*k+3,b+2*k+2))
-BUN=MOM or WHO in('g2','gr');NH=1100 if WHO=='bb' else 420 if WHO=='co' else 2100 if WHO=='by' else (2600 if BUN or WHO in('g1','my') else 2300) if BU else 3600 if HS else 3300
+BUN=MOM or WHO in('g2','gr');NH=4700 if WHO=='hp' else 1100 if WHO=='bb' else 420 if WHO=='co' else 2100 if WHO=='by' else (2600 if BUN or WHO in('g1','my') else 2300) if BU else 3600 if HS else 3300
 def ribbon(pts,w,cen):
+    tw_=rnd.gauss(0,.16)
     b=len(hv);u=rnd.randrange(4)/4;sg=len(pts)-1
     for k,q in enumerate(pts):
         t=(pts[min(k+1,sg)]-pts[max(k-1,0)]).normalized();out=(q-cen).normalized();sd=t.cross(out)
-        sd=(sd+out*rnd.gauss(0,.10)).normalized() if sd.length>1e-3 else Vector((1,0,0))
+        sd=(sd+out*(tw_ if WHO=='hp' else rnd.gauss(0,.10))).normalized() if sd.length>1e-3 else Vector((1,0,0))
         hv.append(q-sd*w/2);hv.append(q+sd*w/2);hu.append((u+.005,k/sg*.8));hu.append((u+.245,k/sg*.8))
     for k in range(sg):hf.append((b+2*k,b+2*k+1,b+2*k+3,b+2*k+2))
+if WHO=='hp':
+    def _bv(o):return BVHTree.FromObject(o,bpy.context.evaluated_depsgraph_get())
+    bvS=_bv(shirt)
+def smp(P_,n):
+    o=[];m=len(P_)-1
+    for i in range(n):
+        t=i/(n-1)*m;k=min(int(t),m-1);f=t-k;a,b,c,d=P_[max(k-1,0)],P_[k],P_[k+1],P_[min(k+2,m)]
+        o.append(.5*((2*b)+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f**3))
+    return o
+def smo(pts,n=2):
+    for _ in range(n):pts=[pts[0]]+[(pts[i-1]+pts[i]*2+pts[i+1])/4 for i in range(1,len(pts)-1)]+[pts[-1]]
+    return pts
+def hpin(): # výplň za krkom
+    K=KH;a=rnd.uniform(-1,1)*1.25;r=headw*rnd.uniform(.72,1.05);x0=math.sin(a)*r;y0=hcen.y+.012*K+math.cos(a)*r;z0=eyez-rnd.uniform(.0,.03)*K;pts=[];ph=rnd.uniform(0,6);Lz=neckz-rnd.uniform(.10,.19)
+    for k in range(15):
+        t=k/14;z_=z0+(Lz-z0)*t;p=Vector((x0*(1+.35*t)+math.sin(t*9+ph)*.005*t,y0+.012*t+math.cos(t*9+ph)*.004*t,z_));
+        if z_<neckz+.06:
+            q,nn,_,ds=bvS.find_nearest(p)
+            if q is not None and (p-q).dot(nn)<.007:p=q+nn*.007
+        pts.append(p)
+    ribbon(smo(pts,1),.0125*K,hcen)
+def hpst(r0,n): # dlhé vlnité vlasy, cestička v strede, ofina do strán
+    K=KH;px=-.008*K;sg=1 if r0.x+rnd.gauss(0,.003)>px else -1;lay=(.0015+.011*rnd.random()**1.1+(.004*rnd.random() if rnd.random()<.05 else 0))*K;g=lambda q:rnd.gauss(0,q)*K
+    if r0.y<hcen.y-.050*K and abs(r0.x-px)<.052*K and scalp(r0)>.009*K and rnd.random()<.85:
+        e=rnd.random();w=rnd.uniform(-1,1)
+        q=[r0-n*.002,r0+Vector((sg*.010*K,-.012*K-lay*.5,.006*K)),Vector((sg*(.040+.010*w)*K,front-.012*K-lay*.5,eyez+(.046+.008*w)*K)),Vector((sg*(.071+.006*w)*K,front+.008*K-lay*.4,eyez+(.004+.01*w)*K)),Vector((sg*(.087+.004*w)*K,front+.030*K,eyez-(.045+.012*w)*K)),Vector((sg*(.090+.006*w)*K,front+.034*K,eyez-(.082+.05*e)*K)),Vector((sg*(.102+.006*w)*K,front+.030*K,eyez-(.108+.06*e)*K))]
+        q=[a+Vector((g(.0022),g(.0022),g(.0022))) if i else a for i,a in enumerate(q)];pts=[]
+        for a in smp(q,12):
+            b_,nn,_,ds=bv.find_nearest(a);rad=(a-hcen).normalized()
+            if (a-b_).dot(nn)<.004*K:a=b_+nn*.005*K
+            pts.append(a)
+        ribbon(smo(pts),.0070*K*(.6+.6*rnd.random()),hcen);return
+    yc=(front+back)/2+.002;Ry=(back-front)/2*1.07+lay;rx=headw*.93+lay*1.1;cz_=eyez+.012*K;rz=top-cz_-.001+lay;st=.0150*K
+    Lz=neckz-(.150+.03*rnd.gauss(0,1)+.05*rnd.random());ph=rnd.choice((0,.9,1.8))+rnd.gauss(0,.35)+(sg>0)*1.1;am=rnd.uniform(.9,1.7);yw=yc+.030*K;th0=math.radians(rnd.uniform(-9,55) if rnd.random()<.8 else rnd.uniform(-9,5));wb=rnd.gauss(0,.0012);pts=[]
+    front_=rnd.random()<.62;sg=1 if rnd.random()<.5 else -1
+    if front_:y0=yc-Ry*.86+(yw-yc+Ry*.86)*rnd.random();dr=(.050*rnd.uniform(.25,1)*max(0,(yc-y0)/Ry)+.006)*K
+    else:fi=math.radians(rnd.uniform(-88,88));sg=1 if fi>0 else -1
+    for k in range(12):
+        th=th0+(math.radians(97)-th0)*k/11;sn,cs=math.sin(th),math.cos(th)
+        if front_:
+            y_=y0+dr*max(0,sn)**2;f=math.sqrt(max(.05,1-((y_-yc)/Ry)**2));p=Vector((px+sg*rx*f*sn,y_,cz_+rz*f**.9*cs))
+        else:f=math.sqrt(1-((yw-yc)/Ry)**2);p=Vector((rx*math.sin(fi)*sn*(f+(1-f)*.3),yw+(yc+Ry-yw)*math.cos(fi)*sn,cz_+rz*f**.9*cs))
+        p.y+=wb*k*.3
+        q,nn,_,ds=bv.find_nearest(p);rad=(p-hcen).normalized()
+        if (p-q).dot(nn)<.0025+lay*.4:p=q+nn*(.0025+lay*.4)
+        pts.append(p.copy())
+    fr=p.y<hcen.y-.005*K;ch=rnd.random()<(.75 if fr else .30);x_w=abs(p.x-hcen.x);p0=p.copy()
+    for k in range(34):
+        if p.z<Lz:break
+        t=max(0,min(1,(cz_-p.z)/(.20*K)));p=p+Vector((sg*.0007*K*(1+1.5*t),.0004*K,-st))
+        wv=math.sin((eyez-p.z)/K*46+ph)*am*t*.0085*K;p.x+=sg*wv*(.4+.6*t);p.y+=math.cos((eyez-p.z)/K*46+ph)*am*t*.0070*K
+        if p.z<neckz+.06:p.y+=(-.0058 if ch else .0050)*K;xm=(.074+lay*1.6)*K+.012*t;p.x=sg*min(abs(p.x),max(xm,abs(p.x)*.93))
+        elif ch:p.y-=.0008*K
+        if p.z>neckz-.01 and p.y<hcen.y-.030*K and abs(p.x)<headw*.93:p.x=sg*(headw*.93+lay*.5);p.y=max(p.y,hcen.y-.055*K)
+        if p.z<neckz+.06:
+            q,nn,_,ds=bvS.find_nearest(p)
+            if q is not None and (p-q).dot(nn)<.006+lay*.55 and ds<.12:p=q+nn*(.006+lay*.55)
+        pts.append(p.copy())
+    if len(pts)>5:
+        pts=smo(pts,2)
+        if len(pts)>22:pts=pts[:2]+pts[4:12:3]+pts[12:-1:2]+pts[-1:]
+        ribbon(pts,1.25*.0078*K*(.6+.8*rnd.random()),Vector((hcen.x,hcen.y,hcen.z)))
 bun=Vector((0,back+.014,eyez+.052))
 for i in np.random.choice(len(tris),NH,p=ar):
     vs,n=tris[i];ws=np.random.dirichlet([1]*len(vs));r0=sum((v*float(a) for v,a in zip(vs,ws)),Vector())
@@ -387,6 +472,7 @@ for i in np.random.choice(len(tris),NH,p=ar):
             pts.append(p.copy())
         if len(pts)>4:ribbon(pts,.0115*(.7+.6*rnd.random()),Vector((hcen.x,hcen.y,min(p.z+.05,hcen.z))) if 0 else hcen)
         continue
+    if WHO=='hp':hpst(r0,n);continue
     if WHO=='co' and (r0.z>eyez+.032 or r0.y<hcen.y+.022):continue
     if WHO=='by':
         if abs(r0.x)>.034 or r0.z<eyez+.045:
@@ -424,6 +510,8 @@ for i in np.random.choice(len(tris),NH,p=ar):
     L=HL*(.080 if isf else .046)*(.8+.45*rnd.random())*(.45+.55*edge)
     nn=((r0-hcen).normalized()+n).normalized()
     strand(r0,nn,L,.0115*(1.25 if BU else 1)*(.7+.6*rnd.random()),(.05+.17*rnd.random())*(.6+.4*edge))
+if WHO=='hp':
+    for _ in range(800):hpin()
 if BUN: # pár voľných pramienkov pri spánkoch
     cand=[(v,n) for v,n in tris if v[0].y<hcen.y-.012 and abs(v[0].x)/headw>.62]
     for _ in range(90):
@@ -476,13 +564,24 @@ repack(shirt,smart=True);repack(pants,smart=True)
 # round normals: blend toward head-sphere normals
 ns=[]
 for v in me.vertices:
-    ns.append((v.normal*.0+(v.co-hcen).normalized()).normalized())
+    ns.append((v.normal*((.30 if WHO=='hp' else 0)*(1 if v.normal.dot(v.co-hcen)>0 else -1))+(v.co-(hcen if WHO!='hp' else Vector((hcen.x,hcen.y+.02,max(min(hcen.z,v.co.z+.02),neckz-.1))))).normalized()).normalized())
 me.normals_split_custom_set_from_vertices(ns)
-ho.vertex_groups.new(name='head').add(range(len(hv)),1,'REPLACE');ho.parent=rig
+if WHO=='hp':
+    g1_,g2_=ho.vertex_groups.new(name='head'),ho.vertex_groups.new(name='spine01')
+    for i,q in enumerate(hv):
+        t=ss(neckz+.045,neckz-.06,q[2]);g1_.add([i],1-t+1e-4,'REPLACE');g2_.add([i],t+1e-4,'REPLACE')
+else:ho.vertex_groups.new(name='head').add(range(len(hv)),1,'REPLACE')
+ho.parent=rig
 for o in bpy.data.objects:
     if o.type=='MESH':
         m=o.modifiers.new('arm','ARMATURE');m.object=rig
-json.dump({'eyez':float(eyez),'top':float(top),'front':float(front),'back':float(back),'headw':float(headw),'hcen':list(hcen),'neckz':float(neckz),'hipz':float(hipz),'ankle':float(ankle)},open(WHO+'.json','w'))
+DOT={}
+if WHO=='hp':
+    Lo=[];wr0=hd('wrist.R');ef_=(hd('lowerarm01.R')-wr0);ef_/=np.linalg.norm(ef_)
+    for t_,o_ in((.022,.004),(.038,-.002),(.050,-.006)):
+        q,nn,_,ds=bv.ray_cast(Vector(wr0+ef_*t_)+Vector((0,-.06,o_)),Vector((0,1,0)));Lo.append([*(q or Vector(wr0)),.0034])
+    DOT={'dots':Lo,'rim':[[float(c) for c in P[i]] for i in sorted({i for k in lash for i in F[k]})]}
+json.dump({**DOT,'eyez':float(eyez),'top':float(top),'front':float(front),'back':float(back),'headw':float(headw),'hcen':list(hcen),'neckz':float(neckz),'hipz':float(hipz),'ankle':float(ankle)},open(WHO+'.json','w'))
 bpy.ops.wm.save_as_mainfile(filepath='/home/claude/g/'+WHO+(str(HS) if HS else '')+'.blend')
 for o in bpy.data.objects:
     if o.type=='MESH':print(o.name,len(o.data.vertices))
